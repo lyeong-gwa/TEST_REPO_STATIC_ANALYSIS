@@ -1,9 +1,8 @@
 // 문자열 처리 공통 함수
 
 function isBlank(value) {
-  // [BadCode][STY-11] 지역 변수명으로 undefined 사용
-  var undefined = void 0;
-  if (value === null || value === undefined) {
+  // [GoodCode][STY-11] undefined 를 지역 변수로 재정의하지 않고 typeof 로 검사
+  if (value === null || typeof value === 'undefined') {
     return true;
   }
   return String(value).trim().length === 0;

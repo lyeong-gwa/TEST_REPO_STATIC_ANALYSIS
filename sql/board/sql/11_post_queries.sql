@@ -17,8 +17,8 @@ WHERE p.id = 2
   AND p.status = 'P';
 
 -- name: findComments (상세 화면 댓글, 작성 순)
--- [BadCode][SQL-03] 댓글-회원 조인에서 컬럼 별칭 누락 (body, nickname, parent_id, written_at)
-SELECT cm.id, body, nickname, parent_id, written_at
+-- [GoodCode][SQL-03] 댓글-회원 조인의 모든 컬럼에 별칭 명시
+SELECT cm.id, cm.body, m.nickname, cm.parent_id, cm.written_at
 FROM comments AS cm
 JOIN members AS m ON m.id = cm.author_id
 WHERE cm.post_id = 2

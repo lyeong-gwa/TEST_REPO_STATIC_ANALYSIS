@@ -53,22 +53,22 @@ public final class KeywordHighlighter {
         while (matcher.find()) {
             found.add(matcher.group());
         }
-        return new Matches(found.iterator());
+        return new Matches(found);
     }
 
     /** 찾은 검색어 목록. */
-    // [BadCode][COL-09] Iterable 이 생성 시 받은 반복자 필드를 그대로 돌려줘 한 번만 순회됨
+    // [GoodCode][COL-09] 목록을 들고 있다가 순회할 때마다 새 반복자를 돌려줌
     private static final class Matches implements Iterable<String> {
 
-        private final Iterator<String> words;
+        private final List<String> words;
 
-        Matches(Iterator<String> words) {
-            this.words = words;
+        Matches(List<String> words) {
+            this.words = List.copyOf(words);
         }
 
         @Override
         public Iterator<String> iterator() {
-            return words;
+            return words.iterator();
         }
     }
 }

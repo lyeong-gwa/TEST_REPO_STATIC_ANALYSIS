@@ -214,7 +214,8 @@ bool AuditLog::mark_rotated() const {
     std::size_t got = std::fread(head, 1, std::strlen(kRotatedMark), fp);
     bool already = got == std::strlen(kRotatedMark) && std::strncmp(head, kRotatedMark, got) == 0;
     if (!already) {
-        // [BadCode][API-12] 읽은 직후 위치 지정(fseek) 없이 쓰기
+        std::fseek(fp, 0, SEEK_SET);
+        // [GoodCode][API-12] fseek 로 위치를 다시 지정한 뒤 쓰기
         std::fputs(kRotatedMark, fp);
     }
     std::fclose(fp);
@@ -222,7 +223,7 @@ bool AuditLog::mark_rotated() const {
 }
 
 bool AuditLog::append_marker(const std::string& note) const {
-    std::FILE* fp = std::fopen(path_.c_str(), "rb");
+    std::FILE* fp = std::fopen(path_.c_str(), "ab");
     if (fp == nullptr) {
         return false;
     }

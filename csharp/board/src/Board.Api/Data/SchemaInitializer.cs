@@ -89,10 +89,11 @@ public sealed class SchemaInitializer
         {
             _db.Execute(Schema);
         }
-        // [BadCode][EXC-06] 아무 처리도 없는 빈 finally 블록
+        // [GoodCode][EXC-06] finally 에서 소요 시간을 기록
         finally
         {
+            watch.Stop();
+            _logger.LogInformation("스키마 확인 완료 ({Elapsed} ms)", watch.ElapsedMilliseconds);
         }
-        _logger.LogInformation("스키마 확인 완료 ({Elapsed} ms)", watch.ElapsedMilliseconds);
     }
 }

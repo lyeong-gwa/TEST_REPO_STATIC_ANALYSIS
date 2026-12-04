@@ -22,11 +22,9 @@ public final class FileNames {
         // [GoodCode][NUL-02] null 검사와 내용 검사를 && 로 연결
         if (fileName != null && !fileName.isEmpty()) {
             int dot = fileName.lastIndexOf('.');
-            if (dot >= 0) {
-                // [BadCode][CTL-06] 바깥 if 와 통합할 수 있는 중첩 if
-                if (dot < fileName.length() - 1) {
-                    return Optional.of(fileName.substring(dot + 1));
-                }
+            // [GoodCode][CTL-06] 두 조건을 하나의 if 로 통합
+            if (dot >= 0 && dot < fileName.length() - 1) {
+                return Optional.of(fileName.substring(dot + 1));
             }
         }
         return Optional.empty();

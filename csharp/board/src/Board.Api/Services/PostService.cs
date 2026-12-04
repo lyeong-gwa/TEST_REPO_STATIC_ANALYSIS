@@ -150,7 +150,7 @@ public sealed class PostService
 
     private static void Validate(string? title, string? content)
     {
-        if (string.IsNullOrWhiteSpace(title) || title.Length > 200)
+        if (string.IsNullOrWhiteSpace(title) || title.Length > MaxTitleLength)
         {
             throw new InvalidInputException("제목은 1~200자로 입력하세요.");
         }
@@ -166,7 +166,7 @@ public sealed class PostService
         return tags.Count == 0 ? null : string.Join(",", tags);
     }
 
-    // [BadCode][BLK-12] 호출하는 곳이 없는 private 메서드 (Create/Update 가 직접 정규화)
+    // [GoodCode][BLK-12] Create/Update 에서 호출하는 private 메서드
     private static string NormalizeTitle(string title)
     {
         return TextUtils.NormalizeWhitespace(title);

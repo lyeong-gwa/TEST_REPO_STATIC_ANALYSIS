@@ -267,8 +267,8 @@ const char *attachment_sniff_type(const struct board_store *store, long id)
     if (got < sizeof(PNG_MAGIC)) {
         return type;
     }
-    // [BadCode][TYP-06] memcmp 의 길이 인자에 비교식(bool)을 넘김
-    if (memcmp(head, PNG_MAGIC, sizeof(PNG_MAGIC) != 0) == 0) {
+    // [GoodCode][TYP-06] 길이 인자에는 비교할 바이트 수를 넘김
+    if (memcmp(head, PNG_MAGIC, sizeof(PNG_MAGIC)) == 0) {
         type = "image/png";
     } else if (memcmp(head, PDF_MAGIC, sizeof(PDF_MAGIC)) == 0) {
         type = "application/pdf";

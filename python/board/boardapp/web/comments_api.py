@@ -26,8 +26,9 @@ def list_comments(post_id):
 def add_comment(post_id):
     """댓글이나 답글 등록."""
     body = json_body()
-    # [BadCode][STY-13] if 문과 본문을 한 줄에 씀
-    if "content" in body: body["content"] = str(body["content"])
+    # [GoodCode][STY-13] if 문의 본문을 다음 줄로 나눔
+    if "content" in body:
+        body["content"] = str(body["content"])
     comment = comment_service().add(require_member(), post_id, body)
     return jsonify(comment.to_dict()), 201
 

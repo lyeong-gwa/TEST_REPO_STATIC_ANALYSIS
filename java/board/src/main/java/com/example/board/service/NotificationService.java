@@ -105,13 +105,8 @@ public class NotificationService {
                 return 0;
             }
             int removed = 0;
-            boolean draining = true;
-            // [BadCode][CTL-08] 루프 조건 변수 draining 이 루프 안에서 바뀌지 않음 (return 으로만 빠져나감)
-            while (draining) {
-                Notification dropped = box.pollFirst();
-                if (dropped == null) {
-                    return removed;
-                }
+            // [GoodCode][CTL-08] 루프 안에서 바뀌는 값(pollFirst 결과)으로 종료 조건을 검사한다
+            while (box.pollFirst() != null) {
                 removed++;
             }
             return removed;

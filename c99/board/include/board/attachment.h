@@ -12,8 +12,8 @@
 /* 미리보기용으로 읽어 들인 파일 앞부분 */
 struct attachment_blob {
     size_t length;
-    // [BadCode][MEM-10] 크기를 지정하지 않은 배열 멤버
-    unsigned char data[];
+    // [GoodCode][MEM-10] 배열 멤버의 크기를 명시
+    unsigned char data[ATTACHMENT_PREVIEW_MAX];
 };
 
 const char *attachment_content_type(const char *file_name);

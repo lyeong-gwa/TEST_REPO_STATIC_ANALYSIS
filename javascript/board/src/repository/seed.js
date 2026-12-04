@@ -40,8 +40,8 @@ function seedData(repos) {
     }));
     members.set(member.loginId, member);
   }
-  // [BadCode][CTL-13] for 종료 조건에 !== 사용
-  for (let i = 0; i !== SAMPLE_POSTS.length; i++) {
+  // [GoodCode][CTL-13] for 종료 조건에 != 대신 < 사용
+  for (let i = 0; i < SAMPLE_POSTS.length; i++) {
     const item = SAMPLE_POSTS[i];
     repos.postRepository.insert(new Post({
       categoryId: categories.get(item.category).id,

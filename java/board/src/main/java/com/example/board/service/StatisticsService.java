@@ -3,7 +3,6 @@ package com.example.board.service;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,13 +31,14 @@ public class StatisticsService {
     private final StatisticsDao statisticsDao;
     private final PostRepository postRepository;
     private final MemberRepository memberRepository;
-    private Map<Long, String> nicknameCache;
+    private final Map<Long, String> nicknameCache;
 
     public StatisticsService(StatisticsDao statisticsDao, PostRepository postRepository,
                              MemberRepository memberRepository) {
         this.statisticsDao = statisticsDao;
         this.postRepository = postRepository;
         this.memberRepository = memberRepository;
+        this.nicknameCache = new ConcurrentHashMap<>();
     }
 
     public Map<String, Long> postsByCategory() {
@@ -58,8 +58,7 @@ public class StatisticsService {
      *
      * @param from 시작일 (포함)
      * @param to   종료일 (포함)
-     * [BadCode][DOC-02] 존재하지 않는 파라미터 range 를 문서화
-     * @param range 조회 기간 (최대 92일)
+     * [GoodCode][DOC-02] 실제 파라미터만 @param 으로 문서화한다
      * @return 일자 순으로 정렬된 집계
      */
     public List<DailyCount> dailyPosts(LocalDate from, LocalDate to) {

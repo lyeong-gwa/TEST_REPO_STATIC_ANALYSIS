@@ -98,8 +98,8 @@ void print_report(const StatisticsSnapshot& snapshot) {
     std::string report = render_report(snapshot, 14, &truncated);
     std::cout << report;
     if (truncated) {
-        // [BadCode][API-10] 출력 스트림(cerr)을 다시 출력 스트림에 보냄
-        std::cerr << "일별 집계가 14일을 넘어 일부만 출력했습니다." << std::cerr;
+        // [GoodCode][API-10] 줄바꿈은 std::endl 로 출력
+        std::cerr << "일별 집계가 14일을 넘어 일부만 출력했습니다." << std::endl;
     }
 }
 

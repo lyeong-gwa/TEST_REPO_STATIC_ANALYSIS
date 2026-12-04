@@ -43,8 +43,8 @@ void write_cell(std::ostringstream& out, const std::string& value, int width) {
     out << std::left << std::setw(width) << value;
 }
 
-// [BadCode][EXC-11] throw(...) 예외 명세 함수에서 예외를 던짐
-std::string column_title(int column) throw(std::out_of_range) {
+// [GoodCode][EXC-11] 예외 명세 없이 선언
+std::string column_title(int column) {
     if (column < 0 || column > 2) {
         throw std::out_of_range("legacy column");
     }

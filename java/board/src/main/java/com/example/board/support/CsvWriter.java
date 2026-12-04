@@ -109,14 +109,9 @@ public class CsvWriter {
 
     private static int quoteCount(String cell) {
         int count = 0;
-        int from = 0;
-        boolean scanning = true;
-        // [BadCode][CTL-08] 루프 안에서 바뀌지 않는 조건 scanning - 내부 return 으로만 끝난다
-        while (scanning) {
-            int idx = cell.indexOf(QUOTE, from);
-            if (idx < 0) {
-                return count;
-            }
+        int idx = cell.indexOf(QUOTE);
+        // [GoodCode][CTL-08] 루프 안에서 갱신되는 값을 조건으로 사용
+        while (idx >= 0) {
             count++;
             from = idx + 1;
         }

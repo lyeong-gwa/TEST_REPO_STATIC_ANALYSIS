@@ -120,11 +120,13 @@ public class AttachmentService {
             throw new InvalidInputException("미리보기 위치가 파일 범위를 벗어났습니다");
         }
         int toRead = Math.min(Math.max(length, 0), MAX_PREVIEW);
-        try {
-            // [BadCode][RES-02] FileInputStream 을 열고 close 하지 않음
-            InputStream in = new FileInputStream(resolve(attachment.getStoredName()).toFile());
-            // [BadCode][API-03] skip() 반환값(실제로 건너뛴 바이트 수)을 확인하지 않음
-            in.skip(offset);
+        // [GoodCode][RES-02] try-with-resources 로 스트림을 반드시 닫는다
+        try (InputStream in = new FileInputStream(resolve(attachment.getStoredName()).toFile())) {
+            // [GoodCode][API-03] skip() 이 실제로 건너뛴 바이트 수를 확인한다
+            long skipped = in.skip(offset);
+            if (skipped < offset) {
+                return "";
+            }
             byte[] bytes = in.readNBytes(toRead);
             return StandardCharsets.UTF_8.decode(ByteBuffer.wrap(bytes)).toString();
         } catch (IOException e) {

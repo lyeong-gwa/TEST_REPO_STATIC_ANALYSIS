@@ -15,8 +15,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class SchedulingConfig {
 
-    // [BadCode][OOP-05] 상수를 static 없이 final 인스턴스 필드로 선언
-    private final int minSchedulerThreads = 1;
+    // [GoodCode][OOP-05] 상수는 static final 로 선언
+    private static final int MIN_SCHEDULER_THREADS = 1;
 
     @Bean(destroyMethod = "shutdown")
     public ScheduledExecutorService boardScheduler(AppProperties properties) {

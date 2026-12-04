@@ -49,10 +49,12 @@ public static class KeywordHighlighter
     public static string Highlight(string text, IEnumerable<string> keywords)
     {
         string result = WebUtility.HtmlEncode(text);
-        // [BadCode][CTL-20] for 조건식에서 매 반복마다 Count() 를 호출
-        for (int i = 0; i < keywords.Count(); i++)
+        List<string> list = keywords.ToList();
+        int count = list.Count;
+        // [GoodCode][CTL-20] 반복 횟수를 변수에 담아 조건식에서 사용
+        for (int i = 0; i < count; i++)
         {
-            result = Mark(result, keywords.ElementAt(i));
+            result = Mark(result, list[i]);
         }
         return result;
     }

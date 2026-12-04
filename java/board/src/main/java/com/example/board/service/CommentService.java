@@ -90,8 +90,8 @@ public class CommentService {
 
     /** 댓글 목록. 부모 댓글 아래에 답글이 오도록 정렬한다. 삭제된 댓글은 내용을 가린다. */
     public List<Comment> listComments(Long postId) {
-        // [BadCode][COL-03] List 인터페이스 결과를 구체 클래스 ArrayList 로 캐스트
-        ArrayList<Comment> all = (ArrayList<Comment>) commentRepository.findByPost(postId);
+        // [GoodCode][COL-03] 인터페이스 타입 List 로 받음
+        List<Comment> all = commentRepository.findByPost(postId);
         Map<Long, List<Comment>> replies = new LinkedHashMap<>();
         List<Comment> roots = new ArrayList<>();
         // [BadCode][COL-04] 넣기만 하고 한 번도 읽지 않는 컬렉션

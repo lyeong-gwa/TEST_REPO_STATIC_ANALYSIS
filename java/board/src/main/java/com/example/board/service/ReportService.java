@@ -113,9 +113,8 @@ public class ReportService {
         sb.append(String.format("[%s 월간 리포트]%n", month));
         sb.append(String.format("신규 게시글: %d건 (일평균 %s건)%n", totalPosts, dailyAverage));
         sb.append(String.format("가장 많이 올라온 날: %s (%d건)%n", busiest.day(), busiest.count()));
-        // [BadCode][BLK-02] 세미콜론을 두 번 써서 빈 문장이 생김
-        sb.append(String.format("누적 조회수: %d%n", statisticsService.totalViews()));;
-        String categoryLines = "";
+        // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
+        sb.append(String.format("누적 조회수: %d%n", statisticsService.totalViews()));
         for (Map.Entry<String, Long> entry : statisticsService.postsByCategory().entrySet()) {
             // [BadCode][STR-02] 루프 안에서 String 을 += 로 이어 붙임
             categoryLines += String.format("  - %s: %d건%n", entry.getKey(), entry.getValue());

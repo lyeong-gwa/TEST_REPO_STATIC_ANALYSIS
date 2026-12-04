@@ -97,22 +97,22 @@ public sealed class NotificationService
         {
             return;
         }
+        // [GoodCode][EXC-09] 푸시와 메일 처리를 별도의 try 로 분리
         try
         {
             _dispatcher.Enqueue(notification);
-            // [BadCode][EXC-09] try 블록 안에 중첩된 try
-            try
-            {
-                SendMail(notification);
-            }
-            catch (IOException ex)
-            {
-                _logger.LogWarning(ex, "메일 알림 실패: {Recipient}", notification.RecipientId);
-            }
         }
         catch (InvalidOperationException ex)
         {
             _logger.LogWarning(ex, "푸시 큐 등록 실패: {Recipient}", notification.RecipientId);
+        }
+        try
+        {
+            SendMail(notification);
+        }
+        catch (IOException ex)
+        {
+            _logger.LogWarning(ex, "메일 알림 실패: {Recipient}", notification.RecipientId);
         }
     }
 

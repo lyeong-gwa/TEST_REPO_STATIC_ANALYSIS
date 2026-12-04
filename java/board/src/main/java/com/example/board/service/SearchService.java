@@ -62,11 +62,11 @@ public class SearchService {
         List<SearchHit> hits = new ArrayList<>(posts.size());
         for (Post post : posts) {
             String summary = HtmlSanitizer.escape(TextUtils.summarize(post.getContent(), BoardDefaults.SUMMARY_LENGTH));
-            // [BadCode][STY-05] 지역 변수가 같은 메서드에서 쓰는 필드 keywordCounts 와 이름/타입이 같음
-            Map<String, Integer> keywordCounts = new HashMap<>();
-            keywordCounts.put("title", highlighter.countMatches(post.getTitle()));
-            keywordCounts.put("summary", highlighter.countMatches(summary));
-            int score = keywordCounts.get("title") * titleWeight + keywordCounts.get("summary");
+            // [GoodCode][STY-05] 필드와 겹치지 않는 지역 변수 이름 사용
+            Map<String, Integer> matchCounts = new HashMap<>();
+            matchCounts.put("title", highlighter.countMatches(post.getTitle()));
+            matchCounts.put("summary", highlighter.countMatches(summary));
+            int score = matchCounts.get("title") * TITLE_WEIGHT + matchCounts.get("summary");
             hits.add(new SearchHit(post, highlighter.highlight(summary), score));
         }
         hits.sort(Comparator.comparingInt(SearchHit::score).reversed());

@@ -32,9 +32,8 @@ public sealed class SmtpMailSender
             "DATA",
             "Subject: " + subject + "\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n" + body + "\r\n.",
         };
-        // [BadCode][RES-04] Socket 을 만들고 닫지 않음
-        Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-        try
+        // [GoodCode][RES-04] using 으로 소켓을 자동 해제하고 명시적으로 Close
+        using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
         {
             socket.Connect(_options.Host, _options.Port);
             Converse(socket, commands);

@@ -201,8 +201,8 @@ public class AttachmentService {
         try {
             Files.createDirectories(uploadRoot);
         } catch (IOException e) {
-            // [BadCode][EXC-03] 최상위 RuntimeException 을 그대로 던짐
-            throw new RuntimeException("업로드 디렉터리를 만들 수 없습니다", e);
+            // [GoodCode][EXC-03] 구체적인 예외 타입(StorageException)으로 던진다
+            throw new StorageException("업로드 디렉터리를 만들 수 없습니다", e);
         }
         return path;
     }

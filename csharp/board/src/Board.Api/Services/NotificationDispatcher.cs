@@ -16,6 +16,8 @@ public sealed class NotificationDispatcher : IDisposable
 {
     private readonly BlockingCollection<Notification> _queue = new BlockingCollection<Notification>(1000);
     private readonly object _sync = new object();
+    private readonly CancellationTokenSource _stopping = new CancellationTokenSource();
+    private readonly ManualResetEventSlim _deliveryGate = new ManualResetEventSlim(true);
     private readonly PushGatewayClient _push;
     private readonly PushGatewayOptions _options;
     private readonly ILogger<NotificationDispatcher> _logger;
@@ -74,10 +76,8 @@ public sealed class NotificationDispatcher : IDisposable
         {
             if (_worker != null)
             {
-#pragma warning disable CS0618
-                // [BadCode][CON-09] Thread.Suspend 로 발송 스레드를 강제로 멈춤
-                _worker.Suspend();
-#pragma warning restore CS0618
+                // [GoodCode][CON-09] 이벤트 게이트를 닫아 다음 건부터 발송을 멈춤
+                _deliveryGate.Reset();
             }
         }
         _logger.LogWarning("푸시 발송을 동결했습니다. 재시작하면 풀립니다.");

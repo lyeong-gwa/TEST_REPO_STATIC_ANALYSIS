@@ -32,17 +32,21 @@ public sealed class LegacyReportExporter
         // [GoodCode][RES-01] using 블록 + 명시적 Close 로 SqlConnection 을 해제
         using (SqlConnection connection = new SqlConnection(_options.ConnectionString))
         {
-            connection.Open();
-            exported = Write(connection, daily);
-        }
-        // [BadCode][EXC-08] 일반 Exception 을 SqlException 보다 먼저 처리
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            _logger.LogError(ex, "레거시 리포트 전송 실패");
-        }
-        catch (SqlException ex)
-        {
-            _logger.LogError(ex, "레거시 DB 오류: {Number}", ex.Number);
+            try
+            {
+                connection.Open();
+                exported = Write(connection, daily);
+                connection.Close();
+            }
+            catch (SqlException ex)
+            {
+                _logger.LogError(ex, "레거시 DB 오류: {Number}", ex.Number);
+            }
+            // [GoodCode][EXC-08] 일반 Exception 은 catch 체인의 마지막에서 처리
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                _logger.LogError(ex, "레거시 리포트 전송 실패");
+            }
         }
         return exported;
     }

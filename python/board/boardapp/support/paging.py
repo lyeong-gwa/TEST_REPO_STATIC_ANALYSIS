@@ -48,8 +48,9 @@ def page_count(total, size):
 
 def page_window(current, total_pages):
     """현재 페이지를 가운데에 둔 페이지 번호 목록을 만든다."""
-    # [BadCode][STY-13] 한 줄에 문장 두 개를 세미콜론으로 이어 씀
-    start = max(current - WINDOW_WIDTH // 2, 1); end = min(start + WINDOW_WIDTH - 1, total_pages)
+    # [GoodCode][STY-13] 문장을 줄마다 나눔
+    start = max(current - WINDOW_WIDTH // 2, 1)
+    end = min(start + WINDOW_WIDTH - 1, total_pages)
     start = max(min(start, end - WINDOW_WIDTH + 1), 1)
     return list(range(start, end + 1))
 

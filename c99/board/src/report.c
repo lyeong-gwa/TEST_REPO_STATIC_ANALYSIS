@@ -144,9 +144,11 @@ board_status report_export_members(const struct board_store *store, const char *
         return BOARD_ERR_IO;
     }
     status = report_write_members_csv(store, fp);
-    fclose(fp);
-    // [BadCode][RES-05] fclose 로 닫은 FILE 포인터로 ftell 호출
+    // [GoodCode][RES-05] 크기는 닫기 전에 구하고, 닫은 뒤에는 포인터를 쓰지 않음
     *bytes_written = ftell(fp);
+    if (fclose(fp) != 0) {
+        status = BOARD_ERR_IO;
+    }
     return status;
 }
 

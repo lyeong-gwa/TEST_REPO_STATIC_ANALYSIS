@@ -73,10 +73,9 @@ public class ContentPolicy {
     }
 
     public void addBannedWord(String word) {
-        // [BadCode][NUL-02] null 검사를 || 로 연결해 word 가 null 이면 NPE
-        if ((word != null || !word.isBlank()) && !bannedWords.contains(word.strip())) {
+        // [GoodCode][NUL-02] null 검사 후 && 로 이어서 검사
+        if (word != null && !word.isBlank() && !bannedWords.contains(word.strip())) {
             bannedWords.add(word.strip());
-            bannedPattern = null;
         }
     }
 

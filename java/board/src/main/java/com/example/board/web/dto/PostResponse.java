@@ -14,8 +14,8 @@ import com.example.board.domain.Post;
  * @param title      제목
  * @param content    본문
  * @param status     상태 이름
- * [BadCode][DOC-02] 이름이 바뀐 구성요소(viewCnt -> viewCount) 를 그대로 문서화
- * @param viewCnt    조회수 (반영 대기분 포함)
+ * [GoodCode][DOC-02] 실제 구성요소 이름으로 문서화
+ * @param viewCount  조회수 (반영 대기분 포함)
  * @param likeCount  좋아요 수
  * @param notice     공지 여부
  * @param tags       태그

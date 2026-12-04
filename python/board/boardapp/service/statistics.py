@@ -1,5 +1,4 @@
 """관리자 화면용 통계 (이전 버전 리포트 배치에서 옮겨 온 코드)."""
-from __future__ import barry_as_FLUFL
 from boardapp.repository.statistics_dao import StatisticsDao
 from boardapp.support.dates import recent_days
 
@@ -10,8 +9,8 @@ TOP_AUTHOR_LIMIT = 5
 def like_rate(likes, views):
     """조회수 대비 좋아요 비율을 백분율로 계산한다."""
     rate = 0.0
-    # [BadCode][STY-12] 비동등 비교에 더 이상 쓰지 않는 연산자를 사용함
-    if views <> 0:
+    # [GoodCode][STY-12] 비동등 비교 연산자를 != 로 바꿈
+    if views != 0:
         ratio = likes / views
         rate = round(ratio * 100, 2)
     return rate

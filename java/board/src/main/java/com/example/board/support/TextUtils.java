@@ -13,8 +13,8 @@ public final class TextUtils {
 
     private static final String TAG_SEPARATOR = ",";
     private static final String ELLIPSIS = "...";
-    // [BadCode][STR-11] 문자열 리터럴 안에 폭 없는 공백(U+200B)을 그대로 넣음 - 눈에 보이지 않는다
-    private static final String SOFT_BREAK = "​";
+    // [GoodCode][STR-11] 폭 없는 공백은 유니코드 이스케이프로 드러나게 쓴다
+    private static final String SOFT_BREAK = "\u200B";
     private static final int MAX_TAGS = 10;
 
     // [BadCode][BLK-06] 아무 일도 하지 않는 빈 static 블록

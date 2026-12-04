@@ -114,14 +114,7 @@ public class StatisticsService {
     }
 
     private Map<Long, String> nicknameCache() {
-        if (nicknameCache == null) {
-            // [BadCode][CON-01] volatile 이 아닌 필드에 더블 체크 락킹으로 지연 초기화
-            synchronized (this) {
-                if (nicknameCache == null) {
-                    nicknameCache = new ConcurrentHashMap<>();
-                }
-            }
-        }
+        // [GoodCode][CON-01] 생성자에서 만든 final 캐시를 그대로 쓴다 (지연 초기화/더블 체크 없음)
         return nicknameCache;
     }
 

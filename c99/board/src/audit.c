@@ -131,9 +131,11 @@ board_status audit_flush(struct audit_log *log, const char *path)
         fprintf(fp, "%ld\t%ld\t%ld\t%s\t%s\t%s\n", event->id, (long)event->occurred_at, event->actor_id,
                 event->action, event->target, event->client_ip);
     }
-    fclose(fp);
-    // [BadCode][RES-05] fclose 로 닫은 FILE 포인터로 ferror 호출
+    // [GoodCode][RES-05] 오류 확인은 닫기 전에 하고, 닫은 뒤에는 포인터를 쓰지 않음
     if (ferror(fp)) {
+        status = BOARD_ERR_IO;
+    }
+    if (fclose(fp) != 0) {
         status = BOARD_ERR_IO;
     }
     if (status == BOARD_OK) {

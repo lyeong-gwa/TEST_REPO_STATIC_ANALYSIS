@@ -31,8 +31,8 @@ bool by_count_desc(const std::pair<std::string, long>& left, const std::pair<std
 
 ReportRow empty_row(const std::string& name) {
     ReportRow row = ReportRow();
-    // [BadCode][MEM-03] std::string 멤버가 있는 구조체를 memset 으로 지움
-    std::memset(&row, 0, sizeof(row));
+    // [GoodCode][MEM-03] 값 초기화된 구조체의 멤버를 대입으로 채운다 (memset 사용 안 함)
+    row.posts = 0;
     row.name = name;
     return row;
 }

@@ -83,8 +83,8 @@ public final class DateUtils {
      * @return 표시 문자열
      */
     public static String elapsed(Duration elapsed) {
-        // [BadCode][STR-09] %d 가 두 개인데 인자는 하나 - 호출 시 MissingFormatArgumentException
-        return String.format("%d분 %d초", elapsed.toMinutes());
+        // [GoodCode][STR-09] 형식 지정자 수만큼 인자를 넘김
+        return String.format("%d분 %d초", elapsed.toMinutes(), elapsed.toSecondsPart());
     }
 
     /**

@@ -114,7 +114,8 @@ void AuditLog::record(long actorId, const std::string& action, const std::string
 void AuditLog::recordf(long actorId, const char* action, const char* fmt, ...) {
     char target[kLineMax] = {0};
     va_list args;
-    // [BadCode][VAR-02] va_start 없이 va_list 사용
+    // [GoodCode][VAR-02] va_start 로 초기화한 뒤 사용
+    va_start(args, fmt);
     std::vsnprintf(target, sizeof(target), fmt, args);
     va_end(args);
     record(actorId, std::string(action), std::string(target));

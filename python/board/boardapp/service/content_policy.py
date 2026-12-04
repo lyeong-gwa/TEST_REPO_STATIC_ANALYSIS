@@ -40,20 +40,21 @@ class ContentPolicy:
         lowered = text.lower()
         return any(w in lowered for w in self.blocked_words)
 
-    # [BadCode][FUN-05] return 문이 너무 많은 메서드
+    # [GoodCode][FUN-05] 결과 변수를 두고 마지막에 한 번만 return 함
     def problem_of(self, title, content):
         """첫 번째 위반 사유 코드를 돌려준다. 문제가 없으면 None."""
+        problem = None
         if is_blank(title):
-            return "TITLE_REQUIRED"
-        if len(title) > TITLE_MAX:
-            return "TITLE_TOO_LONG"
-        if is_blank(content):
-            return "CONTENT_REQUIRED"
-        if len(content) > CONTENT_MAX:
-            return "CONTENT_TOO_LONG"
-        if self.contains_blocked(title) or self.contains_blocked(content):
-            return "BLOCKED_WORD"
-        return None
+            problem = "TITLE_REQUIRED"
+        elif len(title) > TITLE_MAX:
+            problem = "TITLE_TOO_LONG"
+        elif is_blank(content):
+            problem = "CONTENT_REQUIRED"
+        elif len(content) > CONTENT_MAX:
+            problem = "CONTENT_TOO_LONG"
+        elif self.contains_blocked(title) or self.contains_blocked(content):
+            problem = "BLOCKED_WORD"
+        return problem
 
     def validate(self, title, content):
         """정책 위반이면 InvalidInputError 를 던진다."""

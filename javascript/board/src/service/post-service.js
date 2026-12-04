@@ -20,12 +20,11 @@ function isHiddenFrom(post, viewer) {
 
 function limitTags(tags) {
   const result = [];
-  // [BadCode][CTL-12] 종료 조건 변수(result)와 증감 변수(i)가 다름
-  for (let i = 0; result.length < constants.MAX_TAGS; i++) {
-    if (i >= tags.length) {
-      break;
+  // [GoodCode][CTL-12] for...of 로 순회하고 개수 조건은 본문에서 검사
+  for (const tag of tags) {
+    if (result.length < constants.MAX_TAGS) {
+      result.push(tag);
     }
-    result.push(tags[i]);
   }
   return result;
 }

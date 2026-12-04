@@ -72,10 +72,7 @@ public class PostService {
         }
         String cleaned = contentPolicy.checkPost(title, content);
         Post post = new Post();
-        // [BadCode][NUL-05] new 로 만든 객체는 null 일 수 없는데 다시 검사
-        if (post == null) {
-            throw new IllegalStateException("게시글 객체를 만들 수 없습니다");
-        }
+        // [GoodCode][NUL-05] 새로 만든 객체에는 불필요한 null 검사를 하지 않음
         post.setAuthorId(authorId);
         post.setCategoryId(categoryId);
         post.setTitle(title.strip());

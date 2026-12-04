@@ -3,10 +3,10 @@
 #define BOARD_REPORT_H
 
 #include "board/board.h"
+// [GoodCode][PRE-01] #include 를 코드(typedef)보다 앞에 둠
+#include <stdio.h>
 
 typedef struct board_stats board_stats_t;
-// [BadCode][PRE-01] typedef(코드) 뒤에 #include 가 나옴
-#include <stdio.h>
 
 // [BadCode][PRE-04] 매크로 파라미터 이름이 전처리 지시자(include)와 같음
 #define REPORT_SECTION(include, title) ((include) ? (title) : "")

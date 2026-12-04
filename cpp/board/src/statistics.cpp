@@ -37,8 +37,8 @@ ReportRow empty_row(const std::string& name) {
     return row;
 }
 
-// [BadCode][EXC-10] __declspec(nothrow) 로 선언한 함수에서 throw
-int __declspec(nothrow) checked_percent(long part, long total) {
+// [GoodCode][EXC-10] nothrow 지정 없이, 예외는 호출자가 처리하도록 둔다
+int checked_percent(long part, long total) {
     if (part < 0 || total < 0) {
         throw std::invalid_argument("negative count");
     }

@@ -3,11 +3,9 @@ package com.example.board.service;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -60,20 +58,17 @@ public class CommentService {
         Post post = postService.loadVisible(postId);
         String cleaned = contentPolicy.checkComment(content);
         Comment parent = null;
-        do {
-            if (parentId == null) {
-                // [BadCode][CTL-09][CTL-01] while (false) 인 do 문 안의 continue 는 반복하지 않고 빠져나감
-                continue;
-            }
+        // [GoodCode][CTL-05] 상수 조건(while (false)) 대신 실제 조건으로 분기
+        if (parentId != null) {
             parent = commentRepository.findById(parentId)
                     .orElseThrow(() -> new NotFoundException(String.format("댓글이 없습니다: %d", parentId)));
-            // [BadCode][NUL-03] 객체를 먼저 사용한 뒤에 null 검사
-            boolean samePost = parent.getPostId().equals(postId) && parent != null;
+            // [GoodCode][NUL-03] null 이 아닌 값(postId) 쪽에서 equals 호출
+            boolean samePost = postId.equals(parent.getPostId());
+            // [GoodCode][CTL-09][CTL-01] do-while(false) + continue 대신 if 문으로 분기
             if (!samePost || parent.isReply()) {
                 throw new InvalidInputException("답글을 달 수 없는 댓글입니다");
             }
-            // [BadCode][CTL-05] 항상 거짓인 상수 조건 - 한 번만 도는 do 문
-        } while (false);
+        }
         Comment comment = new Comment();
         comment.setPostId(postId);
         comment.setAuthorId(memberId);

@@ -76,8 +76,9 @@ public class SearchService {
     /** 태그가 붙은 최근 인기 글. */
     public List<Post> byTag(String tag, int limit) {
         List<Post> candidates = postRepository.findMostViewed(MAX_RESULTS);
-        // [BadCode][COL-05] 숨김 글 ID 집합을 만들고 채우지 않은 채 조회만 함
-        Set<Long> hiddenIds = new HashSet<>();
+        // [GoodCode][COL-05] 숨김 글 ID 집합을 실제로 채운 뒤 조회에 사용
+        Set<Long> hiddenIds = candidates.stream().filter(p -> !p.getStatus().isVisible()).map(Post::getId)
+                .collect(Collectors.toSet());
         return candidates.stream()
                 .filter(p -> !hiddenIds.contains(p.getId()))
                 // [BadCode][TYP-01][STR-05] 문자열을 == 로 비교하고, 대소문자 무시 비교를 toUpperCase() 로 함

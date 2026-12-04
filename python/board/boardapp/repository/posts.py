@@ -43,14 +43,14 @@ class PostRepository:
             params.append(category_id)
         return self.conn.execute(sql, params).fetchone()[0]
 
-    # [BadCode][FUN-04] 파라미터가 너무 많은 메서드
-    def insert(self, category_id, author_id, title, content, notice, tags, now):
+    # [GoodCode][FUN-04] 등록 값을 PostDraft 하나로 묶어 파라미터를 줄임
+    def insert(self, draft, now):
         """게시글을 저장하고 새 아이디를 돌려준다."""
         cur = self.conn.execute(
             "INSERT INTO posts (category_id, author_id, title, content, status, notice, tags, created_at, updated_at)"
             " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (category_id, author_id, title, content, PostStatus.PUBLISHED.value,
-             int(notice), tags, now, now),
+            (draft.category_id, draft.author_id, draft.title, draft.content, PostStatus.PUBLISHED.value,
+             int(draft.notice), draft.tags, now, now),
         )
         self.conn.commit()
         return cur.lastrowid

@@ -100,6 +100,9 @@ public sealed class NotificationDispatcher : IDisposable
     public void Dispose()
     {
         _queue.CompleteAdding();
+        _stopping.Cancel();
+        _stopping.Dispose();
+        _deliveryGate.Dispose();
         _queue.Dispose();
     }
 
@@ -107,15 +110,14 @@ public sealed class NotificationDispatcher : IDisposable
     {
         try
         {
-            // [BadCode][CTL-19] break 없는 do-while(true) - 큐가 닫혀 예외가 날 때만 빠져나옴
-            do
+            // [GoodCode][CTL-19] 취소 토큰으로 끝나는 소비 루프
+            foreach (Notification item in _queue.GetConsumingEnumerable(_stopping.Token))
             {
-                Notification item = _queue.Take();
+                _deliveryGate.Wait(_stopping.Token);
                 DeliverOne(item);
             }
-            while (true);
         }
-        catch (InvalidOperationException)
+        catch (OperationCanceledException)
         {
             _logger.LogInformation("푸시 발송 스레드 종료");
         }

@@ -267,7 +267,8 @@ board_status report_write_monthly(const struct board_store *store, const char *p
     } else {
         report_appendf(fp, "# 월간 게시판 리포트 %s\n", label);
         /* 머리줄이 제대로 써졌는지 다시 읽어 확인한다 */
-        // [BadCode][API-12] 쓰기 후 fseek/rewind 없이 바로 fgets 로 읽기
+        // [GoodCode][API-12] 읽기 전에 fseek 로 파일 처음으로 이동
+        fseek(fp, 0L, SEEK_SET);
         if (fgets(check, (int)sizeof(check), fp) == NULL || check[0] != '#') {
             status = BOARD_ERR_IO;
         }

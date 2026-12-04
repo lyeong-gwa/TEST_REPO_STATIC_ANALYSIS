@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 @DisplayName("TextUtils")
@@ -18,8 +19,9 @@ class TextUtilsTest {
         return TextUtils.splitTags(raw);
     }
 
+    @Nested
     @DisplayName("요약")
-    // [BadCode][TST-01] @Nested 가 빠진 JUnit 5 내부 테스트 클래스 (테스트가 실행되지 않음)
+    // [GoodCode][TST-01] @Nested 를 붙여 내부 테스트 클래스가 실행되게 함
     class Summarize {
 
         @Test

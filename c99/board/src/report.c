@@ -224,7 +224,7 @@ static int report_appendf(FILE *fp, const char *fmt, ...)
 board_status report_write_monthly(const struct board_store *store, const char *path, const struct report_month *month,
                                   int include_likes)
 {
-    const char *label = report_month_label(month);
+    char *label = report_month_label(month);
     char line[BOARD_LINE_MAX] = "";
     char check[BOARD_LINE_MAX] = "";
     time_t from;
@@ -232,7 +232,8 @@ board_status report_write_monthly(const struct board_store *store, const char *p
     board_status status = BOARD_OK;
     size_t i;
     FILE *fp;
-    struct report_totals totals;
+    // [GoodCode][OOP-18] 구조체의 모든 멤버를 선언과 함께 0 으로 초기화
+    struct report_totals totals = { 0, 0, 0, 0 };
     if (label == NULL) {
         return BOARD_ERR_NO_MEMORY;
     }
@@ -252,7 +253,6 @@ board_status report_write_monthly(const struct board_store *store, const char *p
         }
         totals.posts++;
         totals.views += post->view_count;
-        // [BadCode][OOP-18] 초기화하지 않은 멤버(likes)를 읽어서 누적
         totals.likes += post->like_count;
     }
     for (i = 0; i < store->comment_count; i++) {

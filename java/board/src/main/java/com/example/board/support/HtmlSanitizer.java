@@ -22,8 +22,8 @@ public final class HtmlSanitizer {
         }
         String withoutScript = SCRIPT_BLOCK.matcher(html).replaceAll("");
         String withoutTags = TAG.matcher(withoutScript).replaceAll("");
-        // [BadCode][STR-08] 정규식이 아닌 단순 문자열을 replaceAll 로 치환
-        return withoutTags.replaceAll("javascript", "");
+        // [GoodCode][STR-08] 단순 문자열 치환은 replace 사용
+        return withoutTags.replace("javascript", "");
     }
 
     /** HTML 특수문자를 엔티티로 바꾼다. */

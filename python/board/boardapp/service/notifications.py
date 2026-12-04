@@ -41,10 +41,10 @@ class NotificationService:
     @classmethod
     def shared(cls):
         """프로세스 전체에서 같이 쓰는 인스턴스를 돌려준다."""
-        if cls.NotificationService is None:
-            # [BadCode][OOP-16] 클래스 이름과 같은 이름의 필드에 값을 대입함
-            cls.NotificationService = cls()
-        return cls.NotificationService
+        if cls.shared_instance is None:
+            # [GoodCode][OOP-16] 용도에 맞게 바꾼 필드 이름으로 대입함
+            cls.shared_instance = cls()
+        return cls.shared_instance
 
     def push(self, notification):
         """보관함에 넣고 발송한다. 발송 실패는 보관함에 남긴 채로 둔다."""

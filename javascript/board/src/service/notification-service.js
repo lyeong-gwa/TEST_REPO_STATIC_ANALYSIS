@@ -112,13 +112,14 @@ class NotificationService {
   }
 
   registerWebhook(url) {
+    let parsed;
     try {
-      // [BadCode][OOP-15] 검증용으로 만든 URL 객체를 할당하지 않음
-      new URL(String(url));
+      // [GoodCode][OOP-15] 생성한 URL 객체를 변수에 담아 사용
+      parsed = new URL(String(url));
     } catch (error) {
       throw new InvalidInputError(`웹훅 주소가 올바르지 않습니다: ${error.message}`);
     }
-    this.webhooks.push(String(url));
+    this.webhooks.push(parsed.href);
     return this.webhooks.slice();
   }
 }

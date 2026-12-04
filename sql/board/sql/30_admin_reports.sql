@@ -19,8 +19,8 @@ WHERE authored.post_count >= 2
 ORDER BY authored.post_count DESC, authored.author_id;
 
 -- name: noticeExport (공지 목록 export)
--- [BadCode][SQL-06] 뷰를 SELECT * 로 export
-SELECT *
+-- [GoodCode][SQL-06] export 에 쓰는 컬럼만 조회
+SELECT l.post_id, l.title, l.author_nickname, l.view_count, l.created_at
 FROM v_post_list AS l
 WHERE l.notice
 ORDER BY l.created_at DESC;

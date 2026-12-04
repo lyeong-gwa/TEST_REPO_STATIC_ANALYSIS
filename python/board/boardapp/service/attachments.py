@@ -72,9 +72,9 @@ class AttachmentService:
         self.attachments.delete(attachment.id)
         try:
             self.path_of(attachment).unlink()
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [GoodCode][BLK-09] 이미 없는 파일임을 기록함
         except FileNotFoundError:
-            pass
+            logger.warning("이미 지워진 첨부파일 %s", attachment.stored_name)
 
     def orphan_files(self):
         """DB 에 기록되지 않은 저장 파일 이름 목록을 돌려준다."""

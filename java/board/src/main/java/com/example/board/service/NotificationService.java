@@ -193,11 +193,11 @@ public class NotificationService {
     }
 
     private static void logFailure(Throwable error, int attempt) {
-        if (error instanceof RuntimeException) {
-            log.warn("알림 발송 오류 ({}회차): {}", attempt, error.getMessage());
-        // [BadCode][TYP-03] RuntimeException 이 아님이 확정된 분기에서 하위 타입 IllegalStateException 을 검사
-        } else if (error instanceof IllegalStateException) {
+        // [GoodCode][TYP-03] 하위 타입(IllegalStateException)을 먼저 검사한다
+        if (error instanceof IllegalStateException) {
             log.warn("발송 채널 상태 이상 ({}회차): {}", attempt, error.getMessage());
+        } else if (error instanceof RuntimeException) {
+            log.warn("알림 발송 오류 ({}회차): {}", attempt, error.getMessage());
         } else {
             log.error("알림 발송 중 예상하지 못한 오류 ({}회차)", attempt, error);
         }

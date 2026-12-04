@@ -8,7 +8,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -29,12 +28,13 @@ public class StatisticsDao {
 
     private static final Logger log = LoggerFactory.getLogger(StatisticsDao.class);
 
-    // [BadCode][STR-07][STR-02] 'P' 와 GROUP 사이 공백 누락 ("...'P'GROUP BY ..."), 문자열을 + 로 연결
-    private static final String CATEGORY_COUNT_SQL = "SELECT c.code, COUNT(p.id) FROM categories c LEFT JOIN posts p ON p.category_id = c.id AND p.status = 'P'" + "GROUP BY c.code ORDER BY c.code";
+    // [GoodCode][STR-07][STR-02] SQL 조각 사이에 공백을 두고 + 대신 concat 사용
+    private static final String CATEGORY_COUNT_SQL = "SELECT c.code, COUNT(p.id) FROM categories c LEFT JOIN posts p "
+            .concat("ON p.category_id = c.id AND p.status = 'P' GROUP BY c.code ORDER BY c.code");
     private static final String DAILY_COUNT_SQL =
             "SELECT CAST(created_at AS DATE) AS d, COUNT(*) FROM posts WHERE created_at >= ? AND created_at < ? "
                     .concat("GROUP BY CAST(created_at AS DATE) ORDER BY d");
-    private static final int ADMIN_MEMBER_ID = 1;
+    private static final long ADMIN_MEMBER_ID = 1L;
 
     private final DataSource dataSource;
 

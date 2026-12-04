@@ -185,8 +185,8 @@ public class NotificationService {
     /** 재시도 지연: 시도 횟수에 비례해 2초씩 늘린다 (0.5 단위 단계 x 1초). */
     private static long retryDelayMillis(int attempt) {
         long delay = 0;
-        // [BadCode][CTL-04] 실수형 카운터로 반복
-        for (double step = 0.5; step <= attempt; step += 0.5) {
+        // [GoodCode][CTL-04] 정수 카운터로 반복한다
+        for (int step = 1; step <= attempt * 2; step++) {
             delay += RETRY_DELAY_MILLIS / 2;
         }
         return delay;

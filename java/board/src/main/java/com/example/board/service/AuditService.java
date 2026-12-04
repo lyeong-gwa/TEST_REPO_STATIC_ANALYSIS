@@ -66,9 +66,9 @@ public class AuditService {
     /** 쌓인 이벤트를 저장한다. 저장 실패 시 이벤트를 큐에 되돌린다. */
     public int flush() {
         List<AuditEvent> batch = new ArrayList<>();
-        AuditEvent event;
-        // [BadCode][CTL-02] while 본문에 중괄호가 없음
-        while ((event = pending.poll()) != null)
+        AuditEvent event = pending.poll();
+        // [GoodCode][CTL-02] while 본문을 중괄호로 감싼다
+        while (event != null) {
             batch.add(event);
         if (batch.isEmpty()) {
             return 0;

@@ -37,8 +37,8 @@ DELETE FROM notifications AS n
 WHERE n.read_at IS NOT NULL
   AND n.created_at < now() - INTERVAL '30 days';
 
--- [BadCode][SQL-05] 컬럼 목록 없이 감사 로그 INSERT
-INSERT INTO audit_events
-VALUES (DEFAULT, NULL, 'BATCH_NIGHTLY', 'members,posts,notifications', NULL, now());
+-- [GoodCode][SQL-05] 컬럼 목록을 명시한 감사 로그 INSERT
+INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)
+VALUES (NULL, 'BATCH_NIGHTLY', 'members,posts,notifications', NULL, now());
 
 COMMIT;

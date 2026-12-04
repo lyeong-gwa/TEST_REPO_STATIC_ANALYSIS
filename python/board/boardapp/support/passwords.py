@@ -21,10 +21,10 @@ class PasswordHasher:
     @classmethod
     def instance(cls):
         """애플리케이션 전체에서 같이 쓰는 인스턴스를 돌려준다."""
-        if cls.PasswordHasher is None:
-            # [BadCode][OOP-16] 클래스 이름과 같은 이름의 필드에 값을 대입함
-            cls.PasswordHasher = cls()
-        return cls.PasswordHasher
+        if cls.shared_instance is None:
+            # [GoodCode][OOP-16] 용도에 맞게 바꾼 필드 이름으로 대입함
+            cls.shared_instance = cls()
+        return cls.shared_instance
 
     def _digest(self, raw_password, salt, iterations):
         """주어진 솔트와 반복 횟수로 해시값을 계산한다."""

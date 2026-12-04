@@ -66,11 +66,11 @@ class ReportService {
     switch (format) {
       case 'csv':
         return { contentType: 'text/csv; charset=utf-8', body: toCsv(COLUMNS, rows) };
-      // [BadCode][CTL-03] default 가 마지막이 아님
-      default:
-        throw new InvalidInputError(`지원하지 않는 리포트 형식입니다: ${format}`);
       case 'json':
         return { contentType: 'application/json; charset=utf-8', body: JSON.stringify(rows) };
+      // [GoodCode][CTL-03] default 를 마지막에 배치
+      default:
+        throw new InvalidInputError(`지원하지 않는 리포트 형식입니다: ${format}`);
     }
   }
 }

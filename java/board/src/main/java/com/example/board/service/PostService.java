@@ -158,13 +158,13 @@ public class PostService {
         return postRepository.countByCategory(categoryId, PostStatus.PUBLISHED);
     }
 
-    // [BadCode][OOP-09] popular(Integer) 와 박싱 타입만 다른 오버로드 쌍
+    // [GoodCode][OOP-09] 박싱 타입만 다른 오버로드를 두지 않음 (null 허용 버전은 popularOrDefault)
     public List<Post> popular(int limit) {
         return postRepository.findMostViewed(Math.min(Math.max(limit, 1), MAX_POPULAR));
     }
 
     /** 요청 파라미터가 없을 수 있는 화면용. null 이면 기본 개수. */
-    public List<Post> popular(Integer limit) {
+    public List<Post> popularOrDefault(Integer limit) {
         int size = limit == null ? DEFAULT_POPULAR : limit.intValue();
         return postRepository.findMostViewed(Math.min(Math.max(size, 1), MAX_POPULAR));
     }

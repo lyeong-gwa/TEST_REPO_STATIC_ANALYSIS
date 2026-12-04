@@ -151,8 +151,8 @@ PostDraft PostService::new_draft(long categoryId) const {
 std::vector<std::string> PostService::feed_titles(std::size_t maxCount) const {
     std::vector<Post> all = store_.all_posts();
     std::vector<std::string> titles;
-    // [BadCode][COL-12] 반복 범위를 <= size() 로 계산 - 마지막에 범위 밖 접근
-    for (std::size_t i = 0; i <= all.size(); ++i) {
+    // [GoodCode][COL-12] 반복 범위는 < size()
+    for (std::size_t i = 0; i < all.size(); ++i) {
         if (titles.size() >= maxCount) {
             break;
         }

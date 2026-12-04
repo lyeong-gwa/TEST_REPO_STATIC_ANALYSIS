@@ -32,20 +32,11 @@ public final class FileNames {
 
     /** 허용 확장자 목록에 있는지 대소문자 구분 없이 확인한다. */
     public static boolean hasAllowedExtension(String fileName, Collection<String> allowed) {
-        Optional<String> ext = extension(fileName);
-        // [BadCode][NUM-06][NUM-05] new Boolean(false) 로 Wrapper 객체를 만들어 기본값으로 사용
-        return ext.isPresent() ? matchesAny(ext.get(), allowed) : new Boolean(false);
-    }
-
-    private static boolean matchesAny(String ext, Collection<String> allowed) {
-        boolean found = false;
-        for (String candidate : allowed) {
-            // [BadCode][STR-05] 비교하려고 양쪽을 toLowerCase() 로 변환
-            if (ext.toLowerCase().equals(candidate.toLowerCase())) {
-                found = true;
-            }
-        }
-        return found;
+        // [GoodCode][STR-05] 대소문자 변환 없이 CASE_INSENSITIVE_ORDER 집합으로 비교
+        Set<String> allowedSet = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        allowedSet.addAll(allowed);
+        // [GoodCode][NUM-06][NUM-05] Boolean 래퍼 없이 원시 boolean 결과(isPresent)를 그대로 반환
+        return extension(fileName).filter(allowedSet::contains).isPresent();
     }
 
     /** 경로 구분자와 제어 문자를 제거한 표시용 파일 이름. */

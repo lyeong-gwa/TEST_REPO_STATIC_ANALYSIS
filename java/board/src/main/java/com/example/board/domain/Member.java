@@ -15,10 +15,7 @@ public class Member extends AbstractEntity {
     private MemberRole role;
     private boolean active;
 
-    // [BadCode][BLK-05] 비어 있는 인스턴스 초기화 블록
-    {
-    }
-
+    // [GoodCode][BLK-05] 빈 초기화 블록 없이 초기값은 생성자에서 지정
     public Member() {
         this.role = MemberRole.USER;
         // [BadCode][NUM-06][NUM-05] boolean 대신 new Boolean() 래퍼 객체 생성

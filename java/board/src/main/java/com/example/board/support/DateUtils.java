@@ -66,12 +66,13 @@ public final class DateUtils {
             return formatDate(time);
         }
         StringBuilder label = new StringBuilder();
-        if (minutes < MINUTES_PER_HOUR)
+        if (minutes < MINUTES_PER_HOUR) {
             label.append(minutes).append("분");
-        else
-            // [BadCode][STY-03] 중괄호 없는 else 본문 - 다음 줄도 else 에 속한 것처럼 들여쓰기됨
+        } else {
+            // [GoodCode][STY-03] 중괄호로 범위를 분명히 하고 공통 문장은 바깥 들여쓰기로
             label.append(hours).append("시간");
-            label.append(" 전");
+        }
+        label.append(" 전");
         return label.toString();
     }
 

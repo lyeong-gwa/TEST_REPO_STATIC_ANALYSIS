@@ -142,11 +142,11 @@ board_status board_seed_demo(struct board_store *store)
 board_status board_snapshot_touch(const char *path, const char *label)
 {
     board_status status = BOARD_OK;
-    FILE *fp = fopen(path, "r");
+    // [GoodCode][API-13] 기록할 파일은 추가 모드("a")로 연다
+    FILE *fp = fopen(path, "a");
     if (fp == NULL) {
         return BOARD_ERR_IO;
     }
-    // [BadCode][API-13] 읽기 전용("r")으로 연 파일에 fprintf 로 기록
     fprintf(fp, "%s %s %ld\n", SNAPSHOT_HEADER, label, (long)time(NULL));
     if (fclose(fp) != 0) {
         status = BOARD_ERR_IO;

@@ -70,8 +70,8 @@ class NotificationService:
         sent = 0
         for recipient_id in recipient_ids:
             self.push(Notification(recipient_id, "NOTICE", message, now_text()))
-            # [BadCode][STY-14] 파이썬에 없는 증가 연산자를 씀 (값이 바뀌지 않음)
-            ++sent
+            # [GoodCode][STY-14] 증가 대입 연산자로 바꿈
+            sent += 1
         logger.info("공지 알림 %d건 발송", sent)
 
     def pending_for(self, recipient_id):

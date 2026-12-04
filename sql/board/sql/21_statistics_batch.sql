@@ -3,8 +3,9 @@
 
 BEGIN;
 
--- [BadCode][SQL-04] WHERE 없는 DELETE 로 일별 통계 전체 삭제
-DELETE FROM daily_post_stats;
+-- [GoodCode][SQL-04] 다시 계산할 최근 90일 구간만 삭제
+DELETE FROM daily_post_stats AS d
+WHERE d.stat_date >= CAST(now() AS date) - 90;
 
 -- [BadCode][SQL-05] 컬럼 목록 없이 INSERT ... SELECT
 INSERT INTO daily_post_stats

@@ -241,8 +241,8 @@ int AuditLog::open_tail_channel() {
     if (tailRead_ >= 0) {
         return tailRead_;
     }
-    // [BadCode][API-07] pipe 에 원소 1개짜리 배열을 넘김
-    int channel[1];
+    // [GoodCode][API-07] pipe 에는 원소 2개짜리 배열을 넘긴다
+    int channel[2];
     if (::pipe(channel) != 0) {
         return -1;
     }

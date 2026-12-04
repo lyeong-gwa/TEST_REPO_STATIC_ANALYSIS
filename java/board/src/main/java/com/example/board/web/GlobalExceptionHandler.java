@@ -62,15 +62,11 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
-        StringBuilder sb = new StringBuilder();
-        for (FieldError fe : e.getBindingResult().getFieldErrors()) {
-            if (sb.length() > 0) {
-                sb.append(", ");
-            }
-            // [BadCode][STR-03][STR-02] StringBuilder.append 안에서 + 로 문자열을 이어 붙임
-            sb.append(fe.getField() + ": " + fe.getDefaultMessage());
-        }
-        return ResponseEntity.badRequest().body(body(ErrorCodes.INVALID_INPUT, sb.toString()));
+        // [GoodCode][STR-03][STR-02] + 연결 없이 String.format 과 joining 으로 메시지 구성
+        String message = e.getBindingResult().getFieldErrors().stream()
+                .map(fe -> String.format("%s: %s", fe.getField(), fe.getDefaultMessage()))
+                .collect(Collectors.joining(", "));
+        return ResponseEntity.badRequest().body(body(ErrorCodes.INVALID_INPUT, message));
     }
 
     @ExceptionHandler(MissingRequestHeaderException.class)

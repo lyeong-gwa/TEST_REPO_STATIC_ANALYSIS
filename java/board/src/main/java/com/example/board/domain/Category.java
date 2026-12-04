@@ -60,8 +60,8 @@ public class Category {
 
     /** 정렬용 키 (구 화면 호환). */
     public Short getSortKey() {
-        // [BadCode][NUM-04][NUM-05] new Short() 로 래퍼 객체 생성
-        return new Short((short) sortOrder);
+        // [GoodCode][NUM-04][NUM-05] Short.valueOf() 로 캐시된 래퍼 사용
+        return Short.valueOf((short) sortOrder);
     }
 
     public boolean isWritable() {

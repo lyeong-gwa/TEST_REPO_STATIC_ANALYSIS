@@ -95,9 +95,9 @@ public final class DateUtils {
      */
     public static List<LocalDateTime> quarterStarts(LocalDate day) {
         List<LocalDateTime> starts = new ArrayList<>();
-        // [BadCode][CTL-04] float 카운터로 반복 (0.25 씩 누적)
-        for (float f = 0f; f < 1f; f += 0.25f) {
-            starts.add(day.atStartOfDay().plusMinutes((long) (f * MINUTES_PER_DAY)));
+        // [GoodCode][CTL-04] 정수 카운터로 반복
+        for (int quarter = 0; quarter < QUARTERS_PER_DAY; quarter++) {
+            starts.add(day.atStartOfDay().plusMinutes(quarter * MINUTES_PER_QUARTER_DAY));
         }
         return starts;
     }

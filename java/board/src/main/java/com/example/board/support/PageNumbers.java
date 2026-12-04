@@ -38,17 +38,19 @@ public final class PageNumbers implements Iterable<Integer> {
 
     /** 지정한 페이지 다음부터 이 묶음의 끝까지 ("다음 페이지들" 미리보기용). */
     public Iterable<Integer> pagesAfter(int page) {
-        return new PagesAfter(new RangeIterator(Math.max(page + 1, first), last));
+        return new PagesAfter(Math.max(page + 1, first), last);
     }
 
-    /** 반복자 하나를 감싼 Iterable. */
-    // [BadCode][COL-09] iterator() 가 매번 같은 반복자 필드를 돌려줘 두 번째 순회부터 비어 있음
+    /** 범위만 기억하고 순회할 때마다 새 반복자를 만드는 Iterable. */
+    // [GoodCode][COL-09] iterator() 가 호출될 때마다 새 반복자를 만들어 여러 번 순회할 수 있음
     private static final class PagesAfter implements Iterable<Integer> {
 
-        private final Iterator<Integer> pages;
+        private final int start;
+        private final int end;
 
-        PagesAfter(Iterator<Integer> pages) {
-            this.pages = pages;
+        PagesAfter(int start, int end) {
+            this.start = start;
+            this.end = end;
         }
 
         @Override

@@ -54,14 +54,14 @@ public final class TextUtils {
      * @return 요약 문자열
      */
     public static String summarize(String content, int maxLength) {
-        // [BadCode][STY-01] 파라미터 content 에 가공 결과를 다시 대입
-        content = nullToEmpty(content).replace('\n', ' ').replace('\r', ' ').strip();
-        if (content.length() <= maxLength) {
-            return content;
+        // [GoodCode][STY-01] 파라미터는 그대로 두고 지역 변수에 가공 결과를 담는다
+        String flat = nullToEmpty(content).replace('\n', ' ').replace('\r', ' ').strip();
+        if (flat.length() <= maxLength) {
+            return flat;
         }
         int capacity = maxLength + ELLIPSIS.length();
         StringBuilder sb = new StringBuilder(capacity);
-        sb.append(content, 0, maxLength);
+        sb.append(flat, 0, maxLength);
         sb.append(ELLIPSIS);
         return sb.toString();
     }

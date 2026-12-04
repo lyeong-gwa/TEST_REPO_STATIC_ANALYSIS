@@ -100,12 +100,10 @@ public class StatisticsService {
     public Map<String, Integer> topCommenters() {
         Map<Long, Integer> byMember = statisticsDao.commentCountByMember(TOP_COMMENTERS);
         Map<String, Integer> result = new LinkedHashMap<>();
-        Iterator<Long> memberIds = byMember.keySet().iterator();
-        while (memberIds.hasNext()) {
-            Long memberId = memberIds.next();
-            String name = nicknameCache().computeIfAbsent(memberId, this::loadNickname);
-            // [BadCode][COL-06] keySet 반복 중 get 으로 값을 다시 조회 (entrySet 을 써야 함)
-            result.put(name, byMember.get(memberId));
+        for (Map.Entry<Long, Integer> entry : byMember.entrySet()) {
+            String name = nicknameCache().computeIfAbsent(entry.getKey(), this::loadNickname);
+            // [GoodCode][COL-06] entrySet 으로 키와 값을 함께 꺼낸다
+            result.put(name, entry.getValue());
         }
         return result;
     }

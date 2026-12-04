@@ -51,10 +51,9 @@ public final class FileNames {
         if (cleaned.isEmpty()) {
             return "unnamed";
         }
-        // [BadCode][BLK-04] 내용 없는 빈 if 블록 (처리는 else 쪽에만 있음)
-        if (cleaned.length() <= MAX_NAME_LENGTH) {
-        } else {
-            cleaned = cleaned.substring(cleaned.length() - MAX_NAME_LENGTH);
+        // [GoodCode][BLK-04] 처리할 분기만 남긴 if
+        if (cleaned.length() > MAX_NAME_LENGTH) {
+            return cleaned.substring(cleaned.length() - MAX_NAME_LENGTH);
         }
         return cleaned;
     }

@@ -216,13 +216,16 @@ public class NotificationService {
             case POST_HIDDEN:
                 prefix = "[숨김] ";
                 break;
+            default:
+                prefix = "[알림] ";
+                break;
         }
         return prefix;
     }
 
     /** 이름 있는 데몬 스레드를 만든다. */
-    // [BadCode][OOP-10] 바깥 인스턴스를 쓰지 않는데 static 이 아닌 내부 클래스
-    private final class NamedThreadFactory implements ThreadFactory {
+    // [GoodCode][OOP-10] 바깥 인스턴스를 쓰지 않으므로 static 중첩 클래스
+    private static final class NamedThreadFactory implements ThreadFactory {
 
         private final String prefix;
         private final AtomicInteger sequence;

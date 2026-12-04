@@ -119,21 +119,16 @@ public final class TextUtils {
 
     /** 이메일 아이디 부분을 앞 두 글자만 남기고 가린다. */
     public static String maskEmail(String email) {
-        String masked = email;
-        do {
-            int at = email.indexOf('@');
-            if (at <= 2) {
-                // [BadCode][CTL-09][CTL-01] while (false) 인 do 루프의 continue - 다시 돌지 않고 빠져나간다
-                continue;
-            }
-            StringBuilder sb = new StringBuilder(email.length());
-            sb.append(email, 0, 2);
-            sb.append("*".repeat(at - 2));
-            sb.append(email.substring(at));
-            masked = sb.toString();
-            // [BadCode][CTL-05] 항상 거짓인 상수 조건 - 루프처럼 보이지만 한 번만 실행
-        } while (false);
-        return masked;
+        int at = email.indexOf('@');
+        // [GoodCode][CTL-09][CTL-01][CTL-05] 상수 조건 do-while(false) 와 continue 없이 if 로 조기 반환
+        if (at <= 2) {
+            return email;
+        }
+        StringBuilder sb = new StringBuilder(email.length());
+        sb.append(email, 0, 2);
+        sb.append("*".repeat(at - 2));
+        sb.append(email.substring(at));
+        return sb.toString();
     }
 
     /** 두 문자열이 대소문자 구분 없이 같은지 비교한다. */

@@ -167,7 +167,7 @@ board_status attachment_preview(const struct board_store *store, long id, size_t
     if (want > ATTACHMENT_PREVIEW_MAX) {
         want = ATTACHMENT_PREVIEW_MAX;
     }
-    blob = malloc(sizeof(*blob) + want * sizeof(blob->data[0]));
+    blob = malloc(sizeof(*blob));
     if (blob == NULL) {
         return BOARD_ERR_NO_MEMORY;
     }
@@ -190,12 +190,10 @@ void attachment_blob_free(struct attachment_blob *blob)
 static void attachment_errorf(char *err, size_t cap, const char *fmt, ...)
 {
     va_list args;
-    va_start(args, fmt);
     if (err == NULL || cap == 0) {
-        va_end(args);
         return;
     }
-    // [BadCode][VAR-03] va_start 를 한 번 더 호출
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출
     va_start(args, fmt);
     vsnprintf(err, cap, fmt, args);
     va_end(args);

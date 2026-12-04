@@ -50,8 +50,8 @@ public class ContentPolicy {
         }
         checkBannedWords(title);
         checkBannedWords(cleaned);
-        // [BadCode][NUM-06][NUM-05] new Boolean(..) 으로 불필요한 래퍼 객체 생성
-        Boolean tooManyLinks = new Boolean(exceedsLinks(cleaned, maxLinks));
+        // [GoodCode][NUM-06][NUM-05] 원시 boolean 사용
+        boolean tooManyLinks = exceedsLinks(cleaned, MAX_LINKS);
         if (tooManyLinks) {
             throw new InvalidInputException("링크는 5개까지만 넣을 수 있습니다");
         }

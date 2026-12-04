@@ -49,9 +49,10 @@ public class CsvWriter {
      * @throws IOException 기록 실패
      */
     public void writeRows(List<List<String>> table) throws IOException {
-        for (int r = 0; r < table.size(); ) {
-            // [BadCode][CTL-07] 안쪽 루프가 자기 카운터 c 대신 바깥 카운터 r 을 증가시킴
-            for (int c = 0; c < FLUSH_CHUNK && r < table.size(); r++) {
+        for (int start = 0; start < table.size(); start += FLUSH_CHUNK) {
+            int end = Math.min(start + FLUSH_CHUNK, table.size());
+            // [GoodCode][CTL-07] 안쪽 루프는 자기 카운터만 증가
+            for (int r = start; r < end; r++) {
                 writeRow(table.get(r));
             }
             writer.flush();

@@ -214,7 +214,8 @@ static int report_appendf(FILE *fp, const char *fmt, ...)
 {
     va_list args;
     int written;
-    // [BadCode][VAR-02] va_start 로 초기화하지 않은 va_list 를 vfprintf 에 넘김
+    // [GoodCode][VAR-02] 사용 전에 va_start 로 초기화
+    va_start(args, fmt);
     written = vfprintf(fp, fmt, args);
     va_end(args);
     return written;

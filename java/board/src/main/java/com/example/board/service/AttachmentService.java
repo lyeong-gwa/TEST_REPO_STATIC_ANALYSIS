@@ -148,8 +148,11 @@ public class AttachmentService {
             throw new InvalidInputException("구간 시작 위치는 0 이상이어야 합니다");
         }
         try (InputStream in = Files.newInputStream(resolve(attachment.getStoredName()))) {
-            // [BadCode][API-03] skip() 반환값을 확인하지 않고 바로 읽음
-            in.skip(offset);
+            // [GoodCode][API-03] skip() 인자를 먼저 검증하고, 결과를 확인해 모자라면 빈 배열을 돌려준다
+            long skipped = in.skip(offset);
+            if (skipped < offset) {
+                return new byte[0];
+            }
             return in.readNBytes(Math.max(length, 0));
         } catch (IOException e) {
             throw new StorageException("첨부파일 구간을 읽을 수 없습니다", e);
@@ -173,7 +176,7 @@ public class AttachmentService {
     private long copyLimited(InputStream data, Path target) {
         long max = uploadProperties.getMaxFileSize();
         long total = 0;
-        try (InputStream in = new FilterInputStream(data, max); OutputStream out = Files.newOutputStream(target)) {
+        try (InputStream in = new SizeLimitedInputStream(data, max); OutputStream out = Files.newOutputStream(target)) {
             byte[] buffer = new byte[BUFFER_SIZE];
             int read = in.read(buffer);
             while (read >= 0) {

@@ -9,9 +9,6 @@ namespace Board.Api.Data;
 /// <summary>빈 DB 에 기본 카테고리와 데모 관리자 계정을 넣는다.</summary>
 public sealed class DemoDataSeeder
 {
-    // [BadCode][SEC-02] 데모 관리자 주민등록번호를 소스 코드에 하드코딩
-    private const string DemoAdminResidentNo = "900101-1234567";
-
     private readonly CategoryRepository _categories;
     private readonly MemberRepository _members;
     private readonly DemoOptions _options;
@@ -59,7 +56,12 @@ public sealed class DemoDataSeeder
                 CreatedAt = now,
                 UpdatedAt = now,
             };
-            admin.ResidentNoMasked = PrivacyMasker.MaskResidentNo(DemoAdminResidentNo);
+            // [GoodCode][SEC-02] 주민등록번호는 소스가 아닌 설정(환경 변수)에서 읽음
+            string residentNo = _options.ResidentNo;
+            if (PrivacyMasker.IsValidResidentNo(residentNo))
+            {
+                admin.ResidentNoMasked = PrivacyMasker.MaskResidentNo(residentNo);
+            }
             _members.Insert(admin);
             _logger.LogInformation("데모 관리자 계정을 만들었습니다.");
         }

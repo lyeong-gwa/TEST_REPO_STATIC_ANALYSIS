@@ -8,7 +8,7 @@ namespace Board.Api.Services;
 /// <summary>게시글 목록/조회/작성/수정/삭제/좋아요.</summary>
 public sealed class PostService
 {
-    // [BadCode][BLK-14] 선언만 하고 어디서도 쓰지 않는 private 필드
+    // [GoodCode][BLK-14] 제목 길이 검증에서 사용하는 private 필드
     private static readonly int MaxTitleLength = 200;
     private static readonly int MaxContentLength = 20000;
 

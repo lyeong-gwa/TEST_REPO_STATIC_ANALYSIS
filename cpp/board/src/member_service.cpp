@@ -107,7 +107,7 @@ long MemberService::legacy_member_no(const std::string& text) {
 }
 
 std::string MemberService::normalize_nickname(const std::string& nickname) {
-    // [BadCode][MEM-05] strdup 으로 복제한 문자열을 free 하지 않음
+    // [GoodCode][MEM-05] strdup 으로 복제한 문자열은 사용 후 free
     char* copy = strdup(nickname.c_str());
     if (copy == nullptr) {
         return text::trim(nickname);

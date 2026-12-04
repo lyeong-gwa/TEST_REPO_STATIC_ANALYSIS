@@ -21,7 +21,7 @@ import com.example.board.repository.DailyCount;
 public class LegacyReportServiceTest {
 
     @Test
-    // [BadCode][TST-02] StatisticsService 의 public 메서드를 전부 스텁 (테스트 범위가 지나치게 넓음)
+    // [GoodCode][TST-02] 리포트에 필요한 메서드만 스텁
     public void monthlySummaryShowsBusiestDay() {
         StatisticsService statistics = Mockito.mock(StatisticsService.class);
         PostService posts = Mockito.mock(PostService.class);
@@ -31,11 +31,6 @@ public class LegacyReportServiceTest {
                 new DailyCount(from, 2), new DailyCount(from.plusDays(1), 5), new DailyCount(from.plusDays(2), 1)));
         when(statistics.totalViews()).thenReturn(207L);
         when(statistics.postsByCategory()).thenReturn(Map.of("FREE", 2L));
-        when(statistics.topWriter()).thenReturn("김철수");
-        when(statistics.tagUsage()).thenReturn(Map.of("java", 3));
-        when(statistics.topCommenters()).thenReturn(Map.of("이영희", 4));
-        when(statistics.snapshot()).thenReturn(new StatisticsSnapshot(Map.of("FREE", 2L), 207L, "김철수",
-                Map.of("이영희", 4), Map.of("java", 3)));
         ReportService service = new ReportService(posts, statistics, new AppProperties(), Clock.systemDefaultZone());
 
         String text = service.monthlySummary(YearMonth.of(2026, 11));

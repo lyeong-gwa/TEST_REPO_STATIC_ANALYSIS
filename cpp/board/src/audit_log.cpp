@@ -256,9 +256,10 @@ std::string AuditLog::legacy_format(const AuditEvent& event) {
     std::snprintf(line, sizeof(line), "%s;%ld", event.at.c_str(), event.actorId);
     std::string action = escape_legacy_field(event.action);
     std::string target = escape_legacy_field(event.target);
-    // [BadCode][API-08] sprintf 의 출력 버퍼(line)를 입력으로도 사용
-    std::sprintf(line, "%s;%s;%s", line, action.c_str(), target.c_str());
-    return std::string(line);
+    char full[kLineMax * 2] = {0};
+    // [GoodCode][API-08] 별도 출력 버퍼와 크기를 지정한 snprintf 사용
+    std::snprintf(full, sizeof(full), "%s;%s;%s", line, action.c_str(), target.c_str());
+    return std::string(full);
 }
 
 }  // namespace board

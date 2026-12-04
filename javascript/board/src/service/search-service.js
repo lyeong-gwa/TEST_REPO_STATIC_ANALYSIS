@@ -46,14 +46,14 @@ class SearchService {
       if (relevance > 0) {
         hits.push({
           post,
-          score: relevance + weightOf(post),
+          score: relevance + statusWeight(post.status),
           snippet: highlight(truncate(post.content, SNIPPET_LENGTH), keyword)
         });
       }
     }
     hits.sort(compareHits);
-    // [BadCode][STY-09] 의미 없는 괄호
-    const end = (paging.offset + paging.size);
+    // [GoodCode][STY-09] 불필요한 괄호 없이 계산
+    const end = paging.offset + paging.size;
     return {
       keyword,
       page: paging.page,

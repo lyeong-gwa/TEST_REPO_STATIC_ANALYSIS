@@ -1,12 +1,12 @@
 -- 기본 데이터 (개발/검증용)
 -- 날짜는 실행 시점 기준 상대값으로 넣는다. 야간 배치의 "30일 지난 알림", "1년 미접속" 조건이 언제 실행해도 같은 결과를 내도록 하기 위함.
 
--- [BadCode][SQL-05] 컬럼 목록 없이 카테고리 INSERT
-INSERT INTO categories
-VALUES (DEFAULT, 'NOTICE', '공지사항', 1, TRUE),
-       (DEFAULT, 'FREE', '자유게시판', 2, TRUE),
-       (DEFAULT, 'QNA', '질문과 답변', 3, TRUE),
-       (DEFAULT, 'ARCHIVE', '보관함', 9, FALSE);
+-- [GoodCode][SQL-05] 컬럼 목록을 명시한 카테고리 INSERT
+INSERT INTO categories (code, name, sort_order, writable)
+VALUES ('NOTICE', '공지사항', 1, TRUE),
+       ('FREE', '자유게시판', 2, TRUE),
+       ('QNA', '질문과 답변', 3, TRUE),
+       ('ARCHIVE', '보관함', 9, FALSE);
 
 -- 비밀번호: admin / admin1234!, 나머지 / user1234!
 INSERT INTO members (login_id, nickname, email, password_hash, role, active, failed_login_count, last_login_at, created_at, updated_at)

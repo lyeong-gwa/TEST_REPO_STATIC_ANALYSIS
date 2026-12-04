@@ -15,12 +15,11 @@ public class CsvWriter {
     private static final char SEPARATOR = ',';
     private static final char QUOTE = '"';
     private static final String LINE_END = "\r\n";
-    private static final String SPECIAL_CHARS = ",\"\r\n";
     private static final int FLUSH_CHUNK = 500;
 
-    private static long createdWriters;
-
     private final Writer writer;
+    // [GoodCode][OOP-06] 필드는 메서드보다 앞에 선언
+    private int rows;
 
     public CsvWriter(Writer writer) {
         this.writer = writer;
@@ -74,9 +73,6 @@ public class CsvWriter {
     public int getRows() {
         return rows;
     }
-
-    // [BadCode][OOP-06] 필드 선언이 메서드 뒤에 있음
-    private int rows;
 
     public void flush() throws IOException {
         try {

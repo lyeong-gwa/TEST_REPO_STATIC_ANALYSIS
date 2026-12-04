@@ -139,8 +139,8 @@ public final class DateUtils {
             return Optional.empty();
         }
         try {
-            // [BadCode][NUM-05] Integer.valueOf(..).intValue() - 불필요한 Wrapper 객체 생성
-            int year = Integer.valueOf(code.substring(0, 4)).intValue();
+            // [GoodCode][NUM-05] Wrapper 를 거치지 않고 parseInt 로 바로 int 를 얻음
+            int year = Integer.parseInt(code.substring(0, 4));
             int month = Integer.parseInt(code.substring(4, 6));
             int day = Integer.parseInt(code.substring(6, 8));
             return Optional.of(LocalDate.of(year, month, day));

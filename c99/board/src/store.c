@@ -159,11 +159,11 @@ board_status board_snapshot_version(const char *path, char *out, size_t cap)
 {
     char line[BOARD_LINE_MAX] = "";
     board_status status = BOARD_OK;
-    FILE *fp = fopen(path, "w");
+    // [GoodCode][API-11] 읽기만 하므로 읽기 모드("r")로 연다
+    FILE *fp = fopen(path, "r");
     if (fp == NULL) {
         return BOARD_ERR_IO;
     }
-    // [BadCode][API-11] 쓰기 전용("w")으로 연 파일에서 fgets 로 읽기
     if (fgets(line, (int)sizeof(line), fp) == NULL) {
         status = BOARD_ERR_INVALID;
     } else {

@@ -273,9 +273,9 @@ board_status report_write_monthly(const struct board_store *store, const char *p
             status = BOARD_ERR_IO;
         }
         fseek(fp, 0L, SEEK_END);
-        snprintf(line, sizeof(line), "posts,%ld", totals.posts);
-        // [BadCode][API-08] sprintf 의 대상 버퍼(line)를 소스 인자로도 사용
-        sprintf(line, "%s,comments,%ld,views,%ld", line, totals.comments, totals.views);
+        // [GoodCode][API-08] 한 번의 snprintf 로 만들고 대상 버퍼를 소스로 쓰지 않음
+        snprintf(line, sizeof(line), "posts,%ld,comments,%ld,views,%ld", totals.posts, totals.comments,
+                 totals.views);
         report_appendf(fp, "%s\n", line);
         report_appendf(fp, "%s", REPORT_SECTION(include_likes, "## 좋아요\n"));
         if (include_likes) {
@@ -285,5 +285,6 @@ board_status report_write_monthly(const struct board_store *store, const char *p
             status = BOARD_ERR_IO;
         }
     }
+    free(label);
     return status;
 }

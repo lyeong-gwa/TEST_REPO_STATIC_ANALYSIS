@@ -34,8 +34,8 @@ static void make_snippet(struct search_hit *hit, const char *keyword)
     size_t start;
     size_t after;
     size_t rest;
-    // [BadCode][TYP-06] memset 의 크기 인자에 비교식(bool)을 넘김
-    memset(hit->snippet, 0, sizeof(hit->snippet) != 0);
+    // [GoodCode][TYP-06] 크기 인자에는 버퍼의 바이트 수를 넘김
+    memset(hit->snippet, 0, sizeof(hit->snippet));
     if (found == NULL) {
         text_summary(hit->snippet, sizeof(hit->snippet), source, 40);
         return;

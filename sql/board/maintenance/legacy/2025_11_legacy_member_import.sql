@@ -2,8 +2,8 @@
 -- 운영 반영 완료 (2025-11-03). 이력 보관용이며 run_all.sh 는 이 폴더를 실행하지 않는다. 재실행 금지.
 -- 구 시스템 비밀번호는 이관하지 않고 임시 해시를 넣은 뒤 첫 로그인 때 재설정하게 했다.
 
--- [BadCode][SQL-01] 컬럼 7개에 값 8개 (active 컬럼 누락)
-INSERT INTO members (login_id, nickname, email, password_hash, role, created_at, updated_at)
+-- [GoodCode][SQL-01] 컬럼 8개에 값 8개 (active 컬럼 추가)
+INSERT INTO members (login_id, nickname, email, password_hash, role, active, created_at, updated_at)
 VALUES ('legacy01', '구회원01', 'legacy01@example.com', '0000000000000000000000000000000000000000000000000000000000000000', 'USER', TRUE, now(), now());
 
 INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)

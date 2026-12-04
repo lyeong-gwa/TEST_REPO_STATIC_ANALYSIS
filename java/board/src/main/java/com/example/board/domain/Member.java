@@ -89,8 +89,8 @@ public class Member extends AbstractEntity {
 
     /** 화면 표시용 이름 (예: 홍길동(hong)). */
     public String displayLabel() {
-        // [BadCode][STR-10] 서식 지정자는 하나인데 인자를 두 개 넘김
-        return String.format("%s", nickname, loginId);
+        // [GoodCode][STR-10] 서식 지정자 수와 인자 수를 맞춤
+        return String.format("%s(%s)", nickname, loginId);
     }
 
     public boolean isAdmin() {

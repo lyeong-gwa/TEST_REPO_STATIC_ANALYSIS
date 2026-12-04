@@ -78,11 +78,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException e) {
-        // [BadCode][STR-07][STR-02] 이어 붙인 문자열 사이에 공백이 빠짐 ("connection" + "pool")
-        log.error("DB access failed, check the connection" +
-                "pool settings", e);
-        // [BadCode][STR-01] 문자열 리터럴로 new String(..) 생성
-        String message = new String("일시적인 오류입니다. 잠시 후 다시 시도하세요");
+        // [GoodCode][STR-07][STR-02] + 연결 없이 한 문자열 리터럴로 써서 공백 누락이 없음
+        log.error("DB access failed, check the connection pool settings", e);
+        // [GoodCode][STR-01] 문자열 리터럴을 그대로 사용
+        String message = "일시적인 오류입니다. 잠시 후 다시 시도하세요";
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body(ErrorCodes.STORAGE, message));
     }
 

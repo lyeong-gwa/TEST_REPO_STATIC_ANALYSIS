@@ -1,9 +1,9 @@
 -- [일회성] 2025-08 'TIP' 카테고리 신설과 질문 게시판의 팁 글 이동
 -- 운영 반영 완료 (2025-08-21). 이력 보관용이며 run_all.sh 는 이 폴더를 실행하지 않는다. 재실행 금지.
 
--- [BadCode][SQL-01] 컬럼 4개에 값 3개 (writable 값 누락)
+-- [GoodCode][SQL-01] 컬럼 4개에 값 4개
 INSERT INTO categories (code, name, sort_order, writable)
-VALUES ('TIP', '팁과 노하우', 4);
+VALUES ('TIP', '팁과 노하우', 4, TRUE);
 
 UPDATE posts AS p
 SET category_id = (SELECT t.id FROM categories AS t WHERE t.code = 'TIP'),

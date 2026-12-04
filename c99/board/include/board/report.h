@@ -8,8 +8,8 @@
 
 typedef struct board_stats board_stats_t;
 
-// [BadCode][PRE-04] 매크로 파라미터 이름이 전처리 지시자(include)와 같음
-#define REPORT_SECTION(include, title) ((include) ? (title) : "")
+// [GoodCode][PRE-04] 파라미터 이름을 enabled 로 변경
+#define REPORT_SECTION(enabled, title) ((enabled) ? (title) : "")
 
 struct board_stats {
     long members;

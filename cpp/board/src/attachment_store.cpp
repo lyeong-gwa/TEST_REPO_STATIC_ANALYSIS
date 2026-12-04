@@ -164,8 +164,8 @@ std::string AttachmentStore::read_chunk(const std::string& storedName, long offs
     char* chunk = new char[size];
     in.read(chunk, static_cast<std::streamsize>(size));
     std::string result(chunk, static_cast<std::size_t>(in.gcount()));
-    // [BadCode][MEM-02] new[] 로 할당한 메모리를 free 로 해제
-    std::free(chunk);
+    // [GoodCode][MEM-02] new[] 와 짝이 맞는 delete[] 로 해제
+    delete[] chunk;
     return result;
 }
 

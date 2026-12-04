@@ -17,14 +17,16 @@ public sealed class CsvWriter
 
     public void WriteRow(IEnumerable<string?> values)
     {
-        // [BadCode][CTL-20] for 조건식에서 매 반복마다 Count() 를 호출
-        for (int i = 0; i < values.Count(); i++)
+        List<string?> items = values.ToList();
+        int count = items.Count;
+        // [GoodCode][CTL-20] 반복 횟수를 미리 구한 변수와 비교
+        for (int i = 0; i < count; i++)
         {
             if (i > 0)
             {
                 _writer.Write(',');
             }
-            _writer.Write(Escape(values.ElementAt(i)));
+            _writer.Write(Escape(items[i]));
         }
         _writer.Write("\r\n");
         _rows++;

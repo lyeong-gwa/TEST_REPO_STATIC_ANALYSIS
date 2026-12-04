@@ -84,13 +84,10 @@ public final class TextUtils {
             return new ArrayList<>();
         }
         String[] parts = raw.split(TAG_SEPARATOR);
-        String[] copy = new String[parts.length];
-        // [BadCode][COL-02] for 루프로 배열을 한 칸씩 복사
-        for (int i = 0; i < parts.length; i++) {
-            copy[i] = parts[i];
-        }
-        // [BadCode][COL-03] Collectors.toList() 결과(List)를 구현 클래스 ArrayList 로 캐스트
-        ArrayList<String> tags = (ArrayList<String>) Arrays.stream(copy)
+        // [GoodCode][COL-02] 반복문 대신 Arrays.copyOf 로 배열 복사
+        String[] copy = Arrays.copyOf(parts, parts.length);
+        // [GoodCode][COL-03] 결과를 List 인터페이스 타입 그대로 사용
+        List<String> tags = Arrays.stream(copy)
                 .map(String::strip)
                 .filter(TextUtils::hasText)
                 .distinct()

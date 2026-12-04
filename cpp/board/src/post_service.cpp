@@ -78,8 +78,8 @@ Post PostService::view(long postId) {
 }
 
 std::vector<Post> PostService::list(long categoryId, int page, int size) const {
-    // [BadCode][OOP-17] 이름 없는 임시 객체 생성 - 생성 즉시 소멸해 측정이 되지 않는다
-    logging::ScopedTimer("post.list");
+    // [GoodCode][OOP-17] 이름 있는 객체로 만들어 범위 끝까지 유지
+    logging::ScopedTimer timer("post.list");
     PageRequest request = {page < 1 ? 1 : page, size < 1 ? kDefaultPageSize : size};
     if (request.size > kMaxPageSize) {
         request.size = kMaxPageSize;

@@ -8,11 +8,8 @@ import java.util.regex.Pattern;
 public final class HtmlSanitizer {
 
     private static final Pattern TAG = Pattern.compile("<[^>]*>");
+    // [GoodCode][BLK-06] 빈 static 블록 없이 패턴은 필드 선언에서 바로 컴파일
     private static final Pattern SCRIPT_BLOCK = Pattern.compile("(?is)<script.*?</script>");
-
-    // [BadCode][BLK-06] 비어 있는 static 블록 (패턴 사전 컴파일을 하려다 남김)
-    static {
-    }
 
     private HtmlSanitizer() {
         throw new IllegalStateException("유틸리티 클래스는 생성할 수 없습니다");

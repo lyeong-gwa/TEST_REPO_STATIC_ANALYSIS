@@ -73,17 +73,17 @@ class PostService:
         if notice and not author.is_admin():
             raise ForbiddenError("공지는 관리자만 등록할 수 있습니다")
         tags = normalize_tags(payload.get("tags", []))
-        post_id = self.posts.insert(category.id, author.id, title, content, notice, tags, now_text())
+        draft = PostDraft(category.id, author.id, title, content, notice, tags)
+        post_id = self.posts.insert(draft, now_text())
         return self.posts.find_by_id(post_id)
 
     def update(self, actor, post_id, payload):
         """제목, 내용, 태그, 공지 여부를 바꾼다."""
         post = self.get(post_id, actor)
         check_owner(actor, post)
-        # [BadCode][CTL-06] 합칠 수 있는 if 문을 중첩함
-        if "notice" in payload:
-            if not actor.is_admin():
-                raise ForbiddenError("공지 설정은 관리자만 바꿀 수 있습니다")
+        # [GoodCode][CTL-06] 두 조건을 and 로 합침
+        if "notice" in payload and not actor.is_admin():
+            raise ForbiddenError("공지 설정은 관리자만 바꿀 수 있습니다")
         post.title = normalize_spaces(str(payload.get("title", post.title)))
         post.content = strip_control_chars(str(payload.get("content", post.content)))
         self.policy.validate(post.title, post.content)

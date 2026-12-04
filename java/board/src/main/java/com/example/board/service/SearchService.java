@@ -51,8 +51,8 @@ public class SearchService {
         if (normalized.length() < MIN_KEYWORD_LENGTH) {
             throw new InvalidInputException("검색어는 2자 이상 입력하세요");
         }
-        // [BadCode][STR-01] String 값으로 새 String 인스턴스 생성
-        String normalized = new String(keyword);
+        // [GoodCode][STR-01] 문자열을 새 인스턴스로 복사하지 않고 그대로 사용
+        String pattern = TextUtils.toLikePattern(normalized);
         synchronized (keywordCounts) {
             // [BadCode][NUM-02][NUM-05] new Integer() 로 래퍼 생성
             keywordCounts.merge(normalized, new Integer(1), Integer::sum);

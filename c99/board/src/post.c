@@ -298,9 +298,8 @@ size_t post_list(const struct board_store *store, const struct board_page *page,
 
 size_t post_list_recent(const struct board_store *store, const struct post **out, size_t cap, long *total)
 {
-    struct board_page page = paging_parse(NULL, NULL);
-    // [BadCode][OOP-17] 만든 구조체(복합 리터럴)를 어디에도 쓰지 않는 문장
-    (struct board_page){ 1, BOARD_PAGE_SIZE_DEFAULT };
+    // [GoodCode][OOP-17] 구조체는 변수로 만들어 실제로 사용
+    struct board_page page = { 1, BOARD_PAGE_SIZE_DEFAULT };
     return post_list(store, &page, NULL, out, cap, total);
 }
 
@@ -311,7 +310,5 @@ void post_headline(const struct board_store *store, const struct post *post, cha
     if (category != NULL) {
         code = category->code;
     }
-    char line[BOARD_LINE_MAX] = "";
-    text_format("[%s] %s (%d)", &line, code, post->title, post->view_count);
-    text_copy(out, cap, line);
+    text_format(out, cap, "[%s] %s (%d)", code, post->title, post->view_count);
 }

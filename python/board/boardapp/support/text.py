@@ -46,8 +46,8 @@ def is_valid_login_id(login_id):
 def to_like_pattern(keyword):
     """LIKE 검색용 패턴을 만든다. 와일드카드 문자는 escape 한다."""
     escaped = keyword.replace("\\", "\\\\")
-    # [BadCode][STR-12] 백슬래시 뒤에 escape 문자가 아닌 글자가 옴
-    escaped = escaped.replace("%", "\%").replace("_", "\_")
+    # [GoodCode][STR-12] 백슬래시를 두 번 써서 escape 함
+    escaped = escaped.replace("%", "\\%").replace("_", "\\_")
     return "%" + escaped + "%"
 
 

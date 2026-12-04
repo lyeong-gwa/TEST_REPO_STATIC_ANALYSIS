@@ -62,9 +62,9 @@ public class RequestRateLimiter {
         }
     }
 
-    /** 키 하나의 시간창 상태. 인스턴스 monitor 로 보호된다. */
-    // [BadCode][OOP-10] 바깥 인스턴스를 쓰지 않는데 static 이 아닌 내부 클래스
-    private final class Window {
+    /** 키 하나의 시간창 상태. lock 으로 보호된다. */
+    // [GoodCode][OOP-10] 바깥 인스턴스를 쓰지 않으므로 static 중첩 클래스
+    private static final class Window {
 
         private long startedAt;
         private int count;

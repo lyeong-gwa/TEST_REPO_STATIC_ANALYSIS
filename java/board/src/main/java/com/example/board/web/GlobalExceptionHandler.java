@@ -47,10 +47,8 @@ public class GlobalExceptionHandler {
         if (e.getStatus().is5xxServerError()) {
             log.error("처리 실패: {}", e.getMessage(), e);
         }
-        // [BadCode][CTL-05] 항상 참인 조건문
-        if (true) {
-            log.debug("업무 예외: code={}, message={}", e.getErrorCode(), e.getMessage());
-        }
+        // [GoodCode][CTL-05] 항상 참인 조건문 없이 바로 기록
+        log.debug("업무 예외: code={}, message={}", e.getErrorCode(), e.getMessage());
         if (e instanceof NotFoundException) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(e.getErrorCode(), e.getMessage()));
         }

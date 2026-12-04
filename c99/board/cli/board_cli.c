@@ -93,14 +93,8 @@ static int cmd_demo(struct cli_context *ctx)
     long total = 0;
     size_t count;
     size_t i;
-    // [BadCode][PRE-04] 매크로 인수 안에 전처리 지시자(#ifdef/#else/#endif)를 넣음
-    CLI_PRINT_BANNER(
-#ifdef NDEBUG
-        "release"
-#else
-        "debug"
-#endif
-    );
+    // [GoodCode][PRE-04] 지시자는 매크로 밖에서 처리하고 결과 매크로만 인수로 넘김
+    CLI_PRINT_BANNER(CLI_BUILD_KIND);
     count = category_list_sorted(&ctx->store, categories, CATEGORY_DEFAULT_COUNT);
     for (i = 0; i < count; i++) {
         printf("분류 %-8s %s\n", categories[i]->code, categories[i]->name);

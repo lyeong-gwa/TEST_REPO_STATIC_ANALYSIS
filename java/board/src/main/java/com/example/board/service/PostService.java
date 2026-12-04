@@ -77,9 +77,7 @@ public class PostService {
         post.setCategoryId(categoryId);
         post.setTitle(title.strip());
         post.setContent(cleaned);
-        // [BadCode][BLK-04] 나중에 처리하려다 남겨 둔 빈 if 문
-        if (tags == null) {
-        }
+        // [GoodCode][BLK-04] 빈 if 문 없이 null 태그는 splitTags 가 처리
         post.setTags(TextUtils.splitTags(tags));
         post.setStatus(PostStatus.PUBLISHED);
         post.setNotice(author.getRole().atLeast(MemberRole.MANAGER) && "NOTICE".equals(category.getCode()));

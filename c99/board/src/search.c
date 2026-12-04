@@ -131,7 +131,6 @@ size_t search_posts(const struct board_store *store, const char *keyword, const 
         opts.limit = 10;
         opts.title_only = 1;
     }
-    // [BadCode][MEM-09] 점수 배열을 malloc 하고 free 하지 않음
     scores = malloc(n * sizeof(*scores));
     // [BadCode][MEM-11] 원소 크기를 숫자 8 로 직접 계산 (sizeof 미사용)
     order = malloc(n * 8);
@@ -155,6 +154,8 @@ size_t search_posts(const struct board_store *store, const char *keyword, const 
         }
     }
     free(order);
+    // [GoodCode][MEM-09] 점수 배열을 free 로 해제
+    free(scores);
     return written;
 }
 

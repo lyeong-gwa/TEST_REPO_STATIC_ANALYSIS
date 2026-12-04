@@ -106,9 +106,9 @@ public class ReportService {
         DailyCount busiest = daily.stream()
                 .reduce((a, b) -> b.count() > a.count() ? b : a)
                 .orElse(new DailyCount(from, 0));
-        // [BadCode][NUM-01] double 값으로 BigDecimal 을 생성 - 부동소수 오차가 그대로 들어감
-        BigDecimal dailyAverage = new BigDecimal((double) totalPosts / Math.max(daily.size(), 1))
-                .setScale(AVERAGE_SCALE, RoundingMode.HALF_UP);
+        // [GoodCode][NUM-01] 정수 값으로 BigDecimal 을 만들어 나눈다
+        BigDecimal dailyAverage = BigDecimal.valueOf(totalPosts)
+                .divide(BigDecimal.valueOf(Math.max(daily.size(), 1)), AVERAGE_SCALE, RoundingMode.HALF_UP);
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("[%s 월간 리포트]%n", month));
         sb.append(String.format("신규 게시글: %d건 (일평균 %s건)%n", totalPosts, dailyAverage));

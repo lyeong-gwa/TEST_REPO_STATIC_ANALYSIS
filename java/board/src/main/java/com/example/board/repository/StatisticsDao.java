@@ -143,9 +143,11 @@ public class StatisticsDao {
         try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
-            // [BadCode][API-02] next() 결과를 무시하고 getLong 호출
-            rs.next();
-            return rs.getLong(1);
+            // [GoodCode][API-02] next() 결과를 확인
+            if (rs.next()) {
+                return rs.getLong(1);
+            }
+            return 0L;
         }
     }
 }

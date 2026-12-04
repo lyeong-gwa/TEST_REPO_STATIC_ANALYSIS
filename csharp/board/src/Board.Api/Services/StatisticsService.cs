@@ -69,8 +69,9 @@ public sealed class StatisticsService
         DateTime from = today.AddDays(-(Days - 1));
         Dictionary<DateOnly, int> byDay = _dao.CountPostsByDay(from, today.AddDays(1)).ToDictionary(c => c.Day, c => c.Count);
         var daily = new List<DailyCount>();
-        // [BadCode][CTL-20] for 조건식에서 매 반복마다 메서드를 호출
-        for (int offset = 0; offset < DaysBetween(from, today); offset++)
+        int days = DaysBetween(from, today);
+        // [GoodCode][CTL-20] 반복 횟수를 미리 계산한 변수와 비교
+        for (int offset = 0; offset < days; offset++)
         {
             DateOnly day = DateOnly.FromDateTime(from.AddDays(offset));
             daily.Add(new DailyCount(day, byDay.TryGetValue(day, out int count) ? count : 0));

@@ -26,16 +26,19 @@ public class CsvWriter {
         this.writer = writer;
     }
 
-    // [BadCode][CON-04] 메서드 레벨 synchronized
-    public synchronized void writeRow(List<String> cells) throws IOException {
-        String line = "";
-        // [BadCode][CTL-10] break/continue 에서 쓰지 않는 레이블 columns
-        columns: for (int i = 0; i < cells.size(); i++) {
-            String cell = escape(cells.get(i));
-            // [BadCode][STR-02] 루프 안에서 String += 로 누적
-            line += i == 0 ? cell : String.valueOf(SEPARATOR).concat(cell);
+    // [GoodCode][CON-04] 메서드 레벨 synchronized 없이 작성 (요청 스레드 하나가 전용으로 사용)
+    public void writeRow(List<String> cells) throws IOException {
+        StringBuilder line = new StringBuilder();
+        // [GoodCode][CTL-10] 쓰지 않는 레이블을 달지 않은 루프
+        for (int i = 0; i < cells.size(); i++) {
+            if (i > 0) {
+                line.append(SEPARATOR);
+            }
+            // [GoodCode][STR-02] 문자열 누적은 StringBuilder.append 로
+            line.append(escape(cells.get(i)));
         }
-        writer.write(line.concat(LINE_END));
+        line.append(LINE_END);
+        writer.write(line.toString());
         rows++;
     }
 

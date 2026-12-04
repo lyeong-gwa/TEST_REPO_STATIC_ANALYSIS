@@ -45,10 +45,10 @@ public class SearchService {
      * @return 검색 결과
      */
     public List<SearchHit> search(String keyword, int limit) {
-        // [BadCode][STY-01] 파라미터 keyword 에 직접 재할당
-        keyword = TextUtils.nullToEmpty(keyword).strip();
-        // [BadCode][STR-04] 길이 확인을 위해 trim() 으로 새 문자열 생성
-        if (keyword.trim().length() < MIN_KEYWORD_LENGTH) {
+        // [GoodCode][STY-01] 파라미터는 그대로 두고 정규화한 값은 지역 변수에 담는다
+        String normalized = TextUtils.nullToEmpty(keyword).strip();
+        // [GoodCode][STR-04] 이미 정리한 문자열의 길이를 바로 확인 (trim() 으로 새 문자열을 만들지 않음)
+        if (normalized.length() < MIN_KEYWORD_LENGTH) {
             throw new InvalidInputException("검색어는 2자 이상 입력하세요");
         }
         // [BadCode][STR-01] String 값으로 새 String 인스턴스 생성

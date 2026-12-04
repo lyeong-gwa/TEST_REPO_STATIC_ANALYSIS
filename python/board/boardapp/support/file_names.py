@@ -3,8 +3,8 @@ import os
 import re
 import uuid
 
-# [BadCode][STR-12] 문자열의 백슬래시 뒤에 escape 문자가 아닌 글자가 옴
-UNSAFE_CHARS = re.compile('[\\\/:*?"<|>]')
+# [GoodCode][STR-12] raw string 으로 정규식을 작성함
+UNSAFE_CHARS = re.compile(r'[\\/:*?"<|>]')
 CONTENT_TYPES = {
     ".png": "image/png",
     ".jpg": "image/jpeg",

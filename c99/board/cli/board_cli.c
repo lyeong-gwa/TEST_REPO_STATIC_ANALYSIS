@@ -25,6 +25,11 @@
 #define CLI_DEFAULT_MAILER "/usr/sbin/sendmail"
 #define CLI_LIST_MAX 100
 #define CLI_PRINT_BANNER(kind) printf("board-cli %s (%s build)\n", BOARD_VERSION, kind)
+#ifdef NDEBUG
+#define CLI_BUILD_KIND "release"
+#else
+#define CLI_BUILD_KIND "debug"
+#endif
 
 struct cli_context {
     struct board_store store;
@@ -37,7 +42,8 @@ static int cli_fail(const char *fmt, ...)
 {
     va_list args;
     fputs("board-cli: ", stderr);
-    // [BadCode][VAR-02] va_start 없이 va_list 를 vfprintf 에 넘김
+    // [GoodCode][VAR-02] va_start 로 초기화한 뒤 사용
+    va_start(args, fmt);
     vfprintf(stderr, fmt, args);
     va_end(args);
     fputc('\n', stderr);

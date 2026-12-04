@@ -147,15 +147,18 @@ size_t comment_list(const struct board_store *store, long post_id, const struct 
     return count;
 }
 
-const char *comment_author_label(const struct board_store *store, const struct comment *comment)
+char *comment_author_label(const struct board_store *store, const struct comment *comment)
 {
-    char label[COMMENT_LABEL_MAX];
+    char *label = malloc(COMMENT_LABEL_MAX * sizeof(char));
     const struct member *author = member_find(store, comment->author_id);
-    if (author == NULL) {
-        text_copy(label, sizeof(label), "(탈퇴 회원)");
-    } else {
-        snprintf(label, sizeof(label), "%s(%s)", author->nickname, author->login_id);
+    if (label == NULL) {
+        return NULL;
     }
-    // [BadCode][MEM-08] 지역 배열(label)의 주소를 반환
+    if (author == NULL) {
+        text_copy(label, COMMENT_LABEL_MAX, "(탈퇴 회원)");
+    } else {
+        snprintf(label, COMMENT_LABEL_MAX, "%s(%s)", author->nickname, author->login_id);
+    }
+    // [GoodCode][MEM-08] 동적 할당한 버퍼를 반환 (호출자가 free)
     return label;
 }

@@ -118,14 +118,15 @@ std::string MemberService::normalize_nickname(const std::string& nickname) {
         }
     }
     std::string normalized = text::trim(std::string(copy));
+    std::free(copy);
     return normalized;
 }
 
 std::string MemberService::hash_password(const std::string& loginId, const std::string& password) {
     // 데모용 해시 (FNV-1a 를 32 바이트로 늘린 것). 실제 서비스는 전용 KDF 를 쓴다.
     unsigned char digest[32];
-    // [BadCode][TYP-06] 크기 인자에 비교식(bool)을 넘김 - 1 바이트만 지워진다
-    std::memset(digest, 0, sizeof(digest) != 0);
+    // [GoodCode][TYP-06] 크기 인자에 sizeof 결과를 그대로 넘김
+    std::memset(digest, 0, sizeof(digest));
     unsigned long seed = 1469598103934665603UL;
     std::string material(loginId);
     material.append(":");

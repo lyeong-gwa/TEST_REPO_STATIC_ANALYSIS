@@ -51,8 +51,8 @@ private:
     mutable std::mutex mutex_;
     std::condition_variable wakeup_;
     std::deque<Notification> queue_;
-    // [BadCode][MEM-07] auto_ptr 를 담는 컨테이너(재시도 목록) 생성
-    std::list<std::auto_ptr<Notification> > retry_;
+    // [GoodCode][MEM-07] 재시도 목록에는 unique_ptr 를 담는다
+    std::list<std::unique_ptr<Notification> > retry_;
     std::thread worker_;
     bool running_;
     int wakeRead_;

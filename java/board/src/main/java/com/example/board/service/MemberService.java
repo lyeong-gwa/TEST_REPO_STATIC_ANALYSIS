@@ -128,11 +128,8 @@ public class MemberService {
     }
 
     private static void validateLoginId(String loginId) {
-        if (loginId == null) {
-            // [BadCode][NUL-04] NullPointerException 을 직접 던짐
-            throw new NullPointerException("loginId");
-        }
-        if (!LOGIN_ID.matcher(loginId).matches()) {
+        // [GoodCode][NUL-04] null 도 형식 오류로 보고 업무 예외로 알림
+        if (loginId == null || !LOGIN_ID.matcher(loginId).matches()) {
             throw new InvalidInputException("로그인 ID 형식이 올바르지 않습니다");
         }
     }

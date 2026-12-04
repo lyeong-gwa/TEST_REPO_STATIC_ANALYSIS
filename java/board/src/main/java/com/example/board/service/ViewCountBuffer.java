@@ -50,8 +50,8 @@ public class ViewCountBuffer {
             // [GoodCode][NUL-04] NullPointerException 대신 인자 오류로 알린다
             throw new IllegalArgumentException("viewerKey 가 없습니다");
         }
-        // [BadCode][TYP-04] Long 과 String 을 equals 로 비교 - 항상 false
-        if (postId.equals(viewerKey)) {
+        // [GoodCode][TYP-04] 같은 타입(String)끼리 비교한다
+        if (viewerKey.equals(postId.toString())) {
             log.warn("조회자 키 자리에 게시글 ID 가 넘어온 것 같습니다: {}", viewerKey);
         }
         String key = postId.toString().concat(":").concat(viewerKey);

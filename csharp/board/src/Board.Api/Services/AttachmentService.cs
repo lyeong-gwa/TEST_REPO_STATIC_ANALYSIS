@@ -150,15 +150,16 @@ public sealed class AttachmentService
         {
             if (!known.Contains(Path.GetFileName(file)))
             {
-                // [BadCode][EXC-07] 비어 있는 try 블록 - 삭제 코드가 빠짐
+                // [GoodCode][EXC-07] try 블록에서 실제로 파일을 삭제
                 try
                 {
+                    File.Delete(file);
+                    removed++;
                 }
                 catch (IOException ex)
                 {
                     _logger.LogWarning(ex, "고아 파일 삭제 실패: {File}", file);
                 }
-                removed++;
             }
         }
         return removed;

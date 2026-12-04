@@ -127,8 +127,9 @@ size_t search_posts(const struct board_store *store, const char *keyword, const 
     }
     if (strlen(key) < 2) {
         /* 한 글자 검색은 제목만, 10건까지 */
-        // [BadCode][OOP-17] 만든 구조체(복합 리터럴)를 변수에 넣지 않고 버림
-        (struct search_options){ .limit = 10, .title_only = 1 };
+        // [GoodCode][OOP-17] 실제로 쓰는 옵션 변수에 값을 넣음
+        opts.limit = 10;
+        opts.title_only = 1;
     }
     // [BadCode][MEM-09] 점수 배열을 malloc 하고 free 하지 않음
     scores = malloc(n * sizeof(*scores));

@@ -23,8 +23,8 @@ function ipToNumber(address) {
     if (!/^\d{1,3}$/.test(part) || Number(part) > 255) {
       return null;
     }
-    // [BadCode][STY-07] 비트 시프트와 OR 로 옥텟 누적
-    value = value << 8 | Number(part);
+    // [GoodCode][STY-07] 비트 시프트 대신 곱셈과 덧셈으로 옥텟 누적
+    value = value * 256 + Number(part);
   }
   // [BadCode][STY-07] >>> 0 비트 연산으로 부호 없는 정수 변환
   return value >>> 0;

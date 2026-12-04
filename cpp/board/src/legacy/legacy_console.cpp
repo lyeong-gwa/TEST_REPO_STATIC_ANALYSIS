@@ -35,8 +35,8 @@ namespace {
 const std::size_t kCellMax = 24;
 const char* const kColumnTitles[] = {"일자", "글", "댓글"};
 
-// [BadCode][EXC-10] __declspec(nothrow) 로 선언한 함수에서 throw
-void __declspec(nothrow) write_cell(std::ostringstream& out, const std::string& value, int width) {
+// [GoodCode][EXC-10] nothrow 지정 없이 선언 - 너무 긴 값은 예외로 알린다
+void write_cell(std::ostringstream& out, const std::string& value, int width) {
     if (value.size() > kCellMax) {
         throw std::length_error("legacy cell too wide");
     }

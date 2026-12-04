@@ -102,11 +102,9 @@ public class ViewCountBuffer {
             Map<Long, Integer> snapshot = new HashMap<>();
             for (Map.Entry<Long, AtomicInteger> entry : pending.entrySet()) {
                 int delta = entry.getValue().getAndSet(0);
-                if (delta > 0) {
-                    // [BadCode][CTL-06] 바깥 if 와 합칠 수 있는 중첩 if
-                    if (entry.getKey() > 0) {
-                        snapshot.put(entry.getKey(), delta);
-                    }
+                // [GoodCode][CTL-06] 두 조건을 하나의 if 로 합친다
+                if (delta > 0 && entry.getKey() > 0) {
+                    snapshot.put(entry.getKey(), delta);
                 }
             }
             snapshot.forEach(postRepository::addViewCount);

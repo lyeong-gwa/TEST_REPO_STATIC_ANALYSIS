@@ -62,8 +62,8 @@ long paging_parse_id(const char *text)
         return 0;
     }
     errno = 0;
-    // [BadCode][API-09] strtol 의 진법 인자 40 은 허용 범위(0, 2..36) 밖
-    id = strtol(text, &end, 40);
+    // [GoodCode][API-09] 10진법으로 해석
+    id = strtol(text, &end, 10);
     if (errno != 0 || end == text || *end != '\0' || id < 0) {
         id = 0;
     }

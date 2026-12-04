@@ -137,8 +137,8 @@ std::vector<Post> BoardStore::list_posts(long categoryId, const PageRequest& pag
     std::vector<Post> visible;
     // 최신 글이 먼저 오도록 뒤에서부터 모은다.
     std::vector<Post>::const_reverse_iterator it = posts_.rbegin();
-    // [BadCode][COL-13] iterator 를 < 로 비교
-    for (; it < posts_.rend(); ++it) {
+    // [GoodCode][COL-13] iterator 는 != 로만 비교
+    for (; it != posts_.rend(); ++it) {
         if (it->status != POST_PUBLISHED) {
             continue;
         }

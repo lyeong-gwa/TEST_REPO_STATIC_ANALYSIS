@@ -204,8 +204,8 @@ public class NotificationService {
     }
 
     private static String prefix(NotificationType type) {
-        String prefix = "[알림] ";
-        // [BadCode][CTL-03] default 가 없는 switch
+        String prefix;
+        // [GoodCode][CTL-03] default 를 포함한 switch
         switch (type) {
             case COMMENT_ON_POST:
                 prefix = "[댓글] ";

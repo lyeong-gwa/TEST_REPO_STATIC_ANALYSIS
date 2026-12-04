@@ -45,16 +45,13 @@ public class StatisticsDao {
     /** 분류 코드별 게시 중인 글 수. */
     public Map<String, Long> countPostsByCategory() {
         Map<String, Long> raw = new LinkedHashMap<>();
-        Connection conn = null;
-        try {
-            // [BadCode][RES-01] 얻은 Connection 을 어디서도 close 하지 않음 (finally 에서 로그만 남김)
-            conn = dataSource.getConnection();
-            // [BadCode][RES-01] Statement 도 close 하지 않음
-            Statement stmt = conn.createStatement();
-            try (ResultSet rs = stmt.executeQuery(CATEGORY_COUNT_SQL)) {
-                while (rs.next()) {
-                    raw.put(rs.getString(1), rs.getLong(2));
-                }
+        // [GoodCode][RES-01] Connection 도 try-with-resources 로 반드시 닫음
+        try (Connection conn = dataSource.getConnection();
+             // [GoodCode][RES-01] Statement 도 try-with-resources 로 닫음
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(CATEGORY_COUNT_SQL)) {
+            while (rs.next()) {
+                raw.put(rs.getString(1), rs.getLong(2));
             }
         } catch (SQLException e) {
             // [BadCode][API-01] 오류를 System.err 로 출력

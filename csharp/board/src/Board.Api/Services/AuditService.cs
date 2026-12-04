@@ -89,12 +89,16 @@ public sealed class AuditService
         // [GoodCode][RES-02] using 블록 + Close 로 FileStream 을 해제
         using (FileStream stream = new FileStream(filePath, FileMode.Append, FileAccess.Write))
         {
-            stream.Write(bytes, 0, bytes.Length);
-            stream.Flush();
-        }
-        // [BadCode][EXC-06] 아무 처리도 없는 빈 finally 블록
-        finally
-        {
+            try
+            {
+                stream.Write(bytes, 0, bytes.Length);
+                stream.Flush();
+            }
+            // [GoodCode][EXC-06] finally 에서 스트림을 닫음
+            finally
+            {
+                stream.Close();
+            }
         }
         _logger.LogInformation("감사 로그 {Count}건을 {File} 로 보관", events.Count, filePath);
         return _repository.DeleteOlderThan(cutoff);

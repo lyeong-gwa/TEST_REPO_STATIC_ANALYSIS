@@ -27,8 +27,7 @@ def categories():
 def search():
     """제목과 내용 검색. q 파라미터를 받는다."""
     keyword = request.args.get("q", "")
-    # [BadCode][STY-06] 변수를 자기 자신에게 다시 할당함
-    keyword = keyword
+    # [GoodCode][STY-06] 의미 없는 자기 할당을 삭제함
     hits = SearchService(get_db(), current_app.config["SEARCH_LIMIT"]).search(keyword)
     return jsonify({"query": keyword, "hits": hits})
 

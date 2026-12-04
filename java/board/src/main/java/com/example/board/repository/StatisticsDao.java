@@ -83,12 +83,9 @@ public class StatisticsDao {
             ps.setDate(1, Date.valueOf(from));
             ps.setDate(2, Date.valueOf(to));
             try (ResultSet rs = ps.executeQuery()) {
-                // [BadCode][COL-04] 디버그용 목록에 add 만 하고 내용은 읽지 않음
-                List<String> trace = new ArrayList<>();
+                // [GoodCode][COL-04] 읽지 않을 디버그 목록을 만들지 않음
                 while (rs.next()) {
-                    LocalDate day = rs.getDate(1).toLocalDate();
-                    trace.add(day.toString());
-                    rows.add(new DailyCount(day, rs.getLong(2)));
+                    rows.add(new DailyCount(rs.getDate(1).toLocalDate(), rs.getLong(2)));
                 }
             }
         } catch (SQLException e) {

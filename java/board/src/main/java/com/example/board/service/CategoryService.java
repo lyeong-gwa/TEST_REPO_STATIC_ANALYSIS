@@ -35,8 +35,8 @@ public class CategoryService {
     /** 분류 코드로 찾는다. 주소창에서 소문자로 들어와도 찾을 수 있게 대소문자를 무시한다. */
     public Category getByCode(String code) {
         for (Category category : categoryRepository.findAll()) {
-            // [BadCode][STR-05] 대소문자 무시 비교를 위해 양쪽을 toUpperCase() 로 변환
-            if (category.getCode().toUpperCase().equals(code.toUpperCase())) {
+            // [GoodCode][STR-05] equalsIgnoreCase 로 비교
+            if (category.getCode().equalsIgnoreCase(code)) {
                 return category;
             }
         }

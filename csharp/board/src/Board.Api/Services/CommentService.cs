@@ -95,13 +95,13 @@ public sealed class CommentService
         _audit.Record(member.Id, "COMMENT_DELETE", "comment:" + comment.Id, null);
     }
 
-    // [BadCode][BLK-13] postId 파라미터를 받기만 하고 사용하지 않음
+    // [GoodCode][BLK-13] postId 를 오류 메시지에 사용
     private static string ValidateContent(string? content, long postId)
     {
         string text = (content ?? "").Trim();
         if (text.Length == 0 || text.Length > MaxContentLength)
         {
-            throw new InvalidInputException("댓글은 1~1000자로 입력하세요.");
+            throw new InvalidInputException("댓글은 1~1000자로 입력하세요. (게시글 " + postId + ")");
         }
         return text;
     }

@@ -108,8 +108,8 @@ public class ContentPolicy {
     }
 
     private void checkBannedWords(String text) {
-        // [BadCode][STR-08] 정규식이 아닌 단순 문자열인데 replaceAll 사용
-        String compact = text.replaceAll("nbsp", "").replace(" ", "");
+        // [GoodCode][STR-08] 단순 문자열 치환은 replace 사용
+        String compact = text.replace("nbsp", "").replace(" ", "");
         Matcher matcher = bannedPattern().matcher(compact);
         if (matcher.find()) {
             throw new InvalidInputException(String.format("사용할 수 없는 단어가 포함되어 있습니다: %s", matcher.group()));

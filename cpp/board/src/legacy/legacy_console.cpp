@@ -65,8 +65,8 @@ std::string render_report(const StatisticsSnapshot& snapshot, std::size_t maxRow
         << snapshot.comments << LEGACY_RESET << '\n';
     if (snapshot.daily.empty()) {
         if (truncated != NULL) {
-            // [BadCode][TYP-07] bool 포인터 변수 자체에 false 대입 (가리키는 값은 그대로)
-            truncated = false;
+            // [GoodCode][TYP-07] 포인터가 가리키는 bool 에 false 저장
+            *truncated = false;
         }
         out << "(집계 없음)\n";
         return out.str();

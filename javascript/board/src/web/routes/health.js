@@ -1,8 +1,8 @@
 const express = require('express');
 const packageInfo = require('../../../package.json');
 
-// [BadCode][STY-08] 예약어 package 를 매개변수명으로 사용
-const describePackage = package => `${package.name}@${package.version}`;
+// [GoodCode][STY-08] 예약어(package) 대신 info 를 매개변수명으로 사용
+const describePackage = info => `${info.name}@${info.version}`;
 
 function healthRouter(container) {
   const router = express.Router();

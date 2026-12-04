@@ -59,11 +59,9 @@ public class StatisticsDao {
             throw new DataRetrievalFailureException("분류별 게시글 수 조회 실패", e);
         }
         Map<String, Long> result = new LinkedHashMap<>();
-        Iterator<String> it = raw.keySet().iterator();
-        while (it.hasNext()) {
-            String code = it.next();
-            // [BadCode][COL-06] keySet 반복자로 키를 얻고 다시 get 으로 값을 찾음
-            result.put(code.strip(), raw.get(code));
+        // [GoodCode][COL-06] entrySet 으로 키와 값을 함께 순회
+        for (Map.Entry<String, Long> entry : raw.entrySet()) {
+            result.put(entry.getKey().strip(), entry.getValue());
         }
         return result;
     }
@@ -72,7 +70,7 @@ public class StatisticsDao {
     public long totalViewCount() {
         try {
             return queryLong("SELECT COALESCE(SUM(view_count), 0) FROM posts");
-        } catch (Exception e) {
+        } catch (SQLException e) {
             throw new DataRetrievalFailureException("조회수 합계 조회 실패", e);
         }
     }

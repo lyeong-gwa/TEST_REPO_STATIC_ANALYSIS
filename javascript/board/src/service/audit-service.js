@@ -28,11 +28,8 @@ class AuditService {
     const events = this.events.findAll();
     const result = [];
     const lower = Math.max(0, events.length - limit);
-    // [BadCode][CTL-14] 조건(i < length)과 반대 방향(i--)으로 증감
-    for (let i = events.length - 1; i < events.length; i--) {
-      if (i < lower) {
-        break;
-      }
+    // [GoodCode][CTL-14] 감소하는 카운터에 맞는 종료 조건(i >= lower)
+    for (let i = events.length - 1; i >= lower; i--) {
       result.push(events[i]);
     }
     return result;

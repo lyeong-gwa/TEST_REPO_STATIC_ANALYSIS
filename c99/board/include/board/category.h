@@ -5,8 +5,8 @@
 #include "board/board.h"
 
 #define CATEGORY_DEFAULT_COUNT 4
-// [BadCode][MEM-10] 기본 분류 표를 크기 없이 선언
-extern const struct category category_defaults[];
+// [GoodCode][MEM-10] 기본 분류 표의 크기를 명시
+extern const struct category category_defaults[CATEGORY_DEFAULT_COUNT];
 
 board_status category_seed_defaults(struct board_store *store);
 struct category *category_find(const struct board_store *store, long id);

@@ -16,8 +16,8 @@ function start(overrides) {
   container.viewCountBuffer.start();
   const app = createApp(container);
   const server = app.listen(config.port, () => {
-    // [BadCode][API-01] 시작 메시지를 console.log 로 출력
-    console.log(`board server listening on port ${server.address().port}`);
+    // [GoodCode][API-01] 시작 메시지는 console.log 대신 로거로 기록
+    logger.info('board server started', { port: server.address().port, dataDir: config.dataDir });
   });
   // [BadCode][FUN-01] 매개변수명 signal 이 중복됨
   process.once('SIGTERM', function (signal, code, signal) {

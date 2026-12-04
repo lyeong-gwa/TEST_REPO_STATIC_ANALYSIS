@@ -35,20 +35,25 @@ public sealed class SmtpMailSender
         // [GoodCode][RES-04] using 으로 소켓을 자동 해제하고 명시적으로 Close
         using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
         {
-            socket.Connect(_options.Host, _options.Port);
-            Converse(socket, commands);
-        }
-        catch (SocketException ex)
-        {
-            throw new IOException("메일 서버 통신 실패", ex);
-        }
-        // [BadCode][EXC-07] 비어 있는 try 블록 - QUIT 전송이 빠짐
-        try
-        {
-        }
-        catch (SocketException ex)
-        {
-            _logger.LogDebug(ex, "QUIT 전송 실패");
+            try
+            {
+                socket.Connect(_options.Host, _options.Port);
+                Converse(socket, commands);
+            }
+            catch (SocketException ex)
+            {
+                throw new IOException("메일 서버 통신 실패", ex);
+            }
+            // [GoodCode][EXC-07] try 블록에서 QUIT 을 보내 세션을 정리
+            try
+            {
+                socket.Send(Encoding.ASCII.GetBytes("QUIT\r\n"));
+            }
+            catch (SocketException ex)
+            {
+                _logger.LogDebug(ex, "QUIT 전송 실패");
+            }
+            socket.Close();
         }
         _logger.LogInformation("메일 발송: {To}", PrivacyMasker.MaskEmail(to));
     }

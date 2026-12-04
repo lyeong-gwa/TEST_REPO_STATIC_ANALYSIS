@@ -177,14 +177,14 @@ public sealed class AttachmentService
                 return length;
             }
         }
-        // [BadCode][EXC-08] 일반 Exception 을 구체적인 IOException 보다 먼저 처리
-        catch (Exception ex) when (ex is not OutOfMemoryException)
-        {
-            throw new StorageException("첨부파일을 저장하지 못했습니다.", ex);
-        }
         catch (IOException ex)
         {
             throw new StorageException("첨부파일 저장 중 입출력 오류가 났습니다.", ex);
+        }
+        // [GoodCode][EXC-08] 일반 Exception 은 catch 체인의 마지막에서 처리
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            throw new StorageException("첨부파일을 저장하지 못했습니다.", ex);
         }
     }
 

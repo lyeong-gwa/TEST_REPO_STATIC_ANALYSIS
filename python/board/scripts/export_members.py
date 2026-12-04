@@ -34,6 +34,6 @@ def export(database, output):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(USAGE)
-        # [BadCode][CTL-18] 반복문 밖에서 continue 를 사용함
-        continue
+        # [GoodCode][CTL-18] 스크립트 종료는 sys.exit 로 처리함
+        sys.exit(2)
     print(f"{export(sys.argv[1], sys.argv[2])} member(s) exported")

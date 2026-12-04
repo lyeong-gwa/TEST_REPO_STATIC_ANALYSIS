@@ -111,9 +111,9 @@ class PostService {
     }
     post.status = PostStatus.DELETED;
     this.posts.save(post);
-    return post;
-    // [BadCode][BLK-10] return 뒤의 감사 로그는 실행되지 않음
+    // [GoodCode][BLK-10] 감사 로그를 return 앞에서 기록
     this.audit.record({ actorId: member.id, action: 'POST_DELETE', target: `post:${post.id}`, source: 'post-service' });
+    return post;
   }
 
   like(member, id) {

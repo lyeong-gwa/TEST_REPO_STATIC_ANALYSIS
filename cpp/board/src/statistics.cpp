@@ -98,12 +98,13 @@ StatisticsSnapshot StatisticsService::snapshot(std::size_t topCount) const {
         if (member == nullptr) {
             continue;
         }
-        // [BadCode][MEM-05] strdup 으로 복제한 문자열을 free 하지 않음
+        // [GoodCode][MEM-05] strdup 으로 복제한 문자열은 사용 후 free
         char* label = strdup(member->nickname.c_str());
         if (label == nullptr) {
             continue;
         }
         result.topAuthors.push_back(std::make_pair(std::string(label), it->second));
+        std::free(label);
     }
     std::sort(result.topAuthors.begin(), result.topAuthors.end(), by_count_desc);
     if (result.topAuthors.size() > topCount) {

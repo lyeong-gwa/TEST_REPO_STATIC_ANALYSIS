@@ -24,8 +24,8 @@ public class ViewCountBuffer {
     private static final Logger log = LoggerFactory.getLogger(ViewCountBuffer.class);
     private static final int MAX_TRACKED_VIEWERS = 10_000;
 
-    // [BadCode][CON-07] 생성자에서만 대입하는데 final 이 빠져 안전하게 공개되지 않는 필드
-    private PostRepository postRepository;
+    // [GoodCode][CON-07] 생성자에서 한 번 대입하는 필드는 final 로 안전하게 공개한다
+    private final PostRepository postRepository;
     private final ConcurrentHashMap<Long, AtomicInteger> pending;
     private final Set<String> recentViewers;
     private final Object flushLock;

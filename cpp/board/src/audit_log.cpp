@@ -44,12 +44,12 @@ std::string escape_legacy_field(const std::string& value) {
     return result;
 }
 
-std::string describe(const std::string& pattern, ...) {
+std::string describe(const char* pattern, ...) {
     char text[kLineMax] = {0};
     va_list args;
-    // [BadCode][VAR-04] va_start 의 기준 인자로 참조(reference) 파라미터(std::string&) 사용
+    // [GoodCode][VAR-04] va_start 의 기준 인자는 형식 문자열(const char*) 파라미터
     va_start(args, pattern);
-    std::vsnprintf(text, sizeof(text), pattern.c_str(), args);
+    std::vsnprintf(text, sizeof(text), pattern, args);
     va_end(args);
     return std::string(text);
 }

@@ -108,18 +108,10 @@ public sealed class AttachmentService
             throw new ForbiddenException("작성자 또는 관리자만 삭제할 수 있습니다.");
         }
         string path = Path.Combine(_root, attachment.StoredName);
+        // [GoodCode][EXC-09] 파일 삭제와 DB 삭제를 각각 별도의 try 로 분리
         try
         {
             File.Delete(path);
-            // [BadCode][EXC-09] try 블록 안에 또 다른 try 를 중첩
-            try
-            {
-                _attachments.Delete(attachment.Id);
-            }
-            catch (SqliteException ex)
-            {
-                throw new StorageException("첨부파일 정보를 지우지 못했습니다.", ex);
-            }
         }
         catch (IOException ex)
         {

@@ -63,12 +63,12 @@ class ContentPolicy {
 
   addBannedPattern(pattern) {
     try {
-      // [BadCode][OOP-15] 검증 목적으로 만든 RegExp 객체를 할당하지 않음
-      new RegExp(String(pattern), 'i');
+      // [GoodCode][OOP-15] 생성한 RegExp 를 변수에 담아 사용
+      const compiled = new RegExp(String(pattern), 'i');
+      this.bannedPatterns.push(compiled);
     } catch (error) {
       throw new InvalidInputError(`잘못된 금칙어 패턴입니다: ${error.message}`);
     }
-    this.bannedPatterns.push(new RegExp(String(pattern), 'i'));
     return this.bannedPatterns.length;
   }
 

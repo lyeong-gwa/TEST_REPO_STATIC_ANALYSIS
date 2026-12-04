@@ -219,8 +219,9 @@ public class AttachmentService {
     private static void deleteQuietly(Path path) {
         try {
             Files.deleteIfExists(path);
-        // [BadCode][EXC-05] 빈 catch - 삭제 실패를 무시함
+        // [GoodCode][EXC-05] 실패를 로그로 남긴다
         } catch (IOException e) {
+            log.debug("임시 파일 삭제 실패: {}", path, e);
         }
     }
 

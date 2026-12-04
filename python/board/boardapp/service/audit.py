@@ -24,11 +24,12 @@ class AuditService:
         logger.info("감사 로그 %s %s %s", event.actor_id, event.action, event.target)
         return event
 
-    # [BadCode][FUN-04] 파라미터가 너무 많은 메서드
-    def record_event(self, actor_id, action, target, client_ip, occurred_at, note):
+    # [GoodCode][FUN-04] 이벤트 객체를 받아 파라미터를 줄임
+    def record_note(self, event, note):
         """사유를 대상 문자열에 덧붙여 감사 로그를 기록한다."""
-        detail = f"{target} 사유 {note}" if note else target
-        return self.record(AuditEvent(actor_id, action, detail, client_ip, occurred_at))
+        if note:
+            event.target = f"{event.target} 사유 {note}"
+        return self.record(event)
 
     def recent(self, limit=RECENT_LIMIT):
         """최근 감사 로그를 돌려준다."""

@@ -53,8 +53,8 @@ void NotificationService::enqueue_format(long memberId, NotificationType type, c
 }
 
 std::size_t NotificationService::pending_count() const {
-    // [BadCode][OOP-17] 이름 없는 임시 lock_guard - 문장이 끝나면 바로 잠금이 풀린다
-    std::lock_guard<std::mutex>{mutex_};
+    // [GoodCode][OOP-17] 이름 있는 lock_guard 로 함수 끝까지 잠금 유지
+    std::lock_guard<std::mutex> guard(mutex_);
     return queue_.size();
 }
 

@@ -133,8 +133,8 @@ public final class TextUtils {
 
     /** 두 문자열이 대소문자 구분 없이 같은지 비교한다. */
     public static boolean sameIgnoringCase(String a, String b) {
-        // [BadCode][NUL-01] equals(null) 로 null 비교 - b 가 null 이면 NPE
-        if (a == null || b.equals(null)) {
+        // [GoodCode][NUL-01] null 은 == 로 직접 비교
+        if (a == null || b == null) {
             return false;
         }
         return a.equalsIgnoreCase(b);

@@ -1,0 +1,64 @@
+// 게시글 상태 코드 (DB 의 posts.status 와 같은 한 글자 코드)
+const PostStatus = Object.freeze({
+  DRAFT: 'D',
+  PUBLISHED: 'P',
+  HIDDEN: 'H',
+  DELETED: 'X'
+});
+
+// 허용되는 상태 전이
+const TRANSITIONS = Object.freeze({
+  D: ['P', 'X'],
+  P: ['H', 'X'],
+  H: ['P', 'X'],
+  X: []
+});
+
+function statusLabel(code) {
+  switch (code) {
+    // [BadCode][CTL-03] default 가 마지막이 아니라 case 들보다 앞에 있음
+    default:
+      return '알 수 없음';
+    case PostStatus.DRAFT:
+      return '임시저장';
+    case PostStatus.PUBLISHED:
+      return '게시';
+    case PostStatus.HIDDEN:
+      return '숨김';
+    case PostStatus.DELETED:
+      return '삭제';
+  }
+}
+
+/**
+ * 검색 순위 가중치. 게시 상태 글이 가장 높다.
+ */
+function statusWeight(code) {
+  let weight;
+  switch (code) {
+    case PostStatus.PUBLISHED:
+      weight = 3;
+      break;
+    case PostStatus.DRAFT:
+      weight = 1;
+    // [BadCode][CTL-11][CTL-16] case 키워드가 빠져 HIDDEN 이 일반 라벨이 됨 (DRAFT 가 흘러내림)
+    HIDDEN:
+      weight = 2;
+      break;
+    default:
+      weight = 0;
+      break;
+  }
+  return weight;
+}
+
+function isVisible(code) {
+  return code === PostStatus.PUBLISHED;
+}
+
+function canTransition(from, to) {
+  const allowed = TRANSITIONS[from] || [];
+  return allowed.includes(to);
+}
+
+module.exports = { PostStatus, statusLabel, statusWeight, isVisible, canTransition };

@@ -43,9 +43,15 @@ public sealed class NotificationService
         {
             queue.TryDequeue(out _);
         }
-        // [BadCode][BLK-07] case 가 하나도 없는 빈 switch
+        // [GoodCode][BLK-07] 알림 유형별 처리를 case 로 명시
         switch (type)
         {
+            case NotificationType.Notice:
+                _logger.LogInformation("공지 알림: {Recipient}", recipientId);
+                break;
+            default:
+                _logger.LogDebug("알림: {Recipient} {Type}", recipientId, type);
+                break;
         }
         Deliver(notification);
     }

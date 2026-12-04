@@ -233,11 +233,11 @@ void text_summary(char *dst, size_t cap, const char *src, size_t max_chars)
     memcpy(dst + bytes, TEXT_ELLIPSIS, sizeof(TEXT_ELLIPSIS));
 }
 
-void text_format(const char *fmt, char (*out)[BOARD_LINE_MAX], ...)
+void text_format(char *out, size_t cap, const char *fmt, ...)
 {
     va_list args;
-    // [BadCode][VAR-04] 배열 포인터 파라미터(out)를 va_start 의 기준 인자로 사용
-    va_start(args, out);
-    vsnprintf(*out, BOARD_LINE_MAX, fmt, args);
+    // [GoodCode][VAR-04] 문자열 파라미터(fmt)를 va_start 의 기준 인자로 사용
+    va_start(args, fmt);
+    vsnprintf(out, cap, fmt, args);
     va_end(args);
 }

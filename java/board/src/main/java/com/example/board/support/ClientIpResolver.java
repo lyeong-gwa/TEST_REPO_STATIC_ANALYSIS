@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 public class ClientIpResolver {
 
     private static final String FORWARDED_HEADER = "X-Forwarded-For";
+    private static final String UNKNOWN_CLIENT = "unknown";
 
     private final IpAddressMatcher trustedProxies;
 
@@ -20,8 +21,8 @@ public class ClientIpResolver {
     public String resolve(HttpServletRequest request) {
         String remote = request.getRemoteAddr();
         if (remote == null) {
-            // [BadCode][SEC-01] IP 주소를 코드에 하드코딩
-            return "0.0.0.0";
+            // [GoodCode][SEC-01] IP 리터럴 대신 의미 있는 상수를 돌려준다
+            return UNKNOWN_CLIENT;
         }
         String forwarded = request.getHeader(FORWARDED_HEADER);
         if (TextUtils.isBlank(forwarded) || !trustedProxies.matches(remote)) {

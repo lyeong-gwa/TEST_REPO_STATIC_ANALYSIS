@@ -126,8 +126,8 @@ public class StatisticsDao {
             ps.setInt(1, limit);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    // [BadCode][NUM-02][NUM-05] new Integer() 로 불필요한 Wrapper 객체 생성
-                    result.put(rs.getLong(1), new Integer(rs.getInt(2)));
+                    // [GoodCode][NUM-02][NUM-05] 자동 박싱(Integer.valueOf) 사용
+                    result.put(rs.getLong(1), rs.getInt(2));
                 }
             }
         } catch (SQLException e) {

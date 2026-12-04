@@ -76,16 +76,17 @@ public sealed class PostService
         Member author = _members.RequireActive(memberId);
         Category category = _categories.RequireWritable(request.CategoryCode, author);
         Validate(request.Title, request.Content);
-        // [BadCode][BLK-04] 빈 if 블록 - 일반 회원의 공지 지정이 그대로 통과
+        // [GoodCode][BLK-04] 일반 회원의 공지 지정은 거부
         if (request.Notice && !author.IsAdmin)
         {
+            throw new ForbiddenException("공지 지정은 관리자만 할 수 있습니다.");
         }
         DateTime now = Now();
         var post = new Post
         {
             CategoryId = category.Id,
             AuthorId = author.Id,
-            Title = TextUtils.NormalizeWhitespace(request.Title!),
+            Title = NormalizeTitle(request.Title!),
             Content = request.Content!,
             Status = PostStatus.Published,
             Notice = request.Notice,
@@ -108,7 +109,7 @@ public sealed class PostService
         Post post = Get(id, false);
         RequireOwnerOrAdmin(member, post);
         Validate(request.Title, request.Content);
-        post.Title = TextUtils.NormalizeWhitespace(request.Title!);
+        post.Title = NormalizeTitle(request.Title!);
         post.Content = request.Content!;
         post.Tags = JoinTags(request.Tags);
         post.UpdatedAt = Now();

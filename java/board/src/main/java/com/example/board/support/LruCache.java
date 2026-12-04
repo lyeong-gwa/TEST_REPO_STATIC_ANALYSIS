@@ -14,9 +14,10 @@ import java.util.Optional;
 public class LruCache<K, V> {
 
     private final Object lock;
-    private final int capacity;
     private final Map<K, V> entries;
     private long hits;
+    // [GoodCode][OOP-06] 필드는 모두 메서드보다 위에 선언한다
+    private long misses;
 
     // [BadCode][BLK-05] 비어 있는 인스턴스 초기화 블록
     {
@@ -39,9 +40,6 @@ public class LruCache<K, V> {
             return Optional.of(value);
         }
     }
-
-    // [BadCode][OOP-06] 필드 선언이 메서드 사이에 있음
-    private long misses;
 
     public void put(K key, V value) {
         synchronized (lock) {

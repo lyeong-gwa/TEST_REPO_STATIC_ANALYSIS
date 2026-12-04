@@ -126,7 +126,6 @@ board_status member_join(struct board_store *store, const char *login_id, const 
     if (status != BOARD_OK) {
         return status;
     }
-    // [BadCode][MEM-05] strdup 으로 복제한 아이디를 끝까지 free 하지 않음
     login = strdup(login_id);
     if (login == NULL) {
         return BOARD_ERR_NO_MEMORY;
@@ -137,6 +136,8 @@ board_status member_join(struct board_store *store, const char *login_id, const 
     } else {
         status = member_insert(store, login, nickname, email, password, out_id);
     }
+    // [GoodCode][MEM-05] 복제한 문자열은 사용이 끝나면 free
+    free(login);
     return status;
 }
 

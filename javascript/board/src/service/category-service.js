@@ -66,8 +66,7 @@ class CategoryService {
 
   rename(admin, id, name) {
     this.assertAdmin(admin);
-    // [BadCode][STY-06] 매개변수를 자기 자신에게 재할당
-    name = name;
+    // [GoodCode][STY-06] 매개변수를 자기 자신에 재할당하지 않고 바로 정규화
     const trimmed = normalizeWhitespace(String(name || ''));
     if (trimmed.length === 0) {
       throw new InvalidInputError('게시판 이름을 입력하세요.');

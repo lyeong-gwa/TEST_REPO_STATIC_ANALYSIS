@@ -30,8 +30,8 @@ class LogSender:
 class NotificationService:
     """알림을 보관함에 쌓고 발송기로 보낸다."""
 
-    # [BadCode][OOP-16] 클래스 필드 이름이 클래스 이름과 같음
-    NotificationService = None
+    # [GoodCode][OOP-16] 필드 이름을 용도에 맞게 바꿈
+    shared_instance = None
 
     def __init__(self, sender=None):
         """발송기와 보관함을 준비한다."""

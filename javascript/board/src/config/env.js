@@ -14,8 +14,8 @@ const DEFAULTS = Object.freeze({
 
 const TRUE_WORDS = ['1', 'true', 'yes', 'on'];
 
-// [BadCode][OOP-14] 내장 객체 Boolean 을 같은 이름의 함수로 덮어씀
-function Boolean(value, fallback) {
+// [GoodCode][OOP-14] 내장 객체 이름(Boolean)을 쓰지 않고 고유한 함수명 사용
+function parseFlag(value, fallback) {
   if (typeof value !== 'string' || value.length === 0) {
     return fallback;
   }

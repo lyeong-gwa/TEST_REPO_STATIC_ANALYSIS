@@ -29,9 +29,8 @@ class Post {
   }
 
   set title(value) {
+    // [GoodCode][FUN-03] setter 는 값 설정만 하고 값을 반환하지 않음
     this.titleText = String(value).trim();
-    // [BadCode][FUN-03] setter 에서 값을 반환
-    return this.titleText;
   }
 
   get visibility() {

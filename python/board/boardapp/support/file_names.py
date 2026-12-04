@@ -40,18 +40,7 @@ def is_allowed(name):
     return extension(name) in ALLOWED_EXTENSIONS
 
 
-# [BadCode][FUN-05] return 문이 너무 많은 함수
+# [GoodCode][FUN-05] 사전 조회로 바꿔 return 을 하나로 줄임
 def guess_content_type(name):
     """확장자로 Content-Type 을 추정한다."""
-    ext = extension(name)
-    if ext == ".png":
-        return "image/png"
-    if ext in (".jpg", ".jpeg"):
-        return "image/jpeg"
-    if ext == ".gif":
-        return "image/gif"
-    if ext == ".pdf":
-        return "application/pdf"
-    if ext == ".txt":
-        return "text/plain"
-    return CONTENT_TYPES.get(ext, DEFAULT_CONTENT_TYPE)
+    return CONTENT_TYPES.get(extension(name), DEFAULT_CONTENT_TYPE)

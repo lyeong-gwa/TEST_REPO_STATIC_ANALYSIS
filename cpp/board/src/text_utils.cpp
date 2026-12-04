@@ -51,8 +51,8 @@ std::vector<std::string> split(const std::string& value, char delimiter) {
 std::string join(const std::vector<std::string>& parts, const std::string& delimiter) {
     std::string joined;
     std::vector<std::string>::const_iterator it = parts.begin();
-    // [BadCode][COL-13] iterator 를 < 로 비교
-    while (it < parts.end()) {
+    // [GoodCode][COL-13] iterator 는 != 로만 비교
+    while (it != parts.end()) {
         if (!joined.empty()) {
             joined.append(delimiter);
         }

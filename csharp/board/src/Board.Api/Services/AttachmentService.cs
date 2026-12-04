@@ -188,10 +188,10 @@ public sealed class AttachmentService
         }
     }
 
-    // [BadCode][BLK-13] size 파라미터를 받기만 하고 사용하지 않음
+    // [GoodCode][BLK-13] 모든 파라미터를 로그에 사용
     private InvalidInputException Rejected(string fileName, long size, string reason)
     {
-        _logger.LogWarning("첨부 거부: {File} - {Reason}", fileName, reason);
+        _logger.LogWarning("첨부 거부: {File} ({Size} bytes) - {Reason}", fileName, size, reason);
         return new InvalidInputException(reason);
     }
 }

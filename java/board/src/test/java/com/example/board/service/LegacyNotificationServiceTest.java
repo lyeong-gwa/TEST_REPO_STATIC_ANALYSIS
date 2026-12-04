@@ -47,8 +47,8 @@ public class LegacyNotificationServiceTest {
     @Test
     public void doesNotNotifySelf() {
         NotificationSender sender = Mockito.mock(NotificationSender.class);
-        // [BadCode][CON-08] 코어 스레드 수 0 으로 ScheduledThreadPoolExecutor 생성
-        ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(0);
+        // [GoodCode][CON-08] 코어 스레드를 1개 이상으로 지정
+        ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(1);
         NotificationService service = new NotificationService(sender, scheduler, new AppProperties(),
                 Clock.systemDefaultZone());
         try {

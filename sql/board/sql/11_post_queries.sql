@@ -33,14 +33,14 @@ WHERE a.post_id = 2
 ORDER BY a.id;
 
 -- name: findLatestPerCategory (메인 화면: 카테고리별 최신 글 1건)
--- [BadCode][SQL-07] FROM 절 서브쿼리에 별칭 없음
-SELECT category_id, post_id, title
+-- [GoodCode][SQL-07] FROM 절 서브쿼리에 별칭(latest) 지정
+SELECT latest.category_id, latest.post_id, latest.title
 FROM (SELECT p.category_id, p.id AS post_id, p.title,
              row_number() OVER (PARTITION BY p.category_id ORDER BY p.created_at DESC) AS rn
       FROM posts AS p
-      WHERE p.status = 'P')
-WHERE rn = 1
-ORDER BY category_id;
+      WHERE p.status = 'P') AS latest
+WHERE latest.rn = 1
+ORDER BY latest.category_id;
 
 -- name: existsLike (좋아요 여부)
 SELECT EXISTS (SELECT 1 FROM post_likes AS pl WHERE pl.post_id = 2 AND pl.member_id = 3) AS liked;

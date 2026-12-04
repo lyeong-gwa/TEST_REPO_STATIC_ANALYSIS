@@ -48,8 +48,8 @@ public class CategoryService {
         if (!category.isWritable() || !writer.isActive()) {
             return false;
         }
-        // [BadCode][TYP-01] 문자열을 == 로 비교 (참조 비교)
-        if (NOTICE_CODE == category.getCode()) {
+        // [GoodCode][TYP-01] 문자열 내용은 equals 로 비교
+        if (NOTICE_CODE.equals(category.getCode())) {
             return writer.getRole().atLeast(MemberRole.MANAGER);
         }
         return true;

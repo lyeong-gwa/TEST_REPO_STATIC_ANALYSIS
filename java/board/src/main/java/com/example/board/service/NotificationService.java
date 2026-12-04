@@ -73,10 +73,8 @@ public class NotificationService {
         if (recipientId == null || recipientId.equals(actorId)) {
             return;
         }
+        // [GoodCode][BLK-07][CTL-03] 빈 switch(default 없음) 대신 알림 종류를 기록한다
         log.debug("알림 생성: 회원 {}, 종류 {}", recipientId, type);
-        // [BadCode][BLK-07][CTL-03] 종류별 처리 자리만 만들어 두고 비워 둔 switch (default 도 없음)
-        switch (type) {
-        }
         Notification notification = new Notification(recipientId, type, message, LocalDateTime.now(clock));
         addToInbox(notification);
         // [BadCode][NUM-04][NUM-05] new Short() 로 불필요한 래퍼 객체 생성

@@ -88,13 +88,13 @@ std::string AttachmentStore::legacy_path(const std::string& storedName) const {
 
 unsigned long AttachmentStore::write_with_checksum(const std::string& storedName, const std::string& data) const {
     std::string path = legacy_path(storedName);
-    std::FILE* fp = std::fopen(path.c_str(), "wb");
+    std::FILE* fp = std::fopen(path.c_str(), "w+b");
     if (fp == nullptr) {
         return 0;
     }
     std::fseek(fp, 0, SEEK_SET);
-    // [BadCode][TYP-06] 개수 인자에 비교식(bool)을 넘김 - 1 바이트만 기록된다
-    std::fwrite(data.data(), 1, data.size() != 0, fp);
+    // [GoodCode][TYP-06] 개수 인자에 실제 길이를 넘김
+    std::fwrite(data.data(), 1, data.size(), fp);
     std::fseek(fp, 0, SEEK_SET);
     char buffer[kChunkSize];
     unsigned long sum = 1;

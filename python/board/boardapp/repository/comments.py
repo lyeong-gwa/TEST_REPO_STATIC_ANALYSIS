@@ -42,8 +42,9 @@ class CommentRepository:
         self.conn.execute("UPDATE comments SET deleted = 1 WHERE id = ?", (comment_id,))
         self.conn.commit()
 
-    # [BadCode][DOC-04] 메서드에 Docstring 이 없음
+    # [GoodCode][DOC-04] 메서드 Docstring 을 추가함
     def count_by_post(self, post_id):
+        """삭제되지 않은 댓글 수를 센다."""
         row = self.conn.execute(
             "SELECT COUNT(*) FROM comments WHERE post_id = ? AND deleted = 0", (post_id,)
         ).fetchone()

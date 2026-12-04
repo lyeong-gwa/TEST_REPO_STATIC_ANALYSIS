@@ -43,8 +43,7 @@ public sealed class StatisticsService
         {
             _cached = snapshot;
         }
-        // [BadCode][API-06] 집계 후 GC.Collect() 를 직접 호출
-        GC.Collect();
+        // [GoodCode][API-06] 명시적인 GC 호출 없이 메모리 관리는 런타임에 맡김
         _logger.LogInformation("통계 스냅샷 재생성: 게시글 {Posts}건", snapshot.Totals.Posts);
         return snapshot;
     }

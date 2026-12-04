@@ -133,8 +133,10 @@ public class NotificationService {
                     last.start();
                 }
             }
-        // [BadCode][EXC-05] 빈 catch - 인터럽트를 무시함
+        // [GoodCode][EXC-05] 작업을 중단하고 인터럽트 상태를 복원한다
         } catch (InterruptedException e) {
+            workers.shutdownNow();
+            Thread.currentThread().interrupt();
         }
     }
 

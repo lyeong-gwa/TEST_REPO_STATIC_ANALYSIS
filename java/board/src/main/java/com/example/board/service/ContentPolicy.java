@@ -24,11 +24,10 @@ public class ContentPolicy {
     private static final int MAX_LINKS = 5;
 
     private final List<String> bannedWords;
-    private Pattern bannedPattern;
 
     public ContentPolicy() {
-        // [BadCode][STR-11] 금칙어 변형(카+폭 없는 공백+지노)을 문자열 리터럴에 그대로 붙여 넣음
-        this.bannedWords = new ArrayList<>(List.of("광고문의", "카지노", "대출상담", "카​지노"));
+        // [GoodCode][STR-11] 폭 없는 공백은 유니코드 이스케이프로 명시
+        this.bannedWords = new ArrayList<>(List.of("광고문의", "카지노", "대출상담", "카\u200B지노"));
     }
 
     /**

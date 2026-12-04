@@ -41,8 +41,9 @@ function statusWeight(code) {
       break;
     case PostStatus.DRAFT:
       weight = 1;
-    // [BadCode][CTL-11][CTL-16] case 키워드가 빠져 HIDDEN 이 일반 라벨이 됨 (DRAFT 가 흘러내림)
-    HIDDEN:
+      break;
+    // [GoodCode][CTL-11][CTL-16] 빠졌던 case 키워드를 붙여 정상 case 라벨로 사용
+    case PostStatus.HIDDEN:
       weight = 2;
       break;
     default:

@@ -70,7 +70,8 @@ class PostServiceTest {
         return post;
     }
 
-    // [BadCode][TST-01] @Nested 가 빠진 JUnit 5 내부 테스트 클래스 (테스트가 실행되지 않음)
+    @Nested
+    // [GoodCode][TST-01] @Nested 를 붙여 내부 테스트 클래스가 실행되게 함
     class Create {
 
         @Test

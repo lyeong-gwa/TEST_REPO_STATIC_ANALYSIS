@@ -121,8 +121,8 @@ board_status notify_send_mail(const struct notify_center *center, const char *to
                               const char *body)
 {
     char subject[NOTIFY_SUBJECT_MAX] = "";
-    // [BadCode][API-07] pipe 에 원소 1개짜리 배열을 넘김 (읽기/쓰기 2개 필요)
-    int fds[1];
+    // [GoodCode][API-07] pipe 용 배열은 읽기/쓰기 2칸
+    int fds[2] = { -1, -1 };
     int wait_status = 0;
     board_status result = BOARD_OK;
     FILE *out = NULL;

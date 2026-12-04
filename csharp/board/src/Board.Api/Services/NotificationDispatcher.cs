@@ -1,0 +1,167 @@
+using System.Collections.Concurrent;
+using System.Globalization;
+using System.Net.Sockets;
+using System.Text;
+using Board.Api.Config;
+using Board.Api.Domain;
+using Microsoft.Extensions.Options;
+
+namespace Board.Api.Services;
+
+/// <summary>
+/// 푸시 발송 전용 스레드 (레거시 구조). 알림을 큐에 넣으면 스레드가 하나씩 게이트웨이로 보낸다.
+/// 푸시가 꺼져 있으면 스레드를 시작하지 않는다.
+/// </summary>
+public sealed class NotificationDispatcher : IDisposable
+{
+    private readonly BlockingCollection<Notification> _queue = new BlockingCollection<Notification>(1000);
+    private readonly object _sync = new object();
+    private readonly PushGatewayClient _push;
+    private readonly PushGatewayOptions _options;
+    private readonly ILogger<NotificationDispatcher> _logger;
+    private Thread? _worker;
+
+    public NotificationDispatcher(PushGatewayClient push, IOptions<BoardOptions> options, ILogger<NotificationDispatcher> logger)
+    {
+        _push = push;
+        _options = options.Value.PushGateway;
+        _logger = logger;
+    }
+
+    public bool Running
+    {
+        get
+        {
+            lock (_sync)
+            {
+                return _worker != null && _worker.IsAlive;
+            }
+        }
+    }
+
+    public int Pending => _queue.Count;
+
+    public void Start()
+    {
+        lock (_sync)
+        {
+            if (!_options.Enabled || _worker != null)
+            {
+                return;
+            }
+            _worker = new Thread(Run) { IsBackground = true, Name = "push-dispatcher" };
+            _worker.Start();
+        }
+    }
+
+    public void Enqueue(Notification notification)
+    {
+        if (!_options.Enabled)
+        {
+            return;
+        }
+        Start();
+        if (!_queue.TryAdd(notification))
+        {
+            _logger.LogWarning("푸시 큐가 가득 차서 알림을 버립니다: {Recipient}", notification.RecipientId);
+        }
+    }
+
+    /// <summary>장애 대응용: 재시작 전까지 푸시 발송을 멈춘다.</summary>
+    public void Freeze()
+    {
+        lock (_sync)
+        {
+            if (_worker != null)
+            {
+#pragma warning disable CS0618
+                // [BadCode][CON-09] Thread.Suspend 로 발송 스레드를 강제로 멈춤
+                _worker.Suspend();
+#pragma warning restore CS0618
+            }
+        }
+        _logger.LogWarning("푸시 발송을 동결했습니다. 재시작하면 풀립니다.");
+    }
+
+    public void Shutdown()
+    {
+        lock (_sync)
+        {
+            if (_worker != null)
+            {
+#pragma warning disable SYSLIB0006
+                // [BadCode][CON-09] Thread.Abort 로 발송 스레드를 강제 종료
+                _worker.Abort();
+#pragma warning restore SYSLIB0006
+                _worker = null;
+            }
+        }
+    }
+
+    public void Dispose()
+    {
+        _queue.CompleteAdding();
+        _queue.Dispose();
+    }
+
+    private void Run()
+    {
+        try
+        {
+            // [BadCode][CTL-19] break 없는 do-while(true) - 큐가 닫혀 예외가 날 때만 빠져나옴
+            do
+            {
+                Notification item = _queue.Take();
+                DeliverOne(item);
+            }
+            while (true);
+        }
+        catch (InvalidOperationException)
+        {
+            _logger.LogInformation("푸시 발송 스레드 종료");
+        }
+    }
+
+    private void DeliverOne(Notification item)
+    {
+        try
+        {
+            _push.Send(item.RecipientId, item.Message);
+        }
+        catch (IOException ex)
+        {
+            _logger.LogWarning(ex, "푸시 발송 실패: {Recipient}", item.RecipientId);
+        }
+    }
+}
+
+/// <summary>내부 푸시 게이트웨이 클라이언트. 한 줄 텍스트 프로토콜: "회원ID\t메시지\n".</summary>
+public sealed class PushGatewayClient
+{
+    private readonly PushGatewayOptions _options;
+    private readonly ILogger<PushGatewayClient> _logger;
+
+    public PushGatewayClient(IOptions<BoardOptions> options, ILogger<PushGatewayClient> logger)
+    {
+        _options = options.Value.PushGateway;
+        _logger = logger;
+    }
+
+    public void Send(long recipientId, string message)
+    {
+        string line = recipientId.ToString(CultureInfo.InvariantCulture) + "\t" + message.Replace('\n', ' ') + "\n";
+        byte[] payload = Encoding.UTF8.GetBytes(line);
+        // [BadCode][RES-04] Socket 을 만들고 닫지 않음
+        Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+        try
+        {
+            socket.Connect(_options.Host, _options.Port);
+            socket.Send(payload);
+        }
+        catch (SocketException ex)
+        {
+            throw new IOException("푸시 게이트웨이 연결 실패", ex);
+        }
+        _logger.LogDebug("푸시 발송: {Recipient}", recipientId);
+    }
+}

@@ -53,9 +53,9 @@ public class GlobalExceptionHandler {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(e.getErrorCode(), e.getMessage()));
         }
         if (HttpStatus.NOT_FOUND.equals(e.getStatus())) {
-            // [BadCode][TYP-03] 위에서 NotFoundException 이 아님이 확인된 e 를 NotFoundException 으로 캐스트
-            NotFoundException notFound = (NotFoundException) e;
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(notFound.getErrorCode(), notFound.getMessage()));
+            // [GoodCode][TYP-03] 캐스트 없이 공통 타입 BoardException 으로 처리
+            String code = e.getErrorCode();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(code, e.getMessage()));
         }
         return ResponseEntity.status(e.getStatus()).body(body(e.getErrorCode(), e.getMessage()));
     }

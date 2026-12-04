@@ -1,5 +1,4 @@
 """통계 집계 쿼리 (이전 버전 리포트 배치에서 옮겨 온 코드)."""
-from __future__ import barry_as_FLUFL
 from boardapp.models import PostStatus
 
 
@@ -40,8 +39,8 @@ class StatisticsDao:
             " GROUP BY c.id ORDER BY c.sort_order",
             (PostStatus.PUBLISHED.value,),
         ).fetchall()
-        # [BadCode][STY-12] 비동등 비교에 더 이상 쓰지 않는 연산자를 사용함
-        return [dict(r) for r in rows if r["cnt"] <> 0]
+        # [GoodCode][STY-12] 비동등 비교 연산자를 != 로 바꿈
+        return [dict(r) for r in rows if r["cnt"] != 0]
 
     def top_authors(self, limit):
         """공개 게시글을 많이 쓴 회원 순위를 돌려준다."""

@@ -41,8 +41,8 @@ class PageRequest:
 
 def page_count(total, size):
     """전체 건수와 페이지 크기로 전체 페이지 수를 계산한다."""
-    # [BadCode][STY-09] 의미 없는 중첩 괄호
-    pages = ((total + size - 1)) // size
+    # [GoodCode][STY-09] 중복 괄호를 삭제함
+    pages = (total + size - 1) // size
     return max(pages, 1)
 
 

@@ -80,9 +80,10 @@ std::string AttachmentStore::path_of(const std::string& storedName) const {
 std::string AttachmentStore::legacy_path(const std::string& storedName) const {
     char path[kPathMax] = {0};
     std::snprintf(path, sizeof(path), "%s", baseDir_.c_str());
-    // [BadCode][API-08] sprintf 의 출력 버퍼(path)를 입력으로도 사용
-    std::sprintf(path, "%s/%s", path, storedName.c_str());
-    return std::string(path);
+    char full[kPathMax * 2] = {0};
+    // [GoodCode][API-08] 출력 버퍼를 따로 두고 크기를 지정하는 snprintf 사용
+    std::snprintf(full, sizeof(full), "%s/%s", path, storedName.c_str());
+    return std::string(full);
 }
 
 unsigned long AttachmentStore::write_with_checksum(const std::string& storedName, const std::string& data) const {

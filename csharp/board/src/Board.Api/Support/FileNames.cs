@@ -31,9 +31,10 @@ public static class FileNames
             builder.Append(Array.IndexOf(Forbidden, c) >= 0 || char.IsControl(c) ? '_' : c);
         }
         string cleaned = builder.ToString().Trim();
-        // [BadCode][BLK-04] 빈 if 블록 - 이름이 비었을 때의 처리가 빠짐
+        // [GoodCode][BLK-04] 이름이 비면 기본 이름으로 대체
         if (cleaned.Length == 0)
         {
+            cleaned = "file";
         }
         return cleaned.Length > MaxNameLength ? cleaned.Substring(cleaned.Length - MaxNameLength) : cleaned;
     }

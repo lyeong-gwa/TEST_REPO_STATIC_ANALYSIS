@@ -2,12 +2,12 @@ const { Notification, NotificationType } = require('../domain/entities');
 const logger = require('../support/logger');
 const { InvalidInputError, NotFoundError } = require('./errors');
 
-const PLACEHOLDER = /\{(\s*)(\w+)\s*\}/g;
+const PLACEHOLDER = /\{\s*(\w+)\s*\}/g;
 const DELIVERY_ATTEMPTS = 3;
 
 function templateFor(type) {
-  let template = '{message}';
-  // [BadCode][CTL-03] default 가 없는 switch
+  let template;
+  // [GoodCode][CTL-03] 알 수 없는 유형은 마지막 default 에서 처리
   switch (type) {
     case NotificationType.COMMENT:
       template = '{nickname}님이 "{title}" 글에 댓글을 남겼습니다.';

@@ -19,10 +19,10 @@
 #define LEGACY_RESET ""
 #endif
 
-// [BadCode][PRE-03] defined 를 매크로로 감싸 지정된 형태가 아닌 방식으로 사용
-#if !BOARD_DEFINED(BOARD_LEGACY_NARROW)
-// [BadCode][PRE-02] '#' 과 define 사이에 공백
-# define LEGACY_DAY_WIDTH 12
+// [GoodCode][PRE-03] defined(식별자) 표준 형태로 사용
+#if !defined(BOARD_LEGACY_NARROW)
+// [GoodCode][PRE-02] '#define' 으로 공백 없이 작성
+#define LEGACY_DAY_WIDTH 12
 #else
 #define LEGACY_DAY_WIDTH 10
 #endif

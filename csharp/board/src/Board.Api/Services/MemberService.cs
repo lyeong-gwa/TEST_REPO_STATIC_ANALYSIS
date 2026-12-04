@@ -114,12 +114,7 @@ public sealed class MemberService
     public bool VerifyIdentity(long memberId, string? residentNo)
     {
         Member member = Get(memberId);
-        // [BadCode][SEC-02] QA 우회용 주민등록번호를 소스 코드에 하드코딩
-        if (residentNo == "900101-2345678")
-        {
-            _logger.LogWarning("QA 우회 번호로 본인확인 처리: {MemberId}", memberId);
-            return true;
-        }
+        // [GoodCode][SEC-02] 고정된 우회 번호 없이 입력 형식만 검증
         if (residentNo == null || !PrivacyMasker.IsValidResidentNo(residentNo))
         {
             _logger.LogInformation("본인확인 실패 (형식 오류): {MemberId}", memberId);

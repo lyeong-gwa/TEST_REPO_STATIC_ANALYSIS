@@ -78,8 +78,10 @@ class CommentService {
     if (comment.authorId !== member.id && !hasPermission(member.role, 'moderate')) {
       throw new ForbiddenError('본인이 작성한 댓글만 삭제할 수 있습니다.');
     }
-    // [BadCode][BLK-09] 빈 if 블록 (이미 삭제된 댓글 처리 누락)
-    if (comment.deleted) {}
+    // [GoodCode][BLK-09] 이미 삭제된 댓글이면 그대로 반환 (빈 블록 없음)
+    if (comment.deleted) {
+      return comment;
+    }
     comment.deleted = true;
     comment.content = '삭제된 댓글입니다.';
     this.comments.save(comment);

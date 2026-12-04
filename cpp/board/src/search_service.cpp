@@ -69,8 +69,8 @@ std::string SearchService::suggest(const std::string& prefix) const {
         return std::string();
     }
     std::vector<Post> posts = store_.all_posts();
-    // [BadCode][COL-12] 반복 범위를 <= size() 로 계산 - 못 찾으면 범위 밖 접근
-    for (std::size_t i = 0; i <= posts.size(); ++i) {
+    // [GoodCode][COL-12] 반복 범위는 < size()
+    for (std::size_t i = 0; i < posts.size(); ++i) {
         std::string title = text::to_lower_ascii(posts[i].title);
         if (posts[i].status == POST_PUBLISHED && title.compare(0, key.size(), key) == 0) {
             return posts[i].title;

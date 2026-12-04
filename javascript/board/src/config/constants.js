@@ -1,0 +1,27 @@
+// 게시판 공통 기본값 (Java 버전 BoardDefaults 와 같은 값)
+const PAGE_SIZE_DEFAULT = 20;
+const PAGE_SIZE_MAX = 100;
+const TITLE_MAX_LENGTH = 200;
+const CONTENT_MAX_LENGTH = 20000;
+const COMMENT_MAX_LENGTH = 1000;
+const MAX_TAGS = 5;
+const ATTACHMENT_MAX_BYTES = 10485760;
+const ALLOWED_EXTENSIONS = Object.freeze(['jpg', 'jpeg', 'png', 'gif', 'pdf', 'txt', 'zip']);
+// 세션 유효 시간 1시간
+const SESSION_TTL_MS = 3600000;
+const VIEW_FLUSH_INTERVAL_MS = 30000;
+const STATS_DAYS = 7;
+
+module.exports = {
+  PAGE_SIZE_DEFAULT,
+  PAGE_SIZE_MAX,
+  TITLE_MAX_LENGTH,
+  CONTENT_MAX_LENGTH,
+  COMMENT_MAX_LENGTH,
+  MAX_TAGS,
+  ATTACHMENT_MAX_BYTES,
+  ALLOWED_EXTENSIONS,
+  SESSION_TTL_MS,
+  VIEW_FLUSH_INTERVAL_MS,
+  STATS_DAYS
+};

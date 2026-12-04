@@ -83,12 +83,11 @@ public class AuditService {
             saved = batch.size();
         } catch (DataAccessException e) {
             failedEvents.addAll(batch);
-            log.warn("감사 로그 {}건 저장 실패, 다음 주기에 재시도합니다", batch.size(), e);
-            pending.addAll(batch);
-        } finally {
-            // [BadCode][EXC-01] finally 블록에서 return - 예상하지 못한 예외까지 삼킴
-            return saved;
+            log.warn("감사 로그 {}건 저장 실패, 다음 주기에 재시도합니다", failedEvents.size(), e);
+            pending.addAll(failedEvents);
         }
+        // [GoodCode][EXC-01] finally 밖에서 결과를 반환한다
+        return saved;
     }
 
     public List<AuditEvent> recent(int limit) {

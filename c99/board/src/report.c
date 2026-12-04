@@ -168,8 +168,8 @@ board_status report_parse_month(const char *text, struct report_month *out)
         return BOARD_ERR_INVALID;
     }
     month_text = end + 1;
-    // [BadCode][API-09] strtoul 의 진법 인자 37 은 허용 범위(0, 2..36) 밖
-    month = (long)strtoul(month_text, &end, 37);
+    // [GoodCode][API-09] 10진법으로 해석
+    month = (long)strtoul(month_text, &end, 10);
     if (errno != 0 || end == month_text || *end != '\0' || year < 2000 || year > 9999 || month < 1 || month > 12) {
         return BOARD_ERR_INVALID;
     }

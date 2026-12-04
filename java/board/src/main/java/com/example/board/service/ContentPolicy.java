@@ -100,18 +100,11 @@ public class ContentPolicy {
         return countLinks(text) > limit;
     }
 
-    /** 금칙어 정규식. 처음 쓸 때 만든다. */
+    /** 금칙어 정규식. 금칙어가 바뀔 수 있으므로 공유 캐시 없이 현재 목록으로 만든다. */
     Pattern bannedPattern() {
-        if (bannedPattern == null) {
-            // [BadCode][CON-01] volatile 이 아닌 필드를 더블 체크 락킹으로 지연 초기화
-            synchronized (this) {
-                if (bannedPattern == null) {
-                    bannedPattern = Pattern.compile(
-                            bannedWords.stream().map(Pattern::quote).collect(Collectors.joining("|")));
-                }
-            }
-        }
-        return bannedPattern;
+        // [GoodCode][CON-01] 더블 체크 락킹 없이 지역 값으로 생성
+        String alternatives = bannedWords.stream().map(Pattern::quote).collect(Collectors.joining("|"));
+        return Pattern.compile(alternatives);
     }
 
     private void checkBannedWords(String text) {

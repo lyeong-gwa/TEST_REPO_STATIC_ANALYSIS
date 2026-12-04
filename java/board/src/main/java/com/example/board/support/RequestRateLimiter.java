@@ -56,8 +56,10 @@ public class RequestRateLimiter {
     }
 
     public int trackedKeys() {
-        // [BadCode][CON-06] @ThreadSafe 클래스인데 windows 를 동기화 없이 읽음
-        return windows.size();
+        // [GoodCode][CON-06] 다른 메서드와 같은 lock 으로 읽는다
+        synchronized (lock) {
+            return windows.size();
+        }
     }
 
     /** 키 하나의 시간창 상태. 인스턴스 monitor 로 보호된다. */

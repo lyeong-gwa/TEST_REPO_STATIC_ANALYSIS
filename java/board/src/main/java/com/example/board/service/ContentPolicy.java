@@ -60,8 +60,8 @@ public class ContentPolicy {
 
     public String checkComment(String content) {
         String cleaned = HtmlSanitizer.collapseWhitespace(HtmlSanitizer.stripTags(content));
-        // [BadCode][STR-06] 빈 문자열 검사를 equals("") 로 함
-        if (cleaned.equals("")) {
+        // [GoodCode][STR-06] isEmpty() 로 빈 문자열 검사
+        if (cleaned.isEmpty()) {
             throw new InvalidInputException("댓글 내용을 입력하세요");
         }
         // [BadCode][STY-02] 부정 연산자 ! 를 두 번 겹쳐 씀

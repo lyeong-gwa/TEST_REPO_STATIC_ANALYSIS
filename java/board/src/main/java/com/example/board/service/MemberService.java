@@ -73,8 +73,8 @@ public class MemberService {
     public Member login(String loginId, String rawPassword, String clientIp) {
         Member member = memberRepository.findByLoginId(loginId).orElse(null);
         if (member != null && member.getPasswordHash() == null) {
-            // [BadCode][EXC-03] 최상위 RuntimeException 을 그대로 던짐
-            throw new RuntimeException(String.format("비밀번호 정보가 없는 회원입니다: %s", loginId));
+            // [GoodCode][EXC-03] 상황에 맞는 구체적인 예외 사용
+            throw new IllegalStateException(String.format("비밀번호 정보가 없는 회원입니다: %s", loginId));
         }
         if (member == null || !member.isActive() || !passwordHasher.matches(rawPassword, member.getPasswordHash())) {
             auditService.record(null, "LOGIN_FAILED", loginId, clientIp);

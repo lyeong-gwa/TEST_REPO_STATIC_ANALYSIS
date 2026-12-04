@@ -146,9 +146,10 @@ void write_raw(std::FILE* out, const char* fmt, ...) {
         return;
     }
     va_list args;
-    // [BadCode][VAR-01] va_start 한 va_list 를 va_end 없이 함수 종료
+    // [GoodCode][VAR-01] va_start 와 짝을 맞춰 사용 후 va_end 호출
     va_start(args, fmt);
     std::vfprintf(out, fmt, args);
+    va_end(args);
     std::fputc('\n', out);
 }
 
@@ -160,7 +161,7 @@ ScopedTimer::~ScopedTimer() {
     }
     double millis = 1000.0 * static_cast<double>(std::clock() - started_) / CLOCKS_PER_SEC;
     char line[kStampMax] = {0};
-    stamp_line("%s: %.2f ms", line, label_, millis);
+    stamp_line(line, sizeof(line), "%s: %.2f ms", label_, millis);
     emit(LEVEL_DEBUG, std::string(line));
 }
 

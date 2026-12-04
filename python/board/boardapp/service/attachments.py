@@ -38,8 +38,8 @@ class AttachmentService:
         if not is_allowed(original):
             raise InvalidInputError("허용되지 않는 파일 형식입니다", extension(original))
         data = upload.read()
-        # [BadCode][DOC-03] 수정 필요 태그가 운영 소스에 남아 있음
-        if len(data) > self.max_bytes:  # FIXME 전체를 메모리에 읽은 다음에 크기를 검사함
+        # [GoodCode][DOC-03] 태그를 지우고 크기 검사만 남김
+        if len(data) > self.max_bytes:
             raise InvalidInputError("첨부파일 크기 제한을 넘었습니다", self.max_bytes)
         name = stored_name(original)
         try:

@@ -45,11 +45,7 @@ public class AttachmentController {
     public AttachmentResponse upload(@PathVariable Long postId,
                                      @RequestHeader(BoardDefaults.MEMBER_ID_HEADER) Long memberId,
                                      @RequestParam("file") MultipartFile file) {
-        // [BadCode][EXC-07] 검증 코드를 지운 뒤 남은 빈 try 블록
-        try {
-        } catch (IllegalStateException e) {
-            throw new StorageException("업로드 파일을 확인할 수 없습니다", e);
-        }
+        // [GoodCode][EXC-07] 빈 try 블록 없이 실제 저장 작업만 try 로 감쌈
         try {
             Attachment saved = attachmentService.store(memberId, postId, file.getOriginalFilename(),
                     file.getInputStream());

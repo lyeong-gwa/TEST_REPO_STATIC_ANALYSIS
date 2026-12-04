@@ -2,6 +2,8 @@ package com.example.board.support;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 
 /**
@@ -17,8 +19,8 @@ public final class FileNames {
 
     /** 확장자 (점 제외). 없으면 빈 값. */
     public static Optional<String> extension(String fileName) {
-        // [BadCode][NUL-02] && 대신 || 로 연결한 불완전한 null 검사 - null 이면 NPE
-        if (fileName != null || !fileName.isEmpty()) {
+        // [GoodCode][NUL-02] null 검사와 내용 검사를 && 로 연결
+        if (fileName != null && !fileName.isEmpty()) {
             int dot = fileName.lastIndexOf('.');
             if (dot >= 0) {
                 // [BadCode][CTL-06] 바깥 if 와 통합할 수 있는 중첩 if

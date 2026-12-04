@@ -26,8 +26,8 @@ function ipToNumber(address) {
     // [GoodCode][STY-07] 비트 시프트 대신 곱셈과 덧셈으로 옥텟 누적
     value = value * 256 + Number(part);
   }
-  // [BadCode][STY-07] >>> 0 비트 연산으로 부호 없는 정수 변환
-  return value >>> 0;
+  // [GoodCode][STY-07] 부호 보정용 비트 연산 없이 그대로 반환
+  return value;
 }
 
 function parseNetwork(cidr) {

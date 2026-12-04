@@ -39,9 +39,10 @@ public final class KeywordHighlighter {
     public int countMatches(String text) {
         Matcher matcher = pattern.matcher(text);
         int count = 0;
-        // [BadCode][CTL-02] 중괄호 없는 while 문
-        while (matcher.find())
+        // [GoodCode][CTL-02] while 문 본문을 중괄호로 감쌈
+        while (matcher.find()) {
             count++;
+        }
         return count;
     }
 

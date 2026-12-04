@@ -21,9 +21,10 @@ public static class TextUtils
     {
         int length = text.Length;
         int index = 0;
-        // [BadCode][BLK-08] 본문이 빈 for 로 선행 공백을 건너뜀
-        for (; index < length && text[index] == ' '; index++)
+        // [GoodCode][BLK-08] 반복 본문에서 위치를 이동
+        while (index < length && text[index] == ' ')
         {
+            index++;
         }
         var builder = new StringBuilder(length);
         bool pendingSpace = false;

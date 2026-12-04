@@ -1,6 +1,7 @@
 package com.example.board.service;
 
 import java.io.FileInputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -74,10 +75,7 @@ public class AttachmentService {
         long written = copyLimited(data, target);
 
         Attachment attachment = new Attachment();
-        // [BadCode][NUL-05] new 로 방금 만든 객체를 null 검사 - 절대 참이 될 수 없음
-        if (attachment == null) {
-            throw new StorageException("첨부파일 정보를 만들 수 없습니다");
-        }
+        // [GoodCode][NUL-05] 방금 생성한 객체에는 null 검사를 하지 않는다
         attachment.setPostId(postId);
         attachment.setOriginalName(displayName);
         attachment.setStoredName(storedName);

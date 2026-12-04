@@ -93,8 +93,8 @@ public class Post extends AbstractEntity {
     }
 
     public boolean isNotice() {
-        // [BadCode][STY-02] 부정 연산자 ! 를 두 번 반복
-        return !!notice;
+        // [GoodCode][STY-02] 값을 그대로 반환
+        return notice;
     }
 
     public void setNotice(boolean notice) {

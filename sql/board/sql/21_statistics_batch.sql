@@ -7,8 +7,8 @@ BEGIN;
 DELETE FROM daily_post_stats AS d
 WHERE d.stat_date >= CAST(now() AS date) - 90;
 
--- [BadCode][SQL-05] 컬럼 목록 없이 INSERT ... SELECT
-INSERT INTO daily_post_stats
+-- [GoodCode][SQL-05] 대상 컬럼을 명시한 INSERT ... SELECT
+INSERT INTO daily_post_stats (stat_date, category_id, post_count, view_sum, like_sum)
 SELECT CAST(p.created_at AS date), p.category_id, COUNT(p.id), SUM(p.view_count), SUM(p.like_count)
 FROM posts AS p
 WHERE p.status <> 'D'

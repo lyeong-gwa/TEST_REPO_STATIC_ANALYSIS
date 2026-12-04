@@ -78,7 +78,12 @@ public class Category {
             return false;
         }
         Category other = (Category) o;
-        // [BadCode][TYP-01] 문자열 코드를 == 로 비교
-        return code == other.code;
+        // [GoodCode][TYP-01] 문자열 코드는 equals 로 비교
+        return Objects.equals(code, other.code);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(code);
     }
 }

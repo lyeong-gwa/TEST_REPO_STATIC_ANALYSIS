@@ -64,8 +64,8 @@ class PostService {
     if (!post || post.status === PostStatus.DELETED) {
       throw new NotFoundError('게시글');
     }
-    // [BadCode][STY-09] 반환값을 의미 없는 괄호로 감쌈
-    return (post);
+    // [GoodCode][STY-09] 반환값을 괄호로 감싸지 않음
+    return post;
   }
 
   get(id, viewer) {

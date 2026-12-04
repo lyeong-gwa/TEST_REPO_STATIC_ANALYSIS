@@ -88,11 +88,9 @@ public class StatisticsDao {
                     rows.add(new DailyCount(rs.getDate(1).toLocalDate(), rs.getLong(2)));
                 }
             }
+        // [GoodCode][EXC-06] 할 일 없는 finally 블록을 두지 않음
         } catch (SQLException e) {
             throw new DataRetrievalFailureException("일자별 게시글 수 조회 실패", e);
-        }
-        // [BadCode][EXC-06] 내용 없는 빈 finally 블록
-        finally {
         }
         return rows;
     }

@@ -21,6 +21,9 @@ function templateFor(type) {
     case NotificationType.NOTICE:
       template = '새 공지: {title}';
       break;
+    default:
+      template = '{message}';
+      break;
   }
   return template;
 }
@@ -31,9 +34,9 @@ function channelFor(type) {
       return 'broadcast';
     case NotificationType.LIKE:
       return 'digest';
-    // [BadCode][CTL-15] 이미 위에서 검사한 case 값(NOTICE)을 다시 사용
-    case NotificationType.NOTICE:
-      return 'email';
+    // [GoodCode][CTL-15] 앞에서 검사하지 않은 case 값만 사용
+    case NotificationType.REPLY:
+      return 'inbox';
     default:
       return 'inbox';
   }

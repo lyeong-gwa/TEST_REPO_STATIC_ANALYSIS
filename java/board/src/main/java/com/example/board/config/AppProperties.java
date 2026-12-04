@@ -171,8 +171,8 @@ public class AppProperties {
         private String passwordSalt;
 
         public Security() {
-            // [BadCode][SEC-01] 관리자 허용 IP 기본값을 코드에 하드코딩
-            this.adminAllowedIps = new ArrayList<>(List.of("127.0.0.1"));
+            // [GoodCode][SEC-01] 허용 IP 는 application.yml(board.security.admin-allowed-ips) 에서만 받는다
+            this.adminAllowedIps = new ArrayList<>();
             this.trustedProxies = new ArrayList<>();
             this.passwordSalt = "board-salt";
         }

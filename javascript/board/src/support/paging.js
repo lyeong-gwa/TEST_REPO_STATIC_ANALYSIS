@@ -44,8 +44,8 @@ function pageNumbers(current, pageCount, windowSize) {
   const start = Math.max(1, Math.min(current - half, pageCount - size + 1));
   const end = Math.min(pageCount, start + size - 1);
   const pages = [];
-  // [BadCode][CTL-13] for 종료 조건에 != 사용
-  for (let page = start; page != end + 1; page++) {
+  // [GoodCode][CTL-13] 종료 조건에 <= 사용
+  for (let page = start; page <= end; page++) {
     pages.push(page);
   }
   return pages;

@@ -104,8 +104,8 @@ void print_report(const StatisticsSnapshot& snapshot) {
 }
 
 void print_banner() {
-    // [BadCode][API-10] 출력 스트림(cout)을 다시 출력 스트림에 보냄
-    std::cout << "게시판 관리도구 " << BOARD_VERSION_MAJOR << '.' << BOARD_VERSION_MINOR << std::cout;
+    // [GoodCode][API-10] 줄바꿈은 std::endl 로 출력
+    std::cout << "게시판 관리도구 " << BOARD_VERSION_MAJOR << '.' << BOARD_VERSION_MINOR << std::endl;
 }
 
 bool parse_flag(const char* text, bool* value) {

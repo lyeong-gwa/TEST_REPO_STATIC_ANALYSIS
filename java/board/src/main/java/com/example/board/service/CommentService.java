@@ -110,8 +110,8 @@ public class CommentService {
         for (Comment root : roots) {
             ordered.add(root);
             ordered.addAll(replies.getOrDefault(root.getId(), List.of()));
-            // [BadCode][COL-08] Long 키 맵에서 int 값으로 remove (아무것도 지워지지 않음)
-            replies.remove(root.getId().intValue());
+            // [GoodCode][COL-08] 키 타입(Long)과 같은 값으로 remove
+            replies.remove(root.getId());
         }
         return ordered;
     }

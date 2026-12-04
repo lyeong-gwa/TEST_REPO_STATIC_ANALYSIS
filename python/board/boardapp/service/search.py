@@ -6,8 +6,8 @@ from boardapp.errors import InvalidInputError
 from boardapp.repository.posts import PostRepository
 from boardapp.support.text import to_like_pattern, truncate
 
-# [BadCode][STR-12] 정규식 문자열의 백슬래시가 escape 문자로 쓰이지 않음
-TOKEN_SPLIT = re.compile("[\s,]+")
+# [GoodCode][STR-12] raw string 으로 정규식을 작성함
+TOKEN_SPLIT = re.compile(r"[\s,]+")
 TITLE_WEIGHT = 3
 SNIPPET_LENGTH = 80
 

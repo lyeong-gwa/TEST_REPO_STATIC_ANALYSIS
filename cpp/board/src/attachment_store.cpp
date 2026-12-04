@@ -125,12 +125,12 @@ bool AttachmentStore::rewrite_header(const std::string& storedName, const std::s
 
 bool AttachmentStore::append_index(const std::string& storedName, long size) const {
     std::string indexPath = legacy_path(kIndexFile);
-    std::FILE* fp = std::fopen(indexPath.c_str(), "r");
+    std::FILE* fp = std::fopen(indexPath.c_str(), "a");
     if (fp == nullptr) {
         return false;
     }
     std::fseek(fp, 0, SEEK_END);
-    // [BadCode][API-13] 읽기 전용("r")으로 연 파일에 쓰기
+    // [GoodCode][API-13] 추가 모드("a")로 연 파일에 쓰기
     int written = std::fprintf(fp, "%s\t%ld\n", storedName.c_str(), size);
     std::fclose(fp);
     return written > 0;

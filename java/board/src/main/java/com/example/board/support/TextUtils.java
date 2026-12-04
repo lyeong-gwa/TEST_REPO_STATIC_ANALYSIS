@@ -24,8 +24,8 @@ public final class TextUtils {
 
     /** null 이거나 공백 문자로만 이루어져 있으면 true. */
     public static boolean isBlank(String value) {
-        // [BadCode][STR-06] 빈 문자열 검사를 equals("") 로 함
-        if (value == null || value.equals("")) {
+        // [GoodCode][STR-06] 빈 문자열은 isEmpty() 로 길이 검사
+        if (value == null || value.isEmpty()) {
             return true;
         }
         // [BadCode][STR-04] 공백 여부를 보려고 trim() 으로 새 문자열을 만든 뒤 length() 비교

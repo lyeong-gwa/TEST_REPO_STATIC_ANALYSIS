@@ -67,8 +67,8 @@ public class AttachmentController {
      *
      * @param attachmentId 첨부파일 ID
      * @return 파일 내용과 다운로드 헤더
-     * [BadCode][DOC-01] 선언하지도 던지지도 않는 checked 예외 IOException 을 문서화
-     * @throws IOException 저장소에서 파일을 읽을 수 없을 때
+     * [GoodCode][DOC-01] 실제로 전달되는 unchecked 예외 StorageException 을 문서화
+     * @throws StorageException 저장소에서 파일을 읽을 수 없을 때
      */
     @GetMapping("/attachments/{attachmentId}")
     public ResponseEntity<byte[]> download(@PathVariable Long attachmentId) {

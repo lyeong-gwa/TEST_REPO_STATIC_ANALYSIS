@@ -103,9 +103,8 @@ static void audit_debugf(const char *fmt, ...)
 static void audit_warnf(const char *fmt, ...)
 {
     va_list args;
-    va_start(args, fmt);
     fputs("[audit] ", stderr);
-    // [BadCode][VAR-03] 같은 va_list 에 va_start 를 한 번 더 호출
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출
     va_start(args, fmt);
     vfprintf(stderr, fmt, args);
     va_end(args);

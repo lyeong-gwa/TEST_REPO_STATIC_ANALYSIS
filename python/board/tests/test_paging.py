@@ -15,8 +15,9 @@ def test_offset():
     assert PageRequest.parse("3", "20").offset == 40
 
 
-# [BadCode][DOC-04] 테스트 함수에 Docstring 이 없음
+# [GoodCode][DOC-04] 테스트 함수 Docstring 을 추가함
 def test_page_count():
+    """전체 페이지 수는 최소 1이다."""
     assert page_count(0, 10) == 1
     assert page_count(10, 10) == 1
     assert page_count(11, 10) == 2

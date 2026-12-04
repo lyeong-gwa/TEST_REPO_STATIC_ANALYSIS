@@ -36,8 +36,10 @@ class ViewCountBuffer {
   safeFlush() {
     try {
       this.flush();
-      // [BadCode][BLK-09] 빈 catch 블록 - 반영 실패를 무시
-    } catch {}
+      // [GoodCode][BLK-09] 반영 실패를 로그로 남김
+    } catch (error) {
+      logger.error('view count flush failed', { reason: error.message });
+    }
   }
 
   start() {

@@ -42,15 +42,13 @@ public static class FileNames
     /// <summary>디렉터리 안에서 겹치지 않는 저장용 파일 이름을 만든다.</summary>
     public static string UniqueStoredName(string directory, string extension)
     {
-        string candidate;
-        // [BadCode][CTL-21][CTL-22] 조건식(종료 조건)이 비어 있는 for
-        for (int attempt = 1; ; attempt++)
+        string candidate = BuildName(extension);
+        int attempt = 1;
+        // [GoodCode][CTL-21][CTL-22] 종료 조건을 명시한 while
+        while (File.Exists(Path.Combine(directory, candidate)) && attempt < MaxAttempts)
         {
             candidate = BuildName(extension);
-            if (!File.Exists(Path.Combine(directory, candidate)) || attempt >= MaxAttempts)
-            {
-                break;
-            }
+            attempt++;
         }
         return candidate;
     }

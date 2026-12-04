@@ -81,8 +81,8 @@ public class SearchService {
                 .collect(Collectors.toSet());
         return candidates.stream()
                 .filter(p -> !hiddenIds.contains(p.getId()))
-                // [BadCode][TYP-01][STR-05] 문자열을 == 로 비교하고, 대소문자 무시 비교를 toUpperCase() 로 함
-                .filter(p -> p.getTags().stream().anyMatch(t -> t == tag || t.toUpperCase().equals(tag.toUpperCase())))
+                // [GoodCode][TYP-01][STR-05] 문자열 내용 비교는 equalsIgnoreCase 로
+                .filter(p -> p.getTags().stream().anyMatch(t -> t.equalsIgnoreCase(tag)))
                 .limit(limit)
                 .collect(Collectors.toList());
     }

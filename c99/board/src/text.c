@@ -201,8 +201,8 @@ void text_summary(char *dst, size_t cap, const char *src, size_t max_chars)
     size_t bytes = 0;
     const unsigned char *p = (const unsigned char *)src;
 #ifdef BOARD_TEXT_LEGACY
-    // [BadCode][PRE-03] defined 연산자 안에 계산식을 넣음
-#if defined(BOARD_LINE_MAX > 120)
+    // [GoodCode][PRE-03] defined 는 이름에만 쓰고 비교는 따로 한다
+#if defined(BOARD_LINE_MAX) && BOARD_LINE_MAX > 120
     limit = 120;
 #endif
 #endif

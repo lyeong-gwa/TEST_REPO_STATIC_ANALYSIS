@@ -16,9 +16,6 @@ const TRANSITIONS = Object.freeze({
 
 function statusLabel(code) {
   switch (code) {
-    // [BadCode][CTL-03] default 가 마지막이 아니라 case 들보다 앞에 있음
-    default:
-      return '알 수 없음';
     case PostStatus.DRAFT:
       return '임시저장';
     case PostStatus.PUBLISHED:
@@ -27,6 +24,9 @@ function statusLabel(code) {
       return '숨김';
     case PostStatus.DELETED:
       return '삭제';
+    // [GoodCode][CTL-03] default 를 모든 case 뒤(마지막)에 배치
+    default:
+      return '알 수 없음';
   }
 }
 

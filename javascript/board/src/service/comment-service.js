@@ -37,22 +37,24 @@ class CommentService {
       throw new InvalidInputError(`댓글은 1~${constants.COMMENT_MAX_LENGTH}자로 입력하세요.`);
     }
     const parentId = source.parentId ? Number(source.parentId) : null;
-    // [BadCode][CTL-16] 블록문에 라벨을 붙이고 break 로 빠져나감
-    parentCheck: {
-      if (!parentId) {
-        break parentCheck;
-      }
-      const parent = this.comments.findById(parentId);
-      if (!parent || parent.postId !== post.id) {
-        throw new InvalidInputError('부모 댓글이 이 글에 없습니다.');
-      }
-      if (parent.parentId) {
-        throw new InvalidInputError('답글에는 다시 답글을 달 수 없습니다.');
-      }
-    }
+    // [GoodCode][CTL-16] 라벨 붙은 블록 대신 검증 메서드로 분리
+    this.validateParent(post, parentId);
     const comment = this.comments.insert(new Comment({ postId: post.id, authorId: member.id, parentId, content }));
     this.notifyAuthor(post, comment, member);
     return comment;
+  }
+
+  validateParent(post, parentId) {
+    if (!parentId) {
+      return;
+    }
+    const parent = this.comments.findById(parentId);
+    if (!parent || parent.postId !== post.id) {
+      throw new InvalidInputError('부모 댓글이 이 글에 없습니다.');
+    }
+    if (parent.parentId) {
+      throw new InvalidInputError('답글에는 다시 답글을 달 수 없습니다.');
+    }
   }
 
   notifyAuthor(post, comment, member) {

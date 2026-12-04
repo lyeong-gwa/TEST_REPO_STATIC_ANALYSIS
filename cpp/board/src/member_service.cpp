@@ -16,7 +16,7 @@ const std::size_t kPasswordMin = 8;
 
 const char* role_name(MemberRole role) {
     const char* name = "USER";
-    // [BadCode][CTL-03] default 없는 switch
+    // [GoodCode][CTL-03] default 를 두어 모르는 값도 USER 로 처리
     switch (role) {
         case ROLE_USER:
             name = "USER";
@@ -26,6 +26,9 @@ const char* role_name(MemberRole role) {
             break;
         case ROLE_ADMIN:
             name = "ADMIN";
+            break;
+        default:
+            name = "USER";
             break;
     }
     return name;

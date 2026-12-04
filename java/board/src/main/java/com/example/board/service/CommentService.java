@@ -102,9 +102,8 @@ public class CommentService {
             if (comment.isReply()) {
                 replies.computeIfAbsent(comment.getParentId(), id -> new ArrayList<>()).add(comment);
             } else {
+                // [GoodCode][CTL-01] 루프 끝의 불필요한 continue 없음
                 roots.add(comment);
-                // [BadCode][CTL-01] 루프의 마지막 문장인 불필요한 continue
-                continue;
             }
         }
         List<Comment> ordered = new ArrayList<>(all.size());

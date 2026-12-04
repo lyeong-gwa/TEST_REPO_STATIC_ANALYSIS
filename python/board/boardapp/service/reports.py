@@ -26,10 +26,11 @@ class ReportService:
         """연결을 받아 둔다."""
         self.conn = conn
 
-    # [BadCode][FUN-04] 파라미터가 너무 많은 메서드
-    def build_row(self, post_id, category, title, author, views, likes, created_at):
+    # [GoodCode][FUN-04] 조회 결과 행 하나를 받아 파라미터를 줄임
+    def build_row(self, row):
         """CSV 한 줄을 만든다."""
-        return [post_id, category, csv_safe(title), csv_safe(author), views, likes, created_at]
+        return [row["id"], row["category"], csv_safe(row["title"]), csv_safe(row["author"]),
+                row["view_count"], row["like_count"], row["created_at"]]
 
     def posts_csv(self):
         """공개 게시글 현황 CSV 문자열을 만든다."""

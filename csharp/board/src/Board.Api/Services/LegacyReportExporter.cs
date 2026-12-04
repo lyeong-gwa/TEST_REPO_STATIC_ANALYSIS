@@ -29,9 +29,8 @@ public sealed class LegacyReportExporter
             return 0;
         }
         int exported = 0;
-        // [BadCode][RES-01] SqlConnection 을 열고 Close/Dispose 하지 않음
-        SqlConnection connection = new SqlConnection(_options.ConnectionString);
-        try
+        // [GoodCode][RES-01] using 블록 + 명시적 Close 로 SqlConnection 을 해제
+        using (SqlConnection connection = new SqlConnection(_options.ConnectionString))
         {
             connection.Open();
             exported = Write(connection, daily);

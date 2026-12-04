@@ -232,11 +232,11 @@ long attachment_checksum(const struct board_store *store, long id)
     if (attachment == NULL || attachment_build_path(store, attachment, path, sizeof(path)) != BOARD_OK) {
         return -1;
     }
-    fp = fopen(path, "w");
+    // [GoodCode][API-11] 읽기만 하므로 읽기 모드("rb")로 연다
+    fp = fopen(path, "rb");
     if (fp == NULL) {
         return -1;
     }
-    // [BadCode][API-11] 쓰기 전용("w")으로 연 파일에서 fgetc 로 읽기
     while ((ch = fgetc(fp)) != EOF) {
         sum = (sum * 31 + ch) % 1000000007L;
     }

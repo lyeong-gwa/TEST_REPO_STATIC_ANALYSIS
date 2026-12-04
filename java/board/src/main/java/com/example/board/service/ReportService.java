@@ -141,11 +141,7 @@ public class ReportService {
     @Scheduled(cron = "${board.report.cron:0 0 3 1 * *}")
     public void saveLastMonth() {
         YearMonth lastMonth = YearMonth.now(clock).minusMonths(1);
-        // [BadCode][EXC-07] 정리 코드를 지우고 남은 빈 try 블록
-        try {
-        } catch (IllegalStateException e) {
-            log.warn("지난 리포트 정리 실패", e);
-        }
+        // [GoodCode][EXC-07] 빈 try 블록 없이 바로 저장한다
         Path saved = saveMonthlySummary(lastMonth, Paths.get(properties.getReportDirectory()));
         // [BadCode][API-01] 로거 대신 System.out 으로 출력
         System.out.println(saved);

@@ -40,9 +40,8 @@ class ReportService:
         writer.writerow(CSV_HEADER)
         remaining = len(rows)
         for row in rows:
-            writer.writerow(self.build_row(row["id"], row["category"], row["title"], row["author"],
-                                           row["view_count"], row["like_count"], row["created_at"]))
-            # [BadCode][STY-14] 파이썬에 없는 감소 연산자를 씀 (값이 바뀌지 않음)
-            --remaining
+            writer.writerow(self.build_row(row))
+            # [GoodCode][STY-14] 감소 대입 연산자로 바꿈
+            remaining -= 1
         logger.info("게시글 CSV 생성 완료, 남은 건수 %d", remaining)
         return buffer.getvalue()

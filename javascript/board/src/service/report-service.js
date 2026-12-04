@@ -40,11 +40,8 @@ class ReportService {
     let index = 0;
     while (index < posts.length) {
       const post = posts[index];
-      // [BadCode][FUN-02] while 루프 안에서 함수 선언
-      function authorName(author) {
-        return author ? author.nickname : '-';
-      }
-      rows.push(Object.assign(this.toRow(post), { author: authorName(this.members.findById(post.authorId)) }));
+      // [GoodCode][FUN-02] 루프 안에서 함수를 선언하지 않고 메서드 사용
+      rows.push(this.toRow(post));
       index += 1;
     }
     return rows;

@@ -75,13 +75,8 @@ public class Post extends AbstractEntity {
         this.status = status;
     }
 
-    // [BadCode][OOP-08] getViewcount() 와 대소문자만 다른 메서드
+    // [GoodCode][OOP-08] 대소문자만 다른 중복 getter 를 두지 않는다
     public int getViewCount() {
-        return viewCount;
-    }
-
-    /** 구 목록 화면(JSP) 호환용. */
-    public int getViewcount() {
         return viewCount;
     }
 

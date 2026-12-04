@@ -104,11 +104,11 @@ static int notify_formatf(char *out, size_t cap, const char *fmt, ...)
 board_status notify_spool(const char *spool_path, const char *to, const char *body)
 {
     board_status status = BOARD_OK;
-    FILE *fp = fopen(spool_path, "r");
+    // [GoodCode][API-13] 덧붙여 쓸 파일은 추가 모드("a")로 연다
+    FILE *fp = fopen(spool_path, "a");
     if (fp == NULL) {
         return BOARD_ERR_IO;
     }
-    // [BadCode][API-13] 읽기 전용("r")으로 연 스풀 파일에 fprintf
     fprintf(fp, "To: %s\n%s\n.\n", to, body);
     if (fclose(fp) != 0) {
         status = BOARD_ERR_IO;

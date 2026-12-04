@@ -90,10 +90,9 @@ public class SearchService {
     /** 많이 검색된 키워드 상위 n개. */
     public List<String> topKeywords(int n) {
         synchronized (keywordCounts) {
-            // [BadCode][COL-01] 배열 인자 없는 toArray() 로 Object[] 를 받음
-            Object[] keys = keywordCounts.keySet().toArray();
+            // [GoodCode][COL-01] 타입이 맞는 배열을 인자로 넘겨 String[] 로 받음
+            String[] keys = keywordCounts.keySet().toArray(new String[0]);
             return Arrays.stream(keys)
-                    .map(String.class::cast)
                     .sorted(Comparator.comparing((String k) -> keywordCounts.get(k)).reversed()
                             .thenComparing(Comparator.naturalOrder()))
                     .limit(n)

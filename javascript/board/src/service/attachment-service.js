@@ -80,8 +80,10 @@ class AttachmentService {
     const filePath = path.join(this.directory, attachment.storedName);
     try {
       fs.unlinkSync(filePath);
-      // [BadCode][BLK-09] 빈 catch 블록 - 삭제 실패를 무시
-    } catch {}
+      // [GoodCode][BLK-09] 파일 삭제 실패를 로그로 남김
+    } catch (error) {
+      logger.warn('attachment file delete failed', { filePath, reason: error.message });
+    }
     return attachment;
   }
 }

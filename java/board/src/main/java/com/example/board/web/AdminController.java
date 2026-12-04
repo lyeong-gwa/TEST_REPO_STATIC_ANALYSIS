@@ -144,11 +144,12 @@ public class AdminController {
 
     @GetMapping(value = "/reports/monthly", produces = MediaType.TEXT_PLAIN_VALUE)
     public String monthly(@RequestParam String month) {
-        YearMonth yearMonth = YearMonth.now();
+        YearMonth yearMonth;
         try {
             yearMonth = YearMonth.parse(month);
-        // [BadCode][EXC-05] 형식 오류를 무시하는 빈 catch (이번 달 리포트가 나감)
+        // [GoodCode][EXC-05] 형식 오류를 입력 오류로 변환
         } catch (DateTimeParseException e) {
+            throw new InvalidInputException("month 는 yyyy-MM 형식이어야 합니다");
         }
         return reportService.monthlySummary(yearMonth);
     }

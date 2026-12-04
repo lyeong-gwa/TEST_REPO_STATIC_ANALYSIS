@@ -135,8 +135,8 @@ public class MemberService {
     }
 
     private static String normalizeNickname(String nickname) {
-        // [BadCode][STR-04] 빈 문자열 확인을 위해 trim() 으로 새 문자열을 만들고 길이 비교
-        if (nickname == null || nickname.trim().length() == 0) {
+        // [GoodCode][STR-04] 새 문자열을 만들지 않는 공백 검사
+        if (TextUtils.isBlank(nickname)) {
             throw new InvalidInputException("별명을 입력하세요");
         }
         String trimmed = nickname.strip();

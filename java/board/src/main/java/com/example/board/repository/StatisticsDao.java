@@ -138,8 +138,8 @@ public class StatisticsDao {
         return result;
     }
 
-    // [BadCode][EXC-02] 구체 예외 대신 throws Exception 선언
-    private long queryLong(String sql) throws Exception {
+    // [GoodCode][EXC-02] 실제로 발생하는 SQLException 만 선언
+    private long queryLong(String sql) throws SQLException {
         try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {

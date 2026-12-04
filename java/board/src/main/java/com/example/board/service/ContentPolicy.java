@@ -64,8 +64,8 @@ public class ContentPolicy {
         if (cleaned.isEmpty()) {
             throw new InvalidInputException("댓글 내용을 입력하세요");
         }
-        // [BadCode][STY-02] 부정 연산자 ! 를 두 번 겹쳐 씀
-        if (!!(cleaned.length() > BoardDefaults.COMMENT_MAX_LENGTH)) {
+        // [GoodCode][STY-02] 부정 연산자 없이 조건을 그대로 씀
+        if (cleaned.length() > BoardDefaults.COMMENT_MAX_LENGTH) {
             throw new InvalidInputException("댓글이 너무 깁니다");
         }
         checkBannedWords(cleaned);

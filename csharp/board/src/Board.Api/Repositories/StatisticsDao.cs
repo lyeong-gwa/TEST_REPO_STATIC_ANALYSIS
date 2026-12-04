@@ -63,22 +63,25 @@ public sealed class StatisticsDao
     public List<AuthorCount> TopAuthors(int limit)
     {
         var result = new List<AuthorCount>();
-        // [BadCode][RES-01] 연결을 열고 Close/Dispose 없이 메서드를 빠져나감
-        var connection = new SqliteConnection(_db.ConnectionString);
-        connection.Open();
-        using (SqliteCommand command = connection.CreateCommand())
+        // [GoodCode][RES-01] using 블록과 명시적 Close 로 연결을 해제
+        using (var connection = new SqliteConnection(_db.ConnectionString))
         {
-            command.CommandText =
-                "SELECT m.id AS author_id, m.nickname AS nickname, COUNT(p.id) AS cnt FROM members m "
-                + "JOIN posts p ON p.author_id = m.id AND p.status = 'P' GROUP BY m.id, m.nickname ORDER BY cnt DESC, m.id LIMIT $limit";
-            command.Parameters.AddWithValue("$limit", limit);
-            using (SqliteDataReader reader = command.ExecuteReader())
+            connection.Open();
+            using (SqliteCommand command = connection.CreateCommand())
             {
-                while (reader.Read())
+                command.CommandText =
+                    "SELECT m.id AS author_id, m.nickname AS nickname, COUNT(p.id) AS cnt FROM members m "
+                    + "JOIN posts p ON p.author_id = m.id AND p.status = 'P' GROUP BY m.id, m.nickname ORDER BY cnt DESC, m.id LIMIT $limit";
+                command.Parameters.AddWithValue("$limit", limit);
+                using (SqliteDataReader reader = command.ExecuteReader())
                 {
-                    result.Add(new AuthorCount(reader.Long("author_id"), reader.Str("nickname"), reader.Int("cnt")));
+                    while (reader.Read())
+                    {
+                        result.Add(new AuthorCount(reader.Long("author_id"), reader.Str("nickname"), reader.Int("cnt")));
+                    }
                 }
             }
+            connection.Close();
         }
         return result;
     }

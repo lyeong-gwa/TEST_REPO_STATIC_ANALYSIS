@@ -13,8 +13,8 @@ public final class PageNumbers implements Iterable<Integer> {
     private final int last;
 
     public PageNumbers(int currentPage, int totalPages, int blockSize) {
-        // [BadCode][STY-04] 공백이 연산자 우선순위와 반대 (blockSize+1 이 먼저 묶이는 것처럼 보임)
-        int blockStart = (currentPage - 1) / blockSize * blockSize+1;
+        // [GoodCode][STY-04] 괄호와 일정한 공백으로 계산 순서를 드러냄
+        int blockStart = ((currentPage - 1) / blockSize) * blockSize + 1;
         this.first = blockStart;
         this.last = Math.min(blockStart + blockSize - 1, Math.max(totalPages, 1));
     }

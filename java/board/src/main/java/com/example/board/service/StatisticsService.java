@@ -69,8 +69,8 @@ public class StatisticsService {
             throw new InvalidInputException("조회 기간은 92일 이내여야 합니다");
         }
         Map<LocalDate, Long> counted = new HashMap<>();
-        // [BadCode][COL-03] List 인터페이스를 구현 클래스 ArrayList 로 캐스팅
-        ArrayList<DailyCount> rows = (ArrayList<DailyCount>) statisticsDao.dailyPostCounts(from, to.plusDays(1));
+        // [GoodCode][COL-03] 인터페이스 타입(List) 그대로 사용한다
+        List<DailyCount> rows = statisticsDao.dailyPostCounts(from, to.plusDays(1));
         for (DailyCount row : rows) {
             counted.put(row.day(), row.count());
         }

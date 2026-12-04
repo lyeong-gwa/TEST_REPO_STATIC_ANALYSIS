@@ -14,6 +14,6 @@ board_status comment_add(struct board_store *store, struct notify_center *center
 board_status comment_delete(struct board_store *store, long actor_id, long comment_id);
 struct comment *comment_find(const struct board_store *store, long comment_id);
 size_t comment_list(const struct board_store *store, long post_id, const struct comment **out, size_t cap);
-const char *comment_author_label(const struct board_store *store, const struct comment *comment);
+char *comment_author_label(const struct board_store *store, const struct comment *comment);
 
 #endif

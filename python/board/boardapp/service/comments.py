@@ -53,10 +53,9 @@ class CommentService:
         parent = self.comments.find_by_id(parent_id) if parent_id is not None else None
         if parent_id is not None and parent is None:
             raise NotFoundError("원 댓글을 찾을 수 없습니다", parent_id)
-        # [BadCode][CTL-06] 합칠 수 있는 if 문을 중첩함
-        if parent is not None:
-            if parent.post_id != post_id:
-                raise InvalidInputError("다른 게시글의 댓글에는 답글을 달 수 없습니다")
+        # [GoodCode][CTL-06] 두 조건을 and 로 합침
+        if parent is not None and parent.post_id != post_id:
+            raise InvalidInputError("다른 게시글의 댓글에는 답글을 달 수 없습니다")
         comment = Comment(0, post_id, author.id, parent_id, content, False, now_text())
         comment.id = self.comments.insert(comment)
         if self.notifier is not None:

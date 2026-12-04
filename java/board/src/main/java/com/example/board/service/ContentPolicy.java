@@ -80,13 +80,9 @@ public class ContentPolicy {
     }
 
     public List<String> getBannedWords() {
-        // [BadCode][COL-01] 인자 없는 toArray() 로 Object[] 를 받음
-        Object[] words = bannedWords.toArray();
-        List<String> copy = new ArrayList<>(words.length);
-        for (Object word : words) {
-            copy.add(String.valueOf(word));
-        }
-        return Collections.unmodifiableList(copy);
+        // [GoodCode][COL-01] 타입이 있는 배열을 넘겨 toArray 호출
+        String[] words = bannedWords.toArray(new String[0]);
+        return List.of(words);
     }
 
     int countLinks(String text) {

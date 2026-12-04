@@ -1,9 +1,11 @@
 package com.example.board.domain;
 
+import java.util.Objects;
+
 /**
  * 게시판 분류 (공지, 자유, 질문 ...).
  */
-// [BadCode][OOP-03] equals() 만 재정의하고 hashCode() 는 재정의하지 않음
+// [GoodCode][OOP-03] equals() 와 hashCode() 를 함께 재정의
 public class Category {
 
     private Long id;

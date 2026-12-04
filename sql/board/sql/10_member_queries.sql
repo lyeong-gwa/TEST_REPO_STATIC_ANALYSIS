@@ -1,8 +1,8 @@
 -- 회원 조회 쿼리 모음 (애플리케이션 MemberRepository 와 같은 쿼리, 예시 파라미터는 리터럴로 둔다)
 
 -- name: findActiveByLoginId (로그인)
--- [BadCode][SQL-06] SELECT * 로 회원 전체 컬럼 조회 (password_hash 포함)
-SELECT *
+-- [GoodCode][SQL-06] 로그인에 필요한 컬럼만 조회
+SELECT m.id, m.login_id, m.nickname, m.password_hash, m.role, m.failed_login_count
 FROM members AS m
 WHERE m.login_id = 'user1'
   AND m.active;

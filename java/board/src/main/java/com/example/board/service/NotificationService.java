@@ -69,8 +69,8 @@ public class NotificationService {
      * @param message     본문
      */
     public void publish(Long recipientId, Long actorId, NotificationType type, String message) {
-        // [BadCode][NUL-03] equals 를 먼저 호출하고 null 검사를 뒤에 함
-        if (recipientId.equals(actorId) || recipientId == null) {
+        // [GoodCode][NUL-03] null 검사를 먼저 하고 equals 를 호출한다
+        if (recipientId == null || recipientId.equals(actorId)) {
             return;
         }
         log.debug("알림 생성: 회원 {}, 종류 {}", recipientId, type);

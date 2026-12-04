@@ -9,13 +9,11 @@ logger = logging.getLogger(__name__)
 
 def describe(kind, title):
     """알림 종류별 안내 문구를 만든다."""
-    # [BadCode][CTL-15] if 와 elif 의 조건이 같아 세 번째 분기는 실행되지 않음
+    # [GoodCode][CTL-15] 중복 조건 분기를 제거함
     if kind == "COMMENT":
         message = f"[{title}] 글에 새 댓글이 달렸습니다."
     elif kind == "REPLY":
         message = f"[{title}] 글의 내 댓글에 답글이 달렸습니다."
-    elif kind == "COMMENT":
-        message = "새 댓글이 있습니다."
     else:
         message = f"[{title}] {kind} 알림이 있습니다."
     return message

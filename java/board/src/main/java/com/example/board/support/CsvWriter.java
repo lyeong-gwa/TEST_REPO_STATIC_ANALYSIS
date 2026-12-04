@@ -78,12 +78,8 @@ public class CsvWriter {
     }
 
     public void flush() throws IOException {
-        try {
-            writer.flush();
-        } finally {
-            // [BadCode][EXC-01] finally 블록에서 return - flush 중 난 IOException 이 사라진다
-            return;
-        }
+        // [GoodCode][EXC-01] finally 에서 return/throw 하지 않고 예외를 그대로 전달
+        writer.flush();
     }
 
     /**

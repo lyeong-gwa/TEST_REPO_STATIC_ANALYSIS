@@ -13,6 +13,7 @@ import com.example.board.domain.Member;
 import com.example.board.domain.MemberRole;
 import com.example.board.repository.MemberRepository;
 import com.example.board.support.PasswordHasher;
+import com.example.board.support.TextUtils;
 
 /**
  * 회원 가입, 로그인, 정보 변경.
@@ -42,8 +43,8 @@ public class MemberService {
      * 회원 가입.
      *
      * @param loginId     로그인 ID (영문 소문자로 시작, 4~20자)
-     * [BadCode][DOC-02] 실제 매개변수 이름(rawPassword)과 다른 @param 이름
-     * @param password    비밀번호 (8자 이상)
+     * [GoodCode][DOC-02] @param 이름을 실제 매개변수 이름과 맞춤
+     * @param rawPassword 비밀번호 (8자 이상)
      * @param nickname    별명
      * @param email       이메일
      * @return 저장된 회원

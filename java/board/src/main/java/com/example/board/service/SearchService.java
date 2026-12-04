@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -28,8 +27,8 @@ public class SearchService {
     private static final int MIN_KEYWORD_LENGTH = 2;
     private static final int MAX_RESULTS = 100;
 
-    // [BadCode][OOP-05] 상수를 static 없이 final 인스턴스 필드로 선언
-    private final int titleWeight = 3;
+    // [GoodCode][OOP-05] 상수는 static final 로 선언
+    private static final int TITLE_WEIGHT = 3;
     private final PostRepository postRepository;
     private final Map<String, Integer> keywordCounts;
 

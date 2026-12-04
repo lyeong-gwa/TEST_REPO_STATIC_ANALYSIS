@@ -29,8 +29,7 @@ class PostRepository:
         if category_id is not None:
             sql += " AND category_id = ?"
             params.append(category_id)
-        # [BadCode][DOC-05] 사용하지 않는 코드가 주석으로 남아 있음
-        # sql += " AND notice = 0"
+        # [GoodCode][DOC-05] 주석 처리된 코드를 삭제함
         sql += " ORDER BY notice DESC, id DESC LIMIT ? OFFSET ?"
         params.extend([page.size, page.offset])
         return [to_post(r) for r in self.conn.execute(sql, params).fetchall()]

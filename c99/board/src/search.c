@@ -132,8 +132,8 @@ size_t search_posts(const struct board_store *store, const char *keyword, const 
         opts.title_only = 1;
     }
     scores = malloc(n * sizeof(*scores));
-    // [BadCode][MEM-11] 원소 크기를 숫자 8 로 직접 계산 (sizeof 미사용)
-    order = malloc(n * 8);
+    // [GoodCode][MEM-11] sizeof 로 원소 크기를 계산
+    order = malloc(n * sizeof(*order));
     if (scores != NULL && order != NULL) {
         for (i = 0; i < n; i++) {
             scores[i] = score_post(&store->posts[i], key, &opts);

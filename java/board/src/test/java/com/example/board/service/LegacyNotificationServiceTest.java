@@ -24,11 +24,10 @@ import com.example.board.domain.NotificationType;
 public class LegacyNotificationServiceTest {
 
     @Test
-    // [BadCode][TST-02] NotificationSender 의 public 메서드(send, channel)를 모두 스텁
+    // [GoodCode][TST-02] 필요한 send 만 스텁하고 channel 은 기본 동작에 맡김
     public void deliversNotificationAndKeepsInbox() {
         NotificationSender sender = Mockito.mock(NotificationSender.class);
         when(sender.send(any(Notification.class))).thenReturn(true);
-        when(sender.channel()).thenReturn("test");
         ScheduledThreadPoolExecutor scheduler = new ScheduledThreadPoolExecutor(1);
         NotificationService service = new NotificationService(sender, scheduler, new AppProperties(),
                 Clock.systemDefaultZone());

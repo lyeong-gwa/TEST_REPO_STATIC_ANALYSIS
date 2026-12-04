@@ -10,12 +10,12 @@ INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)
 VALUES (1, 'MEMBER_IMPORT', 'member:legacy01', NULL, now());
 
 -- 이관 결과 확인 1: 이관 회원 목록
--- [BadCode][SQL-02] 메인쿼리와 서브쿼리에 같은 별칭 m 사용
-SELECT m.login_id, m.email
-FROM (SELECT m.login_id, m.email, m.created_at
-      FROM members AS m
-      WHERE m.login_id LIKE 'legacy%') AS m
-ORDER BY m.created_at;
+-- [GoodCode][SQL-02] 서브쿼리 안쪽 별칭을 src 로 구분
+SELECT imported.login_id, imported.email
+FROM (SELECT src.login_id, src.email, src.created_at
+      FROM members AS src
+      WHERE src.login_id LIKE 'legacy%') AS imported
+ORDER BY imported.created_at;
 
 -- 이관 결과 확인 2: 감사 로그 기록 여부
 -- [BadCode][SQL-02] 회원과 감사 로그에 같은 별칭 m 사용

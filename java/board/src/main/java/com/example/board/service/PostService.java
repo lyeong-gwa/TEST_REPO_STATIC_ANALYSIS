@@ -107,11 +107,9 @@ public class PostService {
     public void delete(Long memberId, Long postId) {
         Post post = loadVisible(postId);
         Member member = memberService.getMember(memberId);
-        if (!post.isWrittenBy(memberId)) {
-            // [BadCode][CTL-06] 바깥 if 와 합칠 수 있는 중첩 if
-            if (!member.isAdmin()) {
-                throw new ForbiddenException("삭제 권한이 없습니다");
-            }
+        // [GoodCode][CTL-06] 두 조건을 하나의 if 로 합침
+        if (!post.isWrittenBy(memberId) && !member.isAdmin()) {
+            throw new ForbiddenException("삭제 권한이 없습니다");
         }
         changeStatus(post, PostStatus.DELETED);
         auditService.record(memberId, "DELETE_POST", String.format("post:%d", postId), null);

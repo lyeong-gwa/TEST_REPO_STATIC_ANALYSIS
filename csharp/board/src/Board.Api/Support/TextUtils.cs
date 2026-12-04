@@ -76,16 +76,18 @@ public static class TextUtils
     {
         int length = text.Length;
         var builder = new StringBuilder(length);
-        for (int i = 0; i < length; i++)
+        int i = 0;
+        while (i < length)
         {
             char c = text[i];
             if (c == '\\' && i + 1 < length)
             {
-                // [BadCode][CTL-07] for 제어 변수를 본문에서 증가시켜 다음 문자를 건너뜀
+                // [GoodCode][CTL-07] for 대신 while 을 쓰고 위치 변수는 한 곳에서 관리
+                c = text[i + 1];
                 i++;
-                c = text[i];
             }
             builder.Append(c);
+            i++;
         }
         return builder.ToString();
     }

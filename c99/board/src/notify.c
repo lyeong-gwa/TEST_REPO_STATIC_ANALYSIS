@@ -93,9 +93,10 @@ static int notify_formatf(char *out, size_t cap, const char *fmt, ...)
 {
     va_list args;
     int written;
-    // [BadCode][VAR-01] va_start 로 시작한 va_list 를 va_end 없이 반환
     va_start(args, fmt);
     written = vsnprintf(out, cap, fmt, args);
+    // [GoodCode][VAR-01] 반환 전에 va_end 호출
+    va_end(args);
     return written;
 }
 

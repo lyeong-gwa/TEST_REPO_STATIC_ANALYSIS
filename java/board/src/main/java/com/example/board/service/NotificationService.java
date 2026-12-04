@@ -1,6 +1,5 @@
 package com.example.board.service;
 
-import java.io.Serializable;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayDeque;
@@ -46,7 +45,6 @@ public class NotificationService {
     private final Map<Long, Deque<Notification>> inboxes;
     private final AtomicLong delivered;
     private final AtomicLong failed;
-    private static int instanceCount;
 
     public NotificationService(NotificationSender sender, ScheduledExecutorService boardScheduler,
                                AppProperties properties, Clock clock) {
@@ -54,10 +52,9 @@ public class NotificationService {
         this.scheduler = boardScheduler;
         this.clock = clock;
         this.maxAttempts = properties.getNotification().getRetryCount();
-        // [BadCode][OOP-04] 인스턴스 생성자에서 정적 필드를 직접 증가시킴
-        int generation = ++instanceCount;
+        // [GoodCode][OOP-04] 정적 카운터 없이 인스턴스 값만으로 스레드 이름 접두어를 정한다
         this.workers = Executors.newFixedThreadPool(properties.getNotification().getWorkerThreads(),
-                new NamedThreadFactory(String.format("notify-%d-", generation)));
+                new NamedThreadFactory("notify-"));
         this.inboxes = new HashMap<>();
         this.delivered = new AtomicLong();
         this.failed = new AtomicLong();

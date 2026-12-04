@@ -14,8 +14,8 @@ const COLUMNS = Object.freeze([
 ]);
 
 function matchesFilter(post, filter) {
-  // [BadCode][COL-11] hasOwnProperty 필터 없는 for...in
-  for (const key in filter) {
+  // [GoodCode][COL-11] Object.keys() 로 필터 객체의 자기 속성만 비교
+  for (const key of Object.keys(filter)) {
     if (post[key] !== filter[key]) {
       return false;
     }

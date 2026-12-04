@@ -18,8 +18,8 @@ function truncate(text, maxLength) {
   }
   const chars = Array.from(text);
   if (chars.length <= maxLength) {
-    // [BadCode][STY-09] 반환값을 의미 없는 괄호로 감쌈
-    return (text);
+    // [GoodCode][STY-09] 반환값을 괄호로 감싸지 않음
+    return text;
   }
   return `${chars.slice(0, maxLength - 1).join('')}…`;
 }

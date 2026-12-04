@@ -116,10 +116,9 @@ public class ReportService {
         // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
         sb.append(String.format("누적 조회수: %d%n", statisticsService.totalViews()));
         for (Map.Entry<String, Long> entry : statisticsService.postsByCategory().entrySet()) {
-            // [BadCode][STR-02] 루프 안에서 String 을 += 로 이어 붙임
-            categoryLines += String.format("  - %s: %d건%n", entry.getKey(), entry.getValue());
+            // [GoodCode][STR-02] 문자열을 += 로 이어 붙이지 않고 StringBuilder 에 바로 추가한다
+            sb.append(String.format("  - %s: %d건%n", entry.getKey(), entry.getValue()));
         }
-        sb.append(categoryLines);
         return sb.toString();
     }
 

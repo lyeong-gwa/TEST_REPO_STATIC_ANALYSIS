@@ -62,8 +62,8 @@ class MemberService {
   }
 
   login(loginId, password, clientIp) {
-    // [BadCode][API-01] 디버깅용 console.log 가 남아 비밀번호까지 출력
-    console.log('login attempt', loginId, password, clientIp);
+    // [GoodCode][API-01] console.log 대신 로거로 아이디만 기록 (비밀번호 출력 금지)
+    logger.debug('login attempt', { loginId, clientIp });
     const member = this.members.findByLoginId(loginId);
     if (!member || !member.active || !verifyPassword(password, member.passwordHash)) {
       this.audit.record({ actorId: null, action: 'LOGIN_FAILED', target: String(loginId), clientIp, source: 'member-service' });

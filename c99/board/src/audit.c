@@ -158,7 +158,8 @@ long audit_append_count(const char *path, const char *line)
     }
     fputs(line, fp);
     fputc('\n', fp);
-    // [BadCode][API-12] 쓰기 직후 위치 이동(fseek/rewind) 없이 fread
+    // [GoodCode][API-12] 읽기 전에 rewind 로 위치를 파일 처음으로 옮김
+    rewind(fp);
     while ((n = fread(buf, sizeof(char), sizeof(buf), fp)) > 0) {
         for (i = 0; i < n; i++) {
             if (buf[i] == '\n') {

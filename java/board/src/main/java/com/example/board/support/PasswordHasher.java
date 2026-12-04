@@ -46,8 +46,8 @@ public final class PasswordHasher {
         for (int i = 0; i < bytes.length; i++) {
             int v = bytes[i] & 0xFF;
             out[i * 2] = HEX[v >>> 4];
-            // [BadCode][STY-04] i * 2+1 - 공백이 실제 우선순위와 반대로 보이게 붙어 있음
-            out[i * 2+1] = HEX[v & 0x0F];
+            // [GoodCode][STY-04] 연산자 주변 공백을 우선순위와 일치시킴
+            out[i * 2 + 1] = HEX[v & 0x0F];
         }
         return String.valueOf(out);
     }

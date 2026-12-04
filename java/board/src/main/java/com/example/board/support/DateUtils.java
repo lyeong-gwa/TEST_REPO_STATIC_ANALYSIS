@@ -17,11 +17,11 @@ public final class DateUtils {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("yyyy-MM");
     private static final long MINUTES_PER_HOUR = 60;
     private static final long HOURS_PER_DAY = 24;
-    private static final long MINUTES_PER_DAY = 1440;
-
-    private static DateTimeFormatter monthFormat;
+    private static final long MINUTES_PER_QUARTER_DAY = 360;
+    private static final int QUARTERS_PER_DAY = 4;
 
     private DateUtils() {
         throw new IllegalStateException("유틸리티 클래스는 생성할 수 없습니다");
@@ -31,8 +31,8 @@ public final class DateUtils {
         if (time == null) {
             return "";
         }
-        // [BadCode][STR-10] 형식 지정자는 하나인데 인자를 두 개 넘김 (두 번째 인자는 무시됨)
-        return String.format("%s", DATE.format(time), DATE_TIME.format(time));
+        // [GoodCode][STR-10] 형식 문자열과 인자 수를 맞춤
+        return String.format("%s", DATE.format(time));
     }
 
     public static String formatDateTime(LocalDateTime time) {

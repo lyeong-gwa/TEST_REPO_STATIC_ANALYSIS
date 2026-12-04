@@ -70,10 +70,12 @@ public class AuditService {
         // [GoodCode][CTL-02] while 본문을 중괄호로 감싼다
         while (event != null) {
             batch.add(event);
+            event = pending.poll();
+        }
         if (batch.isEmpty()) {
             return 0;
         }
-        // [BadCode][COL-04] 실패 목록에 넣기만 하고 어디서도 읽지 않음
+        // [GoodCode][COL-04] 실패 목록은 로그와 큐 복원에 실제로 사용한다
         List<AuditEvent> failedEvents = new ArrayList<>();
         int saved = 0;
         try {

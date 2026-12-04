@@ -47,15 +47,20 @@ public static class MemberRoles
 
     public static string Label(MemberRole role)
     {
-        // [BadCode][CTL-23] case 를 break 없이 return 으로만 끝내는 switch
+        string label;
+        // [GoodCode][CTL-23] 모든 case 를 break 로 끝내고 switch 밖에서 반환
         switch (role)
         {
             case MemberRole.Admin:
-                return "관리자";
+                label = "관리자";
+                break;
             case MemberRole.Manager:
-                return "게시판 운영자";
+                label = "게시판 운영자";
+                break;
             default:
-                return "일반 회원";
+                label = "일반 회원";
+                break;
         }
+        return label;
     }
 }

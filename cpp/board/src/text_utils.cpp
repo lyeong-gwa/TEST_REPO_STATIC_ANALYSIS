@@ -169,11 +169,12 @@ std::string check_length(const std::string& field, const std::string& value, std
     if (value.size() <= maxLength) {
         return std::string();
     }
-    // [BadCode][STR-13] 문자열 리터럴(포인터)에 정수를 더함 - 문자열이 이어지지 않는다
-    std::string message = "최대 길이를 넘었습니다: " + maxLength;
+    // [GoodCode][STR-13] std::ostringstream 으로 문자열과 숫자를 잇는다
+    std::ostringstream message;
+    message << "최대 길이를 넘었습니다: " << maxLength;
     std::string result(field);
     result.append(" - ");
-    result.append(message);
+    result.append(message.str());
     return result;
 }
 

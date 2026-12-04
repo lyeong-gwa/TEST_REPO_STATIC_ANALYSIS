@@ -47,13 +47,13 @@ function loadConfig(env, overrides) {
     dataDir: source.BOARD_DATA_DIR || DEFAULTS.dataDir,
     logLevel: source.BOARD_LOG_LEVEL || DEFAULTS.logLevel,
     adminNetworks: source.BOARD_ADMIN_NETWORKS || DEFAULTS.adminNetworks,
-    seed: Boolean(source.BOARD_SEED, DEFAULTS.seed),
+    seed: parseFlag(source.BOARD_SEED, DEFAULTS.seed),
     bannedWords: parseList(source.BOARD_BANNED_WORDS),
     sessionTtlMs: constants.SESSION_TTL_MS
   };
   const extra = overrides || {};
-  // [BadCode][COL-11] hasOwnProperty 필터 없는 for...in (프로토타입 속성까지 복사)
-  for (const key in extra) {
+  // [GoodCode][COL-11] for...in 대신 Object.keys() 로 자기 속성만 순회
+  for (const key of Object.keys(extra)) {
     config[key] = extra[key];
   }
   return config;

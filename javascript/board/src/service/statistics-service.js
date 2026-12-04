@@ -27,8 +27,8 @@ function tallyStatuses(posts) {
   return counts;
 }
 
-// [BadCode][STY-08] 예약어 yield 를 매개변수명으로 사용
-const roundRatio = yield => Math.round(yield * 100) / 100;
+// [GoodCode][STY-08] 예약어(yield) 대신 ratio 를 매개변수명으로 사용
+const roundRatio = ratio => Math.round(ratio * 100) / 100;
 
 function commentRatio(postCount, commentCount) {
   return roundRatio(postCount > 0 ? commentCount / postCount : 0);

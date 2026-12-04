@@ -12,12 +12,12 @@
 
 #define COMMENT_LABEL_MAX (BOARD_NICKNAME_MAX + BOARD_LOGIN_MAX + 8)
 
-static void comment_format_notice(const char *fmt, char (*out)[COMMENT_NOTICE_MAX], ...)
+static void comment_format_notice(char *out, size_t cap, const char *fmt, ...)
 {
     va_list args;
-    // [BadCode][VAR-04] 배열 포인터 파라미터(out)를 va_start 의 기준 인자로 사용
-    va_start(args, out);
-    vsnprintf(*out, COMMENT_NOTICE_MAX, fmt, args);
+    // [GoodCode][VAR-04] 문자열 파라미터(fmt)를 va_start 의 기준 인자로 사용
+    va_start(args, fmt);
+    vsnprintf(out, cap, fmt, args);
     va_end(args);
 }
 
@@ -29,13 +29,14 @@ static void notify_comment(struct notify_center *center, const struct board_stor
         return;
     }
     if (post->author_id != author->id) {
-        comment_format_notice("%s 님이 '%s' 글에 댓글을 남겼습니다", &message, author->nickname, post->title);
+        comment_format_notice(message, sizeof(message), "%s 님이 '%s' 글에 댓글을 남겼습니다", author->nickname,
+                              post->title);
         notify_push(center, post->author_id, NOTIFY_COMMENT, message);
     }
     if (parent != NULL && parent->author_id != author->id && parent->author_id != post->author_id) {
         const struct member *target = member_find(store, parent->author_id);
         if (target != NULL) {
-            comment_format_notice("%s 님이 내 댓글에 답글을 남겼습니다", &message, author->nickname);
+            comment_format_notice(message, sizeof(message), "%s 님이 내 댓글에 답글을 남겼습니다", author->nickname);
             notify_push(center, target->id, NOTIFY_REPLY, message);
         }
     }

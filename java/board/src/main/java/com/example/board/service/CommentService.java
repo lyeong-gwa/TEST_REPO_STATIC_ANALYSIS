@@ -93,11 +93,9 @@ public class CommentService {
         // [GoodCode][COL-03] 인터페이스 타입 List 로 받음
         List<Comment> all = commentRepository.findByPost(postId);
         Map<Long, List<Comment>> replies = new LinkedHashMap<>();
+        // [GoodCode][COL-04] 읽지 않을 컬렉션은 만들지 않음
         List<Comment> roots = new ArrayList<>();
-        // [BadCode][COL-04] 넣기만 하고 한 번도 읽지 않는 컬렉션
-        Set<Long> seen = new HashSet<>();
         for (Comment comment : all) {
-            seen.add(comment.getId());
             if (comment.isDeleted()) {
                 comment.setContent("삭제된 댓글입니다.");
             }

@@ -12,6 +12,8 @@ public class Comment extends AbstractEntity {
     private Long authorId;
     private Long parentId;
     private String content;
+    // [GoodCode][OOP-06] 필드는 클래스 상단에 모아 선언
+    private boolean deleted;
 
     @Override
     public Long getId() {
@@ -79,7 +81,4 @@ public class Comment extends AbstractEntity {
     public int hashCode() {
         return Objects.hashCode(id);
     }
-
-    // [BadCode][OOP-06] 필드를 메서드들 뒤에 선언
-    private boolean deleted;
 }

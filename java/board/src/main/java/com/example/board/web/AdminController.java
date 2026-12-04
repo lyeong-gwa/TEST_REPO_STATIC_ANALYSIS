@@ -76,8 +76,15 @@ public class AdminController {
     @GetMapping("/audit")
     public List<AuditEvent> audit(@RequestParam(required = false) String action,
                                   @RequestParam(required = false) String limit) {
-        // [BadCode][EXC-04] 요청 파라미터를 NumberFormatException 처리 없이 parseInt
-        int max = limit == null ? DEFAULT_AUDIT_LIMIT : Integer.parseInt(limit);
+        int max = DEFAULT_AUDIT_LIMIT;
+        if (limit != null) {
+            try {
+                // [GoodCode][EXC-04] NumberFormatException 을 잡아 입력 오류로 변환
+                max = Integer.parseInt(limit);
+            } catch (NumberFormatException e) {
+                throw new InvalidInputException("limit 은 숫자여야 합니다");
+            }
+        }
         if (action == null) {
             return auditService.recent(max);
         }

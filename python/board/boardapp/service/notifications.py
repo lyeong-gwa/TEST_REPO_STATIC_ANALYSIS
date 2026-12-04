@@ -51,9 +51,9 @@ class NotificationService:
         self.outbox.append(notification)
         try:
             self.sender.send(notification)
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [GoodCode][BLK-09] 발송 실패를 로그로 남김
         except (OSError, RuntimeError):
-            pass
+            logger.exception("알림 발송 실패 %s", notification.recipient_id)
 
     def comment_added(self, post, comment, parent):
         """글 작성자와 원 댓글 작성자에게 알린다. 본인 활동은 알리지 않는다."""

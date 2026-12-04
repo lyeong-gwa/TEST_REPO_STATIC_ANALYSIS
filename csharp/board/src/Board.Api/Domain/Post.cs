@@ -44,18 +44,24 @@ public static class PostStatusCodes
 {
     public static string ToCode(PostStatus status)
     {
-        // [BadCode][CTL-23] break 없이 return 으로만 빠져나가는 switch
+        string code;
+        // [GoodCode][CTL-23] 각 case 를 break 로 종료
         switch (status)
         {
             case PostStatus.Draft:
-                return "T";
+                code = "T";
+                break;
             case PostStatus.Hidden:
-                return "H";
+                code = "H";
+                break;
             case PostStatus.Deleted:
-                return "D";
+                code = "D";
+                break;
             default:
-                return "P";
+                code = "P";
+                break;
         }
+        return code;
     }
 
     public static PostStatus FromCode(string code)

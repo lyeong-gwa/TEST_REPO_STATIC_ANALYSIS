@@ -95,8 +95,8 @@ public class ReportService {
      *
      * @param month 대상 월
      * @return 리포트 본문
-     * [BadCode][DOC-01] 선언하지도 던지지도 않는 checked 예외 IOException 을 @throws 로 문서화
-     * @throws IOException 통계 조회에 실패한 경우
+     * [GoodCode][DOC-01] 실제로 던질 수 있는 unchecked 예외만 문서화한다
+     * @throws InvalidInputException 통계 기간이 잘못된 경우
      */
     public String monthlySummary(YearMonth month) {
         LocalDate from = month.atDay(1);

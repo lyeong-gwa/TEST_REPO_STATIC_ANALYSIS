@@ -21,8 +21,8 @@ function moderationAction(reportCount) {
     action = 'hide';
   } else if (reportCount >= 5) {
     action = 'review';
-    // [BadCode][CTL-15] 첫 번째 조건(reportCount >= 10)과 같은 조건식
-  } else if (reportCount >= 10) {
+    // [GoodCode][CTL-15] 앞 조건과 겹치지 않는 조건(>= 1) 사용
+  } else if (reportCount >= 1) {
     action = 'watch';
   }
   return action;

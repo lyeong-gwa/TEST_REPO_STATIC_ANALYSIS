@@ -40,11 +40,8 @@ class SearchService {
     const paging = parsePageQuery(query);
     const candidates = this.posts.findAll(post => isVisible(post.status));
     const hits = [];
+    // [GoodCode][FUN-02] 루프 안에서 함수를 선언하지 않음 (가중치는 statusWeight 직접 호출)
     for (const post of candidates) {
-      // [BadCode][FUN-02] 반복문 안에서 함수 선언
-      function weightOf(target) {
-        return statusWeight(target.status);
-      }
       const relevance = scorePost(post, keyword);
       if (relevance > 0) {
         hits.push({

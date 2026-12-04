@@ -16,8 +16,8 @@ function isAllowedExtension(fileName) {
  */
 function sanitizeName(fileName) {
   const base = path.basename(String(fileName || '')).replace(/[\\/:*?"<>|]/g, '_');
-  // [BadCode][API-05] indexOf 를 0 초과로 비교 (맨 앞 '..' 를 놓침)
-  if (base.indexOf('..') > 0 || base.length === 0) {
+  // [GoodCode][API-05] 맨 앞(0)에 있는 '..' 도 걸러지도록 0 이상으로 비교
+  if (base.indexOf('..') >= 0 || base.length === 0) {
     throw new InvalidInputError('파일명이 올바르지 않습니다.');
   }
   return base;

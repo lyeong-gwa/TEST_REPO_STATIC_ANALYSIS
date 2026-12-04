@@ -36,8 +36,8 @@
 #ifndef BOARD_ENABLE_LIKES
 #define BOARD_ENABLE_LIKES 1
 #endif
-// [BadCode][PRE-04] 매크로 파라미터 이름이 전처리 지시자(define)와 같음
-#define BOARD_FEATURE_ON(define) ((define) + 0 != 0)
+// [GoodCode][PRE-04] 파라미터 이름을 지시자와 겹치지 않는 flag 로 변경
+#define BOARD_FEATURE_ON(flag) ((flag) + 0 != 0)
 
 #ifdef BOARD_LEGACY_LIMITS
 /* 구 버전(1.x) 화면 제한. 현재 빌드에서는 정의하지 않는다. */

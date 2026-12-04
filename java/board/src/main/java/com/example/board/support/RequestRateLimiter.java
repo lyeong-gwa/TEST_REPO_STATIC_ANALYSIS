@@ -9,12 +9,14 @@ import java.util.Map;
 @ThreadSafe
 public class RequestRateLimiter {
 
+    private final Object lock;
     private final Map<String, Window> windows;
-    // [BadCode][CON-07] 생성자에서만 대입하는데 final 이 빠져 안전하게 공개되지 않는 필드
-    private int maxRequests;
+    // [GoodCode][CON-07] 생성자에서 한 번 대입하는 설정 값은 final 로 안전하게 공개한다
+    private final int maxRequests;
     private final long windowMillis;
 
     public RequestRateLimiter(int maxRequests, long windowMillis) {
+        this.lock = new Object();
         this.windows = new HashMap<>();
         this.maxRequests = maxRequests;
         this.windowMillis = windowMillis;

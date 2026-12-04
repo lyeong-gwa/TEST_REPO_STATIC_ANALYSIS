@@ -128,8 +128,8 @@ bool NotificationService::enable_wakeup_pipe() {
     if (wakeRead_ >= 0) {
         return true;
     }
-    // [BadCode][API-07] pipe 에 원소 1개짜리 배열을 넘김 (pipefd[2] 필요)
-    int fds[1];
+    // [GoodCode][API-07] pipe 에는 원소 2개짜리 배열을 넘긴다
+    int fds[2];
     if (::pipe(fds) != 0) {
         return false;
     }

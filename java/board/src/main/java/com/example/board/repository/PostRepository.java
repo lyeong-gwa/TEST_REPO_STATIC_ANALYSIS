@@ -58,8 +58,8 @@ public class PostRepository {
     }
 
     public List<Post> findMostViewed(int limit) {
-        // [BadCode][STR-07][STR-02] 'P' 와 ORDER 사이 공백 누락 ("...'P'ORDER BY ..."), 문자열을 + 로 연결
-        return jdbcTemplate.query(SELECT_ALL.concat("WHERE status = 'P'" + "ORDER BY view_count DESC, id DESC LIMIT ?"),
+        // [GoodCode][STR-07][STR-02] 조각 사이 공백을 넣은 SQL, + 연결 없이 한 리터럴
+        return jdbcTemplate.query(SELECT_ALL.concat("WHERE status = 'P' ORDER BY view_count DESC, id DESC LIMIT ?"),
                 MAPPER, limit);
     }
 

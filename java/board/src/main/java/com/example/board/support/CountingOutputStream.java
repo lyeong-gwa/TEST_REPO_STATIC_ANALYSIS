@@ -7,7 +7,7 @@ import java.io.OutputStream;
 /**
  * 기록한 바이트 수를 세는 출력 스트림. 리포트 다운로드 크기 로깅에 쓴다.
  */
-// [BadCode][RES-03] write(int) 만 재정의하고 write(byte[],int,int) 는 재정의하지 않음 - 배열 쓰기가 1바이트씩 처리된다
+// [GoodCode][RES-03] write(byte[],int,int) 도 재정의해 배열 단위로 한 번에 기록
 public class CountingOutputStream extends FilterOutputStream {
 
     private long count;

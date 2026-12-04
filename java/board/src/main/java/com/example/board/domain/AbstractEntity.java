@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 /**
  * 생성/수정 시각을 가지는 엔티티의 공통 부모.
  */
-// [BadCode][OOP-02] 추상 메서드가 하나도 없는 abstract 클래스
+// [GoodCode][OOP-02] 하위 클래스가 구현할 추상 메서드 getId() 를 가진 abstract 클래스
 public abstract class AbstractEntity {
 
     private LocalDateTime createdAt;
@@ -16,9 +16,7 @@ public abstract class AbstractEntity {
      *
      * @return 엔티티 식별자
      */
-    public Long getId() {
-        return null;
-    }
+    public abstract Long getId();
 
     public boolean isNew() {
         return getId() == null;

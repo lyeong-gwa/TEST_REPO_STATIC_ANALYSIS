@@ -7,8 +7,8 @@
 #include "board/board.h"
 
 #define TEXT_FORBIDDEN_WORD_COUNT 4
-// [BadCode][MEM-10] 크기를 지정하지 않은 배열 선언 (금칙어 표)
-extern const char *const text_forbidden_words[];
+// [GoodCode][MEM-10] 배열 크기를 명시해서 선언
+extern const char *const text_forbidden_words[TEXT_FORBIDDEN_WORD_COUNT];
 
 size_t text_copy(char *dst, size_t cap, const char *src);
 char *text_dup(const char *src);
@@ -22,6 +22,6 @@ int text_count_links(const char *s);
 const char *text_find_forbidden(const char *s);
 size_t text_char_count(const char *s);
 void text_summary(char *dst, size_t cap, const char *src, size_t max_chars);
-void text_format(const char *fmt, char (*out)[BOARD_LINE_MAX], ...);
+void text_format(char *out, size_t cap, const char *fmt, ...);
 
 #endif

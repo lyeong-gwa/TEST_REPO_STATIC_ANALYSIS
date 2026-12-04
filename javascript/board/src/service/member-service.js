@@ -107,9 +107,9 @@ class MemberService {
   requireMember(id) {
     const member = this.members.findById(id);
     if (!member) {
-      throw new NotFoundError('회원');
-      // [BadCode][BLK-10] throw 뒤의 로그는 실행되지 않음
+      // [GoodCode][BLK-10] 로그를 throw 앞으로 옮겨 실제로 실행되게 함
       logger.warn('member not found', { id });
+      throw new NotFoundError('회원');
     }
     return member;
   }

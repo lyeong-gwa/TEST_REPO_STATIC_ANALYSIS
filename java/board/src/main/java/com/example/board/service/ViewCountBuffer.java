@@ -71,8 +71,8 @@ public class ViewCountBuffer {
             return 0;
         }
         AtomicInteger counter = pending.get(postId);
-        // [BadCode][NUL-01] null 비교에 equals() 를 사용
-        if (counter.equals(null)) {
+        // [GoodCode][NUL-01] null 비교는 == 로 한다
+        if (counter == null) {
             return 0;
         }
         return counter.get();

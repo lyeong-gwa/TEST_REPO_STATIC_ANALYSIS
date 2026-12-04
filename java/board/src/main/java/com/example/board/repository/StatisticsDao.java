@@ -119,11 +119,10 @@ public class StatisticsDao {
         Map<Long, Integer> result = new LinkedHashMap<>();
         String sql = "SELECT author_id, COUNT(*) AS cnt FROM comments WHERE deleted = FALSE "
                 .concat("GROUP BY author_id ORDER BY cnt DESC LIMIT ?");
-        try {
-            // [BadCode][RES-01] Connection 누수 (ResultSet 만 닫음)
-            Connection conn = dataSource.getConnection();
-            // [BadCode][RES-01] PreparedStatement 누수 (ResultSet 만 닫음)
-            PreparedStatement ps = conn.prepareStatement(sql);
+        // [GoodCode][RES-01] Connection 을 try-with-resources 로 관리
+        try (Connection conn = dataSource.getConnection();
+             // [GoodCode][RES-01] PreparedStatement 도 try-with-resources 로 관리
+             PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, limit);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {

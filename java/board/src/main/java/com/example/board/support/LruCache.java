@@ -50,13 +50,11 @@ public class LruCache<K, V> {
     }
 
     public void clear() {
+        // [GoodCode][CON-05] 동기화 블록 안에 실제 초기화 작업을 둔다
         synchronized (lock) {
             entries.clear();
             hits = 0;
             misses = 0;
-        }
-        // [BadCode][CON-05] 리스너 통지 코드를 지우고 남은 빈 동기화 블록
-        synchronized (lock) {
         }
     }
 

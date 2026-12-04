@@ -43,8 +43,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BoardException.class)
     public ResponseEntity<ErrorResponse> handleBoard(BoardException e) {
-        // [BadCode][TYP-02] BoardException 은 항상 RuntimeException 이므로 의미 없는 instanceof
-        if (e instanceof RuntimeException && e.getStatus().is5xxServerError()) {
+        // [GoodCode][TYP-02] 의미 없는 instanceof 없이 상태만 확인
+        if (e.getStatus().is5xxServerError()) {
             log.error("처리 실패: {}", e.getMessage(), e);
         }
         // [BadCode][CTL-05] 항상 참인 조건문

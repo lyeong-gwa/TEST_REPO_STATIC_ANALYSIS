@@ -81,8 +81,8 @@ std::string SearchService::suggest(const std::string& prefix) const {
 
 std::vector<SearchHit> SearchService::search_legacy(const std::string& keyword) const {
     // 구 검색 API 호환: 점수 계산 없이 최신순, 결과를 힙 객체로 모은 뒤 복사한다.
-    // [BadCode][MEM-07] auto_ptr 를 담는 컨테이너 생성
-    std::vector<std::auto_ptr<SearchHit> > ranked;
+    // [GoodCode][MEM-07] 컨테이너에는 unique_ptr 를 담는다
+    std::vector<std::unique_ptr<SearchHit> > ranked;
     std::vector<Post> posts = store_.all_posts();
     for (std::size_t i = posts.size(); i > 0; --i) {
         const Post& post = posts[i - 1];

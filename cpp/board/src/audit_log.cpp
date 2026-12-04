@@ -144,13 +144,13 @@ std::vector<AuditEvent> AuditLog::tail(std::size_t count) const {
         return result;
     }
     std::size_t take = count < all.size() ? count : all.size();
-    // [BadCode][MEM-06] auto_ptr 로 배열(new[])을 관리
-    std::auto_ptr<AuditEvent> window(new AuditEvent[take]);
+    // [GoodCode][MEM-06] 배열은 unique_ptr<AuditEvent[]> 로 관리
+    std::unique_ptr<AuditEvent[]> window(new AuditEvent[take]);
     for (std::size_t i = 0; i < take; ++i) {
-        window.get()[i] = all[all.size() - take + i];
+        window[i] = all[all.size() - take + i];
     }
     for (std::size_t i = 0; i < take; ++i) {
-        result.push_back(window.get()[i]);
+        result.push_back(window[i]);
     }
     return result;
 }

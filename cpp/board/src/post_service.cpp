@@ -2,6 +2,8 @@
 
 #include <cstdlib>
 #include <cstring>
+// [GoodCode][PRE-01] 모든 #include 를 파일 맨 앞에 모은다
+#include <new>
 
 #include "board/text_utils.h"
 
@@ -13,8 +15,6 @@ const int kDefaultPageSize = 20;
 const int kMaxPageSize = 100;
 }  // namespace
 
-// [BadCode][PRE-01] 코드(익명 namespace) 뒤에 #include
-#include <new>
 
 namespace board {
 

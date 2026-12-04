@@ -118,10 +118,11 @@ public class PostController {
     private void checkRate(HttpServletRequest request) {
         String clientIp = clientIpResolver.resolve(request);
         int remaining = 1;
-        if (!writeRateLimiter.tryAcquire(clientIp, clock.millis()))
-            // [BadCode][STY-03] 중괄호 없는 if 본문과 다음 문장이 같은 들여쓰기
+        if (!writeRateLimiter.tryAcquire(clientIp, clock.millis())) {
+            // [GoodCode][STY-03] if 본문을 중괄호로 감싸 범위를 분명히 함
             remaining = 0;
-            rejectIfExhausted(remaining);
+        }
+        rejectIfExhausted(remaining);
     }
 
     private static void rejectIfExhausted(int remaining) {

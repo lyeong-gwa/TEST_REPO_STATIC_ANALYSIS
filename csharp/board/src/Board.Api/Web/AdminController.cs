@@ -180,8 +180,7 @@ public sealed class AdminController : ControllerBase
         RequireAdmin();
         int flushed = _views.Flush();
         _statistics.Invalidate();
-        // [BadCode][API-06] 캐시를 비운 뒤 GC.Collect() 로 강제 수집
-        GC.Collect(2, GCCollectionMode.Forced);
+        // [GoodCode][API-06] 강제 GC 없이 캐시만 비움
         _logger.LogInformation("캐시 초기화: 조회수 {Flushed}건 반영", flushed);
         return Ok(new { flushed });
     }

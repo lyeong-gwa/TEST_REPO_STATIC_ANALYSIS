@@ -172,8 +172,8 @@ public class NotificationService {
             delivered.incrementAndGet();
             return;
         }
-        // [BadCode][TYP-02] Notification 은 항상 Serializable 이므로 instanceof 검사가 무의미함
-        if (attempt >= maxAttempts || !(notification instanceof Serializable)) {
+        // [GoodCode][TYP-02] 항상 참인 타입 검사 없이 시도 횟수만 본다
+        if (attempt >= maxAttempts) {
             log.error("알림 발송 포기: 회원 {}, 종류 {}", notification.recipientId(), notification.type());
             failed.incrementAndGet();
             return;

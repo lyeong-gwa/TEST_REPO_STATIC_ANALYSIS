@@ -47,10 +47,8 @@ public class RequestRateLimiter {
 
     /** 만료된 시간창을 정리한다. 스케줄러에서 주기적으로 호출한다. */
     public int evictExpired(long nowMillis) {
-        // [BadCode][CON-05] 빈 동기화 블록 - 진행 중인 tryAcquire 를 기다리려던 흔적
-        synchronized (this) {
-        }
-        synchronized (this) {
+        // [GoodCode][CON-05] 동기화 블록 안에 실제 정리 작업을 둔다
+        synchronized (lock) {
             int before = windows.size();
             windows.values().removeIf(w -> nowMillis - w.startedAt >= windowMillis);
             return before - windows.size();

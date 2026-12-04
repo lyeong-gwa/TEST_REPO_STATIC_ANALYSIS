@@ -38,8 +38,7 @@ function totalPages(total, size) {
 }
 
 function pageNumbers(current, pageCount, windowSize) {
-  // [BadCode][STY-06] 매개변수를 자기 자신에게 재할당
-  windowSize = windowSize;
+  // [GoodCode][STY-06] 매개변수 자기 재할당 없이 검증한 값을 새 상수에 저장
   const size = windowSize > 0 ? windowSize : 5;
   const half = Math.floor(size / 2);
   const start = Math.max(1, Math.min(current - half, pageCount - size + 1));

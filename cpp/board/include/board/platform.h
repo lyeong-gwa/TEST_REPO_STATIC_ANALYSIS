@@ -6,8 +6,8 @@
 #ifdef _WIN32
 #define BOARD_PATH_SEP '\\'
 #define BOARD_PATH_SEP_STR "\\"
-// [BadCode][PRE-02] '#' 과 else 사이에 공백
-# else
+// [GoodCode][PRE-02] '#else' 로 공백 없이 작성
+#else
 #define BOARD_PATH_SEP '/'
 #define BOARD_PATH_SEP_STR "/"
 // [BadCode][PRE-02] '#' 과 endif 사이에 공백

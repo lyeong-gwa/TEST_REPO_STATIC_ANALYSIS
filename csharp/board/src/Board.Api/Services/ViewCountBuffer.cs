@@ -79,8 +79,8 @@ public sealed class ViewCountFlushWorker : BackgroundService
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        // [BadCode][CTL-19] break 없는 while(true) - 취소 예외로만 빠져나감
-        while (true)
+        // [GoodCode][CTL-19] 취소 요청 여부를 반복 조건으로 사용
+        while (!stoppingToken.IsCancellationRequested)
         {
             await Task.Delay(_interval, stoppingToken);
             int flushed = _buffer.Flush();

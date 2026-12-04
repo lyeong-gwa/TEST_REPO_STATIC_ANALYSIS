@@ -15,9 +15,9 @@ function normalizeSort(raw) {
     field = 'viewCount';
   } else if (raw === 'likes') {
     field = 'likeCount';
-    // [BadCode][CTL-15] 앞에서 이미 검사한 조건(raw === 'views')을 다시 사용
-  } else if (raw === 'views') {
-    field = 'hits';
+    // [GoodCode][CTL-15] 앞 조건과 겹치지 않는 조건만 사용
+  } else if (raw === 'title') {
+    field = 'title';
   }
   return field;
 }

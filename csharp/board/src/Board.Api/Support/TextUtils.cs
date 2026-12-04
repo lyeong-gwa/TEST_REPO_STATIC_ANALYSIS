@@ -98,7 +98,7 @@ public static class TextUtils
         int width = 0;
         foreach (char c in text)
         {
-            width += c >= '\uAC00' && c <= '\uD7A3' ? 2 : 1;
+            width += IsHangulSyllable(c) ? 2 : 1;
         }
         return width;
     }
@@ -112,7 +112,7 @@ public static class TextUtils
         }
     }
 
-    // [BadCode][BLK-12] 어디서도 호출하지 않는 private 메서드
+    // [GoodCode][BLK-12] DisplayWidth 에서 호출하는 private 메서드
     private static bool IsHangulSyllable(char c)
     {
         return c >= '\uAC00' && c <= '\uD7A3';

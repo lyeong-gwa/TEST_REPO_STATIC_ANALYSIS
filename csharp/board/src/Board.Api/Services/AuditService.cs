@@ -86,9 +86,8 @@ public sealed class AuditService
             content = buffer.ToString();
         }
         byte[] bytes = Encoding.UTF8.GetBytes(content);
-        // [BadCode][RES-02] FileStream 을 열고 Close 하지 않음 (Flush 만 호출)
-        FileStream stream = new FileStream(filePath, FileMode.Append, FileAccess.Write);
-        try
+        // [GoodCode][RES-02] using 블록 + Close 로 FileStream 을 해제
+        using (FileStream stream = new FileStream(filePath, FileMode.Append, FileAccess.Write))
         {
             stream.Write(bytes, 0, bytes.Length);
             stream.Flush();

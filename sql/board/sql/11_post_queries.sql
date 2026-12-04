@@ -26,8 +26,8 @@ WHERE cm.post_id = 2
 ORDER BY cm.written_at;
 
 -- name: findAttachments (상세 화면 첨부 목록)
--- [BadCode][SQL-06] 첨부 목록을 SELECT * 로 조회
-SELECT *
+-- [GoodCode][SQL-06] 화면에 필요한 첨부 컬럼만 조회
+SELECT a.id, a.original_name, a.size_bytes, a.content_type
 FROM attachments AS a
 WHERE a.post_id = 2
 ORDER BY a.id;

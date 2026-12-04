@@ -123,8 +123,8 @@ public class PostService {
         }
         Post post = loadVisible(postId);
         changeStatus(post, PostStatus.HIDDEN);
-        // [BadCode][STR-10] 형식 문자열이 쓰지 않는 인자(adminId)를 넘김
-        String message = String.format("게시글 '%s' 이(가) 숨김 처리되었습니다. 사유: %s", post.getTitle(), reason, adminId);
+        // [GoodCode][STR-10] 형식 지정자 수만큼만 인자를 넘김
+        String message = String.format("게시글 '%s' 이(가) 숨김 처리되었습니다. 사유: %s", post.getTitle(), reason);
         notificationService.publish(post.getAuthorId(), adminId, NotificationType.POST_HIDDEN, message);
         auditService.record(adminId, "HIDE_POST", String.format("post:%d", postId), null);
     }

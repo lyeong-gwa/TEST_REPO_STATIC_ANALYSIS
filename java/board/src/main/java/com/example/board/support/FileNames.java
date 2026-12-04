@@ -47,8 +47,8 @@ public final class FileNames {
         StringBuilder sb = new StringBuilder(base.length());
         base.codePoints().filter(cp -> !Character.isISOControl(cp)).forEach(sb::appendCodePoint);
         String cleaned = sb.toString().strip();
-        // [BadCode][NUL-03] cleaned 를 먼저 사용(isEmpty)한 뒤에 null 검사
-        if (cleaned.isEmpty() && cleaned != null) {
+        // [GoodCode][NUL-03] strip() 결과는 null 이 아니므로 뒤늦은 null 검사를 두지 않음
+        if (cleaned.isEmpty()) {
             return "unnamed";
         }
         // [BadCode][BLK-04] 내용 없는 빈 if 블록 (처리는 else 쪽에만 있음)

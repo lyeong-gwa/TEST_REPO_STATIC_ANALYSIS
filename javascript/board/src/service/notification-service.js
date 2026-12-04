@@ -43,8 +43,8 @@ function channelFor(type) {
 }
 
 function render(template, vars) {
-  // [BadCode][FUN-01] 콜백 매개변수 이름 name 이 중복됨 (뒤의 name 이 앞의 값을 덮어씀)
-  return template.replace(PLACEHOLDER, function (placeholder, name, name) {
+  // [GoodCode][FUN-01] 콜백 매개변수 이름을 모두 다르게 지정
+  return template.replace(PLACEHOLDER, (placeholder, name) => {
     if (Object.hasOwn(vars, name)) {
       return String(vars[name]);
     }

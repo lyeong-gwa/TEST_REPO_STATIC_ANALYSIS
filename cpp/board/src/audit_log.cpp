@@ -183,7 +183,7 @@ std::vector<int> AuditLog::hourly_histogram() const {
 
 bool AuditLog::export_legacy(const std::string& outPath) const {
     std::vector<AuditEvent> events = read_all();
-    std::FILE* fp = std::fopen(outPath.c_str(), "w");
+    std::FILE* fp = std::fopen(outPath.c_str(), "w+");
     if (fp == nullptr) {
         return false;
     }
@@ -198,7 +198,7 @@ bool AuditLog::export_legacy(const std::string& outPath) const {
     }
     std::fseek(fp, 0, SEEK_SET);
     char check[kLineMax] = {0};
-    // [BadCode][API-11] 쓰기 전용("w")으로 연 파일에서 읽기
+    // [GoodCode][API-11] 읽기/쓰기 모드("w+")로 연 파일에서 되읽기
     bool ok = std::fgets(check, sizeof(check), fp) != nullptr;
     std::fclose(fp);
     return ok && std::strncmp(check, "AUDIT-EXPORT", 12) == 0;

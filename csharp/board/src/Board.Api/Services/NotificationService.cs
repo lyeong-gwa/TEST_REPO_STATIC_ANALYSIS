@@ -71,12 +71,13 @@ public sealed class NotificationService
     {
         string prefix;
         string detail = subject;
-        // [BadCode][CTL-23] break 대신 goto case 로 다음 case 로 넘어가는 switch
+        // [GoodCode][CTL-23] 각 case 를 break 로 끝냄 (다음 case 로 넘어가지 않음)
         switch (type)
         {
             case NotificationType.Reply:
+                prefix = "새 댓글";
                 detail = "답글 - " + subject;
-                goto case NotificationType.Comment;
+                break;
             case NotificationType.Comment:
                 prefix = "새 댓글";
                 break;

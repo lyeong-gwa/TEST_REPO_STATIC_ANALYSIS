@@ -1,0 +1,28 @@
+-- 통계 배치 (야간 배치 다음에 실행)
+-- 최근 90일 일별 게시 통계와 검색어 집계를 다시 계산한다.
+
+BEGIN;
+
+-- [BadCode][SQL-04] WHERE 없는 DELETE 로 일별 통계 전체 삭제
+DELETE FROM daily_post_stats;
+
+-- [BadCode][SQL-05] 컬럼 목록 없이 INSERT ... SELECT
+INSERT INTO daily_post_stats
+SELECT CAST(p.created_at AS date), p.category_id, COUNT(p.id), SUM(p.view_count), SUM(p.like_count)
+FROM posts AS p
+WHERE p.status <> 'D'
+  AND p.created_at >= CAST(now() AS date) - 90
+GROUP BY CAST(p.created_at AS date), p.category_id;
+
+-- [BadCode][SQL-04] WHERE 없는 DELETE 로 검색어 집계 전체 삭제
+DELETE FROM search_keyword_stats;
+
+INSERT INTO search_keyword_stats (keyword, hit_count, last_searched_at)
+SELECT l.keyword, COUNT(l.id), MAX(l.searched_at)
+FROM search_logs AS l
+GROUP BY l.keyword;
+
+INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)
+VALUES (NULL, 'BATCH_STATISTICS', 'daily_post_stats,search_keyword_stats', NULL, now());
+
+COMMIT;

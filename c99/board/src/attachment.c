@@ -208,9 +208,8 @@ board_status attachment_remove(struct board_store *store, long id, char *err, si
         attachment_errorf(err, err_cap, "attachment %ld not found", id);
         return BOARD_ERR_NOT_FOUND;
     }
-    text_copy(path, sizeof(path), store->upload_dir);
-    // [BadCode][API-08] sprintf 의 대상 버퍼(path)를 소스 인자로도 사용
-    sprintf(path, "%s/%s", path, attachment->stored_name);
+    // [GoodCode][API-08] 대상과 다른 버퍼를 소스로 쓰고 snprintf 로 크기를 제한
+    snprintf(path, sizeof(path), "%s/%s", store->upload_dir, attachment->stored_name);
     if (remove(path) != 0) {
         attachment_errorf(err, err_cap, "cannot remove %s", path);
         return BOARD_ERR_IO;

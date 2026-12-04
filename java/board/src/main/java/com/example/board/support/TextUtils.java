@@ -28,8 +28,8 @@ public final class TextUtils {
         if (value == null || value.isEmpty()) {
             return true;
         }
-        // [BadCode][STR-04] 공백 여부를 보려고 trim() 으로 새 문자열을 만든 뒤 length() 비교
-        return value.trim().length() == 0;
+        // [GoodCode][STR-04] trim() 으로 새 문자열을 만들지 않고 isBlank() 사용
+        return value.isBlank();
     }
 
     // [BadCode][OOP-08] 아래 hastext() 와 대소문자만 다른 메서드 이름

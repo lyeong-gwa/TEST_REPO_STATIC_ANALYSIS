@@ -11,7 +11,7 @@ public enum NotificationType {
 
     /** 알림 목록에 보여 줄 제목. */
     public String title() {
-        // [BadCode][CTL-03] default 가 없는 switch
+        // [GoodCode][CTL-03] 나머지 값을 처리하는 default 를 포함한 switch
         switch (this) {
             case COMMENT_ON_POST:
                 return "새 댓글";
@@ -19,7 +19,8 @@ public enum NotificationType {
                 return "새 답글";
             case POST_HIDDEN:
                 return "게시글 숨김";
+            default:
+                return "알림";
         }
-        return "알림";
     }
 }

@@ -175,8 +175,8 @@ std::vector<long> AttachmentStore::chunk_offsets(long totalSize, long chunkSize)
         return result;
     }
     std::size_t count = static_cast<std::size_t>((totalSize + chunkSize - 1) / chunkSize);
-    // [BadCode][MEM-01] calloc 크기 인자에 sizeof 대신 숫자 8 을 직접 사용
-    long* offsets = static_cast<long*>(std::calloc(count, 8));
+    // [GoodCode][MEM-01] calloc 크기 인자에 sizeof(long) 사용
+    long* offsets = static_cast<long*>(std::calloc(count, sizeof(long)));
     if (offsets == nullptr) {
         return result;
     }

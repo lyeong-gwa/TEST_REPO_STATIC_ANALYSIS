@@ -1,7 +1,7 @@
 // 관리자 리포트용 CSV 생성 (RFC 4180 따옴표 규칙)
 
-// [BadCode][OOP-14] 내장 객체 String 을 같은 이름의 함수로 덮어씀
-function String(value) {
+// [GoodCode][OOP-14] 내장 String 을 덮어쓰지 않도록 함수명을 toCellText 로 변경
+function toCellText(value) {
   if (value === null || typeof value === 'undefined') {
     return '';
   }
@@ -19,7 +19,7 @@ function quote(cell) {
 }
 
 function formatRow(columns, row) {
-  return columns.map(column => quote(String(row[column.key]))).join(',');
+  return columns.map(column => quote(toCellText(row[column.key]))).join(',');
 }
 
 function toCsv(columns, rows) {

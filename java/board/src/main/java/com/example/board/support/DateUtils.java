@@ -125,8 +125,12 @@ public final class DateUtils {
         if (TextUtils.isBlank(text)) {
             return fallback;
         }
-        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseInt
-        return Integer.parseInt(text.strip());
+        try {
+            // [GoodCode][EXC-04] NumberFormatException 을 잡아 기본값으로 대체
+            return Integer.parseInt(text.strip());
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     /** "yyyyMMdd" 형태의 레거시 일자 코드를 해석한다. */

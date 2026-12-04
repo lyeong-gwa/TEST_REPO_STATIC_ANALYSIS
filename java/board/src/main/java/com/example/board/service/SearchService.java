@@ -102,9 +102,9 @@ public class SearchService {
 
     /** 관리자가 부적절한 검색어를 인기 검색어 집계에서 지운다. */
     public void forgetKeyword(String keyword) {
-        StringBuilder key = new StringBuilder(TextUtils.nullToEmpty(keyword).strip());
+        String key = TextUtils.nullToEmpty(keyword).strip();
         synchronized (keywordCounts) {
-            // [BadCode][COL-08] String 키 맵에서 StringBuilder 로 remove (아무것도 지워지지 않음)
+            // [GoodCode][COL-08] 맵의 키 타입(String) 으로 remove
             keywordCounts.remove(key);
         }
     }

@@ -77,9 +77,15 @@ public sealed class AdminController : ControllerBase
         {
             throw new InvalidInputException("알 수 없는 권한입니다.");
         }
-        // [BadCode][BLK-07] case 가 하나도 없는 빈 switch
+        // [GoodCode][BLK-07] 권한별 처리를 case 로 명시
         switch (role)
         {
+            case MemberRole.Admin:
+                _logger.LogWarning("관리자 권한 부여: 회원 {Member}, 처리자 {Admin}", id, adminId);
+                break;
+            default:
+                _logger.LogInformation("권한 변경: 회원 {Member} -> {Role}", id, role);
+                break;
         }
         _members.ChangeRole(adminId, id, role);
         return NoContent();

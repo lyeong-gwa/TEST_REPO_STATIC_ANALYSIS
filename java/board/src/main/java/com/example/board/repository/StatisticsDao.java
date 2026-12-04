@@ -54,13 +54,9 @@ public class StatisticsDao {
                 raw.put(rs.getString(1), rs.getLong(2));
             }
         } catch (SQLException e) {
-            // [BadCode][API-01] 오류를 System.err 로 출력
-            System.err.println(e.getMessage());
+            // [GoodCode][API-01] 콘솔 대신 로거로 남김
+            log.warn("분류별 게시글 수 조회 실패: {}", e.getMessage());
             throw new DataRetrievalFailureException("분류별 게시글 수 조회 실패", e);
-        } finally {
-            if (conn != null) {
-                log.debug("분류별 게시글 수 조회 종료");
-            }
         }
         Map<String, Long> result = new LinkedHashMap<>();
         Iterator<String> it = raw.keySet().iterator();

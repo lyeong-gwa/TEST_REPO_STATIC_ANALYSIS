@@ -108,8 +108,11 @@ public final class TextUtils {
     /** 검색어를 LIKE 패턴으로 바꾼다. 와일드카드 문자는 이스케이프한다. */
     public static String toLikePattern(String keyword) {
         String escaped = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
-        // [BadCode][STR-03][STR-02] StringBuffer 생성자 인자에서 + 연결 후 다시 append
-        StringBuffer sb = new StringBuffer("%" + escaped);
+        int capacity = escaped.length() + 2;
+        // [GoodCode][STR-03][STR-02] 문자열 + 연산 없이 StringBuilder 에 append 만 사용
+        StringBuilder sb = new StringBuilder(capacity);
+        sb.append('%');
+        sb.append(escaped);
         sb.append('%');
         return sb.toString();
     }

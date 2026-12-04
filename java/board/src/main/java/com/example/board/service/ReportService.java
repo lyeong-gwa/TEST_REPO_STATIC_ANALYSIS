@@ -143,8 +143,8 @@ public class ReportService {
         YearMonth lastMonth = YearMonth.now(clock).minusMonths(1);
         // [GoodCode][EXC-07] 빈 try 블록 없이 바로 저장한다
         Path saved = saveMonthlySummary(lastMonth, Paths.get(properties.getReportDirectory()));
-        // [BadCode][API-01] 로거 대신 System.out 으로 출력
-        System.out.println(saved);
+        // [GoodCode][API-01] System.out 대신 로거를 사용한다
+        log.info("월간 리포트 저장: {}", saved);
     }
 
     private static void writePost(CsvWriter csv, Post post) throws IOException {

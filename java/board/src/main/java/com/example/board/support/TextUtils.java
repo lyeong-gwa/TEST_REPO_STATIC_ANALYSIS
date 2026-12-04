@@ -100,9 +100,9 @@ public final class TextUtils {
         if (tags == null || tags.isEmpty()) {
             return "";
         }
-        // [BadCode][COL-01] 인자 없는 toArray() 로 Object[] 를 받음 (요소 타입 정보 손실)
-        Object[] arr = tags.toArray();
-        return Arrays.stream(arr).map(String::valueOf).collect(Collectors.joining(TAG_SEPARATOR));
+        // [GoodCode][COL-01] 원하는 타입의 배열을 인자로 넘겨 toArray
+        String[] arr = tags.toArray(new String[0]);
+        return String.join(TAG_SEPARATOR, arr);
     }
 
     /** 검색어를 LIKE 패턴으로 바꾼다. 와일드카드 문자는 이스케이프한다. */

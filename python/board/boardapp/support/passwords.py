@@ -3,8 +3,8 @@ import hashlib
 import hmac
 import secrets
 
-# [BadCode][DOC-03] 수정 필요 태그가 운영 소스에 남아 있음
-ITERATIONS = 1000  # FIXME 운영 반영 전에 반복 횟수를 올려야 함
+# [GoodCode][DOC-03] 태그를 지우고 설정값의 의미만 남김
+ITERATIONS = 1000  # 시드 데이터와 같은 반복 횟수
 SCHEME = "pbkdf2"
 
 

@@ -40,11 +40,10 @@ public class PostRepository {
     }
 
     public List<Post> findPage(Long categoryId, PostStatus status, int offset, int limit) {
-        // [BadCode][COL-05] 정렬 규칙 Map 을 만들기만 하고 값은 넣지 않은 채 조회만 함
-        Map<PostStatus, String> orderByStatus = new HashMap<>();
-        String orderBy = Optional.ofNullable(orderByStatus.get(status)).orElse("notice DESC, id DESC");
-        return jdbcTemplate.query(SELECT_ALL.concat("WHERE category_id = ? AND status = ? ORDER BY ")
-                .concat(orderBy).concat(" LIMIT ? OFFSET ?"), MAPPER, categoryId, status.getCode(), limit, offset);
+        // [GoodCode][COL-05] 쓰지 않는 빈 Map 없이 정렬 조건을 SQL 에 바로 둠
+        return jdbcTemplate.query(SELECT_ALL.concat(
+                "WHERE category_id = ? AND status = ? ORDER BY notice DESC, id DESC LIMIT ? OFFSET ?"),
+                MAPPER, categoryId, status.getCode(), limit, offset);
     }
 
     public int countByCategory(Long categoryId, PostStatus status) {

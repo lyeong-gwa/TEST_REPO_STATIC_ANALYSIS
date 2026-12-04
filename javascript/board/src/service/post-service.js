@@ -7,8 +7,8 @@ const constants = require('../config/constants');
 const { NotFoundError, ForbiddenError, InvalidInputError, DuplicateError } = require('./errors');
 
 function canEdit(post, member) {
-  // [BadCode][STY-10] || 양쪽이 같은 표현식 (운영자 조건 누락)
-  return post.authorId === member.id || post.authorId === member.id;
+  // [GoodCode][STY-10] 작성자 조건과 운영자 조건을 각각 검사
+  return post.authorId === member.id || hasPermission(member.role, 'moderate');
 }
 
 function isHiddenFrom(post, viewer) {

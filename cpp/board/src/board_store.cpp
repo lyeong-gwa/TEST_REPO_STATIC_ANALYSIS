@@ -16,7 +16,7 @@ std::string now_text() {
 
 const char* status_label(PostStatus status) {
     const char* label = "unknown";
-    // [BadCode][CTL-03] default 없는 switch
+    // [GoodCode][CTL-03] default 로 정의되지 않은 값도 처리
     switch (status) {
         case POST_DRAFT:
             label = "draft";
@@ -29,6 +29,9 @@ const char* status_label(PostStatus status) {
             break;
         case POST_DELETED:
             label = "deleted";
+            break;
+        default:
+            label = "unknown";
             break;
     }
     return label;

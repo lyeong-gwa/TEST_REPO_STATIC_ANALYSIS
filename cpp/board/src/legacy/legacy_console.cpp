@@ -10,9 +10,8 @@
 #include "board/platform.h"
 #include "board/text_utils.h"
 
-#define BOARD_DEFINED defined
-// [BadCode][PRE-03] defined 를 매크로로 감싸 지정된 형태가 아닌 방식으로 사용
-#if BOARD_DEFINED(BOARD_LEGACY_COLOR)
+// [GoodCode][PRE-03] defined(식별자) 표준 형태로 사용
+#if defined(BOARD_LEGACY_COLOR)
 #define LEGACY_BOLD "\033[1m"
 #define LEGACY_RESET "\033[0m"
 #else

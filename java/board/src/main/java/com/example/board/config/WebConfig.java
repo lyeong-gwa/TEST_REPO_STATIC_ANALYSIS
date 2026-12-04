@@ -5,14 +5,15 @@ import org.springframework.format.FormatterRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import com.example.board.domain.PostStatus;
 import com.example.board.web.AdminIpInterceptor;
 
 /**
  * MVC 설정: 관리자 API 에 IP 접근 제어 인터셉터를 건다.
  */
 @Configuration
-// [BadCode][OOP-01] 상수를 쓰려고 Constants 인터페이스를 구현
-public class WebConfig implements WebMvcConfigurer, BoardDefaults {
+// [GoodCode][OOP-01] 상수 클래스는 구현하지 않고 클래스 이름으로 참조한다
+public class WebConfig implements WebMvcConfigurer {
 
     private final AdminIpInterceptor adminIpInterceptor;
 

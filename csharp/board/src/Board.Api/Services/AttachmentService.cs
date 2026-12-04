@@ -117,15 +117,27 @@ public sealed class AttachmentService
         {
             throw new StorageException("첨부파일을 지우지 못했습니다.", ex);
         }
+        try
+        {
+            _attachments.Delete(attachment.Id);
+        }
+        catch (SqliteException ex)
+        {
+            throw new StorageException("첨부파일 정보를 지우지 못했습니다.", ex);
+        }
     }
 
     /// <summary>저장된 파일의 SHA-256 (소문자 hex).</summary>
     public string ComputeChecksum(long id)
     {
         string path = PathOf(Get(id));
-        // [BadCode][RES-02] FileStream 을 열고 닫지 않음
-        FileStream stream = File.OpenRead(path);
-        byte[] hash = SHA256.HashData(stream);
+        byte[] hash;
+        // [GoodCode][RES-02] using 블록 + Close 로 FileStream 을 해제
+        using (FileStream stream = File.OpenRead(path))
+        {
+            hash = SHA256.HashData(stream);
+            stream.Close();
+        }
         return Convert.ToHexString(hash).ToLowerInvariant();
     }
 

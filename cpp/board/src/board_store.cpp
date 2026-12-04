@@ -170,8 +170,8 @@ std::vector<Post> BoardStore::all_posts() const {
 }
 
 PageRequest BoardStore::page_of_post(long postId, int pageSize) const {
-    // [BadCode][OOP-18] 구조체를 초기화하지 않고 선언 (못 찾으면 page 가 쓰레기 값)
-    PageRequest located;
+    // [GoodCode][OOP-18] 선언과 동시에 기본값으로 초기화
+    PageRequest located = {1, 20};
     located.size = pageSize > 0 ? pageSize : 20;
     std::size_t index = 0;
     for (std::size_t i = 0; i < posts_.size(); ++i) {

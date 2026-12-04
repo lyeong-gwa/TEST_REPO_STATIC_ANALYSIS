@@ -99,15 +99,16 @@ public class StatisticsDao {
     public Optional<String> topWriterLoginId() {
         String sql = "SELECT m.login_id FROM members m JOIN posts p ON p.author_id = m.id "
                 .concat("GROUP BY m.login_id ORDER BY COUNT(p.id) DESC, m.login_id LIMIT 1");
-        try {
-            // [BadCode][RES-01] Connection 을 열고 어느 경로에서도 close 하지 않음
-            Connection conn = dataSource.getConnection();
-            // [BadCode][RES-01] PreparedStatement/ResultSet 도 close 하지 않음
-            PreparedStatement ps = conn.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
-            // [BadCode][API-02] next() 의 반환값을 확인하지 않고 바로 값을 읽음 (행이 없으면 SQLException)
-            rs.next();
-            return Optional.of(rs.getString(1));
+        // [GoodCode][RES-01] Connection 을 try-with-resources 로 관리
+        try (Connection conn = dataSource.getConnection();
+             // [GoodCode][RES-01] PreparedStatement/ResultSet 도 try-with-resources 로 닫음
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            // [GoodCode][API-02] next() 결과를 확인한 뒤에만 값을 읽음
+            if (rs.next()) {
+                return Optional.of(rs.getString(1));
+            }
+            return Optional.empty();
         } catch (SQLException e) {
             throw new DataRetrievalFailureException("최다 작성자 조회 실패", e);
         }

@@ -126,12 +126,12 @@ static int cmd_page(struct cli_context *ctx, const char *page_text)
     const struct post *items[CLI_LIST_MAX] = { NULL };
     long total = 0;
     size_t count;
-    struct board_page page;
+    // [GoodCode][OOP-18] 구조체를 선언과 함께 초기화
+    struct board_page page = { 1, BOARD_PAGE_SIZE_DEFAULT };
     page.page = (int)paging_parse_id(page_text);
     if (page.page <= 0) {
         page.page = 1;
     }
-    // [BadCode][OOP-18] 초기화하지 않은 멤버(size)를 읽음
     if (page.size <= 0 || page.size > BOARD_PAGE_SIZE_MAX) {
         page.size = BOARD_PAGE_SIZE_DEFAULT;
     }
@@ -157,7 +157,7 @@ static int cmd_comments(struct cli_context *ctx, const char *id_text)
     size_t count = comment_list(&ctx->store, paging_parse_id(id_text), items, CLI_LIST_MAX);
     size_t i;
     for (i = 0; i < count; i++) {
-        const char *label = comment_author_label(&ctx->store, items[i]);
+        char *label = comment_author_label(&ctx->store, items[i]);
         const char *indent = "";
         if (items[i]->parent_id != 0) {
             indent = "  ";
@@ -167,6 +167,7 @@ static int cmd_comments(struct cli_context *ctx, const char *id_text)
         } else {
             printf("%s- %s: %s\n", indent, label, items[i]->content);
         }
+        free(label);
     }
     return EXIT_SUCCESS;
 }

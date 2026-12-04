@@ -136,14 +136,13 @@ std::size_t PostService::import_comments(long postId, long authorId, const std::
     for (std::size_t i = 0; i < imported; ++i) {
         store_.add_comment(batch[i]);
     }
-    std::free(batch);
+    delete[] batch;
     return imported;
 }
 
 PostDraft PostService::new_draft(long categoryId) const {
+    // [GoodCode][MEM-03] 값 초기화만으로 std::string 멤버까지 초기화 (memset 사용 안 함)
     PostDraft draft = PostDraft();
-    // [BadCode][MEM-03] std::string 멤버가 있는 구조체를 memset 으로 초기화
-    std::memset(&draft, 0, sizeof(draft));
     draft.categoryId = categoryId;
     draft.title = "제목 없음";
     return draft;

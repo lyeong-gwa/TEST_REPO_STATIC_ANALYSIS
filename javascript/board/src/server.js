@@ -19,10 +19,8 @@ function start(overrides) {
     // [GoodCode][API-01] 시작 메시지는 console.log 대신 로거로 기록
     logger.info('board server started', { port: server.address().port, dataDir: config.dataDir });
   });
-  // [BadCode][FUN-01] 매개변수명 signal 이 중복됨
-  process.once('SIGTERM', function (signal, code, signal) {
-    shutdown(server, container, signal || code);
-  });
+  // [GoodCode][FUN-01] 매개변수 이름이 겹치지 않는 종료 처리기
+  process.once('SIGTERM', signal => shutdown(server, container, signal));
   return server;
 }
 

@@ -76,9 +76,7 @@ public class CommentService {
         comment.setContent(cleaned);
         comment.touch(LocalDateTime.now(clock));
         Comment saved = commentRepository.insert(comment);
-        // [BadCode][BLK-03] 아무 내용도 없는 독립 블록
-        {
-        }
+        // [GoodCode][BLK-03] 의미 없는 블록 없이 바로 알림 내용을 만듦
         String preview = TextUtils.summarize(cleaned, NOTIFY_PREVIEW_LENGTH);
         if (parent == null) {
             notificationService.publish(post.getAuthorId(), memberId, NotificationType.COMMENT_ON_POST,

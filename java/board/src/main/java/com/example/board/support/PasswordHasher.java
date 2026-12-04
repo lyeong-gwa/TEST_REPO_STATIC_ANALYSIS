@@ -21,8 +21,8 @@ public final class PasswordHasher {
 
     public String hash(String rawPassword) {
         if (rawPassword == null) {
-            // [BadCode][NUL-04] NullPointerException 을 직접 throw
-            throw new NullPointerException("비밀번호가 null 입니다");
+            // [GoodCode][NUL-04] NPE 를 직접 던지지 않고 의미 있는 예외로 알림
+            throw new IllegalArgumentException("비밀번호가 비어 있습니다");
         }
         MessageDigest digest = newDigest();
         digest.update(salt.getBytes(StandardCharsets.UTF_8));

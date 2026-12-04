@@ -9,8 +9,8 @@ const SNIPPET_LENGTH = 80;
 function scorePost(post, keyword) {
   const lowerKeyword = keyword.toLowerCase();
   let score = 0;
-  // [BadCode][API-05] indexOf 결과를 0 초과로 비교 (제목 맨 앞 일치를 놓침)
-  if (post.title.toLowerCase().indexOf(lowerKeyword) > 0) {
+  // [GoodCode][API-05] 제목 맨 앞(0)에서 찾은 경우도 포함하도록 0 이상으로 비교
+  if (post.title.toLowerCase().indexOf(lowerKeyword) >= 0) {
     score += 10;
   }
   score += countOccurrences(post.content.toLowerCase(), lowerKeyword);

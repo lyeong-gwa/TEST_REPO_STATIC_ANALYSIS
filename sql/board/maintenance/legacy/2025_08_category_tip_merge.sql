@@ -12,10 +12,10 @@ WHERE p.category_id = (SELECT q.id FROM categories AS q WHERE q.code = 'QNA')
   AND p.tags LIKE '%팁%';
 
 -- 이동 결과 확인
--- [BadCode][SQL-02] 같은 FROM 절에서 별칭 c 를 두 테이블에 사용
-SELECT c.code, COUNT(c.id) AS moved_count
+-- [GoodCode][SQL-02] 테이블마다 다른 별칭 (c, p)
+SELECT c.code, COUNT(p.id) AS moved_count
 FROM categories AS c
-JOIN posts AS c ON c.category_id = c.id
+JOIN posts AS p ON p.category_id = c.id
 WHERE c.code = 'TIP'
 GROUP BY c.code;
 

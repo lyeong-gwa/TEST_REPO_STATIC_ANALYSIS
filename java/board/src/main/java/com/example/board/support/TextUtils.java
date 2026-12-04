@@ -40,8 +40,8 @@ public final class TextUtils {
     /** null 을 빈 문자열로 바꾼다. */
     public static String nullToEmpty(String value) {
         if (value == null) {
-            // [BadCode][STR-01] 빈 문자열 리터럴로 new String 인스턴스를 또 만듦
-            return new String("");
+            // [GoodCode][STR-01] 문자열 리터럴을 그대로 반환
+            return "";
         }
         return value;
     }

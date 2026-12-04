@@ -92,8 +92,8 @@ public class ViewCountBuffer {
     /** 다음 주기를 기다리지 않고 별도 스레드에서 바로 반영한다 (관리자 요청용). */
     public void requestFlush() {
         Thread worker = new Thread(this::flush, "view-count-flush");
-        // [BadCode][CON-03] run() 을 직접 호출해 호출한 스레드에서 실행됨
-        worker.run();
+        // [GoodCode][CON-03] start() 로 새 스레드에서 실행한다
+        worker.start();
     }
 
     @Scheduled(fixedDelayString = "${board.view-count.flush-interval-ms:10000}")

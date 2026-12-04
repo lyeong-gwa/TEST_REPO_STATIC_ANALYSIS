@@ -177,9 +177,9 @@ public class PostService {
      */
     public int warmUp(int limit) {
         cache.clear();
-        // [BadCode][STY-05] 필드 cache 와 같은 이름/타입의 지역 변수가 필드를 가림 (필드에는 아무것도 안 들어감)
-        LruCache<Long, Post> cache = newCache();
-        for (Post post : popular(limit)) {
+        // [GoodCode][STY-05] 지역 변수를 따로 두지 않고 필드 캐시에 바로 넣음
+        List<Post> posts = popular(limit);
+        for (Post post : posts) {
             cache.put(post.getId(), post);
         }
         return cache.currentSize();

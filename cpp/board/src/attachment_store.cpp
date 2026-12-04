@@ -116,7 +116,8 @@ bool AttachmentStore::rewrite_header(const std::string& storedName, const std::s
     std::fseek(fp, 0, SEEK_SET);
     std::size_t got = std::fread(existing, 1, sizeof(existing) - 1, fp);
     bool hasMagic = got >= 4 && std::strncmp(existing, "BRD1", 4) == 0;
-    // [BadCode][API-12] 읽은 직후 위치 지정(fseek) 없이 쓰기
+    // [GoodCode][API-12] 쓰기 전에 fseek 로 위치를 다시 지정
+    std::fseek(fp, 0, SEEK_SET);
     std::fwrite(header.data(), 1, header.size(), fp);
     std::fclose(fp);
     return hasMagic;

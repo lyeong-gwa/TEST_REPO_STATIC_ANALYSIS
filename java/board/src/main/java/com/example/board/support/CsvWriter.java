@@ -93,12 +93,10 @@ public class CsvWriter {
         if (cell == null) {
             return "";
         }
-        int n = cell.length();
-        int i = 0;
-        // [BadCode][BLK-08] 조건식에서만 일하는 빈 for 루프
-        for (; i < n && SPECIAL_CHARS.indexOf(cell.charAt(i)) < 0; i++) {
-        }
-        if (i == n) {
+        // [GoodCode][BLK-08] 빈 루프 대신 indexOf 검사로 판정
+        boolean needsQuote = cell.indexOf(SEPARATOR) >= 0 || cell.indexOf(QUOTE) >= 0
+                || cell.indexOf('\n') >= 0 || cell.indexOf('\r') >= 0;
+        if (!needsQuote) {
             return cell;
         }
         int capacity = cell.length() + quoteCount(cell) + 2;

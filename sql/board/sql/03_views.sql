@@ -1,15 +1,15 @@
 -- 화면/리포트용 뷰
 
 -- 게시글 목록 화면: 게시 상태(P) 글만, 카테고리/작성자/댓글 수 포함
--- [BadCode][SQL-03] 조인 쿼리의 컬럼에 별칭 누락 (title, nickname, view_count ...)
+-- [GoodCode][SQL-03] 조인 쿼리의 모든 컬럼에 테이블 별칭 명시
 CREATE VIEW v_post_list AS
 SELECT p.id AS post_id,
        c.code AS category_code,
-       title,
-       nickname AS author_nickname,
-       view_count,
-       like_count,
-       notice,
+       p.title,
+       m.nickname AS author_nickname,
+       p.view_count,
+       p.like_count,
+       p.notice,
        p.created_at,
        (SELECT COUNT(cm.id) FROM comments AS cm WHERE cm.post_id = p.id AND NOT cm.deleted) AS comment_count
 FROM posts AS p

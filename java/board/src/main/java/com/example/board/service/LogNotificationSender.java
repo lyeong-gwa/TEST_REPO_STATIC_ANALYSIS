@@ -38,7 +38,9 @@ public class LogNotificationSender implements NotificationSender {
         return sent.get();
     }
 
-    // [BadCode][BLK-01] 주석 없는 빈 메서드
+    /** 발송 건수를 0 으로 되돌린다 (운영 점검용). */
+    // [GoodCode][BLK-01] 메서드 본문에 실제 동작을 둔다
     public void reset() {
+        sent.set(0);
     }
 }

@@ -2,8 +2,8 @@
 import re
 import unicodedata
 
-# [BadCode][STR-12] 정규식 문자열의 백슬래시가 escape 문자로 쓰이지 않음
-EMAIL_PATTERN = re.compile("^[\w.+-]+@[\w-]+\.[\w.-]+$")
+# [GoodCode][STR-12] raw string 으로 정규식을 작성함
+EMAIL_PATTERN = re.compile(r"^[\w.+-]+@[\w-]+\.[\w.-]+$")
 LOGIN_ID_PATTERN = re.compile(r"^[a-z][a-z0-9_]{3,19}$")
 WHITESPACE = re.compile(r"\s+")
 

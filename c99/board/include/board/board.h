@@ -41,8 +41,8 @@
 
 #ifdef BOARD_LEGACY_LIMITS
 /* 구 버전(1.x) 화면 제한. 현재 빌드에서는 정의하지 않는다. */
-// [BadCode][PRE-03] defined 연산자 안에 비교식을 사용
-#if defined(BOARD_TITLE_MAX > 100)
+// [GoodCode][PRE-03] defined 는 매크로 이름에만 쓰고 비교식은 분리
+#if defined(BOARD_TITLE_MAX) && BOARD_TITLE_MAX > 100
 #undef BOARD_TITLE_MAX
 #define BOARD_TITLE_MAX 100
 #endif

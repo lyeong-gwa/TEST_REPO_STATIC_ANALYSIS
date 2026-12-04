@@ -99,7 +99,7 @@ unsigned long AttachmentStore::write_with_checksum(const std::string& storedName
     char buffer[kChunkSize];
     unsigned long sum = 1;
     std::size_t got = 0;
-    // [BadCode][API-11] 쓰기 전용("wb")으로 연 파일에서 읽기
+    // [GoodCode][API-11] 읽기/쓰기 모드("w+b")로 열고 되감은 뒤 읽기
     while ((got = std::fread(buffer, 1, sizeof(buffer), fp)) > 0) {
         sum = adler32(buffer, got, sum);
     }

@@ -117,8 +117,8 @@ std::size_t PostService::import_comments(long postId, long authorId, const std::
     if (bodies.empty()) {
         return 0;
     }
-    // [BadCode][MEM-04] 생성자가 있는 클래스(Comment)를 malloc 으로 할당 - 생성자가 호출되지 않는다
-    Comment* batch = static_cast<Comment*>(std::malloc(bodies.size() * sizeof(Comment)));
+    // [GoodCode][MEM-04] 생성자가 있는 클래스는 new[] 로 할당
+    Comment* batch = new (std::nothrow) Comment[bodies.size()];
     if (batch == nullptr) {
         throw BoardError(ERR_STORAGE, "메모리가 부족합니다.");
     }

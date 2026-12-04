@@ -52,10 +52,8 @@ public class MemberService {
      */
     public Member join(String loginId, String rawPassword, String nickname, String email) {
         validateLoginId(loginId);
-        if (log.isDebugEnabled()) {
-            // [BadCode][STR-09] 형식 지정자는 3개인데 인자는 2개
-            log.debug(String.format("가입 요청: loginId=%s, nickname=%s, email=%s", loginId, nickname));
-        }
+        // [GoodCode][STR-09] 자리표시자와 인자 수를 맞춘 SLF4J 로그
+        log.debug("가입 요청: loginId={}, nickname={}, email={}", loginId, nickname, email);
         if (rawPassword == null || rawPassword.length() < MIN_PASSWORD_LENGTH) {
             throw new InvalidInputException("비밀번호는 8자 이상이어야 합니다");
         }

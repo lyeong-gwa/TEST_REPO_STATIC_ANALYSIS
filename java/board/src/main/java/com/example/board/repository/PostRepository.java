@@ -83,8 +83,8 @@ public class PostRepository {
         params.put("created_at", JdbcSupport.toTimestamp(post.getCreatedAt()));
         params.put("updated_at", JdbcSupport.toTimestamp(post.getUpdatedAt()));
         Number key = insert.executeAndReturnKey(params);
-        // [BadCode][NUM-03][NUM-05] new Long() 으로 불필요한 Wrapper 객체 생성
-        post.setId(new Long(key.longValue()));
+        // [GoodCode][NUM-03][NUM-05] 자동 박싱(Long.valueOf)에 맡김
+        post.setId(key.longValue());
         return post;
     }
 

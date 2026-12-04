@@ -1,8 +1,8 @@
 const { AuditEvent } = require('../domain/entities');
 
 function createEvent(entry) {
-  // [BadCode][API-04] arguments.callee.caller 로 호출 함수를 조회 (비표준, 스택 정보 노출)
-  const source = arguments.callee.caller ? arguments.callee.caller.name : entry.source || 'app';
+  // [GoodCode][API-04] 호출 위치는 arguments.callee.caller 대신 호출자가 source 로 명시
+  const source = entry.source || 'app';
   return new AuditEvent({
     actorId: entry.actorId || null,
     action: entry.action,

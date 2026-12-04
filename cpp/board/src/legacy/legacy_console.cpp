@@ -121,8 +121,8 @@ bool parse_flag(const char* text, bool* value) {
         return true;
     }
     logging::write(logging::LEVEL_WARN, "unknown legacy flag: %s", text);
-    // [BadCode][TYP-07] bool 포인터 변수 자체에 false 대입 (가리키는 값은 그대로)
-    value = false;
+    // [GoodCode][TYP-07] 포인터가 가리키는 bool 에 false 저장
+    *value = false;
     return false;
 }
 

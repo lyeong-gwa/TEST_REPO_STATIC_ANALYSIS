@@ -22,8 +22,8 @@ function sanitize(html) {
 
 function containsScript(html) {
   const lower = String(html).toLowerCase();
-  // [BadCode][API-05] indexOf 결과를 0 초과로 비교 (맨 앞 일치를 놓침)
-  return lower.indexOf('<script') > 0 || lower.indexOf('javascript:') >= 0;
+  // [GoodCode][API-05] indexOf 결과를 0 이상(>= 0)으로 비교
+  return lower.indexOf('<script') >= 0 || lower.indexOf('javascript:') >= 0;
 }
 
 module.exports = { escapeHtml, stripTags, sanitize, containsScript };

@@ -127,10 +127,10 @@ public class ReportService {
         Path file = directory.resolve(String.format("report-%s.txt", month));
         try {
             Files.createDirectories(directory);
-            // [BadCode][RES-02] writer 를 열고 flush 만 할 뿐 close 하지 않음
-            BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8);
-            writer.write(monthlySummary(month));
-            writer.flush();
+            // [GoodCode][RES-02] try-with-resources 로 writer 를 반드시 닫는다
+            try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+                writer.write(monthlySummary(month));
+            }
         } catch (IOException e) {
             throw new StorageException("리포트 파일 저장 실패", e);
         }

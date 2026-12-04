@@ -156,8 +156,8 @@ std::vector<AuditEvent> AuditLog::tail(std::size_t count) const {
 }
 
 std::vector<int> AuditLog::hourly_histogram() const {
-    // [BadCode][MEM-01] malloc 크기에 sizeof(int) 대신 숫자 4 를 직접 곱함
-    int* buckets = static_cast<int*>(std::malloc(kHours * 4));
+    // [GoodCode][MEM-01] malloc 크기에 sizeof(int) 사용
+    int* buckets = static_cast<int*>(std::malloc(kHours * sizeof(int)));
     std::vector<int> result;
     if (buckets == nullptr) {
         return result;

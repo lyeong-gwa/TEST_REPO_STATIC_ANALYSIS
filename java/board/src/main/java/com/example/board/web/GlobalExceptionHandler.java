@@ -2,13 +2,13 @@ package com.example.board.web;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -35,9 +35,10 @@ public class GlobalExceptionHandler {
         this.clock = clock;
     }
 
-    // [BadCode][BLK-01] 주석도 내용도 없는 빈 초기화 메서드 (선언은 여기 @PostConstruct 부터 시작)
+    // [GoodCode][BLK-01] 초기화 메서드에 실제 동작(시작 로그)을 둔다 (선언은 여기 @PostConstruct 부터 시작)
     @PostConstruct
     public void init() {
+        log.info("전역 예외 처리기 준비 완료");
     }
 
     @ExceptionHandler(BoardException.class)

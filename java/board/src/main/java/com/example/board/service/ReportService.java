@@ -154,7 +154,7 @@ public class ReportService {
     }
 
     /** CSV 줄 수를 세는 스트림. 줄바꿈 바이트를 센다. */
-    // [BadCode][RES-03] write(int) 만 재정의해 배열 쓰기가 한 바이트씩 처리됨
+    // [GoodCode][RES-03] write(byte[], int, int) 도 재정의해 배열 단위로 쓴다
     private static final class LineCountingOutputStream extends FilterOutputStream {
 
         private int lines;
@@ -169,6 +169,16 @@ public class ReportService {
                 lines++;
             }
             out.write(b);
+        }
+
+        @Override
+        public void write(byte[] b, int off, int len) throws IOException {
+            for (int i = off; i < off + len; i++) {
+                if (b[i] == '\n') {
+                    lines++;
+                }
+            }
+            out.write(b, off, len);
         }
 
         int getLines() {

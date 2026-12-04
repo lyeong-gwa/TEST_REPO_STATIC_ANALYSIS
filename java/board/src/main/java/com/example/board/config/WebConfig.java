@@ -23,11 +23,12 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(adminIpInterceptor).addPathPatterns(ADMIN_PATH_PATTERN);
+        registry.addInterceptor(adminIpInterceptor).addPathPatterns(BoardDefaults.ADMIN_PATH_PATTERN);
     }
 
-    // [BadCode][BLK-01] 주석 없는 빈 오버라이드 메서드 (선언은 @Override 줄에서 시작)
+    // [GoodCode][BLK-01] 게시글 상태 코드(D/P/H/X) 변환기를 등록한다 (선언은 @Override 줄에서 시작)
     @Override
     public void addFormatters(FormatterRegistry registry) {
+        registry.addConverter(String.class, PostStatus.class, code -> PostStatus.fromCode(code).orElse(null));
     }
 }

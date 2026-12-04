@@ -141,9 +141,10 @@ bool NotificationService::enable_wakeup_pipe() {
 std::string NotificationService::preview(const char* fmt, ...) {
     char text[kPreviewMax + 1] = {0};
     va_list args;
-    // [BadCode][VAR-01] va_start 한 va_list 를 va_end 없이 함수 종료
+    // [GoodCode][VAR-01] va_start 와 짝을 맞춰 사용 후 va_end 호출
     va_start(args, fmt);
     std::vsnprintf(text, sizeof(text), fmt, args);
+    va_end(args);
     return text::abbreviate(std::string(text), kPreviewMax);
 }
 

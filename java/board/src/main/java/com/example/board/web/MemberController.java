@@ -90,8 +90,8 @@ public class MemberController {
     @GetMapping("/{memberId}/notifications")
     public List<Notification> notifications(@PathVariable Long memberId,
                                             @RequestHeader(BoardDefaults.MEMBER_ID_HEADER) Long requesterId) {
-        // [BadCode][NUM-05] 이미 Long 인 값을 Long.valueOf 로 다시 감쌈
-        if (!Long.valueOf(memberId.longValue()).equals(requesterId)) {
+        // [GoodCode][NUM-05] 래퍼 객체를 새로 만들지 않고 그대로 비교
+        if (!memberId.equals(requesterId)) {
             throw new ForbiddenException("본인 알림만 볼 수 있습니다");
         }
         return notificationService.inbox(memberId);

@@ -113,7 +113,7 @@ public class Member extends AbstractEntity {
 
     @Override
     public String toString() {
-        // [BadCode][STR-09] 서식 지정자는 세 개인데 인자는 두 개
-        return String.format("Member[id=%d, loginId=%s, role=%s]", id, loginId);
+        // [GoodCode][STR-09] 서식 지정자마다 인자를 넘김
+        return String.format("Member[id=%d, loginId=%s, role=%s]", id, loginId, role);
     }
 }

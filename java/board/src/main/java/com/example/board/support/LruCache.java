@@ -19,14 +19,10 @@ public class LruCache<K, V> {
     // [GoodCode][OOP-06] 필드는 모두 메서드보다 위에 선언한다
     private long misses;
 
-    // [BadCode][BLK-05] 비어 있는 인스턴스 초기화 블록
-    {
-    }
-
+    // [GoodCode][BLK-05] 빈 초기화 블록 없이 생성자에서 초기화한다
     public LruCache(int capacity) {
         this.lock = new Object();
-        this.capacity = capacity;
-        this.entries = new BoundedMap();
+        this.entries = new BoundedMap<>(capacity);
     }
 
     public Optional<V> get(K key) {

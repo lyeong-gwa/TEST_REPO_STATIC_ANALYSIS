@@ -96,12 +96,8 @@ public class ContentPolicy {
     }
 
     boolean exceedsLinks(String text, int limit) {
-        Matcher matcher = LINK.matcher(text);
-        int links = 0;
-        // [BadCode][BLK-08] 조건식에서 모든 일을 하는 빈 while 문
-        while (matcher.find() && ++links <= limit) {
-        }
-        return links > limit;
+        // [GoodCode][BLK-08] 빈 반복문 대신 링크 수를 세어 비교
+        return countLinks(text) > limit;
     }
 
     /** 금칙어 정규식. 처음 쓸 때 만든다. */

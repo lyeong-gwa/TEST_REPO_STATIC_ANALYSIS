@@ -7,6 +7,7 @@
 | BadCode | smell 이 있는 줄 **바로 위** 한 줄 | `// [BadCode][분류코드] 설명` |
 | GoodCode | 고친 코드 **바로 위** 한 줄 | `// [GoodCode][분류코드] 설명` |
 
+- 주석 기호는 언어를 따릅니다: Java/JavaScript/C#/C++/C 는 `//`, Python 은 `#`, SQL 은 `--`.
 - 한 줄에 smell 이 둘 이상이면 코드를 이어 씁니다: `// [BadCode][NUM-02][NUM-05] new Integer() 로 래퍼 생성`
 - Javadoc 안의 smell(DOC-01, DOC-02)은 Javadoc 안에 ` * [BadCode][DOC-01] ...` 로 해당 태그 바로 위에 적습니다.
 - 같은 파일에서 BadCode 표시와 GoodCode 표시는 분류코드별로 개수가 같습니다.
@@ -33,3 +34,23 @@
 - 비어 있어야 의미가 있는 블록(빈 catch 등) **안에는** 표시나 다른 주석을 넣지 않습니다. 주석이 들어가면 "빈 블록"이 아니게 되기 때문입니다.
 - 서식 자체가 smell 인 곳(STY-03 들여쓰기, STY-04 공백)은 자동 포매터를 돌리면 사라집니다. 이 저장소에는 포매터를 적용하지 않습니다.
 - STR-11 은 문자열 안에 보이지 않는 제어 문자가 실제로 들어 있습니다. 편집기에 따라 보이지 않을 수 있습니다.
+
+## 언어별로 정한 것
+
+- **Python**
+  - 반복문 밖의 `break`/`continue`(CTL-18)는 Python 3 에서 문법 오류입니다. 아무 데서도 import 하지 않는 스크립트 2개에만 두었고, BadCode 에서는 그 두 파일이 컴파일되지 않는 것이 의도입니다.
+  - `<>` 연산자(STY-12)는 파일 첫머리의 `from __future__ import barry_as_FLUFL` 로 동작하게 했습니다. 그 파일에는 이 smell 만 둡니다.
+  - 중복 분기(CTL-15)는 첫 `if` 줄, 빈 except(BLK-09)는 `except` 줄, docstring 누락(DOC-04)은 `def`/`class` 줄에 표시합니다.
+- **C#**
+  - catch 순서(EXC-08)는 일반 예외를 먼저 잡으면 컴파일되지 않아 `when` 필터가 붙은 일반 catch 를 앞에 둡니다.
+  - finally 안 return/throw(EXC-01)는 `throw` 형태만 가능합니다.
+  - break 없는 switch(CTL-23)는 `return`/`goto case` 로 끝나는 case 로 표현했습니다.
+  - 스레드 강제 정지(CON-09)는 `Abort`/`Suspend` 이며, .NET 8 에서는 실행하면 예외가 나므로 테스트가 부르지 않는 관리자 기능에만 둡니다.
+- **JavaScript**: strict 모드에서만 오류가 되는 smell(FUN-01, API-04, STY-08)이 있어 `'use strict'` 를 쓰지 않습니다.
+- **C++ / C**
+  - 가변 인자(VAR-01 등)는 `va_start` 줄에 표시합니다.
+  - `#include` 순서(PRE-01)는 늦게 나온 `#include` 줄에 표시합니다.
+  - C++ 는 `auto_ptr` 때문에 C++14 로 빌드하고, `legacy/` 폴더만 C++98 로 빌드합니다.
+- **SQL**
+  - 표시는 문장의 첫 줄(`SELECT`, `INSERT INTO`, `UPDATE`, `DELETE FROM`, `CREATE VIEW`)에 둡니다.
+  - 실행하면 실패하는 smell(SQL-01 컬럼·값 개수 불일치, SQL-02 중복 별칭)은 `run_all.sh` 가 실행하지 않는 `maintenance/legacy/` 에만 있습니다.

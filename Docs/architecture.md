@@ -44,3 +44,16 @@ BadCode 브랜치와 GoodCode 브랜치는 같은 설계를 공유한다.
 JUnit 5 (단위, Mockito, @Nested, @SpringBootTest + TestRestTemplate 통합) 와 레거시 JUnit 4 테스트 2개
 (LegacyNotificationServiceTest, LegacyReportServiceTest; junit-vintage-engine 으로 실행, Mockito.mock 사용).
 IP 를 코드에 쓰지 않기 위해 IP 테스트 값은 `src/test/resources/ip-fixtures.properties` 에 둔다.
+
+## 다른 언어 구현
+
+Java 와 같은 도메인을 언어마다 그 언어다운 구조로 다시 만들었습니다.
+
+| 언어 | 구조 | 데이터 |
+|---|---|---|
+| JavaScript | Express 라우터 → 서비스 → 메모리 저장소, `node:test` | 메모리 |
+| Python | Flask 블루프린트 → 서비스 → DAO, pytest | sqlite3 |
+| C# | ASP.NET Core 컨트롤러 → 서비스 → 저장소, xUnit (단위 + 통합) | SQLite |
+| C++ | 코어 라이브러리 + CLI(`board demo/search/stats/export`) + 자체 테스트 실행기, 알림 워커 스레드 | 메모리 + 파일 내보내기 |
+| C (C99) | 정적 라이브러리 `libboard.a` + 관리 CLI + 자체 테스트 실행기 | 메모리 + 파일 |
+| SQL | 스키마, 시드, 뷰, 조회 카탈로그, 야간 배치, 통계 배치, 관리자 리포트, 행 수 검증 스크립트 | PostgreSQL 16 |

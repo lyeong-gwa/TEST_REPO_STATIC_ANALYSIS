@@ -226,13 +226,13 @@ public class AttachmentService {
     }
 
     /** 읽은 바이트 수가 한도를 넘으면 InvalidInputException 을 던지는 입력 스트림. */
-    // [BadCode][OOP-07] 중첩 클래스 이름이 상위 클래스 java.io.FilterInputStream 과 같음
-    private static final class FilterInputStream extends java.io.FilterInputStream {
+    // [GoodCode][OOP-07] 상위 클래스(FilterInputStream)와 다른 이름을 쓴다
+    private static final class SizeLimitedInputStream extends FilterInputStream {
 
         private final long max;
         private long consumed;
 
-        FilterInputStream(InputStream in, long max) {
+        SizeLimitedInputStream(InputStream in, long max) {
             super(in);
             this.max = max;
         }

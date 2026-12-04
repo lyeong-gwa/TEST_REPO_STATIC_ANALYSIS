@@ -28,10 +28,11 @@ function countOccurrences(text, keyword) {
   if (isBlank(text) || isBlank(keyword)) {
     return 0;
   }
-  let count;
+  let count = 0;
   let pos = text.indexOf(keyword);
-  // [BadCode][CTL-12] 종료 조건 변수(pos)와 증감 변수(count)가 다름
-  for (count = 0; pos >= 0; count++) {
+  // [GoodCode][CTL-12] 종료 조건 변수와 갱신 변수가 같은 while 문 사용
+  while (pos >= 0) {
+    count += 1;
     pos = text.indexOf(keyword, pos + keyword.length);
   }
   return count;

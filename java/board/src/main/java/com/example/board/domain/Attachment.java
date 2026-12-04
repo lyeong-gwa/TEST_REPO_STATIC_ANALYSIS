@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * 게시글 첨부파일 메타데이터. 실제 파일은 업로드 디렉터리에 storedName 으로 저장된다.
  */
-// [BadCode][OOP-03] equals() 만 재정의하고 hashCode() 는 재정의하지 않음
+// [GoodCode][OOP-03] equals() 와 hashCode() 를 함께 재정의
 public class Attachment extends AbstractEntity {
 
     private Long id;
@@ -71,5 +71,10 @@ public class Attachment extends AbstractEntity {
         }
         Attachment other = (Attachment) o;
         return Objects.equals(storedName, other.storedName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(storedName);
     }
 }

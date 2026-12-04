@@ -139,8 +139,8 @@ public class PostService {
     public Post getPost(Long postId, String viewerKey) {
         Post post = cache.get(postId).orElseGet(() -> loadVisible(postId));
         cache.put(postId, post);
-        // [BadCode][TYP-04] Long 과 String 을 equals 로 비교 (항상 false, 작성자 본인 조회도 집계됨)
-        if (!post.getAuthorId().equals(viewerKey)) {
+        // [GoodCode][TYP-04] 같은 타입(String)으로 바꿔 비교
+        if (!String.valueOf(post.getAuthorId()).equals(viewerKey)) {
             viewCountBuffer.record(postId, viewerKey);
         }
         return post;

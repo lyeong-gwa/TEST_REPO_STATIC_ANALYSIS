@@ -86,9 +86,8 @@ public class CsvWriter {
      * 셀 값을 CSV 규칙에 맞게 감싼다.
      *
      * @param cell 셀 값 (null 이면 빈 칸)
+     * [GoodCode][DOC-01] 던질 수 없는 checked 예외는 @throws 로 문서화하지 않음
      * @return 이스케이프된 값
-     * [BadCode][DOC-01] 선언하지도 던지지도 않는 checked 예외 IOException 을 @throws 로 문서화
-     * @throws IOException 셀을 읽을 수 없는 경우
      */
     static String escape(String cell) {
         if (cell == null) {

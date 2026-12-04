@@ -32,13 +32,8 @@ public final class TextUtils {
         return value.isBlank();
     }
 
-    // [BadCode][OOP-08] 아래 hastext() 와 대소문자만 다른 메서드 이름
+    // [GoodCode][OOP-08] 대소문자만 다른 hastext() 별칭을 두지 않는다
     public static boolean hasText(String value) {
-        return !isBlank(value);
-    }
-
-    /** 예전 템플릿 호환용 별칭. */
-    static boolean hastext(String value) {
         return !isBlank(value);
     }
 

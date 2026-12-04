@@ -80,8 +80,8 @@ public class MemberController {
     public MemberResponse changeNickname(@PathVariable Long memberId,
                                          @RequestHeader(BoardDefaults.MEMBER_ID_HEADER) Long requesterId,
                                          @RequestBody Map<String, String> body) {
-        // [BadCode][NUL-01] equals(null) 로 null 검사
-        if (requesterId.equals(null) || !memberId.equals(requesterId)) {
+        // [GoodCode][NUL-01] null 은 == 로 검사
+        if (requesterId == null || !memberId.equals(requesterId)) {
             throw new ForbiddenException("본인 정보만 수정할 수 있습니다");
         }
         return MemberResponse.from(memberService.changeNickname(memberId, body.get("nickname")));

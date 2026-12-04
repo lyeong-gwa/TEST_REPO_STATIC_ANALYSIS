@@ -143,19 +143,14 @@ public class CsvWriter {
             position++;
             return row;
         }
-
-        @Override
-        public Iterator<List<String>> iterator() {
-            return this;
-        }
     }
 
     /** 한 줄을 모았다가 바깥 writer 로 내보내는 버퍼. */
     private class LineBuffer extends StringWriter {
 
         void emit() throws IOException {
-            // [BadCode][OOP-12] 한정자 없는 flush() - 바깥 CsvWriter.flush() 가 아니라 상속받은 StringWriter.flush() 가 호출된다
-            flush();
+            // [GoodCode][OOP-12] 상속받은 메서드임을 super. 로 명시
+            super.flush();
             writer.write(getBuffer().toString());
             getBuffer().setLength(0);
         }

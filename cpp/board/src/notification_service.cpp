@@ -46,8 +46,7 @@ void NotificationService::enqueue_format(long memberId, NotificationType type, c
     char message[256] = {0};
     va_list args;
     va_start(args, fmt);
-    // [BadCode][VAR-03] 같은 va_list 에 va_start 를 두 번 호출
-    va_start(args, fmt);
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출
     std::vsnprintf(message, sizeof(message), fmt, args);
     va_end(args);
     enqueue(memberId, type, std::string(message));

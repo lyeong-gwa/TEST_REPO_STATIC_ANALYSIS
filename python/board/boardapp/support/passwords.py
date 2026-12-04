@@ -11,8 +11,8 @@ SCHEME = "pbkdf2"
 class PasswordHasher:
     """비밀번호를 해시하고 검증한다."""
 
-    # [BadCode][OOP-16] 클래스 필드 이름이 클래스 이름과 같음
-    PasswordHasher = None
+    # [GoodCode][OOP-16] 필드 이름을 용도에 맞게 바꿈
+    shared_instance = None
 
     def __init__(self, iterations=ITERATIONS):
         """반복 횟수를 정한다."""

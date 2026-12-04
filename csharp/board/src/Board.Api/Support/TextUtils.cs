@@ -58,16 +58,14 @@ public static class TextUtils
             return tags;
         }
         int start = 0;
-        // [BadCode][CTL-21][CTL-22] 조건식(종료 조건)이 비어 있는 for(;;)
-        for (;;)
+        bool more = true;
+        // [GoodCode][CTL-21][CTL-22] 종료 조건을 명시한 while 로 대체
+        while (more)
         {
             int comma = raw.IndexOf(',', start);
             int end = comma < 0 ? raw.Length : comma;
             AddTag(tags, raw.Substring(start, end - start));
-            if (comma < 0)
-            {
-                break;
-            }
+            more = comma >= 0;
             start = comma + 1;
         }
         return tags;

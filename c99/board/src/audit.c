@@ -174,8 +174,8 @@ long audit_append_count(const char *path, const char *line)
 /* command_path 프로그램(로그 수집기)의 표준 입력으로 text 를 넘긴다 */
 board_status audit_pipe_to(const char *command_path, const char *text)
 {
-    // [BadCode][API-07] pipe 인자 배열의 크기가 1
-    int fds[1];
+    // [GoodCode][API-07] pipe 인자는 int[2]
+    int fds[2] = { -1, -1 };
     int wait_status = 0;
     size_t len = strlen(text);
     ssize_t written;

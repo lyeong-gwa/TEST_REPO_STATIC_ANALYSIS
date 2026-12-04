@@ -94,9 +94,10 @@ static void audit_debugf(const char *fmt, ...)
     if (getenv("BOARD_AUDIT_DEBUG") == NULL) {
         return;
     }
-    // [BadCode][VAR-01] va_start 뒤에 va_end 를 호출하지 않음
     va_start(args, fmt);
     vfprintf(stderr, fmt, args);
+    // [GoodCode][VAR-01] 사용이 끝난 va_list 를 va_end 로 정리
+    va_end(args);
 }
 
 static void audit_warnf(const char *fmt, ...)

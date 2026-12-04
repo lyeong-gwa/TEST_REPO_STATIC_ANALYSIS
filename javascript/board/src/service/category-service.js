@@ -16,8 +16,8 @@ class CategoryService {
 
   list(writableOnly) {
     const all = this.categories.findAll();
-    // [BadCode][STY-10] - 양쪽이 같은 표현식(a.sortOrder)이라 항상 0
-    all.sort((a, b) => a.sortOrder - a.sortOrder || a.id - b.id);
+    // [GoodCode][STY-10] 비교 함수에서 a 와 b 의 정렬 순서를 비교
+    all.sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id);
     if (writableOnly) {
       return all.filter(category => category.writable);
     }

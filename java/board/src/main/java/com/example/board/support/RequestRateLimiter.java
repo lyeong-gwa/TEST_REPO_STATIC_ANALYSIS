@@ -29,18 +29,20 @@ public class RequestRateLimiter {
      * @param nowMillis 현재 시각 (밀리초)
      * @return 허용되면 true
      */
-    // [BadCode][CON-04] 메서드 전체를 synchronized 로 선언
-    public synchronized boolean tryAcquire(String key, long nowMillis) {
-        Window window = windows.computeIfAbsent(key, k -> new Window(nowMillis));
-        if (nowMillis - window.startedAt >= windowMillis) {
-            window.startedAt = nowMillis;
-            window.count = 0;
+    // [GoodCode][CON-04] 메서드 대신 필요한 구간만 lock 으로 동기화한다
+    public boolean tryAcquire(String key, long nowMillis) {
+        synchronized (lock) {
+            Window window = windows.computeIfAbsent(key, k -> new Window(nowMillis));
+            if (nowMillis - window.startedAt >= windowMillis) {
+                window.startedAt = nowMillis;
+                window.count = 0;
+            }
+            if (window.count >= maxRequests) {
+                return false;
+            }
+            window.count++;
+            return true;
         }
-        if (window.count >= maxRequests) {
-            return false;
-        }
-        window.count++;
-        return true;
     }
 
     /** 만료된 시간창을 정리한다. 스케줄러에서 주기적으로 호출한다. */

@@ -85,8 +85,8 @@ public class ViewCountBuffer {
      * @return 대기 중인 조회가 있으면 true
      */
     public boolean hasPending(Long postId) {
-        // [BadCode][COL-07] Long 키 맵을 Integer 로 조회 - 항상 false
-        return pending.containsKey(postId.intValue());
+        // [GoodCode][COL-07] 맵의 키 타입(Long) 그대로 조회한다
+        return pending.containsKey(postId);
     }
 
     /** 다음 주기를 기다리지 않고 별도 스레드에서 바로 반영한다 (관리자 요청용). */

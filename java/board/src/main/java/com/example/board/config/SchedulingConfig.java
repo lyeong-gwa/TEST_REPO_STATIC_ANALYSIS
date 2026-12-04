@@ -20,12 +20,11 @@ public class SchedulingConfig {
 
     @Bean(destroyMethod = "shutdown")
     public ScheduledExecutorService boardScheduler(AppProperties properties) {
-        int threads = Math.max(minSchedulerThreads, properties.getNotification().getWorkerThreads());
-        // [BadCode][CON-02] 스케줄러 스레드를 ThreadGroup 에 묶어 생성
-        ThreadFactory factory = task -> new Thread(new ThreadGroup("board-scheduler"), task, "board-scheduler");
-        // [BadCode][CON-08] 코어 스레드 수 0 으로 ScheduledThreadPoolExecutor 생성 (최대 크기는 무시됨)
-        ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(0, factory);
-        executor.setMaximumPoolSize(threads);
+        int threads = Math.max(MIN_SCHEDULER_THREADS, properties.getNotification().getWorkerThreads());
+        // [GoodCode][CON-02] ThreadGroup 없이 이름만 붙이는 ThreadFactory, 관리는 ExecutorService 에 맡긴다
+        ThreadFactory factory = task -> new Thread(task, "board-scheduler");
+        // [GoodCode][CON-08] 설정값(최소 1) 만큼 코어 스레드를 둔다
+        ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(threads, factory);
         executor.setRemoveOnCancelPolicy(true);
         return executor;
     }

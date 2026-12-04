@@ -78,17 +78,20 @@ public class LruCache<K, V> {
     }
 
     /** 접근 순서 LinkedHashMap 으로 가장 오래된 항목을 밀어낸다. */
-    private final class BoundedMap extends LinkedHashMap<K, V> {
+    private static final class BoundedMap<K, V> extends LinkedHashMap<K, V> {
 
         private static final long serialVersionUID = 1L;
 
-        BoundedMap() {
+        private final int capacity;
+
+        BoundedMap(int capacity) {
             super(16, 0.75f, true);
+            this.capacity = capacity;
         }
 
         @Override
         protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
-            // [BadCode][OOP-12] 상속받은 size() 를 호출하지만 바깥 클래스에도 size() 가 있어 혼동됨
+            // [GoodCode][OOP-12] 바깥 클래스에 같은 이름의 메서드가 없어 상속받은 size() 가 명확하다
             return size() > capacity;
         }
     }

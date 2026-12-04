@@ -8,8 +8,8 @@ const { InvalidInputError } = require('../../service/errors');
 const STATUS_CODE_PATTERN = /^[DPHX]$/;
 
 function runMaintenance(container, action) {
-  let result = { skipped: action };
-  // [BadCode][CTL-03] default 가 없는 switch
+  let result;
+  // [GoodCode][CTL-03] 알 수 없는 작업은 마지막 default 에서 거절
   switch (action) {
     case 'flush-views':
       result = { flushed: container.viewCountBuffer.flush() };
@@ -17,6 +17,8 @@ function runMaintenance(container, action) {
     case 'purge-sessions':
       result = { purged: container.memberService.purgeExpiredSessions() };
       break;
+    default:
+      throw new InvalidInputError(`알 수 없는 작업입니다: ${action}`);
   }
   return result;
 }

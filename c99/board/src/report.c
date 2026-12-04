@@ -199,11 +199,14 @@ static long days_from_civil(long year, long month, long day)
     return era * 146097 + doe - 719468;
 }
 
-static const char *report_month_label(const struct report_month *month)
+static char *report_month_label(const struct report_month *month)
 {
-    char label[32];
-    snprintf(label, sizeof(label), "%04d년 %02d월", month->year, month->month);
-    // [BadCode][MEM-08] 지역 배열(label)의 주소를 반환
+    size_t cap = 32;
+    char *label = malloc(cap * sizeof(char));
+    if (label != NULL) {
+        snprintf(label, cap, "%04d년 %02d월", month->year, month->month);
+    }
+    // [GoodCode][MEM-08] 동적 할당한 버퍼를 반환 (호출자가 free)
     return label;
 }
 

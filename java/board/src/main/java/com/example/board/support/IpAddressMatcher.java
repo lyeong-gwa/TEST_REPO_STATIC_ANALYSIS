@@ -75,11 +75,8 @@ public final class IpAddressMatcher {
             return OptionalLong.empty();
         }
         String[] raw = address.strip().split("\\.");
-        String[] parts = new String[raw.length];
-        // [BadCode][COL-02] 반복문으로 배열을 한 칸씩 복사
-        for (int i = 0; i < raw.length; i++) {
-            parts[i] = raw[i];
-        }
+        // [GoodCode][COL-02] 배열 복사는 Arrays.copyOf 사용
+        String[] parts = Arrays.copyOf(raw, raw.length);
         if (parts.length != OCTETS) {
             return OptionalLong.empty();
         }

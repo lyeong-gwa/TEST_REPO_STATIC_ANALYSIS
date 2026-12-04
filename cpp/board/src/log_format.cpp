@@ -59,11 +59,11 @@ void emit(Level value, const std::string& message) {
     std::fprintf(stderr, "%s\n", line.c_str());
 }
 
-void stamp_line(const char* fmt, char (&line)[kStampMax], ...) {
+void stamp_line(char* line, std::size_t size, const char* fmt, ...) {
     va_list args;
-    // [BadCode][VAR-04] va_start 의 두 번째 인자로 배열 참조(reference) 파라미터 사용
-    va_start(args, line);
-    std::vsnprintf(line, kStampMax, fmt, args);
+    // [GoodCode][VAR-04] va_start 의 기준 인자는 형식 문자열(const char*) 파라미터
+    va_start(args, fmt);
+    std::vsnprintf(line, size, fmt, args);
     va_end(args);
 }
 

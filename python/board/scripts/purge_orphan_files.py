@@ -37,6 +37,6 @@ def main(argv):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         print(USAGE)
-        # [BadCode][CTL-18] 반복문 밖에서 break 를 사용함
-        break
+        # [GoodCode][CTL-18] 스크립트 종료는 sys.exit 로 처리함
+        sys.exit(2)
     main(sys.argv)

@@ -152,16 +152,20 @@ public sealed class PushGatewayClient
     {
         string line = recipientId.ToString(CultureInfo.InvariantCulture) + "\t" + message.Replace('\n', ' ') + "\n";
         byte[] payload = Encoding.UTF8.GetBytes(line);
-        // [BadCode][RES-04] Socket 을 만들고 닫지 않음
-        Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-        try
+        // [GoodCode][RES-04] using 으로 소켓을 자동 해제하고 명시적으로 Close
+        using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
         {
-            socket.Connect(_options.Host, _options.Port);
-            socket.Send(payload);
-        }
-        catch (SocketException ex)
-        {
-            throw new IOException("푸시 게이트웨이 연결 실패", ex);
+            try
+            {
+                socket.Connect(_options.Host, _options.Port);
+                socket.Send(payload);
+                socket.Shutdown(SocketShutdown.Both);
+            }
+            catch (SocketException ex)
+            {
+                throw new IOException("푸시 게이트웨이 연결 실패", ex);
+            }
+            socket.Close();
         }
         _logger.LogDebug("푸시 발송: {Recipient}", recipientId);
     }

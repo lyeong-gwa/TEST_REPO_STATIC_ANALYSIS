@@ -21,11 +21,8 @@ function isExpired(issuedAt, ttlMs, now) {
  */
 function lastNDays(count, now) {
   const days = [];
-  // [BadCode][CTL-14] 종료 조건(i < count)과 반대 방향(i--)으로 증감
-  for (let i = count - 1; i < count; i--) {
-    if (i < 0) {
-      break;
-    }
+  // [GoodCode][CTL-14] 감소하는 카운터에 맞는 종료 조건(i >= 0)
+  for (let i = count - 1; i >= 0; i--) {
     days.push(formatDate(now - i * DAY_MS));
   }
   return days;

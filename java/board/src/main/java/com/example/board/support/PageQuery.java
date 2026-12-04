@@ -50,11 +50,16 @@ public record PageQuery(int page, int size) {
      *
      * @param offsetParam 0부터 시작하는 오프셋 문자열
      * @param size        페이지 크기
-     * @return 오프셋이 속한 페이지
+     * @return 오프셋이 속한 페이지 (숫자가 아니면 첫 페이지)
      */
     public static PageQuery fromOffset(String offsetParam, int size) {
-        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 Integer.parseInt
-        int offset = Integer.parseInt(offsetParam);
+        int offset;
+        // [GoodCode][EXC-04] 숫자가 아닌 입력은 NumberFormatException 을 잡아 0 으로 처리
+        try {
+            offset = Integer.parseInt(offsetParam);
+        } catch (NumberFormatException e) {
+            offset = 0;
+        }
         return new PageQuery(Math.max(offset, 0) / size + 1, size);
     }
 

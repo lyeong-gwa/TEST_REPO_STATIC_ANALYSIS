@@ -54,10 +54,9 @@ public class SearchService {
         // [GoodCode][STR-01] 문자열을 새 인스턴스로 복사하지 않고 그대로 사용
         String pattern = TextUtils.toLikePattern(normalized);
         synchronized (keywordCounts) {
-            // [BadCode][NUM-02][NUM-05] new Integer() 로 래퍼 생성
-            keywordCounts.merge(normalized, new Integer(1), Integer::sum);
+            // [GoodCode][NUM-02][NUM-05] 오토박싱(Integer.valueOf) 으로 캐시된 값 사용
+            keywordCounts.merge(normalized, 1, Integer::sum);
         }
-        String pattern = TextUtils.toLikePattern(normalized);
         List<Post> posts = postRepository.searchTitleOrContent(pattern, Math.min(limit, MAX_RESULTS));
         KeywordHighlighter highlighter = new KeywordHighlighter(normalized);
         List<SearchHit> hits = new ArrayList<>(posts.size());

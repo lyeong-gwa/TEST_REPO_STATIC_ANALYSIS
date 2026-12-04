@@ -48,8 +48,8 @@ int checked_percent(long part, long total) {
     return static_cast<int>((part * 100 + total / 2) / total);
 }
 
-// [BadCode][EXC-11] throw() 로 선언한 함수에서 예외를 던짐
-double safe_ratio(double value, long days) throw() {
+// [GoodCode][EXC-11] 예외 명세 없이 선언하고 예외를 던진다
+double safe_ratio(double value, long days) {
     if (days < 0) {
         throw std::domain_error("negative day count");
     }

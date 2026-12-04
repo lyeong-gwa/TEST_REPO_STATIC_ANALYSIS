@@ -4,13 +4,13 @@
 #include <cerrno>
 #include <cstdlib>
 #include <sstream>
+// [GoodCode][PRE-01] 모든 #include 를 파일 맨 앞에 모은다
+#include <algorithm>
 
 namespace {
 const std::size_t kEllipsisLength = 3;
 }  // namespace
 
-// [BadCode][PRE-01] 코드(익명 namespace) 뒤에 #include
-#include <algorithm>
 
 namespace board {
 namespace text {

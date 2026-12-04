@@ -72,7 +72,7 @@ public class PostController {
     @GetMapping("/popular")
     public List<PostSummaryResponse> popular(@RequestParam(required = false) Integer limit) {
         LocalDateTime now = LocalDateTime.now(clock);
-        return postService.popular(limit).stream()
+        return postService.popularOrDefault(limit).stream()
                 .map(p -> PostSummaryResponse.of(p, now))
                 .collect(Collectors.toList());
     }
@@ -81,8 +81,8 @@ public class PostController {
     public PostResponse get(@PathVariable Long postId,
                             @RequestHeader(value = BoardDefaults.MEMBER_ID_HEADER, required = false) Long memberId,
                             HttpServletRequest request) {
-        // [BadCode][NUM-03][NUM-05] 문자열로 바꾸려고 new Long(..) 으로 래퍼 객체를 새로 만듦
-        String viewerKey = memberId == null ? clientIpResolver.resolve(request) : String.valueOf(new Long(memberId));
+        // [GoodCode][NUM-03][NUM-05] 래퍼 객체를 새로 만들지 않고 바로 문자열로 변환
+        String viewerKey = memberId == null ? clientIpResolver.resolve(request) : String.valueOf(memberId);
         Post post = postService.getPost(postId, viewerKey);
         return PostResponse.of(post, postService.currentViewCount(post));
     }

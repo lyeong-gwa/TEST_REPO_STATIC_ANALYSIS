@@ -1,7 +1,6 @@
 const express = require('express');
 const { requireMember } = require('../middleware/auth');
-// [BadCode][BLK-11] require 했지만 사용하지 않는 변수
-const logger = require('../../support/logger');
+// [GoodCode][BLK-11] 쓰지 않는 모듈을 변수에 담지 않음
 const { parseId, toCommentResponse, toCommentThread } = require('../http-helpers');
 
 function commentRouter(container) {

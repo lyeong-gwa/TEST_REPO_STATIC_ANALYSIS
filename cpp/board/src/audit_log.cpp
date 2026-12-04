@@ -30,7 +30,7 @@ std::string clean_field(const std::string& value) {
 }
 
 std::string escape_legacy_field(const std::string& value) {
-    char* buffer = static_cast<char*>(std::malloc((value.size() + 1) * sizeof(char)));
+    char* buffer = new char[value.size() + 1];
     if (buffer == nullptr) {
         return std::string();
     }
@@ -39,7 +39,7 @@ std::string escape_legacy_field(const std::string& value) {
     }
     buffer[value.size()] = '\0';
     std::string result(buffer);
-    // [BadCode][MEM-02] malloc 으로 할당한 메모리를 delete[] 로 해제
+    // [GoodCode][MEM-02] new[] 로 할당하고 짝이 맞는 delete[] 로 해제
     delete[] buffer;
     return result;
 }

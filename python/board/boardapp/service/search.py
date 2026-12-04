@@ -60,6 +60,5 @@ class SearchService:
                 entry = found.setdefault(post.id, {"post": post, "score": 0})
                 entry["score"] += score(post, keyword)
         ranked = sorted(found.values(), key=lambda e: (-e["score"], -e["post"].id))
-        # [BadCode][DOC-05] 사용하지 않는 코드가 주석으로 남아 있음
-        # ranked = [e for e in ranked if e["score"] > 1]
+        # [GoodCode][DOC-05] 주석 처리된 코드를 삭제함
         return [to_hit(e, keywords) for e in ranked[: self.limit]]

@@ -77,8 +77,8 @@ public class NotificationService {
         log.debug("알림 생성: 회원 {}, 종류 {}", recipientId, type);
         Notification notification = new Notification(recipientId, type, message, LocalDateTime.now(clock));
         addToInbox(notification);
-        // [BadCode][NUM-04][NUM-05] new Short() 로 불필요한 래퍼 객체 생성
-        Short firstAttempt = new Short((short) 1);
+        // [GoodCode][NUM-04][NUM-05] 래퍼 객체를 만들지 않고 원시 타입을 쓴다
+        short firstAttempt = 1;
         submit(notification, firstAttempt);
     }
 

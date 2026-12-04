@@ -88,9 +88,10 @@ public class ContentPolicy {
     int countLinks(String text) {
         Matcher matcher = LINK.matcher(text);
         int links = 0;
-        // [BadCode][CTL-02] while 본문에 중괄호가 없음
-        while (matcher.find())
+        // [GoodCode][CTL-02] while 본문을 중괄호로 감쌈
+        while (matcher.find()) {
             links++;
+        }
         return links;
     }
 

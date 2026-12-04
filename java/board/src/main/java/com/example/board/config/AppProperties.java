@@ -21,8 +21,8 @@ public class AppProperties {
 
     public AppProperties() {
         this.siteName = "board";
-        // [BadCode][BLK-02] 세미콜론 중복 (내용 없는 문장)
-        this.pageSize = 20;;
+        // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
+        this.pageSize = 20;
         this.maxPageSize = 100;
         this.reportDirectory = "build/reports";
         this.upload = new Upload();

@@ -89,9 +89,8 @@ public class StatisticsService {
         Map<String, Integer> usage = new TreeMap<>();
         for (Post post : postRepository.findMostViewed(TAG_SAMPLE_SIZE)) {
             for (String tag : post.getTags()) {
+                // [GoodCode][CTL-01] 루프 끝의 불필요한 continue 없이 본문을 끝낸다
                 usage.merge(tag, 1, Integer::sum);
-                // [BadCode][CTL-01] 루프 본문 마지막의 불필요한 continue
-                continue;
             }
         }
         return usage;

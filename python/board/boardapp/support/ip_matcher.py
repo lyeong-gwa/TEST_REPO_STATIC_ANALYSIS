@@ -18,9 +18,9 @@ class IpAllowList:
         try:
             ip = ipaddress.ip_address(address)
             allowed = any(ip in net for net in self.networks)
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [GoodCode][BLK-09] 잘못된 주소 형식을 기록함
         except ValueError:
-            pass
+            logger.warning("IP 주소 형식이 올바르지 않음 %s", address)
         return allowed
 
     def describe(self):

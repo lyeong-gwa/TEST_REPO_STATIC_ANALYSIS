@@ -31,10 +31,7 @@ public enum MemberRole {
 
     /** 하루에 쓸 수 있는 게시글 수. */
     public int dailyPostLimit() {
-        int limit = level * 10;
-        // [BadCode][BLK-07][CTL-03] case 가 하나도 없는 빈 switch (default 도 없음)
-        switch (this) {
-        }
-        return limit;
+        // [GoodCode][BLK-07][CTL-03] 아무 분기도 없던 빈 switch 제거 (결과는 기존과 동일)
+        return level * 10;
     }
 }

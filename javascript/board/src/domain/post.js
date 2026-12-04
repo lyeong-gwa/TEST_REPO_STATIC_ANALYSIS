@@ -1,7 +1,7 @@
 const { PostStatus } = require('./post-status');
 
-// [BadCode][STY-08] 예약어 private 를 매개변수명으로 사용
-const visibilityOf = private => private ? 'private' : 'public';
+// [GoodCode][STY-08] 예약어(private) 대신 hidden 을 매개변수명으로 사용
+const visibilityOf = hidden => hidden ? 'private' : 'public';
 
 /**
  * 게시글.

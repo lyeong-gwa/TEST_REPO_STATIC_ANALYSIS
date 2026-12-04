@@ -133,7 +133,7 @@ public class StatisticsDao {
         } catch (SQLException e) {
             throw new DataRetrievalFailureException("회원별 댓글 수 조회 실패", e);
         }
-        // [BadCode][COL-07] Long 키 Map 을 int(Integer) 로 조회 - 항상 null
+        // [GoodCode][COL-07] 키 타입(Long)에 맞는 long 상수로 조회
         log.debug("관리자 댓글 수: {}", result.get(ADMIN_MEMBER_ID));
         return result;
     }

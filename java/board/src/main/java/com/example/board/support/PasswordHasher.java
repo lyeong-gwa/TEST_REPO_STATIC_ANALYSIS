@@ -56,8 +56,8 @@ public final class PasswordHasher {
     static long fingerprint(byte[] hashed) {
         int high = ByteBuffer.wrap(hashed, 0, 4).getInt();
         int low = ByteBuffer.wrap(hashed, 4, 4).getInt();
-        // [BadCode][NUM-07] int 를 32 비트 시프트 - 시프트 폭이 0 으로 잘려 상위 비트가 사라진다
-        return (high << 32) | (low & LOW_INT_MASK);
+        // [GoodCode][NUM-07] long 으로 넓힌 뒤 32비트 시프트
+        return ((long) high << 32) | (low & LOW_INT_MASK);
     }
 
     private static MessageDigest newDigest() {

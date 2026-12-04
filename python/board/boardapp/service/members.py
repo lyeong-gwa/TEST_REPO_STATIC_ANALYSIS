@@ -70,8 +70,7 @@ class MemberService:
         member = self.get(member_id)
         nickname = normalize_spaces(str(payload.get("nickname", member.nickname)))
         email = str(payload.get("email", member.email)).strip()
-        # [BadCode][STY-06] 변수를 자기 자신에게 다시 할당함
-        nickname = nickname
+        # [GoodCode][STY-06] 의미 없는 자기 할당을 삭제함
         if is_blank(nickname) or len(nickname) > NICKNAME_MAX or not is_valid_email(email):
             raise InvalidInputError("별명 또는 이메일 형식이 올바르지 않습니다")
         self.members.update_profile(member.id, nickname, email)

@@ -4,9 +4,10 @@
 
 BEGIN;
 
--- [BadCode][SQL-04] WHERE 없는 UPDATE 로 전 회원 갱신
-UPDATE members
-SET failed_login_count = 0;
+-- [GoodCode][SQL-04] 실패 횟수가 남아 있는 회원만 초기화
+UPDATE members AS m
+SET failed_login_count = 0
+WHERE m.failed_login_count > 0;
 
 UPDATE members AS m
 SET active = FALSE,

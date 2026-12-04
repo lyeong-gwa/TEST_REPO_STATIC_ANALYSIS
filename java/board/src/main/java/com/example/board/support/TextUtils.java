@@ -164,7 +164,7 @@ public final class TextUtils {
 
         String apply(String tag);
 
-        // [BadCode][OOP-11] Object.clone() 과 반환형이 충돌(void)해 어떤 클래스도 구현할 수 없다
-        void clone();
+        // [GoodCode][OOP-11] Object 메서드와 충돌하지 않는 이름/반환형의 복제 메서드
+        TagRule copy();
     }
 }

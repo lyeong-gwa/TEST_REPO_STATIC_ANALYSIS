@@ -10,9 +10,8 @@
 #include "board/audit.h"
 #include "board/text.h"
 
-#define AUDIT_HAVE_VAR_LOG defined(__linux__)
-// [BadCode][PRE-03] 매크로 치환으로 만들어진 defined 를 #if 에서 사용 (표준 형태가 아님)
-#if AUDIT_HAVE_VAR_LOG
+// [GoodCode][PRE-03] defined 는 #if 안에서 defined(이름) 형태로만 사용
+#if defined(__linux__)
 #define AUDIT_DEFAULT_PATH "/var/log/board/audit.log"
 #else
 #define AUDIT_DEFAULT_PATH "audit.log"

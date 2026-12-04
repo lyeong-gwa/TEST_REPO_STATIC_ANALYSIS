@@ -50,25 +50,19 @@ public sealed class AttachmentService
         }
         string original = FileNames.Sanitize(fileName);
         string extension = FileNames.Extension(original);
-        if (!_options.AllowedExtensions.Contains(extension))
+        if (!_options.AllowedExtensions.Contains(extension) || Array.IndexOf(BlockedExtensions, extension) >= 0)
         {
             throw Rejected(original, 0, "허용되지 않는 파일 형식입니다.");
         }
         string stored = FileNames.UniqueStoredName(_root, extension);
         string path = Path.Combine(_root, stored);
         long written = 0;
-        try
+        written = Copy(content, path);
+        // [GoodCode][EXC-01] 크기 검사와 예외는 finally 없이 일반 흐름에서 처리
+        if (written > _options.MaxAttachmentBytes)
         {
-            written = Copy(content, path);
-        }
-        finally
-        {
-            if (written > _options.MaxAttachmentBytes)
-            {
-                File.Delete(path);
-                // [BadCode][EXC-01] finally 블록에서 예외를 던짐
-                throw Rejected(original, written, "파일 크기 제한을 넘었습니다.");
-            }
+            File.Delete(path);
+            throw Rejected(original, written, "파일 크기 제한을 넘었습니다.");
         }
         var attachment = new Attachment
         {

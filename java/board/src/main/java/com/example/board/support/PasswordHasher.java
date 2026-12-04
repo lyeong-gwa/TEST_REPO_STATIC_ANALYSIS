@@ -26,8 +26,8 @@ public final class PasswordHasher {
         }
         MessageDigest digest = newDigest();
         digest.update(salt.getBytes(StandardCharsets.UTF_8));
-        // [BadCode][NUL-05] 바로 위에서 null 이면 던졌으므로 rawPassword != null 검사는 항상 참
-        byte[] hashed = digest.digest(rawPassword != null ? rawPassword.getBytes(StandardCharsets.UTF_8) : new byte[0]);
+        // [GoodCode][NUL-05] 이미 검사한 값을 다시 null 검사하지 않음
+        byte[] hashed = digest.digest(rawPassword.getBytes(StandardCharsets.UTF_8));
         return toHex(hashed);
     }
 

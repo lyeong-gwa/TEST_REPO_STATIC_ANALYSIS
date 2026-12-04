@@ -106,10 +106,8 @@ public class Post extends AbstractEntity {
     }
 
     public void setTags(List<String> tags) {
-        // [BadCode][BLK-03] 의미 없는 독립 블록으로 감싼 대입
-        {
-            this.tags = new ArrayList<>(tags);
-        }
+        // [GoodCode][BLK-03] 불필요한 블록 없이 바로 대입
+        this.tags = new ArrayList<>(tags);
     }
 
     public boolean isWrittenBy(Long memberId) {

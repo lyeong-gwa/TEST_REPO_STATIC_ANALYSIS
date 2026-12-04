@@ -15,8 +15,9 @@ WHERE p.status <> 'D'
   AND p.created_at >= CAST(now() AS date) - 90
 GROUP BY CAST(p.created_at AS date), p.category_id;
 
--- [BadCode][SQL-04] WHERE 없는 DELETE 로 검색어 집계 전체 삭제
-DELETE FROM search_keyword_stats;
+-- [GoodCode][SQL-04] 검색 로그에 있는 키워드의 집계만 삭제
+DELETE FROM search_keyword_stats AS k
+WHERE k.keyword IN (SELECT l.keyword FROM search_logs AS l);
 
 INSERT INTO search_keyword_stats (keyword, hit_count, last_searched_at)
 SELECT l.keyword, COUNT(l.id), MAX(l.searched_at)

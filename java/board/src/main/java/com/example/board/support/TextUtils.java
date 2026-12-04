@@ -17,10 +17,7 @@ public final class TextUtils {
     private static final String SOFT_BREAK = "\u200B";
     private static final int MAX_TAGS = 10;
 
-    // [BadCode][BLK-06] 아무 일도 하지 않는 빈 static 블록
-    static {
-    }
-
+    // [GoodCode][BLK-06] 빈 static 블록 없이 상수는 필드 선언에서 초기화
     private TextUtils() {
         throw new IllegalStateException("유틸리티 클래스는 생성할 수 없습니다");
     }

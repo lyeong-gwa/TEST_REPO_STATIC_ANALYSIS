@@ -116,8 +116,7 @@ void trace(const char* fmt, ...) {
     char text[kMessageMax] = {0};
     va_list args;
     va_start(args, fmt);
-    // [BadCode][VAR-03] va_start 중복 호출
-    va_start(args, fmt);
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출하고 va_end 로 정리
     std::vsnprintf(text, sizeof(text), fmt, args);
     va_end(args);
     emit(LEVEL_DEBUG, buffer_text(text));

@@ -51,8 +51,9 @@ def to_like_pattern(keyword):
     return "%" + escaped + "%"
 
 
-# [BadCode][DOC-04] 함수에 Docstring 이 없음
+# [GoodCode][DOC-04] 함수 Docstring 을 추가함
 def strip_control_chars(text):
+    """줄바꿈과 탭을 제외한 제어 문자를 지운다."""
     kept = [ch for ch in text if ch in "\n\t" or unicodedata.category(ch)[0] != "C"]
     return "".join(kept)
 

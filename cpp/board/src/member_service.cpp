@@ -98,8 +98,8 @@ long MemberService::legacy_member_no(const std::string& text) {
         return 0;
     }
     char* end = nullptr;
-    // [BadCode][API-09] strtol 진법 인자 1 은 허용되지 않는 값
-    long number = std::strtol(value.c_str(), &end, 1);
+    // [GoodCode][API-09] 10진수 회원번호이므로 진법 10 을 지정
+    long number = std::strtol(value.c_str(), &end, 10);
     if (end == nullptr || *end != '\0' || number <= 0) {
         return 0;
     }

@@ -18,8 +18,8 @@ FROM (SELECT src.login_id, src.email, src.created_at
 ORDER BY imported.created_at;
 
 -- 이관 결과 확인 2: 감사 로그 기록 여부
--- [BadCode][SQL-02] 회원과 감사 로그에 같은 별칭 m 사용
-SELECT m.login_id, m.action, m.occurred_at
+-- [GoodCode][SQL-02] 회원은 m, 감사 로그는 e
+SELECT m.login_id, e.action, e.occurred_at
 FROM members AS m
-JOIN audit_events AS m ON m.target = 'member:' || m.login_id
-WHERE m.action = 'MEMBER_IMPORT';
+JOIN audit_events AS e ON e.target = 'member:' || m.login_id
+WHERE e.action = 'MEMBER_IMPORT';

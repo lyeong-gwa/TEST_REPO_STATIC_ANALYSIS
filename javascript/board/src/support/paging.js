@@ -2,8 +2,8 @@ const constants = require('../config/constants');
 
 function parsePositiveInt(raw, fallback) {
   const value = Number.parseInt(raw, 10);
-  // [BadCode][TYP-05] NaN 과 직접 비교 (항상 false)
-  if (value === NaN) {
+  // [GoodCode][TYP-05] NaN 여부는 Number.isNaN() 으로 판단
+  if (Number.isNaN(value)) {
     return fallback;
   }
   return value > 0 ? value : fallback;

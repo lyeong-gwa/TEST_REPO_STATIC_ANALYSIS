@@ -33,8 +33,8 @@ function parsePageQuery(query) {
 }
 
 function totalPages(total, size) {
-  // [BadCode][STY-09] 반환식 전체를 의미 없는 괄호로 감쌈
-  return (Math.max(1, Math.ceil(total / size)));
+  // [GoodCode][STY-09] 불필요한 바깥 괄호 없이 반환
+  return Math.max(1, Math.ceil(total / size));
 }
 
 function pageNumbers(current, pageCount, windowSize) {

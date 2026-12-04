@@ -37,8 +37,8 @@ public record PageQuery(int page, int size) {
             return fallback;
         }
         try {
-            // [BadCode][NUM-05] int 가 필요한데 Integer.valueOf() 로 래퍼를 만든 뒤 intValue()
-            int parsed = Integer.valueOf(value.strip()).intValue();
+            // [GoodCode][NUM-05] 원시 int 를 바로 돌려주는 parseInt 사용
+            int parsed = Integer.parseInt(value.strip());
             return parsed > 0 ? parsed : fallback;
         } catch (NumberFormatException e) {
             return fallback;

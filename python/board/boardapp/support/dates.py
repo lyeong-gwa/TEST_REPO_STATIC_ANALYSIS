@@ -18,11 +18,9 @@ def parse(text):
 def relative_label(text, now):
     """작성 시각을 지금 기준의 상대 표기로 바꾼다."""
     seconds = int(now.timestamp() - parse(text).timestamp())
-    # [BadCode][CTL-15] if 와 elif 의 조건이 같아 두 번째 분기는 실행되지 않음
+    # [GoodCode][CTL-15] 중복 조건 분기를 제거함
     if seconds < 60:
         label = "방금 전"
-    elif seconds < 60:
-        label = "1분 전"
     elif seconds < 3600:
         label = f"{seconds // 60}분 전"
     elif seconds < 86400:

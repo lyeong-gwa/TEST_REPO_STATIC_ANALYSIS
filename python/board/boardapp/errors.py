@@ -56,7 +56,9 @@ class DuplicateError(BoardError):
     error_code = "DUPLICATE"
 
 
-# [BadCode][DOC-04] 클래스에 Docstring 이 없음
+# [GoodCode][DOC-04] 클래스 Docstring 을 추가함
 class StorageError(BoardError):
+    """첨부파일 저장소 입출력 오류에 쓴다."""
+
     status_code = 500
     error_code = "STORAGE_ERROR"

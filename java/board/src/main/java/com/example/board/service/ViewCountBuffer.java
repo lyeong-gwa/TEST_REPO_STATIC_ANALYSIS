@@ -47,8 +47,8 @@ public class ViewCountBuffer {
      */
     public boolean record(Long postId, String viewerKey) {
         if (viewerKey == null) {
-            // [BadCode][NUL-04] NullPointerException 을 직접 throw
-            throw new NullPointerException("viewerKey 가 없습니다");
+            // [GoodCode][NUL-04] NullPointerException 대신 인자 오류로 알린다
+            throw new IllegalArgumentException("viewerKey 가 없습니다");
         }
         // [BadCode][TYP-04] Long 과 String 을 equals 로 비교 - 항상 false
         if (postId.equals(viewerKey)) {

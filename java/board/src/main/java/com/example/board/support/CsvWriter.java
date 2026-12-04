@@ -113,14 +113,14 @@ public class CsvWriter {
         // [GoodCode][CTL-08] 루프 안에서 갱신되는 값을 조건으로 사용
         while (idx >= 0) {
             count++;
-            from = idx + 1;
+            idx = cell.indexOf(QUOTE, idx + 1);
         }
         return count;
     }
 
-    /** 표 데이터를 한 행씩 넘겨주는 반복자. for-each 에도 쓰려고 Iterable 도 구현했다. */
-    // [BadCode][COL-10] Iterator 이면서 iterator() 가 this 를 돌려주는 Iterable - 두 번째 순회는 비어 있다
-    static final class RowIterator implements Iterator<List<String>>, Iterable<List<String>> {
+    /** 표 데이터를 한 행씩 넘겨주는 반복자. */
+    // [GoodCode][COL-10] Iterator 만 구현 (Iterable 은 매번 새 반복자를 만드는 쪽에서)
+    static final class RowIterator implements Iterator<List<String>> {
 
         private final List<List<String>> table;
         private int position;

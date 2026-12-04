@@ -73,8 +73,8 @@ public final class TextUtils {
      * @param maxLength 최대 길이
      * @return 요약 문자열
      */
-    // [BadCode][OOP-09] summarize(String, int) 와 정적 타입에 따라 갈리는 혼동되는 오버로드
-    static String summarize(Object content, int maxLength) {
+    // [GoodCode][OOP-09] 오버로드 대신 이름이 다른 메서드로 분리
+    static String summarizeObject(Object content, int maxLength) {
         return summarize(String.valueOf(content), maxLength);
     }
 

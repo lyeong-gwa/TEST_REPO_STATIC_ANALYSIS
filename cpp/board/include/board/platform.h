@@ -10,8 +10,8 @@
 #else
 #define BOARD_PATH_SEP '/'
 #define BOARD_PATH_SEP_STR "/"
-// [BadCode][PRE-02] '#' 과 endif 사이에 공백
-# endif
+// [GoodCode][PRE-02] '#endif' 로 공백 없이 작성
+#endif
 
 #ifdef _WIN32
 // [BadCode][PRE-03] defined 연산자 인수에 비교식 사용 (MSVC 버전 판별)

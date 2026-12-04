@@ -157,8 +157,8 @@ long decode_short_code(const std::string& code) {
     }
     errno = 0;
     char* end = nullptr;
-    // [BadCode][API-09] strtol 진법 인자 40 은 허용 범위(2~36)를 벗어남
-    long decoded = std::strtol(cleaned.c_str(), &end, 40);
+    // [GoodCode][API-09] 단축 코드는 base36 이므로 진법 36 을 지정
+    long decoded = std::strtol(cleaned.c_str(), &end, 36);
     if (errno != 0 || end == nullptr || *end != '\0' || decoded <= 0) {
         return 0;
     }

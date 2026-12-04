@@ -39,7 +39,6 @@ board_status notify_push(struct notify_center *center, long member_id, notify_ty
         return BOARD_ERR_INVALID;
     }
     len = strlen(message);
-    // [BadCode][MEM-09] malloc 한 메시지 버퍼를 해제하지 않음
     text = malloc((len + 1) * sizeof(char));
     if (text == NULL) {
         return BOARD_ERR_NO_MEMORY;
@@ -60,6 +59,8 @@ board_status notify_push(struct notify_center *center, long member_id, notify_ty
         text_copy(item->message, sizeof(item->message), text_trim(text));
         item->created_at = time(NULL);
     }
+    // [GoodCode][MEM-09] 임시 버퍼를 free 로 해제
+    free(text);
     return status;
 }
 

@@ -6,6 +6,8 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <time.h>
+// [GoodCode][PRE-01] #include 는 모두 파일 첫머리, 코드보다 앞에 둔다
+#include <unistd.h>
 
 #include "board/notify.h"
 #include "board/text.h"
@@ -111,9 +113,6 @@ board_status notify_spool(const char *spool_path, const char *to, const char *bo
     }
     return status;
 }
-
-// [BadCode][PRE-01] 코드(함수 정의) 뒤에 #include 가 나옴
-#include <unistd.h>
 
 /* mailer_path 프로그램(sendmail -t 호환)의 표준 입력으로 메일을 넘긴다 */
 board_status notify_send_mail(const struct notify_center *center, const char *to, const char *nickname,

@@ -55,13 +55,13 @@ public final class PageNumbers implements Iterable<Integer> {
 
         @Override
         public Iterator<Integer> iterator() {
-            return pages;
+            return new RangeIterator(start, end);
         }
     }
 
     /** first..last 를 차례로 돌려주는 반복자. */
-    // [BadCode][COL-10] Iterator 이면서 Iterable 을 구현하고 iterator() 에서 자기 자신을 돌려줌
-    private static final class RangeIterator implements Iterator<Integer>, Iterable<Integer> {
+    // [GoodCode][COL-10] 반복자는 Iterator 만 구현하고, 순회 가능한 쪽(PageNumbers) 이 새 반복자를 만든다
+    private static final class RangeIterator implements Iterator<Integer> {
 
         private final int end;
         private int next;
@@ -84,11 +84,6 @@ public final class PageNumbers implements Iterable<Integer> {
             int value = next;
             next++;
             return value;
-        }
-
-        @Override
-        public Iterator<Integer> iterator() {
-            return this;
         }
     }
 }

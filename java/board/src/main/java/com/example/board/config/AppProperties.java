@@ -95,8 +95,8 @@ public class AppProperties {
 
         public Upload() {
             this.directory = "build/uploads";
-            // [BadCode][STY-04] 공백이 연산자 우선순위와 반대 (4MB + 1MB 를 곱셈처럼 보이게 씀)
-            this.maxFileSize = 4L * 1024 * 1024+1024 * 1024;
+            // [GoodCode][STY-04] 연산자 주변 공백을 일정하게 (4MB + 1MB)
+            this.maxFileSize = 4L * 1024 * 1024 + 1024 * 1024;
             this.allowedExtensions = new ArrayList<>(List.of("txt", "png", "jpg", "pdf"));
         }
 

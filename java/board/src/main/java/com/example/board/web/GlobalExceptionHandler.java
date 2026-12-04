@@ -71,9 +71,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MissingRequestHeaderException.class)
     public ResponseEntity<ErrorResponse> handleMissingHeader(MissingRequestHeaderException e) {
-        String message = e.getHeaderName();
-        // [BadCode][STR-02] String 에 += 로 문자열을 덧붙임
-        message += " 헤더가 필요합니다";
+        // [GoodCode][STR-02] += 대신 String.format 으로 한 번에 만듦
+        String message = String.format("%s 헤더가 필요합니다", e.getHeaderName());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(body(ErrorCodes.FORBIDDEN, message));
     }
 

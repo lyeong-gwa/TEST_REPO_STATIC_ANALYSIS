@@ -38,16 +38,18 @@ public sealed class CsvWriter
         var current = new StringBuilder();
         bool inQuotes = false;
         int length = line.Length;
-        for (int i = 0; i < length; i++)
+        int i = 0;
+        while (i < length)
         {
             char c = line[i];
+            int step = 1;
             if (inQuotes)
             {
                 if (c == '"' && i + 1 < length && line[i + 1] == '"')
                 {
                     current.Append('"');
-                    // [BadCode][CTL-07] 이스케이프된 따옴표를 건너뛰려고 for 제어 변수를 증가
-                    i++;
+                    // [GoodCode][CTL-07] while 루프에서 이동 폭을 계산해 한 곳에서만 위치를 갱신
+                    step = 2;
                 }
                 else if (c == '"')
                 {
@@ -71,6 +73,7 @@ public sealed class CsvWriter
             {
                 current.Append(c);
             }
+            i += step;
         }
         fields.Add(current.ToString());
         return fields;

@@ -14,8 +14,8 @@
 #endif
 
 #ifdef _WIN32
-// [BadCode][PRE-03] defined 연산자 인수에 비교식 사용 (MSVC 버전 판별)
-#if defined(_MSC_VER >= 1900)
+// [GoodCode][PRE-03] defined 는 식별자만 받고, 버전 비교는 별도의 식으로 둔다
+#if defined(_MSC_VER) && _MSC_VER >= 1900
 #define BOARD_HAS_SNPRINTF 1
 #endif
 #else

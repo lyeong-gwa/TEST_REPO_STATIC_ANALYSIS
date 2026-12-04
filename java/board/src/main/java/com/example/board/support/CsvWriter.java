@@ -22,9 +22,8 @@ public class CsvWriter {
     private int rows;
 
     public CsvWriter(Writer writer) {
+        // [GoodCode][OOP-04] 생성자는 인스턴스 필드만 초기화 (정적 카운터 없음)
         this.writer = writer;
-        // [BadCode][OOP-04] 인스턴스 생성자에서 정적 필드를 직접 수정
-        createdWriters++;
     }
 
     // [BadCode][CON-04] 메서드 레벨 synchronized

@@ -1,12 +1,12 @@
 -- 관리자 리포트 쿼리 (관리자 화면 / 월간 보고서 export)
 
 -- name: categorySummary (카테고리별 글 수와 조회수)
--- [BadCode][SQL-03] 카테고리-게시글 조인에서 컬럼 별칭 누락 (code, name, sort_order)
-SELECT code, name, COUNT(p.id) AS post_count, COALESCE(SUM(p.view_count), 0) AS total_views
+-- [GoodCode][SQL-03] 조인의 모든 컬럼에 별칭 명시
+SELECT c.code, c.name, COUNT(p.id) AS post_count, COALESCE(SUM(p.view_count), 0) AS total_views
 FROM categories AS c
 LEFT JOIN posts AS p ON p.category_id = c.id AND p.status <> 'D'
-GROUP BY code, name, sort_order
-ORDER BY sort_order;
+GROUP BY c.code, c.name, c.sort_order
+ORDER BY c.sort_order;
 
 -- name: activeAuthors (게시 글 2건 이상 작성자)
 -- [BadCode][SQL-07] 작성자별 집계 서브쿼리에 별칭 없음

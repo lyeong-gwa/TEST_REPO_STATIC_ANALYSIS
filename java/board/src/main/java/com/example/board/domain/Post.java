@@ -116,8 +116,8 @@ public class Post extends AbstractEntity {
 
     /** 헤더(X-Member-Id) 로 받은 문자열 회원 ID 가 작성자인지 확인한다. */
     public boolean isWrittenByHeader(String memberIdHeader) {
-        // [BadCode][TYP-04] Long 과 String 을 equals 로 비교 (항상 false)
-        return authorId != null && authorId.equals(memberIdHeader);
+        // [GoodCode][TYP-04] 같은 타입(String) 끼리 비교
+        return authorId != null && String.valueOf(authorId).equals(memberIdHeader);
     }
 
     @Override

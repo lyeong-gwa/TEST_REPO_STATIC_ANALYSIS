@@ -14,8 +14,9 @@ function tallyStatuses(posts) {
         break;
       case PostStatus.DELETED:
         counts.deleted += 1;
-      // [BadCode][CTL-11][CTL-16] case 를 빠뜨려 HIDDEN 이 일반 라벨이 됨 (DELETED 가 흘러내림)
-      HIDDEN:
+        break;
+      // [GoodCode][CTL-11][CTL-16] case 키워드를 붙인 정상 case 라벨
+      case PostStatus.HIDDEN:
         counts.hidden += 1;
         break;
       default:

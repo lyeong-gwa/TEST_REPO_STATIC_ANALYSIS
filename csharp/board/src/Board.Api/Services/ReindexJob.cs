@@ -13,6 +13,7 @@ public sealed class ReindexJob
     private readonly ILogger<ReindexJob> _logger;
     private readonly object _sync = new object();
     private Thread? _thread;
+    private CancellationTokenSource? _cancellation;
     private int _processed;
 
     public ReindexJob(PostRepository posts, ILogger<ReindexJob> logger)
@@ -43,7 +44,10 @@ public sealed class ReindexJob
                 return false;
             }
             Interlocked.Exchange(ref _processed, 0);
-            _thread = new Thread(Run) { IsBackground = true, Name = "tag-reindex" };
+            var cancellation = new CancellationTokenSource();
+            _cancellation?.Dispose();
+            _cancellation = cancellation;
+            _thread = new Thread(() => Run(cancellation.Token)) { IsBackground = true, Name = "tag-reindex" };
             _thread.Start();
             return true;
         }
@@ -55,21 +59,22 @@ public sealed class ReindexJob
         {
             if (_thread != null && _thread.IsAlive)
             {
-#pragma warning disable SYSLIB0006
-                // [BadCode][CON-09] Thread.Abort 로 재색인 스레드를 강제 종료
-                _thread.Abort();
-#pragma warning restore SYSLIB0006
+                // [GoodCode][CON-09] 취소 토큰으로 협조적 종료를 요청
+                _cancellation?.Cancel();
                 _logger.LogWarning("태그 재색인 취소 요청");
             }
         }
     }
 
-    private void Run()
+    private void Run(CancellationToken token)
     {
         List<KeyValuePair<long, string?>> items = _posts.FindAllTags();
         foreach (KeyValuePair<long, string?> item in items)
         {
-            Reindex(item.Key, item.Value);
+            if (!token.IsCancellationRequested)
+            {
+                Reindex(item.Key, item.Value);
+            }
         }
         _logger.LogInformation("태그 재색인 완료: {Count}건", Processed);
     }

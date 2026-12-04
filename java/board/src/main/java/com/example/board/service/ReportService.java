@@ -74,14 +74,14 @@ public class ReportService {
             csv.writeRow(CSV_HEADER);
             int total = postService.countPosts(categoryId);
             int pages = new PageQuery(1, EXPORT_PAGE_SIZE).totalPages(total);
-            for (int page = 1; page <= pages;) {
-                // [BadCode][CTL-07] 안쪽 for 의 증감식이 자기 변수 batch 대신 바깥 루프 변수 page 를 증가시킴
-                for (int batch = 0; batch < PAGES_PER_FLUSH && page <= pages; page++) {
-                    for (Post post : postService.listPosts(categoryId, new PageQuery(page, EXPORT_PAGE_SIZE))) {
-                        writePost(csv, post);
-                    }
+            for (int page = 1; page <= pages; page++) {
+                // [GoodCode][CTL-07] 안쪽 루프는 자기 반복 변수만 사용하고 바깥 변수 page 는 건드리지 않는다
+                for (Post post : postService.listPosts(categoryId, new PageQuery(page, EXPORT_PAGE_SIZE))) {
+                    writePost(csv, post);
                 }
-                csv.flush();
+                if (page % PAGES_PER_FLUSH == 0) {
+                    csv.flush();
+                }
             }
             csv.flush();
             rows = csv.getRows();

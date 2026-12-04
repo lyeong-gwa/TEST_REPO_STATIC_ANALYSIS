@@ -54,8 +54,9 @@ public class AuditService {
         int saved;
         try {
             saved = flush();
-        // [BadCode][EXC-06] 빈 finally - MDC 정리 코드가 빠짐
+        // [GoodCode][EXC-06] finally 에서 MDC 값을 정리한다
         } finally {
+            MDC.remove(MDC_JOB);
         }
         if (saved > 0) {
             log.debug("감사 로그 {}건 저장", saved);

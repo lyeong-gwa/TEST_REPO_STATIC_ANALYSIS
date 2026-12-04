@@ -47,13 +47,10 @@ public sealed class AuditService
         {
             _logger.LogError(ex, "감사 로그 저장 실패: {Action}", action);
         }
-        finally
+        // [GoodCode][EXC-01] 실패 판정과 예외는 finally 밖에서 처리
+        if (!written && _options.StrictAudit)
         {
-            if (!written && _options.StrictAudit)
-            {
-                // [BadCode][EXC-01] finally 블록에서 예외를 던짐 - 원래 예외를 덮어씀
-                throw new InvalidOperationException("감사 로그를 기록하지 못했습니다.");
-            }
+            throw new InvalidOperationException("감사 로그를 기록하지 못했습니다.");
         }
     }
 

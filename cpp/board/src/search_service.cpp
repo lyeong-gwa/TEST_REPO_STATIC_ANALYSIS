@@ -119,8 +119,8 @@ std::string SearchService::snippet(const std::string& body, const std::string& k
         piece.erase(piece.size() - 1);
     }
     bool truncated = start + piece.size() < body.size();
-    // [BadCode][STR-13] 문자열 리터럴 포인터에 정수를 더해 접미사를 고름
-    const char* suffix = "..." + (truncated ? 0 : 3);
+    // [GoodCode][STR-13] 포인터 연산 대신 조건식으로 접미사 선택
+    const char* suffix = truncated ? "..." : "";
     std::string result = text::escape_html(piece);
     result.append(suffix);
     return result;

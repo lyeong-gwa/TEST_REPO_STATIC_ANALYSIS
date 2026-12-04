@@ -237,8 +237,8 @@ public class NotificationService {
 
         @Override
         public Thread newThread(Runnable task) {
-            // [BadCode][CON-02] 스레드마다 ThreadGroup 을 만들어 사용
-            Thread thread = new Thread(new ThreadGroup("notify"), task, prefix.concat(String.valueOf(sequence.incrementAndGet())));
+            // [GoodCode][CON-02] ThreadGroup 없이 스레드를 만든다 (관리는 ExecutorService 가 담당)
+            Thread thread = new Thread(task, prefix.concat(String.valueOf(sequence.incrementAndGet())));
             thread.setDaemon(true);
             return thread;
         }

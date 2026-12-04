@@ -82,8 +82,8 @@ public class AttachmentService {
         attachment.setSize(written);
         attachment.setContentType(guessContentType(target));
         attachment.touch(LocalDateTime.now(clock));
-        // [BadCode][NUM-01] double 값으로 BigDecimal 을 생성 - 부동소수 오차가 그대로 들어감
-        BigDecimal sizeKb = new BigDecimal((double) written / KILOBYTE).setScale(1, RoundingMode.HALF_UP);
+        // [GoodCode][NUM-01] 정수 값으로 BigDecimal 을 만들어 나눈다
+        BigDecimal sizeKb = BigDecimal.valueOf(written).divide(BigDecimal.valueOf(KILOBYTE), 1, RoundingMode.HALF_UP);
         log.info("첨부파일 저장: 게시글 {}, {} ({}KB)", postId, displayName, sizeKb);
         return attachmentRepository.insert(attachment);
     }

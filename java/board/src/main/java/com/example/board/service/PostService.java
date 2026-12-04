@@ -93,9 +93,8 @@ public class PostService {
             throw new ForbiddenException("본인 글만 수정할 수 있습니다");
         }
         String cleaned = contentPolicy.checkPost(title, content);
-        // [BadCode][STY-01] 파라미터 title 에 값을 다시 대입
-        title = title.strip();
-        post.setTitle(title);
+        // [GoodCode][STY-01] 파라미터는 바꾸지 않고 정리한 값을 바로 사용
+        post.setTitle(title.strip());
         post.setContent(cleaned);
         post.setTags(TextUtils.splitTags(tags));
         post.touch(LocalDateTime.now(clock));

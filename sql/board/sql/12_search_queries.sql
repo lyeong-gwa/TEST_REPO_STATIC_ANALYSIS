@@ -24,14 +24,14 @@ WHERE p.status = 'P'
 ORDER BY p.created_at DESC;
 
 -- name: popularKeywords (최근 30일, 2회 이상 검색된 키워드)
--- [BadCode][SQL-07] 집계 서브쿼리에 별칭 없음
-SELECT keyword, hits
+-- [GoodCode][SQL-07] 집계 서브쿼리에 별칭(recent) 지정
+SELECT recent.keyword, recent.hits
 FROM (SELECT l.keyword, COUNT(l.id) AS hits
       FROM search_logs AS l
       WHERE l.searched_at >= now() - INTERVAL '30 days'
-      GROUP BY l.keyword)
-WHERE hits >= 2
-ORDER BY hits DESC, keyword;
+      GROUP BY l.keyword) AS recent
+WHERE recent.hits >= 2
+ORDER BY recent.hits DESC, recent.keyword;
 
 -- name: recentKeywordsOfMember (내 최근 검색어)
 SELECT l.keyword, MAX(l.searched_at) AS last_searched_at

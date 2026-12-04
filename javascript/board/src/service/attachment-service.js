@@ -31,8 +31,8 @@ class AttachmentService {
       throw new InvalidInputError('첨부 파일 크기가 올바르지 않습니다.');
     }
     const storedName = storedNameFor(originalName);
-    // [BadCode][API-01] 디버깅용 console.log 가 남아 있음
-    console.log('storing attachment', post.id, storedName, buffer.length);
+    // [GoodCode][API-01] console.log 대신 로거로 기록
+    logger.debug('storing attachment', { postId: post.id, storedName, size: buffer.length });
     try {
       fs.mkdirSync(this.directory, { recursive: true });
       fs.writeFileSync(path.join(this.directory, storedName), buffer);

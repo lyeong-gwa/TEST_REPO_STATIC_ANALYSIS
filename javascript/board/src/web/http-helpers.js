@@ -12,8 +12,7 @@ function parseId(raw) {
 }
 
 function optionalValue(value) {
-  // [BadCode][STY-11] 지역 변수명으로 undefined 사용
-  var undefined = void 0;
+  // [GoodCode][STY-11] 지역 변수 undefined 를 만들지 않고 전역 undefined 사용
   return value === null ? undefined : value;
 }
 

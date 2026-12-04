@@ -164,8 +164,8 @@ std::vector<std::string> PostService::feed_titles(std::size_t maxCount) const {
 }
 
 PageRequest PostService::parse_page(const std::string& query) {
-    // [BadCode][OOP-18] 구조체를 초기화하지 않고 선언 - 쿼리에 없는 항목은 쓰레기 값으로 남는다
-    PageRequest request;
+    // [GoodCode][OOP-18] 선언과 동시에 기본값으로 초기화
+    PageRequest request = {1, kDefaultPageSize};
     std::vector<std::string> pairs = text::split(query, '&');
     for (std::size_t i = 0; i < pairs.size(); ++i) {
         std::string::size_type eq = pairs[i].find('=');

@@ -39,8 +39,8 @@ function averageViews(posts) {
     return 0;
   }
   const total = posts.reduce((sum, post) => sum + post.viewCount, 0);
-  // [BadCode][STY-07] ~~ 비트 연산으로 소수점 버림
-  return ~~(total / posts.length);
+  // [GoodCode][STY-07] 소수점 버림은 비트 연산(~~) 대신 Math.floor 사용
+  return Math.floor(total / posts.length);
 }
 
 function topPosts(posts, limit) {

@@ -64,8 +64,8 @@ public final class PasswordHasher {
         try {
             return MessageDigest.getInstance("SHA-256");
         } catch (NoSuchAlgorithmException e) {
-            // [BadCode][EXC-03] 최상위 RuntimeException 으로 throw
-            throw new RuntimeException("SHA-256 알고리즘을 사용할 수 없습니다", e);
+            // [GoodCode][EXC-03] 구체적인 예외 타입(IllegalStateException)으로 감싸서 던짐
+            throw new IllegalStateException("SHA-256 알고리즘을 사용할 수 없습니다", e);
         }
     }
 }

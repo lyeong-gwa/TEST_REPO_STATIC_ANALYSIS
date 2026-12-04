@@ -33,8 +33,8 @@ class StatisticsService:
         """관리자 대시보드에 보여 줄 통계를 한 번에 계산한다."""
         totals = self.dao.totals()
         trend = self.daily_trend(today)
-        # [BadCode][STY-12] 비동등 비교에 더 이상 쓰지 않는 연산자를 사용함
-        active_days = len([d for d in trend if d["count"] <> 0])
+        # [GoodCode][STY-12] 비동등 비교 연산자를 != 로 바꿈
+        active_days = len([d for d in trend if d["count"] != 0])
         return {
             "totals": totals,
             "like_rate": like_rate(totals["likes"], totals["views"]),

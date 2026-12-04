@@ -16,8 +16,8 @@ import com.example.board.support.TextUtils;
 public record MemberResponse(Long id, String loginId, String nickname, String email, String role, boolean active) {
 
     public static MemberResponse from(Member member) {
-        // [BadCode][STR-06] 빈 문자열 검사를 equals("") 로 함
-        String email = member.getEmail().equals("") ? "" : TextUtils.maskEmail(member.getEmail());
+        // [GoodCode][STR-06] 빈 문자열 검사는 isEmpty() 로
+        String email = member.getEmail().isEmpty() ? "" : TextUtils.maskEmail(member.getEmail());
         return new MemberResponse(member.getId(), member.getLoginId(), member.getNickname(), email,
                 member.getRole().name(), member.isActive());
     }

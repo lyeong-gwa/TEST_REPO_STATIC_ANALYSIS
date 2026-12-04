@@ -19,8 +19,8 @@ from boardapp.web import json_body
 from boardapp.web.auth import client_ip, require_admin
 
 bp = Blueprint("admin", __name__, url_prefix="/api/admin")
-# [BadCode][DOC-03] 수정 필요 태그가 운영 소스에 남아 있음
-AUDIT_PAGE_LIMIT = 50  # FIXME 감사 로그 화면에 페이지 이동이 없음
+# [GoodCode][DOC-03] 태그를 지우고 설정값의 의미만 남김
+AUDIT_PAGE_LIMIT = 50
 
 
 @bp.get("/stats")
@@ -54,9 +54,8 @@ def deactivate_member(member_id):
     admin = require_admin()
     member = MemberService(get_db()).deactivate(member_id)
     reason = str(json_body().get("reason", ""))
-    AuditService(get_db()).record_event(
-        admin.id, "MEMBER_DEACTIVATE", f"member:{member.id}", client_ip(), now_text(), reason
-    )
+    event = AuditEvent(admin.id, "MEMBER_DEACTIVATE", f"member:{member.id}", client_ip(), now_text())
+    AuditService(get_db()).record_note(event, reason)
     return jsonify(member.to_public())
 
 

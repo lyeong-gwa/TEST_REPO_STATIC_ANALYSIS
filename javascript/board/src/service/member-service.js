@@ -115,8 +115,8 @@ class MemberService {
   }
 
   canModerate(member) {
-    // [BadCode][STY-07] 논리 조건을 비트 AND(&)로 결합
-    if (member.active & hasPermission(member.role, 'moderate')) {
+    // [GoodCode][STY-07] 비트 AND 대신 논리 연산자 && 로 조건 결합
+    if (member.active && hasPermission(member.role, 'moderate')) {
       return true;
     }
     return false;

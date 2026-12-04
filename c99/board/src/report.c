@@ -62,8 +62,8 @@ long report_top_category(const struct board_store *store)
     if (n == 0) {
         return 0;
     }
-    // [BadCode][MEM-11] int 크기를 숫자 4 로 직접 지정 (sizeof 미사용)
-    counts = calloc(n, 4);
+    // [GoodCode][MEM-11] sizeof 로 원소 크기를 지정
+    counts = calloc(n, sizeof(*counts));
     if (counts == NULL) {
         return 0;
     }

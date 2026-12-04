@@ -149,17 +149,13 @@ std::string NotificationService::preview(const char* fmt, ...) {
 }
 
 Notification* NotificationService::create_detached(long memberId, const std::string& message) {
-    // [BadCode][MEM-04] 생성자가 있는 클래스(Notification)를 malloc 으로 할당
-    Notification* slot = static_cast<Notification*>(std::malloc(sizeof(Notification)));
-    if (slot == nullptr) {
-        return nullptr;
-    }
-    *slot = Notification(memberId, NOTIFY_NOTICE, message);
+    // [GoodCode][MEM-04] 생성자가 있는 클래스는 new 로 생성
+    Notification* slot = new Notification(memberId, NOTIFY_NOTICE, message);
     return slot;
 }
 
 void NotificationService::release_detached(Notification* notification) {
-    std::free(notification);
+    delete notification;
 }
 
 }  // namespace board

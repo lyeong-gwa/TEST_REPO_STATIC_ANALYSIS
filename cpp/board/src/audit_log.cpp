@@ -231,7 +231,7 @@ bool AuditLog::append_marker(const std::string& note) const {
     std::string line("#MARK ");
     line.append(clean_field(note));
     line.push_back('\n');
-    // [BadCode][API-13] 읽기 전용("rb")으로 연 파일에 쓰기
+    // [GoodCode][API-13] 추가 모드("ab")로 연 파일에 쓰기
     bool ok = std::fputs(line.c_str(), fp) >= 0;
     std::fclose(fp);
     return ok;

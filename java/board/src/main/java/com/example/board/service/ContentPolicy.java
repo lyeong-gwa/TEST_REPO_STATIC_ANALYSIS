@@ -1,7 +1,6 @@
 package com.example.board.service;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -21,8 +20,8 @@ public class ContentPolicy {
 
     private static final Pattern LINK = Pattern.compile("https?://\\S+");
 
-    // [BadCode][OOP-05] 상수인데 static 없이 final 인스턴스 필드로 선언
-    private final int maxLinks = 5;
+    // [GoodCode][OOP-05] 상수는 static final 로 선언
+    private static final int MAX_LINKS = 5;
 
     private final List<String> bannedWords;
     private Pattern bannedPattern;

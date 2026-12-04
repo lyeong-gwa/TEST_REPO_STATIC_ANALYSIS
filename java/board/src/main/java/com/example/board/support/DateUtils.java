@@ -45,15 +45,8 @@ public final class DateUtils {
     }
 
     static DateTimeFormatter monthFormatter() {
-        if (monthFormat == null) {
-            // [BadCode][CON-01] volatile 이 아닌 static 필드를 더블 체크 락킹으로 지연 초기화
-            synchronized (DateUtils.class) {
-                if (monthFormat == null) {
-                    monthFormat = DateTimeFormatter.ofPattern("yyyy-MM");
-                }
-            }
-        }
-        return monthFormat;
+        // [GoodCode][CON-01] 지연 초기화 없이 static final 상수로 즉시 초기화
+        return MONTH;
     }
 
     /**

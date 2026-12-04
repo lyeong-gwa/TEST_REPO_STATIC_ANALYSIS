@@ -17,8 +17,8 @@ def score(post, keyword):
     lowered = keyword.lower()
     title_hits = post.title.lower().count(lowered)
     content_hits = post.content.lower().count(lowered)
-    # [BadCode][STY-09] 의미 없는 중첩 괄호
-    return ((title_hits * TITLE_WEIGHT)) + content_hits
+    # [GoodCode][STY-09] 중복 괄호를 삭제함
+    return title_hits * TITLE_WEIGHT + content_hits
 
 
 def highlight(text, keywords):

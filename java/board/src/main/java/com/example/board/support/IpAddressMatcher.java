@@ -1,6 +1,7 @@
 package com.example.board.support;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
@@ -43,8 +44,8 @@ public final class IpAddressMatcher {
         for (long[] r : ranges) {
             covered += (~r[1] & FULL_MASK) + 1;
         }
-        // [BadCode][NUM-07] int 1 을 32 비트 이상 왼쪽 시프트 (실제로는 1 << 0 = 1)
-        return (double) covered / (1 << IPV4_BITS);
+        // [GoodCode][NUM-07] 32 비트 시프트는 long(1L) 로 계산
+        return (double) covered / (1L << IPV4_BITS);
     }
 
     /** "a.b.c.d" 또는 "a.b.c.d/n" 을 [network, mask] 로 바꾼다. */

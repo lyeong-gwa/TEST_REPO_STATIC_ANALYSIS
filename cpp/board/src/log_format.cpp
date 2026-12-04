@@ -125,7 +125,8 @@ void trace(const char* fmt, ...) {
 std::string legacy_line(const char* fmt, ...) {
     char text[kMessageMax] = {0};
     va_list args;
-    // [BadCode][VAR-02] va_start 없이 va_list 사용
+    // [GoodCode][VAR-02] va_start 로 va_list 를 초기화한 뒤 사용
+    va_start(args, fmt);
     std::vsnprintf(text, sizeof(text), fmt, args);
     va_end(args);
     char stamp[32] = {0};

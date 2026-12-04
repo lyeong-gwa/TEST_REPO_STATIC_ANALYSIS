@@ -56,7 +56,6 @@ static void normalize_tags(char *dst, size_t cap, const char *raw)
     if (raw == NULL) {
         return;
     }
-    // [BadCode][MEM-05] strdup 결과를 free 하지 않음
     copy = strdup(raw);
     if (copy == NULL) {
         return;
@@ -74,6 +73,8 @@ static void normalize_tags(char *dst, size_t cap, const char *raw)
         memcpy(dst + used, tag, len + 1);
         used += len;
     }
+    // [GoodCode][MEM-05] 복제한 문자열을 해제
+    free(copy);
 }
 
 static char *clean_content(const char *content)

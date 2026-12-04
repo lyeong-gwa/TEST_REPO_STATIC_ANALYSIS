@@ -60,18 +60,16 @@ public class LruCache<K, V> {
 
     /** 적중률 (0.0 ~ 1.0). */
     public double hitRatio() {
-        // [BadCode][CON-06] @ThreadSafe 클래스인데 hits/misses 를 lock 없이 읽음
-        return ratio(hits, misses);
+        // [GoodCode][CON-06] 갱신할 때와 같은 lock 으로 읽는다
+        synchronized (lock) {
+            return ratio(hits, misses);
+        }
     }
 
     public int currentSize() {
         synchronized (lock) {
-            return size();
+            return entries.size();
         }
-    }
-
-    private int size() {
-        return entries.size();
     }
 
     private static double ratio(long hitCount, long missCount) {

@@ -9,14 +9,14 @@ GROUP BY c.code, c.name, c.sort_order
 ORDER BY c.sort_order;
 
 -- name: activeAuthors (게시 글 2건 이상 작성자)
--- [BadCode][SQL-07] 작성자별 집계 서브쿼리에 별칭 없음
-SELECT author_id, post_count
+-- [GoodCode][SQL-07] 작성자별 집계 서브쿼리에 별칭(authored) 지정
+SELECT authored.author_id, authored.post_count
 FROM (SELECT p.author_id, COUNT(p.id) AS post_count
       FROM posts AS p
       WHERE p.status = 'P'
-      GROUP BY p.author_id)
-WHERE post_count >= 2
-ORDER BY post_count DESC, author_id;
+      GROUP BY p.author_id) AS authored
+WHERE authored.post_count >= 2
+ORDER BY authored.post_count DESC, authored.author_id;
 
 -- name: noticeExport (공지 목록 export)
 -- [BadCode][SQL-06] 뷰를 SELECT * 로 export

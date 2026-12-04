@@ -32,9 +32,9 @@ class BoardApiIntegrationTest {
         return headers;
     }
 
-    // [BadCode][EXC-02] 구체적인 예외 대신 throws Exception 선언 (선언은 여기 @Test 부터 시작)
+    // [GoodCode][EXC-02] 던지지 않는 예외는 선언하지 않음 (선언은 여기 @Test 부터 시작)
     @Test
-    void listsCategoriesAndPosts() throws Exception {
+    void listsCategoriesAndPosts() {
         ResponseEntity<JsonNode> categories = rest.getForEntity("/api/categories", JsonNode.class);
         assertThat(categories.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(categories.getBody()).hasSizeGreaterThanOrEqualTo(3);

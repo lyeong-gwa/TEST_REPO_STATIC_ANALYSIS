@@ -55,9 +55,9 @@ class AttachmentService {
     }
     const filePath = path.join(this.directory, attachment.storedName);
     if (!fs.existsSync(filePath)) {
-      throw new NotFoundError('첨부 파일');
-      // [BadCode][BLK-10] throw 뒤의 경고 로그는 실행되지 않음
+      // [GoodCode][BLK-10] 경고 로그를 throw 앞에서 기록
       logger.warn('attachment file missing', { id: attachment.id, filePath });
+      throw new NotFoundError('첨부 파일');
     }
     return { attachment, filePath };
   }

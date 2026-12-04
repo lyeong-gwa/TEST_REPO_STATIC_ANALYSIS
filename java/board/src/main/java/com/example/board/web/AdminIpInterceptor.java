@@ -35,8 +35,8 @@ public class AdminIpInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
         String clientIp = clientIpResolver.resolve(request);
-        // [BadCode][SEC-01] 로컬 개발용 IP 를 코드에 하드코딩해 허용 목록을 우회
-        if ("127.0.0.1".equals(clientIp) || allowed.matches(clientIp)) {
+        // [GoodCode][SEC-01] 허용 IP 는 설정(board.security.admin-allowed-ips)에서만 읽음
+        if (allowed.matches(clientIp)) {
             return true;
         }
         log.warn("관리자 API 접근 거부: {} {}", clientIp, request.getRequestURI());

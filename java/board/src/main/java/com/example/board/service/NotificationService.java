@@ -129,8 +129,8 @@ public class NotificationService {
                 List<Runnable> remaining = workers.shutdownNow();
                 if (!remaining.isEmpty()) {
                     Thread last = new Thread(remaining.get(remaining.size() - 1), "notify-last");
-                    // [BadCode][CON-03] run() 을 직접 호출해 현재 스레드에서 실행됨
-                    last.run();
+                    // [GoodCode][CON-03] start() 로 별도 스레드에서 실행한다
+                    last.start();
                 }
             }
         // [BadCode][EXC-05] 빈 catch - 인터럽트를 무시함

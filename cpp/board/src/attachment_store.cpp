@@ -141,8 +141,8 @@ unsigned long AttachmentStore::checksum_file(const std::string& storedName) cons
     if (!in) {
         return 0;
     }
-    // [BadCode][MEM-06] auto_ptr 로 배열(new[])을 관리 - delete[] 가 아닌 delete 로 해제된다
-    std::auto_ptr<char> buffer(new char[kChunkSize]);
+    // [GoodCode][MEM-06] 배열은 unique_ptr<char[]> 로 관리
+    std::unique_ptr<char[]> buffer(new char[kChunkSize]);
     unsigned long sum = 1;
     while (in) {
         in.read(buffer.get(), static_cast<std::streamsize>(kChunkSize));

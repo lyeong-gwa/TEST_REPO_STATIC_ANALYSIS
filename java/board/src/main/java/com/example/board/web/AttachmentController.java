@@ -82,6 +82,8 @@ public class AttachmentController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .contentType(MediaType.parseMediaType(attachment.getContentType()))
+                // [GoodCode][COL-14] 배열 내용 기반 해시는 Arrays.hashCode 로
+                .eTag(Integer.toHexString(Arrays.hashCode(body)))
                 .body(body);
     }
 

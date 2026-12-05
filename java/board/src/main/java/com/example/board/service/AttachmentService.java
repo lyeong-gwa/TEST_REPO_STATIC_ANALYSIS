@@ -159,7 +159,7 @@ public class AttachmentService {
             throw new InvalidInputException("구간 시작 위치는 0 이상이어야 합니다");
         }
         try (InputStream in = Files.newInputStream(resolve(attachment.getStoredName()))) {
-            // [GoodCode][API-03] skip() 인자를 먼저 검증하고, 결과를 확인해 모자라면 빈 배열을 돌려준다
+            // [GoodCode][API-03][API-15] skip() 인자를 먼저 검증하고, 결과를 확인해 모자라면 빈 배열을 돌려준다
             long skipped = in.skip(offset);
             if (skipped < offset) {
                 return new byte[0];

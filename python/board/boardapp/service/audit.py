@@ -1,7 +1,6 @@
 """감사 로그 기록과 조회."""
 import logging
 
-from boardapp.models import AuditEvent
 from boardapp.repository.audit import AuditRepository
 from boardapp.support.dates import now_text
 

@@ -74,8 +74,9 @@ public class LruCache<K, V> {
     }
 
     private static double ratio(long hitCount, long missCount) {
-        long total = hitCount + missCount;
-        return total == 0 ? 0.0 : (double) hitCount / total;
+        double ratio = (double) hitCount / (hitCount + missCount);
+        // [GoodCode][TYP-05] NaN 은 Double.isNaN 으로 검사
+        return Double.isNaN(ratio) ? 0.0 : ratio;
     }
 
     /** 접근 순서 LinkedHashMap 으로 가장 오래된 항목을 밀어낸다. */

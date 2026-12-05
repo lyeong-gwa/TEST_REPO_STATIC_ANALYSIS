@@ -51,7 +51,7 @@ public class CsvWriter {
     public void writeRows(List<List<String>> table) throws IOException {
         for (int start = 0; start < table.size(); start += FLUSH_CHUNK) {
             int end = Math.min(start + FLUSH_CHUNK, table.size());
-            // [GoodCode][CTL-07] 안쪽 루프는 자기 카운터만 증가
+            // [GoodCode][CTL-07][CTL-05] 안쪽 루프는 자기 카운터만 증가
             for (int r = start; r < end; r++) {
                 writeRow(table.get(r));
             }

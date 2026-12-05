@@ -2,6 +2,7 @@ package com.example.board.web;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -71,6 +72,7 @@ public class AttachmentController {
      * @throws StorageException 저장소에서 파일을 읽을 수 없을 때
      */
     @GetMapping("/attachments/{attachmentId}")
+    // [GoodCode][BLK-13] 쓰지 않는 헤더는 파라미터로 받지 않음
     public ResponseEntity<byte[]> download(@PathVariable Long attachmentId) {
         Attachment attachment = attachmentService.getAttachment(attachmentId);
         byte[] body = attachmentService.load(attachmentId);

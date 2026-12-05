@@ -29,6 +29,7 @@ public class ViewCountBuffer {
     private final ConcurrentHashMap<Long, AtomicInteger> pending;
     private final Set<String> recentViewers;
     private final Object flushLock;
+    // [GoodCode][CON-10] 가변 필드는 private 으로 두고 flushLock 안에서만 읽고 쓴다
     private long flushedTotal;
 
     public ViewCountBuffer(PostRepository postRepository) {

@@ -54,3 +54,8 @@
 - **SQL**
   - 표시는 문장의 첫 줄(`SELECT`, `INSERT INTO`, `UPDATE`, `DELETE FROM`, `CREATE VIEW`)에 둡니다.
   - 실행하면 실패하는 smell(SQL-01 컬럼·값 개수 불일치, SQL-02 중복 별칭)은 `run_all.sh` 가 실행하지 않는 `maintenance/legacy/` 에만 있습니다.
+
+## Java 추가분 (2026-12-05)
+
+- `java/board/src/legacy/java` 는 Java 8 로 따로 컴파일합니다(`pom.xml` 의 `legacy-java8` 실행). 밑줄 하나짜리 이름(STY-16)이 최신 Java 에서는 컴파일되지 않기 때문입니다.
+- 한 줄이 원래 smell 과 새 smell 을 함께 가지면 코드를 이어 씁니다(예: `[EXC-05][RES-01]`). 같은 코드가 겹치면 한 번만 적습니다.

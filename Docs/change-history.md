@@ -10,3 +10,4 @@
 | 2026-12-05 | `GoodCode` 브랜치: BadCode merge 후 언어별 개선 커밋 288개 (JavaScript 66, Python 44, C# 47, C++ 63, C 48, SQL 20) |
 | 2026-12-05 | 분류표 확장: 새 영역 FUN(함수), MEM(메모리), VAR(가변 인자), PRE(전처리기), SQL. 같은 냄새는 언어가 달라도 같은 코드 |
 | 2026-12-05 | Python 쓰지 않는 import 정리: BadCode `c18f249` (posts.py), GoodCode `72bfb63` (audit.py), `045d16f` (merge 로 빠진 PostDraft import 복원) |
+| 2026-12-05 | Java smell 50종 추가: `BadCode` 1커밋, `GoodCode` 는 merge 후 개선 커밋 78개. 이미 있던 smell 위치와 겹치는 곳은 표시만 덧붙임. 알림 제목 하나("운영 알림")와 답글 알림 접두어("[댓글]") 문구가 바뀜 |

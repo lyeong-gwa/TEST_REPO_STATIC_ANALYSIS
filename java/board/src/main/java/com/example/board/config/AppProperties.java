@@ -152,8 +152,12 @@ public class AppProperties {
             return queueCapacity;
         }
 
-        public void setQueueCapacity(int queueCapacity) {
-            this.queueCapacity = queueCapacity;
+        public void setQueueCapacity(int capacity) {
+            if (capacity <= 0) {
+                throw new IllegalArgumentException("queue-capacity 는 1 이상이어야 합니다");
+            }
+            // [GoodCode][STY-06] 검증한 파라미터 값을 필드에 대입
+            this.queueCapacity = capacity;
         }
 
         public int getRetryCount() {
@@ -171,12 +175,14 @@ public class AppProperties {
         private List<String> adminAllowedIps;
         private List<String> trustedProxies;
         private String passwordSalt;
+        private int writeWindowSeconds;
 
         public Security() {
             // [GoodCode][SEC-01] 허용 IP 는 application.yml(board.security.admin-allowed-ips) 에서만 받는다
             this.adminAllowedIps = new ArrayList<>();
             this.trustedProxies = new ArrayList<>();
             this.passwordSalt = "board-salt";
+            this.writeWindowSeconds = 60;
         }
 
         public List<String> getAdminAllowedIps() {

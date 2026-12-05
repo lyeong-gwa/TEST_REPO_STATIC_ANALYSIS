@@ -66,6 +66,7 @@ public class SearchService {
             Map<String, Integer> matchCounts = new HashMap<>();
             matchCounts.put("title", highlighter.countMatches(post.getTitle()));
             matchCounts.put("summary", highlighter.countMatches(summary));
+            // [GoodCode][STY-15] 항상 0 이 되는 항 없이 실제로 쓰는 가중치만 계산
             int score = matchCounts.get("title") * TITLE_WEIGHT + matchCounts.get("summary");
             hits.add(new SearchHit(post, highlighter.highlight(summary), score));
         }

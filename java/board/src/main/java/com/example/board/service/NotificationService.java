@@ -51,6 +51,7 @@ public class NotificationService {
         this.sender = sender;
         this.scheduler = boardScheduler;
         this.clock = clock;
+        // [GoodCode][NUL-06] null 이 섞이지 않은 원시 int 값을 대입
         this.maxAttempts = properties.getNotification().getRetryCount();
         // [GoodCode][OOP-04] 정적 카운터 없이 인스턴스 값만으로 스레드 이름 접두어를 정한다
         this.workers = Executors.newFixedThreadPool(properties.getNotification().getWorkerThreads(),

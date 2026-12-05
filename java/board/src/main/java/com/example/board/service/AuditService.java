@@ -1,8 +1,15 @@
 package com.example.board.service;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.text.SimpleDateFormat;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -31,6 +38,7 @@ public class AuditService {
     private final AuditRepository auditRepository;
     private final Clock clock;
     private final Queue<AuditEvent> pending;
+    private volatile LocalDateTime lastFlushAt;
 
     public AuditService(AuditRepository auditRepository, Clock clock) {
         this.auditRepository = auditRepository;
@@ -59,6 +67,7 @@ public class AuditService {
             MDC.remove(MDC_JOB);
         }
         if (saved > 0) {
+            setLastFlushAt(LocalDateTime.now(clock));
             log.debug("감사 로그 {}건 저장", saved);
         }
     }
@@ -72,6 +81,7 @@ public class AuditService {
             batch.add(event);
             event = pending.poll();
         }
+        // [GoodCode][COL-16][CTL-05] isEmpty() 로 빈 배치를 거른다
         if (batch.isEmpty()) {
             return 0;
         }

@@ -105,6 +105,22 @@ public final class DateUtils {
         return starts;
     }
 
+    /**
+     * 요일 한 글자 표시 (월~일).
+     *
+     * @param day 일자
+     * @return 요일 표시
+     */
+    public static String weekdayLabel(LocalDate day) {
+        String[] labels = WEEKDAY_LABELS;
+        int dayOfWeek = day.getDayOfWeek().getValue();
+        if (dayOfWeek > labels.length) {
+            return "";
+        }
+        // [GoodCode][COL-15] 1~7 을 0~6 인덱스로 바꿔 접근
+        return labels[dayOfWeek - 1];
+    }
+
     /** "yyyy-MM-dd" 문자열을 해석한다. 형식이 틀리면 빈 값. */
     public static Optional<LocalDate> parseDate(String text) {
         if (TextUtils.isBlank(text)) {

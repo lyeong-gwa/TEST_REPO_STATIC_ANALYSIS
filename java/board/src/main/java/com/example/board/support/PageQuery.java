@@ -67,6 +67,18 @@ public record PageQuery(int page, int size) {
         return (page - 1) * size;
     }
 
+    /**
+     * 이 페이지가 마지막 페이지인지 확인한다.
+     *
+     * @param totalCount 전체 건수
+     * @return 마지막 페이지이면 true
+     */
+    public boolean isLast(long totalCount) {
+        int pages = totalPages(totalCount);
+        // [GoodCode][STY-10][CTL-05] 현재 페이지와 전체 페이지 수를 비교
+        return page >= pages;
+    }
+
     public int totalPages(long totalCount) {
         if (totalCount <= 0) {
             return 1;

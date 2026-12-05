@@ -123,6 +123,7 @@ public class Post extends AbstractEntity {
     }
 
     @Override
+    // [GoodCode][OOP-23] instanceof 로 타입을 확인한 뒤 캐스트
     public boolean equals(Object o) {
         if (!(o instanceof Post)) {
             return false;

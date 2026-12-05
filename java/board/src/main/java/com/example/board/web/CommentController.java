@@ -51,7 +51,8 @@ public class CommentController {
 
     @DeleteMapping("/{commentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long postId, @PathVariable Long commentId,
+    // [GoodCode][BLK-13] 쓰지 않는 경로 변수는 파라미터로 받지 않음 (URL 템플릿에는 그대로 남음)
+    public void delete(@PathVariable Long commentId,
                        @RequestHeader(BoardDefaults.MEMBER_ID_HEADER) Long memberId) {
         commentService.deleteComment(memberId, commentId);
     }

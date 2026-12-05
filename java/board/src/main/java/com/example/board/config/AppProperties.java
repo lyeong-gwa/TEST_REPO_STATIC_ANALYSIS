@@ -1,6 +1,7 @@
 package com.example.board.config;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -116,8 +117,9 @@ public class AppProperties {
             this.maxFileSize = maxFileSize;
         }
 
+        // [GoodCode][OOP-20] 읽기 전용 뷰를 돌려준다 (호출하는 쪽은 사본을 만들어 수정)
         public List<String> getAllowedExtensions() {
-            return allowedExtensions;
+            return Collections.unmodifiableList(allowedExtensions);
         }
 
         public void setAllowedExtensions(List<String> allowedExtensions) {

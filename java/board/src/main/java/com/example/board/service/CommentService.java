@@ -57,6 +57,7 @@ public class CommentService {
         if (!writer.isActive()) {
             throw new ForbiddenException("정지된 회원은 댓글을 쓸 수 없습니다");
         }
+        // [BadCode][TST-03] @VisibleForTesting 메서드 loadVisible 을 운영 코드에서 호출
         Post post = postService.loadVisible(postId);
         String cleaned = contentPolicy.checkComment(content);
         Comment parent = null;
@@ -67,7 +68,7 @@ public class CommentService {
             }
             parent = commentRepository.findById(parentId)
                     .orElseThrow(() -> new NotFoundException(String.format("댓글이 없습니다: %d", parentId)));
-            // [BadCode][NUL-03] 객체를 먼저 사용한 뒤에 null 검사
+            // [BadCode][NUL-03][NUL-08] 객체를 먼저 사용한 뒤에 null 검사
             boolean samePost = parent.getPostId().equals(postId) && parent != null;
             if (!samePost || parent.isReply()) {
                 throw new InvalidInputException("답글을 달 수 없는 댓글입니다");
@@ -134,7 +135,8 @@ public class CommentService {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new NotFoundException(String.format("댓글이 없습니다: %d", commentId)));
         Member member = memberService.getMember(memberId);
-        if (!comment.getAuthorId().equals(memberId) && !member.isAdmin()) {
+        // [BadCode][TYP-08][TYP-01] Long 끼리 != 로 참조 비교
+        if (comment.getAuthorId() != memberId && !member.isAdmin()) {
             throw new ForbiddenException("삭제 권한이 없습니다");
         }
         commentRepository.markDeleted(commentId);

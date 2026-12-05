@@ -173,11 +173,12 @@ public final class TextUtils {
     }
 
     /** 태그 정규화 규칙. */
+    // [BadCode][BLK-15] 패키지 전용 인터페이스인데 구현도 참조도 없음
     interface TagRule {
 
         String apply(String tag);
 
-        // [BadCode][OOP-11] Object.clone() 과 반환형이 충돌(void)해 어떤 클래스도 구현할 수 없다
+        // [BadCode][OOP-11][OOP-21] Object.clone() 과 반환형이 충돌(void)해 어떤 클래스도 구현할 수 없다
         void clone();
     }
 }

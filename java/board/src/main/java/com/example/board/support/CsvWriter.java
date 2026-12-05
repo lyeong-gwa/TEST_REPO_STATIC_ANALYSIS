@@ -49,11 +49,12 @@ public class CsvWriter {
      */
     public void writeRows(List<List<String>> table) throws IOException {
         for (int r = 0; r < table.size(); ) {
-            // [BadCode][CTL-07] 안쪽 루프가 자기 카운터 c 대신 바깥 카운터 r 을 증가시킴
+            // [BadCode][CTL-07][CTL-05] 안쪽 루프가 자기 카운터 c 대신 바깥 카운터 r 을 증가시킴
             for (int c = 0; c < FLUSH_CHUNK && r < table.size(); r++) {
                 writeRow(table.get(r));
             }
-            writer.flush();
+            // [BadCode][API-14] 덩어리마다 finalize() 를 직접 호출해 flush 함
+            finalize();
         }
     }
 
@@ -77,6 +78,12 @@ public class CsvWriter {
 
     // [BadCode][OOP-06] 필드 선언이 메서드 뒤에 있음
     private int rows;
+
+    /** 남은 버퍼를 내보낸다. 호출을 잊어도 GC 될 때 실행되도록 finalize 로 둔다. */
+    @Override
+    public void finalize() throws IOException {
+        flush();
+    }
 
     public void flush() throws IOException {
         try {
@@ -132,7 +139,7 @@ public class CsvWriter {
     }
 
     /** 표 데이터를 한 행씩 넘겨주는 반복자. for-each 에도 쓰려고 Iterable 도 구현했다. */
-    // [BadCode][COL-10] Iterator 이면서 iterator() 가 this 를 돌려주는 Iterable - 두 번째 순회는 비어 있다
+    // [BadCode][COL-10][BLK-15] (패키지 전용인데 어디서도 쓰지 않는 클래스) Iterator 이면서 iterator() 가 this 를 돌려주는 Iterable - 두 번째 순회는 비어 있다
     static final class RowIterator implements Iterator<List<String>>, Iterable<List<String>> {
 
         private final List<List<String>> table;

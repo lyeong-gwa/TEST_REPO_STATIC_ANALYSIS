@@ -37,6 +37,7 @@ public class NotificationService {
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
     private static final int INBOX_SIZE = 50;
     private static final long RETRY_DELAY_MILLIS = 2000;
+    private static final int RETRY_JITTER_MILLIS = 0;
 
     private final NotificationSender sender;
     private final ScheduledExecutorService scheduler;
@@ -53,7 +54,8 @@ public class NotificationService {
         this.sender = sender;
         this.scheduler = boardScheduler;
         this.clock = clock;
-        this.maxAttempts = properties.getNotification().getRetryCount();
+        // [BadCode][NUL-06] int 와 null 을 섞은 조건식(Integer)을 int 필드에 대입 - null 쪽이면 언박싱 NPE
+        this.maxAttempts = properties.getNotification() != null ? properties.getNotification().getRetryCount() : null;
         // [BadCode][OOP-04] 인스턴스 생성자에서 정적 필드를 직접 증가시킴
         int generation = ++instanceCount;
         this.workers = Executors.newFixedThreadPool(properties.getNotification().getWorkerThreads(),
@@ -72,7 +74,7 @@ public class NotificationService {
      * @param message     본문
      */
     public void publish(Long recipientId, Long actorId, NotificationType type, String message) {
-        // [BadCode][NUL-03] equals 를 먼저 호출하고 null 검사를 뒤에 함
+        // [BadCode][NUL-03][NUL-08] equals 를 먼저 호출하고 null 검사를 뒤에 함
         if (recipientId.equals(actorId) || recipientId == null) {
             return;
         }
@@ -187,7 +189,9 @@ public class NotificationService {
             return;
         }
         int nextAttempt = attempt + 1;
-        scheduler.schedule(() -> submit(notification, nextAttempt), retryDelayMillis(attempt), TimeUnit.MILLISECONDS);
+        // [BadCode][STY-15][NUM-08] 지터 계수가 0 이라 attempt * RETRY_JITTER_MILLIS 는 항상 0, 게다가 int 곱셈 결과를 long 에 더함
+        long delay = retryDelayMillis(attempt) + attempt * RETRY_JITTER_MILLIS;
+        scheduler.schedule(() -> submit(notification, nextAttempt), delay, TimeUnit.MILLISECONDS);
     }
 
     /** 재시도 지연: 시도 횟수에 비례해 2초씩 늘린다 (0.5 단위 단계 x 1초). */
@@ -216,10 +220,9 @@ public class NotificationService {
         // [BadCode][CTL-03] default 가 없는 switch
         switch (type) {
             case COMMENT_ON_POST:
+            // [BadCode][CTL-11][CTL-10] case 키워드가 빠져 REPLY_ON_COMMENT 가 일반 레이블이 됨 (답글은 기본 접두어로 떨어짐)
+            REPLY_ON_COMMENT:
                 prefix = "[댓글] ";
-                break;
-            case REPLY_ON_COMMENT:
-                prefix = "[답글] ";
                 break;
             case POST_HIDDEN:
                 prefix = "[숨김] ";

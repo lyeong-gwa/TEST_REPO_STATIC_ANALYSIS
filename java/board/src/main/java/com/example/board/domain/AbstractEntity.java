@@ -51,7 +51,7 @@ public abstract class AbstractEntity {
     /** 관리자 '게시글 복사' 기능용 복제 계약 (구현 예정). */
     public interface Copyable {
 
-        // [BadCode][OOP-11] Object.clone() 과 시그니처가 같고 반환형이 호환되지 않아 구현할 수 없는 메서드
+        // [BadCode][OOP-11][OOP-21] Object.clone() 과 시그니처가 같고 반환형이 호환되지 않아 구현할 수 없는 메서드
         int clone();
     }
 }

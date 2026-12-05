@@ -35,8 +35,21 @@ public class StatisticsDao {
             "SELECT CAST(created_at AS DATE) AS d, COUNT(*) FROM posts WHERE created_at >= ? AND created_at < ? "
                     .concat("GROUP BY CAST(created_at AS DATE) ORDER BY d");
     private static final int ADMIN_MEMBER_ID = 1;
+    private static final String LEGACY_DRIVER = "org.h2.Driver";
 
     private final DataSource dataSource;
+
+    /* 예전 배포본(드라이버 자동 등록 이전)과 맞추려고 드라이버를 직접 올린다. */
+    static {
+        try {
+            Class.forName(LEGACY_DRIVER);
+        } catch (ClassNotFoundException e) {
+            log.warn("레거시 JDBC 드라이버를 찾을 수 없습니다: {}", LEGACY_DRIVER);
+        // [BadCode][EXC-12] 앞의 catch 가 ClassNotFoundException 을 이미 잡아 도달할 수 없는 catch
+        } catch (ReflectiveOperationException e) {
+            log.warn("레거시 JDBC 드라이버 초기화 실패", e);
+        }
+    }
 
     public StatisticsDao(DataSource dataSource) {
         this.dataSource = dataSource;

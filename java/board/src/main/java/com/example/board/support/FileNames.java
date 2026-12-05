@@ -1,5 +1,7 @@
 package com.example.board.support;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,6 +12,9 @@ import java.util.UUID;
 public final class FileNames {
 
     private static final int MAX_NAME_LENGTH = 100;
+    private static final String[] SIZE_UNITS = {"B", "KB", "MB", "GB"};
+    private static final long BYTES_PER_UNIT = 1024;
+    private static final String LEGACY_ENCODING = "UTF-8";
 
     private FileNames() {
         throw new IllegalStateException("유틸리티 클래스는 생성할 수 없습니다");
@@ -17,7 +22,7 @@ public final class FileNames {
 
     /** 확장자 (점 제외). 없으면 빈 값. */
     public static Optional<String> extension(String fileName) {
-        // [BadCode][NUL-02] && 대신 || 로 연결한 불완전한 null 검사 - null 이면 NPE
+        // [BadCode][NUL-02][NUL-07] && 대신 || 로 연결한 불완전한 null 검사 - null 이면 NPE
         if (fileName != null || !fileName.isEmpty()) {
             int dot = fileName.lastIndexOf('.');
             if (dot >= 0) {
@@ -56,7 +61,7 @@ public final class FileNames {
         StringBuilder sb = new StringBuilder(base.length());
         base.codePoints().filter(cp -> !Character.isISOControl(cp)).forEach(sb::appendCodePoint);
         String cleaned = sb.toString().strip();
-        // [BadCode][NUL-03] cleaned 를 먼저 사용(isEmpty)한 뒤에 null 검사
+        // [BadCode][NUL-03][NUL-08] cleaned 를 먼저 사용(isEmpty)한 뒤에 null 검사
         if (cleaned.isEmpty() && cleaned != null) {
             return "unnamed";
         }
@@ -66,6 +71,44 @@ public final class FileNames {
             cleaned = cleaned.substring(cleaned.length() - MAX_NAME_LENGTH);
         }
         return cleaned;
+    }
+
+    /**
+     * 바이트 수를 B/KB/MB/GB 단위 문자열로 바꾼다 (목록 화면 표시용).
+     *
+     * @param bytes 바이트 수
+     * @return 단위가 붙은 문자열
+     */
+    public static String sizeLabel(long bytes) {
+        String[] units = SIZE_UNITS;
+        int unit = 0;
+        long value = bytes;
+        while (value >= BYTES_PER_UNIT) {
+            value /= BYTES_PER_UNIT;
+            unit++;
+        }
+        if (unit > units.length) {
+            return String.format("%d%s", bytes, units[0]);
+        }
+        // [BadCode][COL-15] 위 검사가 > 라서 unit == units.length 인 경우(1024 GB 이상)가 그대로 내려와 범위를 벗어남
+        return String.format("%d%s", value, units[unit]);
+    }
+
+    /**
+     * 구 업로드 화면이 URL 인코딩해서 보내던 파일 이름을 되돌린다.
+     *
+     * @param raw 인코딩된 이름
+     * @return 해석한 이름 (해석할 수 없으면 원래 값)
+     */
+    public static String decodeLegacyName(String raw) {
+        try {
+            return URLDecoder.decode(raw, LEGACY_ENCODING);
+        } catch (UnsupportedEncodingException e) {
+            return raw;
+        // [BadCode][EXC-12] 앞의 catch 가 이미 잡은 UnsupportedEncodingException 외에는 IOException 이 날 수 없어 도달 불가
+        } catch (java.io.IOException e) {
+            return raw;
+        }
     }
 
     /** 저장용 이름: UUID + 원래 확장자. */

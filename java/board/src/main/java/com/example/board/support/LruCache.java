@@ -16,7 +16,8 @@ public class LruCache<K, V> {
     private final Object lock;
     private final int capacity;
     private final Map<K, V> entries;
-    private long hits;
+    // [BadCode][CON-10] @ThreadSafe 클래스의 가변 필드가 private 이 아님 (같은 패키지에서 lock 없이 바꿀 수 있음)
+    long hits;
 
     // [BadCode][BLK-05] 비어 있는 인스턴스 초기화 블록
     {
@@ -83,8 +84,9 @@ public class LruCache<K, V> {
     }
 
     private static double ratio(long hitCount, long missCount) {
-        long total = hitCount + missCount;
-        return total == 0 ? 0.0 : (double) hitCount / total;
+        double ratio = (double) hitCount / (hitCount + missCount);
+        // [BadCode][TYP-05] == Double.NaN 은 항상 false - 조회가 없을 때 NaN 이 그대로 반환됨
+        return ratio == Double.NaN ? 0.0 : ratio;
     }
 
     /** 접근 순서 LinkedHashMap 으로 가장 오래된 항목을 밀어낸다. */

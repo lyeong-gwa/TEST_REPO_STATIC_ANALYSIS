@@ -34,7 +34,7 @@ public enum PostStatus {
     }
 
     public static Optional<PostStatus> fromCode(String code) {
-        // [BadCode][NUL-02] && 대신 || 를 써서 null 일 때 isEmpty() 가 호출됨
+        // [BadCode][NUL-02][NUL-07] && 대신 || 를 써서 null 일 때 isEmpty() 가 호출됨
         if (code != null || !code.isEmpty()) {
             return Arrays.stream(values()).filter(s -> s.code.equals(code)).findFirst();
         }

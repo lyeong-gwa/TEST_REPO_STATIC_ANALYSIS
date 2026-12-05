@@ -122,7 +122,9 @@ public class StatisticsService {
             // [BadCode][CON-01] volatile 이 아닌 필드에 더블 체크 락킹으로 지연 초기화
             synchronized (this) {
                 if (nicknameCache == null) {
+                    // [BadCode][CON-13] 필드에 먼저 대입해 다른 스레드에 공개한 뒤 시스템 계정 별명을 채움
                     nicknameCache = new ConcurrentHashMap<>();
+                    nicknameCache.put(0L, "(시스템)");
                 }
             }
         }

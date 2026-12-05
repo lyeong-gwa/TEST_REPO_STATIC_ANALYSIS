@@ -114,4 +114,40 @@ public class AuditService {
     public int pendingCount() {
         return pending.size();
     }
+
+    /**
+     * 아직 저장하지 못한 감사 이벤트를 파일로 내보낸다 (DB 장애 때 운영자가 확인하는 용도).
+     *
+     * @param file 기록할 파일
+     * @return 기록한 이벤트 수
+     */
+    public int dumpPending(Path file) {
+        List<AuditEvent> events = new ArrayList<>(pending);
+        String[] actions = events.stream().map(AuditEvent::action).distinct().toArray(String[]::new);
+        // [GoodCode][RES-02] try-with-resources 로 writer 를 반드시 닫는다
+        try (Writer out = new FileWriter(file.toFile(), StandardCharsets.UTF_8)) {
+            // [GoodCode][STR-16] 달력 연도는 'yyyy'
+            out.write(String.format("# 생성 시각 %s%n", new SimpleDateFormat("yyyy-MM-dd HH:mm").format(Date.from(clock.instant()))));
+            // [GoodCode][STR-14] 배열은 String.join 으로 내용을 이어 붙여 출력
+            out.write(String.format("# 대기 %d건, 액션 %s%n", events.size(), String.join(",", actions)));
+            for (AuditEvent event : events) {
+                out.write(String.format("%s,%s,%s,%s%n", event.occurredAt(), event.actorId(), event.action(),
+                        event.target()));
+            }
+        } catch (IOException e) {
+            throw new StorageException("감사 이벤트를 파일로 내보낼 수 없습니다", e);
+        }
+        return events.size();
+    }
+
+    /** 마지막으로 감사 로그를 저장한 시각 (관리 화면 표시용). */
+    // [GoodCode][CON-14] volatile 필드라 동기화 없이도 getter 가 최신 값을 읽는다
+    public LocalDateTime getLastFlushAt() {
+        return lastFlushAt;
+    }
+
+    // [GoodCode][CON-04] 메서드 레벨 synchronized 없이 volatile 필드에 기록
+    public void setLastFlushAt(LocalDateTime lastFlushAt) {
+        this.lastFlushAt = lastFlushAt;
+    }
 }

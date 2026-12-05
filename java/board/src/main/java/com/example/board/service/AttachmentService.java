@@ -87,6 +87,7 @@ public class AttachmentService {
         attachment.setPostId(postId);
         attachment.setOriginalName(displayName);
         attachment.setStoredName(storedName);
+        // [GoodCode][NUL-06] 원시 long 값을 그대로 넘긴다 (null 이 섞인 조건식 없음)
         attachment.setSize(written);
         attachment.setContentType(guessContentType(target));
         attachment.touch(LocalDateTime.now(clock));

@@ -94,7 +94,7 @@ public class PostService {
             throw new ForbiddenException("본인 글만 수정할 수 있습니다");
         }
         String cleaned = contentPolicy.checkPost(title, content);
-        // [GoodCode][STY-01] 파라미터는 바꾸지 않고 정리한 값을 바로 사용
+        // [GoodCode][STY-01][BLK-11] 파라미터는 바꾸지 않고 정리한 값을 바로 사용, 읽지 않을 지역 변수는 만들지 않음
         post.setTitle(title.strip());
         post.setContent(cleaned);
         post.setTags(TextUtils.splitTags(tags));

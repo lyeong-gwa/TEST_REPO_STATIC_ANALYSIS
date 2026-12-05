@@ -93,6 +93,7 @@ public class AttachmentService {
         attachment.touch(LocalDateTime.now(clock));
         // [GoodCode][NUM-01] 정수 값으로 BigDecimal 을 만들어 나눈다
         BigDecimal sizeKb = BigDecimal.valueOf(written).divide(BigDecimal.valueOf(KILOBYTE), 1, RoundingMode.HALF_UP);
+        // [GoodCode][OOP-24] 객체 대신 표시용 파일 이름을 로그에 남긴다
         log.info("첨부파일 저장: 게시글 {}, {} ({}KB)", postId, displayName, sizeKb);
         return attachmentRepository.insert(attachment);
     }

@@ -122,6 +122,11 @@ public class ReportService {
         sb.append(String.format("[%s 월간 리포트]%n", month));
         sb.append(String.format("신규 게시글: %d건 (일평균 %s건)%n", totalPosts, dailyAverage));
         sb.append(String.format("가장 많이 올라온 날: %s (%d건)%n", busiest.day(), busiest.count()));
+        double viewsPerPost = (double) statisticsService.totalViews() / totalPosts;
+        // [GoodCode][TYP-05] NaN/무한대는 Double.isNaN/isInfinite 로 검사
+        sb.append(String.format("글당 조회수: %.1f%n", Double.isNaN(viewsPerPost) || Double.isInfinite(viewsPerPost) ? 0.0 : viewsPerPost));
+        // [GoodCode][STR-16] 달력 연도는 'yyyy'
+        sb.append(String.format("생성 시각: %s%n", new SimpleDateFormat("yyyy-MM-dd HH:mm").format(Date.from(clock.instant()))));
         // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
         sb.append(String.format("누적 조회수: %d%n", statisticsService.totalViews()));
         for (Map.Entry<String, Long> entry : statisticsService.postsByCategory().entrySet()) {

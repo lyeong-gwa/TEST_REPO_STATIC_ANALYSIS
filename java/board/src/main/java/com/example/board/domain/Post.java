@@ -112,6 +112,7 @@ public class Post extends AbstractEntity {
     }
 
     public boolean isWrittenBy(Long memberId) {
+        // [GoodCode][TYP-08][TYP-01] 값 비교는 Objects.equals 로
         return Objects.equals(authorId, memberId);
     }
 

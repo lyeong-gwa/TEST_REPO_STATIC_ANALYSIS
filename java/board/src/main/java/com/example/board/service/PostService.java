@@ -83,6 +83,7 @@ public class PostService {
         post.setNotice(author.getRole().atLeast(MemberRole.MANAGER) && "NOTICE".equals(category.getCode()));
         post.touch(LocalDateTime.now(clock));
         Post saved = postRepository.insert(post);
+        // [GoodCode][OOP-24] 객체 대신 식별자를 로그에 남긴다
         log.info("게시글 등록: id={}, author={}", saved.getId(), authorId);
         return saved;
     }

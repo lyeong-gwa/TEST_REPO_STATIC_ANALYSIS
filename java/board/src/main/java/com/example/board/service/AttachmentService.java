@@ -99,6 +99,7 @@ public class AttachmentService {
     }
 
     public List<Attachment> listAttachments(Long postId) {
+        // [GoodCode][OOP-19] DB 가 중복을 막으므로 해시 구조 없이 목록을 그대로 돌려준다
         return attachmentRepository.findByPost(postId);
     }
 

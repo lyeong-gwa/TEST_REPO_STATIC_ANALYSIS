@@ -133,7 +133,7 @@ public class AttachmentService {
         int toRead = Math.min(Math.max(length, 0), MAX_PREVIEW);
         // [GoodCode][RES-02] try-with-resources 로 스트림을 반드시 닫는다
         try (InputStream in = new FileInputStream(resolve(attachment.getStoredName()).toFile())) {
-            // [GoodCode][API-03] skip() 이 실제로 건너뛴 바이트 수를 확인한다
+            // [GoodCode][API-03][API-15] skip() 이 실제로 건너뛴 바이트 수를 확인한다
             long skipped = in.skip(offset);
             if (skipped < offset) {
                 return "";

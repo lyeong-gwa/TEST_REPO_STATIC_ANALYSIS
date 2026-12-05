@@ -1,6 +1,9 @@
 package com.example.board.service;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -12,9 +15,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -74,6 +79,9 @@ public class ReportService {
             csv.writeRow(CSV_HEADER);
             int total = postService.countPosts(categoryId);
             int pages = new PageQuery(1, EXPORT_PAGE_SIZE).totalPages(total);
+            // [GoodCode][NUM-08] 한쪽을 long 으로 바꿔 long 곱셈으로 계산
+            long expectedRows = (long) pages * EXPORT_PAGE_SIZE;
+            log.debug("CSV 내보내기 예상 최대 {}행", expectedRows);
             for (int page = 1; page <= pages; page++) {
                 // [GoodCode][CTL-07] 안쪽 루프는 자기 반복 변수만 사용하고 바깥 변수 page 는 건드리지 않는다
                 for (Post post : postService.listPosts(categoryId, new PageQuery(page, EXPORT_PAGE_SIZE))) {

@@ -39,6 +39,17 @@ public final class IpAddressMatcher {
         return ranges.size();
     }
 
+    @Override
+    public String toString() {
+        // [GoodCode][STR-15] 시작 문자는 문자열 "[" 로 넘긴다
+        StringBuilder sb = new StringBuilder("[");
+        for (long[] r : ranges) {
+            // [GoodCode][STR-14] 배열 내용은 Arrays.toString 으로 문자열화
+            sb.append(Arrays.toString(r)).append(' ');
+        }
+        return sb.append(']').toString();
+    }
+
     /** 허용 목록이 덮는 IPv4 주소 비율 (관리 화면 표시용, 대역이 겹치면 중복 계산). */
     public double coverage() {
         long covered = 0;

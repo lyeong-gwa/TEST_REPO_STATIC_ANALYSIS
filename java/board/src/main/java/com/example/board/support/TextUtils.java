@@ -165,7 +165,7 @@ public final class TextUtils {
 
         String apply(String tag);
 
-        // [GoodCode][OOP-11] Object 메서드와 충돌하지 않는 이름/반환형의 복제 메서드
+        // [GoodCode][OOP-11][OOP-21] Object 메서드와 충돌하지 않는 이름/반환형의 복제 메서드
         TagRule copy();
     }
 }

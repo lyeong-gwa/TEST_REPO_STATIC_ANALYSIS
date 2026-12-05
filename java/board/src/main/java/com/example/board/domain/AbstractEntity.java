@@ -49,7 +49,7 @@ public abstract class AbstractEntity {
     /** 관리자 '게시글 복사' 기능용 복제 계약 (구현 예정). */
     public interface Copyable {
 
-        // [GoodCode][OOP-11] Object.clone() 과 겹치지 않는 이름으로 복제 메서드를 선언
+        // [GoodCode][OOP-11][OOP-21] Object.clone() 과 겹치지 않는 이름으로 복제 메서드를 선언
         AbstractEntity copy();
     }
 }

@@ -197,6 +197,7 @@ public class PostService {
             throw new InvalidInputException("자신의 글에는 좋아요를 누를 수 없습니다");
         }
         if (postRepository.addLike(postId, memberId)) {
+            // [GoodCode][NUM-09] 원시 타입 int 지역 변수 사용
             int likes = postRepository.countLikes(postId);
             postRepository.updateLikeCount(postId, likes);
             cache.evict(postId);

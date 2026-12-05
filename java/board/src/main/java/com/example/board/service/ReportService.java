@@ -142,13 +142,31 @@ public class ReportService {
         try {
             Files.createDirectories(directory);
             // [GoodCode][RES-02] try-with-resources 로 writer 를 반드시 닫는다
-            try (BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(file.toFile(), StandardCharsets.UTF_8))) {
                 writer.write(monthlySummary(month));
             }
         } catch (IOException e) {
             throw new StorageException("리포트 파일 저장 실패", e);
         }
         return file;
+    }
+
+    /**
+     * 저장해 둔 월간 리포트의 제목 줄을 읽는다.
+     *
+     * @param month     대상 월
+     * @param directory 리포트 디렉터리
+     * @return 제목 줄 (빈 파일이면 빈 문자열)
+     */
+    public String loadSavedTitle(YearMonth month, Path directory) {
+        Path file = directory.resolve(String.format("report-%s.txt", month));
+        // [GoodCode][RES-02] try-with-resources 로 reader 를 반드시 닫는다
+        try (BufferedReader reader = new BufferedReader(new FileReader(file.toFile(), StandardCharsets.UTF_8))) {
+            String title = reader.readLine();
+            return title == null ? "" : title;
+        } catch (IOException e) {
+            throw new StorageException("리포트 파일 읽기 실패", e);
+        }
     }
 
     /** 매월 1일 새벽에 지난달 리포트를 파일로 남긴다. */

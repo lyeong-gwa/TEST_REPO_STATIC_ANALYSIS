@@ -125,6 +125,7 @@ public class CommentService {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new NotFoundException(String.format("댓글이 없습니다: %d", commentId)));
         Member member = memberService.getMember(memberId);
+        // [GoodCode][TYP-08][TYP-01] Long 값은 equals 로 비교
         if (!comment.getAuthorId().equals(memberId) && !member.isAdmin()) {
             throw new ForbiddenException("삭제 권한이 없습니다");
         }

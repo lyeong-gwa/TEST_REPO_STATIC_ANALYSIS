@@ -16,7 +16,7 @@ import com.example.board.support.RequestRateLimiter;
 public class SupportConfig {
 
     private static final int WRITE_LIMIT_PER_MINUTE = 30;
-    private static final long ONE_MINUTE_MILLIS = 60_000L;
+    private static final int MILLIS_PER_SECOND = 1000;
 
     @Bean
     public Clock clock() {
@@ -34,7 +34,9 @@ public class SupportConfig {
     }
 
     @Bean
-    public RequestRateLimiter writeRateLimiter() {
-        return new RequestRateLimiter(WRITE_LIMIT_PER_MINUTE, ONE_MINUTE_MILLIS);
+    public RequestRateLimiter writeRateLimiter(AppProperties properties) {
+        // [GoodCode][NUM-08] long 으로 바꾼 뒤 곱한다
+        long windowMillis = (long) properties.getSecurity().getWriteWindowSeconds() * MILLIS_PER_SECOND;
+        return new RequestRateLimiter(WRITE_LIMIT_PER_MINUTE, windowMillis);
     }
 }

@@ -102,6 +102,7 @@ public class MemberService {
 
     public Member changeNickname(Long memberId, String nickname) {
         Member member = getMember(memberId);
+        // [GoodCode][BLK-11] 읽지 않을 지역 변수 없이 바로 변경
         member.setNickname(normalizeNickname(nickname));
         member.touch(LocalDateTime.now(clock));
         memberRepository.update(member);

@@ -30,6 +30,7 @@ public class MemberService {
     private final PasswordHasher passwordHasher;
     private final AuditService auditService;
     private final Clock clock;
+    private final Object joinLock;
 
     public MemberService(MemberRepository memberRepository, PasswordHasher passwordHasher, AuditService auditService,
                          Clock clock) {
@@ -37,6 +38,7 @@ public class MemberService {
         this.passwordHasher = passwordHasher;
         this.auditService = auditService;
         this.clock = clock;
+        this.joinLock = new Object();
     }
 
     /**
@@ -58,8 +60,16 @@ public class MemberService {
             throw new InvalidInputException("비밀번호는 8자 이상이어야 합니다");
         }
         String cleanNickname = normalizeNickname(nickname);
-        if (memberRepository.existsByLoginId(loginId)) {
-            throw new DuplicateException(String.format("이미 사용 중인 로그인 ID 입니다: %s", loginId));
+        Member saved;
+        // [GoodCode][CON-12] 가입 처리 전용 잠금 객체로 동기화
+        synchronized (joinLock) {
+            if (memberRepository.existsByLoginId(loginId)) {
+                throw new DuplicateException(String.format("이미 사용 중인 로그인 ID 입니다: %s", loginId));
+            }
+            Member member = new Member(loginId, cleanNickname, email);
+            member.setPasswordHash(passwordHasher.hash(rawPassword));
+            member.touch(LocalDateTime.now(clock));
+            saved = memberRepository.insert(member);
         }
         Member member = new Member(loginId, cleanNickname, email);
         member.setPasswordHash(passwordHasher.hash(rawPassword));

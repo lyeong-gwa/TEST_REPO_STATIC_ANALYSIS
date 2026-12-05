@@ -177,10 +177,13 @@ public class AttachmentService {
         if (!post.isWrittenBy(memberId)) {
             throw new ForbiddenException("본인 글의 첨부파일만 삭제할 수 있습니다");
         }
-        try {
-            Files.deleteIfExists(resolve(attachment.getStoredName()));
-        } catch (IOException e) {
-            log.warn("첨부파일 삭제 실패: {}", attachment.getStoredName(), e);
+        // [GoodCode][CON-12] 전용 잠금 객체로 동기화
+        synchronized (fileLock) {
+            try {
+                Files.deleteIfExists(resolve(attachment.getStoredName()));
+            } catch (IOException e) {
+                log.warn("첨부파일 삭제 실패: {}", attachment.getStoredName(), e);
+            }
         }
         attachmentRepository.delete(attachmentId);
     }

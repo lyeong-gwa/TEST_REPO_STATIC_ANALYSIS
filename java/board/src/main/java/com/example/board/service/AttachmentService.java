@@ -172,6 +172,7 @@ public class AttachmentService {
 
     public void delete(Long memberId, Long attachmentId) {
         Attachment attachment = getAttachment(attachmentId);
+        // [GoodCode][TST-03] 패키지 공개 API 로 정의된 loadVisible 을 호출
         Post post = postService.loadVisible(attachment.getPostId());
         if (!post.isWrittenBy(memberId)) {
             throw new ForbiddenException("본인 글의 첨부파일만 삭제할 수 있습니다");

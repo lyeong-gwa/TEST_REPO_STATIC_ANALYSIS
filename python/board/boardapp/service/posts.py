@@ -1,6 +1,6 @@
 """게시글 등록, 조회, 수정, 삭제, 좋아요."""
 from boardapp.errors import ForbiddenError, InvalidInputError, NotFoundError
-from boardapp.models import PostStatus
+from boardapp.models import PostDraft, PostStatus
 from boardapp.repository.categories import CategoryRepository
 from boardapp.repository.posts import PostRepository
 from boardapp.service.content_policy import normalize_tags

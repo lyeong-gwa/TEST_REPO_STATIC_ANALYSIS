@@ -55,6 +55,7 @@ public class CsvWriter {
             for (int r = start; r < end; r++) {
                 writeRow(table.get(r));
             }
+            // [GoodCode][API-14] flush 는 Writer.flush() 로 직접 한다
             writer.flush();
         }
     }

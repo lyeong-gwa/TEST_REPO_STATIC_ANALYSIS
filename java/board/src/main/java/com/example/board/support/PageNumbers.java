@@ -31,6 +31,20 @@ public final class PageNumbers implements Iterable<Integer> {
         return first > 1;
     }
 
+    /** 이 묶음에 들어 있는 페이지인지 확인한다. */
+    public boolean contains(int page) {
+        // [GoodCode][STY-10][CTL-05] page 를 묶음의 처음/끝과 비교
+        return page >= first && page <= last;
+    }
+
+    @Override
+    public String toString() {
+        // [GoodCode][STR-15] 시작 문자는 문자열 "[" 로 넘긴다
+        StringBuilder sb = new StringBuilder("[");
+        sb.append(first).append("..").append(last).append(']');
+        return sb.toString();
+    }
+
     @Override
     public Iterator<Integer> iterator() {
         return new RangeIterator(first, last);

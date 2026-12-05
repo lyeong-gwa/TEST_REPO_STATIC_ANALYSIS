@@ -71,10 +71,7 @@ public class MemberService {
             member.touch(LocalDateTime.now(clock));
             saved = memberRepository.insert(member);
         }
-        Member member = new Member(loginId, cleanNickname, email);
-        member.setPasswordHash(passwordHasher.hash(rawPassword));
-        member.touch(LocalDateTime.now(clock));
-        Member saved = memberRepository.insert(member);
+        // [GoodCode][STR-17] String 은 그대로 넘긴다
         log.info("회원 가입: id={}, loginId={}", saved.getId(), loginId);
         return saved;
     }

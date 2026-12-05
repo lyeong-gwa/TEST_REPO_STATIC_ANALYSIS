@@ -1,5 +1,7 @@
 package com.example.board.support;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.Set;
@@ -12,6 +14,9 @@ import java.util.UUID;
 public final class FileNames {
 
     private static final int MAX_NAME_LENGTH = 100;
+    private static final String[] SIZE_UNITS = {"B", "KB", "MB", "GB"};
+    private static final long BYTES_PER_UNIT = 1024;
+    private static final String LEGACY_ENCODING = "UTF-8";
 
     private FileNames() {
         throw new IllegalStateException("유틸리티 클래스는 생성할 수 없습니다");
@@ -19,7 +24,7 @@ public final class FileNames {
 
     /** 확장자 (점 제외). 없으면 빈 값. */
     public static Optional<String> extension(String fileName) {
-        // [GoodCode][NUL-02] null 검사와 내용 검사를 && 로 연결
+        // [GoodCode][NUL-02][NUL-07] null 검사와 내용 검사를 && 로 연결
         if (fileName != null && !fileName.isEmpty()) {
             int dot = fileName.lastIndexOf('.');
             // [GoodCode][CTL-06] 두 조건을 하나의 if 로 통합

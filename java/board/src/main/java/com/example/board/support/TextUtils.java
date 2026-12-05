@@ -160,7 +160,8 @@ public final class TextUtils {
     }
 
     /** 태그 정규화 규칙. */
-    interface TagRule {
+    // [GoodCode][BLK-15] 외부 플러그인이 구현할 확장 지점이므로 public 으로 공개
+    public interface TagRule {
 
         String apply(String tag);
 

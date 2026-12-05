@@ -38,7 +38,8 @@ public class StatisticsService {
         this.statisticsDao = statisticsDao;
         this.postRepository = postRepository;
         this.memberRepository = memberRepository;
-        this.nicknameCache = new ConcurrentHashMap<>();
+        // [GoodCode][CON-13] 시스템 계정 별명까지 채운 맵을 final 필드로 한 번에 공개
+        this.nicknameCache = new ConcurrentHashMap<>(Map.of(0L, "(시스템)"));
     }
 
     public Map<String, Long> postsByCategory() {

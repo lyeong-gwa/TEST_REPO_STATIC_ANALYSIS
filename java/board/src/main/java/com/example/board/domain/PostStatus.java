@@ -34,7 +34,7 @@ public enum PostStatus {
     }
 
     public static Optional<PostStatus> fromCode(String code) {
-        // [GoodCode][NUL-02] null 이 아니고(&&) 비어 있지 않을 때만 조회
+        // [GoodCode][NUL-02][NUL-07] null 이 아니고(&&) 비어 있지 않을 때만 조회
         if (code != null && !code.isEmpty()) {
             return Arrays.stream(values()).filter(s -> s.code.equals(code)).findFirst();
         }

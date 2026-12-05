@@ -73,7 +73,7 @@ public class ContentPolicy {
     }
 
     public void addBannedWord(String word) {
-        // [GoodCode][NUL-02] null 검사 후 && 로 이어서 검사
+        // [GoodCode][NUL-02][NUL-07] null 검사 후 && 로 이어서 검사
         if (word != null && !word.isBlank() && !bannedWords.contains(word.strip())) {
             bannedWords.add(word.strip());
         }

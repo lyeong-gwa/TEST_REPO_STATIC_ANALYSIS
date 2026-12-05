@@ -15,6 +15,7 @@ public class LruCache<K, V> {
 
     private final Object lock;
     private final Map<K, V> entries;
+    // [GoodCode][CON-10] 가변 필드는 private 으로 감추고 lock 안에서만 바꾼다
     private long hits;
     // [GoodCode][OOP-06] 필드는 모두 메서드보다 위에 선언한다
     private long misses;

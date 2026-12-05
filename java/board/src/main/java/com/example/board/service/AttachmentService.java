@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -42,6 +43,8 @@ public class AttachmentService {
     private final AppProperties.Upload uploadProperties;
     private final Path uploadRoot;
     private final Clock clock;
+    private final List<String> allowedExtensions;
+    private final Object fileLock;
 
     public AttachmentService(AttachmentRepository attachmentRepository, PostService postService,
                              AppProperties properties, Clock clock) {
@@ -50,6 +53,10 @@ public class AttachmentService {
         this.uploadProperties = properties.getUpload();
         this.uploadRoot = Paths.get(properties.getUpload().getDirectory()).toAbsolutePath().normalize();
         this.clock = clock;
+        // 실행 파일 확장자는 설정과 관계없이 막는다 (설정 목록은 건드리지 않고 사본에서 제거)
+        this.allowedExtensions = new ArrayList<>(properties.getUpload().getAllowedExtensions());
+        this.allowedExtensions.removeAll(List.of("exe", "bat", "sh"));
+        this.fileLock = new Object();
     }
 
     /**
@@ -62,12 +69,13 @@ public class AttachmentService {
      * @return 저장된 첨부파일 정보
      */
     public Attachment store(Long memberId, Long postId, String originalName, InputStream data) {
+        // [GoodCode][TST-03] 테스트 전용 표시가 없는 패키지 공개 메서드 loadVisible 을 호출
         Post post = postService.loadVisible(postId);
         if (!post.isWrittenBy(memberId)) {
             throw new ForbiddenException("본인 글에만 첨부할 수 있습니다");
         }
         String displayName = FileNames.sanitize(originalName);
-        if (!FileNames.hasAllowedExtension(displayName, uploadProperties.getAllowedExtensions())) {
+        if (!FileNames.hasAllowedExtension(displayName, allowedExtensions)) {
             throw new InvalidInputException(String.format("허용되지 않는 파일 형식입니다: %s", displayName));
         }
         String storedName = FileNames.storedName(displayName);

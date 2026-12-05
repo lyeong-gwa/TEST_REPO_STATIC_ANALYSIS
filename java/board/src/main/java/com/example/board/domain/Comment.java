@@ -69,6 +69,7 @@ public class Comment extends AbstractEntity {
     }
 
     @Override
+    // [GoodCode][OOP-23] 인자 타입을 먼저 확인
     public boolean equals(Object o) {
         if (!(o instanceof Comment)) {
             return false;

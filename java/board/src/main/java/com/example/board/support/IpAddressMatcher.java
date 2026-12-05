@@ -20,7 +20,8 @@ public final class IpAddressMatcher {
     public IpAddressMatcher(List<String> allowedEntries) {
         this.ranges = new ArrayList<>();
         for (String entry : allowedEntries) {
-            parseRange(entry).ifPresent(ranges::add);
+            // [GoodCode][COL-14] 배열 내용 비교는 Arrays.equals 로
+            parseRange(entry).filter(r -> ranges.stream().noneMatch(x -> Arrays.equals(x, r))).ifPresent(ranges::add);
         }
     }
 

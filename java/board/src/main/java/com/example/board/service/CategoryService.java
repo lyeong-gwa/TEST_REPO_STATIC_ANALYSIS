@@ -41,6 +41,7 @@ public class CategoryService {
                 return category;
             }
         }
+        // [GoodCode][STR-17] 문자열을 그대로 서식 인자로 넘김
         throw new NotFoundException(String.format("분류 코드가 없습니다: %s", code));
     }
 

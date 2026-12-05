@@ -120,13 +120,13 @@ public class CsvWriter {
     }
 
     /** 표 데이터를 한 행씩 넘겨주는 반복자. */
-    // [GoodCode][COL-10] Iterator 만 구현 (Iterable 은 매번 새 반복자를 만드는 쪽에서)
-    static final class RowIterator implements Iterator<List<String>> {
+    // [GoodCode][COL-10][BLK-15] Iterator 만 구현 (Iterable 은 매번 새 반복자를 만드는 쪽에서), 외부 제공용이므로 public
+    public static final class RowIterator implements Iterator<List<String>> {
 
         private final List<List<String>> table;
         private int position;
 
-        RowIterator(List<List<String>> table) {
+        public RowIterator(List<List<String>> table) {
             this.table = table;
         }
 

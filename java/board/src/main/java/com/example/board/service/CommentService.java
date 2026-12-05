@@ -55,6 +55,7 @@ public class CommentService {
         if (!writer.isActive()) {
             throw new ForbiddenException("정지된 회원은 댓글을 쓸 수 없습니다");
         }
+        // [GoodCode][TST-03] 패키지 공개 API loadVisible 호출 (테스트 전용 표시 없음)
         Post post = postService.loadVisible(postId);
         String cleaned = contentPolicy.checkComment(content);
         Comment parent = null;

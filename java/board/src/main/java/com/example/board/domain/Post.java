@@ -101,6 +101,7 @@ public class Post extends AbstractEntity {
         this.notice = notice;
     }
 
+    // [GoodCode][OOP-20] 읽기 전용 뷰를 돌려주고 변경은 setTags 로만 한다
     public List<String> getTags() {
         return Collections.unmodifiableList(tags);
     }

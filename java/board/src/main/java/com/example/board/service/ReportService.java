@@ -91,6 +91,7 @@ public class ReportService {
                     csv.flush();
                 }
             }
+            // [GoodCode][API-14] 남은 내용은 flush() 로 내보낸다 (finalize 호출 없음)
             csv.flush();
             rows = csv.getRows();
         }

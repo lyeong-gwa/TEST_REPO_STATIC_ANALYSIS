@@ -25,6 +25,7 @@ public class SchedulingConfig {
         ThreadFactory factory = task -> new Thread(task, "board-scheduler");
         // [GoodCode][CON-08] 설정값(최소 1) 만큼 코어 스레드를 둔다
         ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(threads, factory);
+        // [GoodCode][API-16] 표준 API(setRemoveOnCancelPolicy)만 쓰고 JDK 내부 API(sun.reflect) 는 쓰지 않는다
         executor.setRemoveOnCancelPolicy(true);
         return executor;
     }

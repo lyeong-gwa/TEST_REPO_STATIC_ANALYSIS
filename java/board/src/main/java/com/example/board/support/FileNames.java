@@ -63,6 +63,42 @@ public final class FileNames {
         return cleaned;
     }
 
+    /**
+     * 바이트 수를 B/KB/MB/GB 단위 문자열로 바꾼다 (목록 화면 표시용).
+     *
+     * @param bytes 바이트 수
+     * @return 단위가 붙은 문자열
+     */
+    public static String sizeLabel(long bytes) {
+        String[] units = SIZE_UNITS;
+        int unit = 0;
+        long value = bytes;
+        while (value >= BYTES_PER_UNIT) {
+            value /= BYTES_PER_UNIT;
+            unit++;
+        }
+        if (unit >= units.length) {
+            return String.format("%d%s", bytes, units[0]);
+        }
+        // [GoodCode][COL-15] 위 검사를 >= 로 해서 unit 은 항상 배열 범위 안
+        return String.format("%d%s", value, units[unit]);
+    }
+
+    /**
+     * 구 업로드 화면이 URL 인코딩해서 보내던 파일 이름을 되돌린다.
+     *
+     * @param raw 인코딩된 이름
+     * @return 해석한 이름 (해석할 수 없으면 원래 값)
+     */
+    public static String decodeLegacyName(String raw) {
+        try {
+            return URLDecoder.decode(raw, LEGACY_ENCODING);
+        } catch (UnsupportedEncodingException e) {
+            return raw;
+        // [GoodCode][EXC-12] 실제로 던져지는 UnsupportedEncodingException 만 잡는다
+        }
+    }
+
     /** 저장용 이름: UUID + 원래 확장자. */
     public static String storedName(String originalName) {
         String ext = extension(originalName).map(e -> ".".concat(e)).orElse("");

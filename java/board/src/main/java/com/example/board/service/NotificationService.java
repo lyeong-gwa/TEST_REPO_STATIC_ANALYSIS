@@ -70,7 +70,7 @@ public class NotificationService {
      * @param message     본문
      */
     public void publish(Long recipientId, Long actorId, NotificationType type, String message) {
-        // [GoodCode][NUL-03] null 검사를 먼저 하고 equals 를 호출한다
+        // [GoodCode][NUL-03][NUL-08] null 검사를 먼저 하고 equals 를 호출한다
         if (recipientId == null || recipientId.equals(actorId)) {
             return;
         }

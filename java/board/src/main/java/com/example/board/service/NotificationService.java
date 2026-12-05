@@ -180,7 +180,9 @@ public class NotificationService {
             return;
         }
         int nextAttempt = attempt + 1;
-        scheduler.schedule(() -> submit(notification, nextAttempt), retryDelayMillis(attempt), TimeUnit.MILLISECONDS);
+        // [GoodCode][STY-15][NUM-08] 항상 0 인 지터 항(과 그 int 곱셈) 없이 지연 시간만 계산
+        long delay = retryDelayMillis(attempt);
+        scheduler.schedule(() -> submit(notification, nextAttempt), delay, TimeUnit.MILLISECONDS);
     }
 
     /** 재시도 지연: 시도 횟수에 비례해 2초씩 늘린다 (0.5 단위 단계 x 1초). */

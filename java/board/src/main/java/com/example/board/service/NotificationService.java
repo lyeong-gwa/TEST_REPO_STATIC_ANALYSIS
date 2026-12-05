@@ -211,10 +211,9 @@ public class NotificationService {
         // [GoodCode][CTL-03] default 를 포함한 switch
         switch (type) {
             case COMMENT_ON_POST:
-                prefix = "[댓글] ";
-                break;
+            // [GoodCode][CTL-11][CTL-10] 두 값을 모두 case 레이블로 묶는다 (switch 안에 일반 레이블 없음)
             case REPLY_ON_COMMENT:
-                prefix = "[답글] ";
+                prefix = "[댓글] ";
                 break;
             case POST_HIDDEN:
                 prefix = "[숨김] ";

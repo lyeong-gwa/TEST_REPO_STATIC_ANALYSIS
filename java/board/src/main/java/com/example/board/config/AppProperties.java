@@ -208,5 +208,17 @@ public class AppProperties {
         public void setPasswordSalt(String passwordSalt) {
             this.passwordSalt = passwordSalt;
         }
+
+        public int getWriteWindowSeconds() {
+            return writeWindowSeconds;
+        }
+
+        public void setWriteWindowSeconds(int seconds) {
+            if (seconds <= 0) {
+                throw new IllegalArgumentException("write-window-seconds 는 1 이상이어야 합니다");
+            }
+            // [GoodCode][STY-06] 파라미터 값을 필드에 대입
+            this.writeWindowSeconds = seconds;
+        }
     }
 }

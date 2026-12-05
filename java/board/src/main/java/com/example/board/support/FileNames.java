@@ -52,7 +52,7 @@ public final class FileNames {
         StringBuilder sb = new StringBuilder(base.length());
         base.codePoints().filter(cp -> !Character.isISOControl(cp)).forEach(sb::appendCodePoint);
         String cleaned = sb.toString().strip();
-        // [GoodCode][NUL-03] strip() 결과는 null 이 아니므로 뒤늦은 null 검사를 두지 않음
+        // [GoodCode][NUL-03][NUL-08] strip() 결과는 null 이 아니므로 뒤늦은 null 검사를 두지 않음
         if (cleaned.isEmpty()) {
             return "unnamed";
         }

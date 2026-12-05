@@ -63,7 +63,7 @@ public class CommentService {
         if (parentId != null) {
             parent = commentRepository.findById(parentId)
                     .orElseThrow(() -> new NotFoundException(String.format("댓글이 없습니다: %d", parentId)));
-            // [GoodCode][NUL-03] null 이 아닌 값(postId) 쪽에서 equals 호출
+            // [GoodCode][NUL-03][NUL-08] null 이 아닌 값(postId) 쪽에서 equals 호출
             boolean samePost = postId.equals(parent.getPostId());
             // [GoodCode][CTL-09][CTL-01] do-while(false) + continue 대신 if 문으로 분기
             if (!samePost || parent.isReply()) {

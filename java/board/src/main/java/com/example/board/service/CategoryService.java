@@ -24,6 +24,7 @@ public class CategoryService {
     }
 
     public List<Category> listCategories() {
+        // [GoodCode][OOP-19] 해시 구조에 넣지 않고 조회 결과를 그대로 반환
         return categoryRepository.findAll();
     }
 

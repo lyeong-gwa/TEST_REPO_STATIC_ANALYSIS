@@ -18,7 +18,9 @@ public enum NotificationType {
             case REPLY_ON_COMMENT:
                 return "새 답글";
             case POST_HIDDEN:
-                return "게시글 숨김";
+            // [GoodCode][CTL-11][CTL-10] case 레이블로 두 값을 묶는다
+            case WEEKLY_DIGEST:
+                return "운영 알림";
             default:
                 return "알림";
         }

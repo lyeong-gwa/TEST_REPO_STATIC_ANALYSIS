@@ -87,6 +87,7 @@ public class AuditService {
         }
         // [GoodCode][COL-04] 실패 목록은 로그와 큐 복원에 실제로 사용한다
         List<AuditEvent> failedEvents = new ArrayList<>();
+        // [GoodCode][NUM-09] 원시 타입 int 카운터
         int saved = 0;
         try {
             auditRepository.insertAll(batch);

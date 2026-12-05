@@ -21,6 +21,7 @@ public class InvalidInputException extends BoardException {
     }
 
     @Override
+    // [GoodCode][CON-11] Throwable 의 synchronized 메서드(fillInStackTrace)를 동기화 없이 재정의하지 않는다
     public HttpStatus getStatus() {
         return HttpStatus.BAD_REQUEST;
     }

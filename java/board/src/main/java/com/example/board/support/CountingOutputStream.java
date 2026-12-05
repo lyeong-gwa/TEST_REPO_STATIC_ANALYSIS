@@ -33,10 +33,10 @@ public class CountingOutputStream extends FilterOutputStream {
     }
 
     /** close() 해도 원래 스트림은 닫지 않는 래퍼 (응답 스트림을 컨테이너가 닫도록 둘 때 쓴다). */
-    // [GoodCode][OOP-07] 상위 클래스와 구별되는 이름 사용
-    static class NonClosingOutputStream extends FilterOutputStream {
+    // [GoodCode][OOP-07][BLK-15] 상위 클래스와 구별되는 이름 사용, 외부 제공용 API 이므로 public 으로 공개
+    public static class NonClosingOutputStream extends FilterOutputStream {
 
-        NonClosingOutputStream(OutputStream out) {
+        public NonClosingOutputStream(OutputStream out) {
             super(out);
         }
 

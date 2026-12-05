@@ -75,7 +75,7 @@ public class ContentPolicy {
     }
 
     public void addBannedWord(String word) {
-        // [BadCode][NUL-02] null 검사를 || 로 연결해 word 가 null 이면 NPE
+        // [BadCode][NUL-02][NUL-07] null 검사를 || 로 연결해 word 가 null 이면 NPE
         if ((word != null || !word.isBlank()) && !bannedWords.contains(word.strip())) {
             bannedWords.add(word.strip());
             bannedPattern = null;

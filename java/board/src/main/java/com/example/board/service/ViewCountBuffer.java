@@ -29,7 +29,8 @@ public class ViewCountBuffer {
     private final ConcurrentHashMap<Long, AtomicInteger> pending;
     private final Set<String> recentViewers;
     private final Object flushLock;
-    private long flushedTotal;
+    // [BadCode][CON-10] @ThreadSafe 클래스의 가변 필드가 패키지 공개 - flushLock 없이 접근 가능
+    long flushedTotal;
 
     public ViewCountBuffer(PostRepository postRepository) {
         this.postRepository = postRepository;

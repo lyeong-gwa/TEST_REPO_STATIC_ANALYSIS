@@ -116,6 +116,7 @@ public class AppProperties {
             this.maxFileSize = maxFileSize;
         }
 
+        // [BadCode][OOP-20] 내부 목록을 그대로 돌려줌 - AttachmentService 가 받은 목록을 직접 수정한다
         public List<String> getAllowedExtensions() {
             return allowedExtensions;
         }
@@ -150,7 +151,11 @@ public class AppProperties {
             return queueCapacity;
         }
 
-        public void setQueueCapacity(int queueCapacity) {
+        public void setQueueCapacity(int capacity) {
+            if (capacity <= 0) {
+                throw new IllegalArgumentException("queue-capacity 는 1 이상이어야 합니다");
+            }
+            // [BadCode][STY-06] 파라미터 이름을 capacity 로 바꾸면서 필드를 자기 자신에 대입 (설정값이 반영되지 않음)
             this.queueCapacity = queueCapacity;
         }
 
@@ -169,12 +174,14 @@ public class AppProperties {
         private List<String> adminAllowedIps;
         private List<String> trustedProxies;
         private String passwordSalt;
+        private int writeWindowSeconds;
 
         public Security() {
             // [BadCode][SEC-01] 관리자 허용 IP 기본값을 코드에 하드코딩
             this.adminAllowedIps = new ArrayList<>(List.of("127.0.0.1"));
             this.trustedProxies = new ArrayList<>();
             this.passwordSalt = "board-salt";
+            this.writeWindowSeconds = 60;
         }
 
         public List<String> getAdminAllowedIps() {
@@ -199,6 +206,18 @@ public class AppProperties {
 
         public void setPasswordSalt(String passwordSalt) {
             this.passwordSalt = passwordSalt;
+        }
+
+        public int getWriteWindowSeconds() {
+            return writeWindowSeconds;
+        }
+
+        public void setWriteWindowSeconds(int seconds) {
+            if (seconds <= 0) {
+                throw new IllegalArgumentException("write-window-seconds 는 1 이상이어야 합니다");
+            }
+            // [BadCode][STY-06] 필드를 자기 자신에 대입 - 파라미터 seconds 가 반영되지 않음
+            this.writeWindowSeconds = writeWindowSeconds;
         }
     }
 }

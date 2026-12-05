@@ -1,6 +1,9 @@
 package com.example.board.service;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
@@ -24,7 +27,9 @@ public class CategoryService {
     }
 
     public List<Category> listCategories() {
-        return categoryRepository.findAll();
+        // [BadCode][OOP-19] hashCode() 를 재정의하지 않은 Category 를 LinkedHashSet 에 넣어 중복 제거
+        Set<Category> unique = new LinkedHashSet<>(categoryRepository.findAll());
+        return new ArrayList<>(unique);
     }
 
     public Category getCategory(Long categoryId) {
@@ -40,7 +45,8 @@ public class CategoryService {
                 return category;
             }
         }
-        throw new NotFoundException(String.format("분류 코드가 없습니다: %s", code));
+        // [BadCode][STR-17] String 에 불필요한 toString() 호출
+        throw new NotFoundException(String.format("분류 코드가 없습니다: %s", code.toString()));
     }
 
     /** 공지 분류는 관리자 이상만, 그 외는 쓰기 가능 분류에 누구나 쓸 수 있다. */

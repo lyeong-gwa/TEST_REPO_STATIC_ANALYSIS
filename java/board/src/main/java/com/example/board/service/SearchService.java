@@ -27,6 +27,7 @@ public class SearchService {
 
     private static final int MIN_KEYWORD_LENGTH = 2;
     private static final int MAX_RESULTS = 100;
+    private static final int LIKE_WEIGHT = 0;
 
     // [BadCode][OOP-05] 상수를 static 없이 final 인스턴스 필드로 선언
     private final int titleWeight = 3;
@@ -68,10 +69,14 @@ public class SearchService {
             Map<String, Integer> keywordCounts = new HashMap<>();
             keywordCounts.put("title", highlighter.countMatches(post.getTitle()));
             keywordCounts.put("summary", highlighter.countMatches(summary));
-            int score = keywordCounts.get("title") * titleWeight + keywordCounts.get("summary");
+            // [BadCode][STY-15] 좋아요 가중치가 0 이라 post.getLikeCount() * LIKE_WEIGHT 는 항상 0
+            int score = keywordCounts.get("title") * titleWeight + keywordCounts.get("summary") + post.getLikeCount() * LIKE_WEIGHT;
             hits.add(new SearchHit(post, highlighter.highlight(summary), score));
         }
-        hits.sort(Comparator.comparingInt(SearchHit::score).reversed());
+        // [BadCode][COL-16][CTL-05] size() >= 0 은 항상 참 (결과가 있을 때만 정렬하려던 조건)
+        if (hits.size() >= 0) {
+            hits.sort(Comparator.comparingInt(SearchHit::score).reversed());
+        }
         return hits;
     }
 

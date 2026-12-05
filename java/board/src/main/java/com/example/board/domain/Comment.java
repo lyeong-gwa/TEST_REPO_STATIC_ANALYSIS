@@ -67,10 +67,8 @@ public class Comment extends AbstractEntity {
     }
 
     @Override
+    // [BadCode][OOP-23] instanceof 검사 없이 Comment 로 캐스트
     public boolean equals(Object o) {
-        if (!(o instanceof Comment)) {
-            return false;
-        }
         Comment other = (Comment) o;
         return id != null && id.equals(other.id);
     }

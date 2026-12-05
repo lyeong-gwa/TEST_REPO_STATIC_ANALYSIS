@@ -106,8 +106,9 @@ public class Post extends AbstractEntity {
         this.notice = notice;
     }
 
+    // [BadCode][OOP-20] 내부 태그 목록을 그대로 돌려줌 - 호출하는 쪽(PostService.update)이 직접 바꾼다
     public List<String> getTags() {
-        return Collections.unmodifiableList(tags);
+        return tags;
     }
 
     public void setTags(List<String> tags) {
@@ -118,7 +119,8 @@ public class Post extends AbstractEntity {
     }
 
     public boolean isWrittenBy(Long memberId) {
-        return Objects.equals(authorId, memberId);
+        // [BadCode][TYP-08][TYP-01] Long 객체를 == 로 비교 (-128~127 밖의 ID 는 같은 값이어도 false)
+        return authorId == memberId;
     }
 
     /** 헤더(X-Member-Id) 로 받은 문자열 회원 ID 가 작성자인지 확인한다. */
@@ -128,10 +130,8 @@ public class Post extends AbstractEntity {
     }
 
     @Override
+    // [BadCode][OOP-23] 인자 타입을 확인하지 않고 바로 Post 로 캐스트
     public boolean equals(Object o) {
-        if (!(o instanceof Post)) {
-            return false;
-        }
         Post other = (Post) o;
         return id != null && id.equals(other.id);
     }

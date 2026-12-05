@@ -1,6 +1,9 @@
 package com.example.board.service;
 
+import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -12,9 +15,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -74,8 +79,11 @@ public class ReportService {
             csv.writeRow(CSV_HEADER);
             int total = postService.countPosts(categoryId);
             int pages = new PageQuery(1, EXPORT_PAGE_SIZE).totalPages(total);
+            // [BadCode][NUM-08] int 끼리 곱한 결과를 long 에 담음 - 곱셈이 int 로 먼저 계산돼 넘칠 수 있음
+            long expectedRows = pages * EXPORT_PAGE_SIZE;
+            log.debug("CSV 내보내기 예상 최대 {}행", expectedRows);
             for (int page = 1; page <= pages;) {
-                // [BadCode][CTL-07] 안쪽 for 의 증감식이 자기 변수 batch 대신 바깥 루프 변수 page 를 증가시킴
+                // [BadCode][CTL-07][CTL-05] 안쪽 for 의 증감식이 자기 변수 batch 대신 바깥 루프 변수 page 를 증가시킴
                 for (int batch = 0; batch < PAGES_PER_FLUSH && page <= pages; page++) {
                     for (Post post : postService.listPosts(categoryId, new PageQuery(page, EXPORT_PAGE_SIZE))) {
                         writePost(csv, post);
@@ -83,7 +91,8 @@ public class ReportService {
                 }
                 csv.flush();
             }
-            csv.flush();
+            // [BadCode][API-14] 마지막 flush 대신 finalize() 를 직접 호출 (GC 용 메서드를 일반 API 처럼 사용)
+            csv.finalize();
             rows = csv.getRows();
         }
         log.info("CSV 내보내기: 분류 {}, {}행, {}줄, {}바이트", categoryId, rows, lines.getLines(), counting.getCount());
@@ -113,6 +122,11 @@ public class ReportService {
         sb.append(String.format("[%s 월간 리포트]%n", month));
         sb.append(String.format("신규 게시글: %d건 (일평균 %s건)%n", totalPosts, dailyAverage));
         sb.append(String.format("가장 많이 올라온 날: %s (%d건)%n", busiest.day(), busiest.count()));
+        double viewsPerPost = (double) statisticsService.totalViews() / totalPosts;
+        // [BadCode][TYP-05] NaN 은 자기 자신과도 같지 않아 == Double.NaN 은 항상 false (글이 0건이면 NaN 이 그대로 출력)
+        sb.append(String.format("글당 조회수: %.1f%n", viewsPerPost == Double.NaN ? 0.0 : viewsPerPost));
+        // [BadCode][STR-16] 'YYYY' 는 주 기준 연도 - 12월 말/1월 초에 연도가 틀어짐
+        sb.append(String.format("생성 시각: %s%n", new SimpleDateFormat("YYYY-MM-dd HH:mm").format(Date.from(clock.instant()))));
         // [BadCode][BLK-02] 세미콜론을 두 번 써서 빈 문장이 생김
         sb.append(String.format("누적 조회수: %d%n", statisticsService.totalViews()));;
         String categoryLines = "";
@@ -130,13 +144,32 @@ public class ReportService {
         try {
             Files.createDirectories(directory);
             // [BadCode][RES-02] writer 를 열고 flush 만 할 뿐 close 하지 않음
-            BufferedWriter writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8);
+            BufferedWriter writer = new BufferedWriter(new FileWriter(file.toFile(), StandardCharsets.UTF_8));
             writer.write(monthlySummary(month));
             writer.flush();
         } catch (IOException e) {
             throw new StorageException("리포트 파일 저장 실패", e);
         }
         return file;
+    }
+
+    /**
+     * 저장해 둔 월간 리포트의 제목 줄을 읽는다.
+     *
+     * @param month     대상 월
+     * @param directory 리포트 디렉터리
+     * @return 제목 줄 (빈 파일이면 빈 문자열)
+     */
+    public String loadSavedTitle(YearMonth month, Path directory) {
+        Path file = directory.resolve(String.format("report-%s.txt", month));
+        try {
+            // [BadCode][RES-02] FileReader 를 열고 닫지 않음
+            BufferedReader reader = new BufferedReader(new FileReader(file.toFile(), StandardCharsets.UTF_8));
+            String title = reader.readLine();
+            return title == null ? "" : title;
+        } catch (IOException e) {
+            throw new StorageException("리포트 파일 읽기 실패", e);
+        }
     }
 
     /** 매월 1일 새벽에 지난달 리포트를 파일로 남긴다. */

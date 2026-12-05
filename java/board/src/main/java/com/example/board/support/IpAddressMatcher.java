@@ -1,6 +1,7 @@
 package com.example.board.support;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
@@ -19,7 +20,8 @@ public final class IpAddressMatcher {
     public IpAddressMatcher(List<String> allowedEntries) {
         this.ranges = new ArrayList<>();
         for (String entry : allowedEntries) {
-            parseRange(entry).ifPresent(ranges::add);
+            // [BadCode][COL-14] 배열끼리 equals 로 비교 - 내용이 아니라 참조만 비교해 중복이 걸러지지 않음
+            parseRange(entry).filter(r -> ranges.stream().noneMatch(x -> x.equals(r))).ifPresent(ranges::add);
         }
     }
 
@@ -35,6 +37,17 @@ public final class IpAddressMatcher {
 
     public int size() {
         return ranges.size();
+    }
+
+    @Override
+    public String toString() {
+        // [BadCode][STR-15] char '[' 가 버퍼 용량으로 해석되어 여는 괄호가 빠짐
+        StringBuilder sb = new StringBuilder('[');
+        for (long[] r : ranges) {
+            // [BadCode][STR-14] long[] 을 그대로 append - 내용 대신 배열 타입/해시가 찍힘
+            sb.append(r).append(' ');
+        }
+        return sb.append(']').toString();
     }
 
     /** 허용 목록이 덮는 IPv4 주소 비율 (관리 화면 표시용, 대역이 겹치면 중복 계산). */

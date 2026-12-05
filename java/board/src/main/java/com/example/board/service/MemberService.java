@@ -59,14 +59,19 @@ public class MemberService {
             throw new InvalidInputException("비밀번호는 8자 이상이어야 합니다");
         }
         String cleanNickname = normalizeNickname(nickname);
-        if (memberRepository.existsByLoginId(loginId)) {
-            throw new DuplicateException(String.format("이미 사용 중인 로그인 ID 입니다: %s", loginId));
+        Member saved;
+        // [BadCode][CON-12] 로그인 ID 문자열을 intern() 해서 동기화 - 같은 문자열을 잠그는 다른 코드와 얽힌다
+        synchronized (loginId.intern()) {
+            if (memberRepository.existsByLoginId(loginId)) {
+                throw new DuplicateException(String.format("이미 사용 중인 로그인 ID 입니다: %s", loginId));
+            }
+            Member member = new Member(loginId, cleanNickname, email);
+            member.setPasswordHash(passwordHasher.hash(rawPassword));
+            member.touch(LocalDateTime.now(clock));
+            saved = memberRepository.insert(member);
         }
-        Member member = new Member(loginId, cleanNickname, email);
-        member.setPasswordHash(passwordHasher.hash(rawPassword));
-        member.touch(LocalDateTime.now(clock));
-        Member saved = memberRepository.insert(member);
-        log.info("회원 가입: id={}, loginId={}", saved.getId(), loginId);
+        // [BadCode][STR-17] 이미 String 인 loginId 에 toString() 호출
+        log.info("회원 가입: id={}, loginId={}", saved.getId(), loginId.toString());
         return saved;
     }
 
@@ -96,6 +101,8 @@ public class MemberService {
 
     public Member changeNickname(Long memberId, String nickname) {
         Member member = getMember(memberId);
+        // [BadCode][BLK-11] 이전 별명을 담아 두고 한 번도 읽지 않음
+        String previousNickname = member.getNickname();
         member.setNickname(normalizeNickname(nickname));
         member.touch(LocalDateTime.now(clock));
         memberRepository.update(member);

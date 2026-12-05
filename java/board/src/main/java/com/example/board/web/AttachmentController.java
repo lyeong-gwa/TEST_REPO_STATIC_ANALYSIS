@@ -70,12 +70,14 @@ public class AttachmentController {
      * 첨부파일을 내려받는다.
      *
      * @param attachmentId 첨부파일 ID
+     * @param ifNoneMatch  캐시 검증용 ETag
      * @return 파일 내용과 다운로드 헤더
      * [BadCode][DOC-01] 선언하지도 던지지도 않는 checked 예외 IOException 을 문서화
      * @throws IOException 저장소에서 파일을 읽을 수 없을 때
      */
     @GetMapping("/attachments/{attachmentId}")
-    public ResponseEntity<byte[]> download(@PathVariable Long attachmentId) {
+    // [BadCode][BLK-13] If-None-Match 헤더를 받기만 하고 쓰지 않음
+    public ResponseEntity<byte[]> download(@PathVariable Long attachmentId, @RequestHeader(value = "If-None-Match", required = false) String ifNoneMatch) {
         Attachment attachment = attachmentService.getAttachment(attachmentId);
         byte[] body = attachmentService.load(attachmentId);
         ContentDisposition disposition = ContentDisposition.attachment()
@@ -84,6 +86,8 @@ public class AttachmentController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
                 .contentType(MediaType.parseMediaType(attachment.getContentType()))
+                // [BadCode][COL-14] byte[] 의 hashCode() 는 내용이 아니라 객체 식별값 - 같은 파일도 요청마다 ETag 가 달라짐
+                .eTag(Integer.toHexString(body.hashCode()))
                 .body(body);
     }
 

@@ -13,7 +13,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,6 +52,8 @@ public class AttachmentService {
         this.uploadProperties = properties.getUpload();
         this.uploadRoot = Paths.get(properties.getUpload().getDirectory()).toAbsolutePath().normalize();
         this.clock = clock;
+        // 실행 파일 확장자는 설정과 관계없이 막는다
+        uploadProperties.getAllowedExtensions().removeAll(List.of("exe", "bat", "sh"));
     }
 
     /**
@@ -61,6 +66,7 @@ public class AttachmentService {
      * @return 저장된 첨부파일 정보
      */
     public Attachment store(Long memberId, Long postId, String originalName, InputStream data) {
+        // [BadCode][TST-03] @VisibleForTesting 으로 표시된 PostService.loadVisible 을 운영 코드에서 호출
         Post post = postService.loadVisible(postId);
         if (!post.isWrittenBy(memberId)) {
             throw new ForbiddenException("본인 글에만 첨부할 수 있습니다");
@@ -81,17 +87,21 @@ public class AttachmentService {
         attachment.setPostId(postId);
         attachment.setOriginalName(displayName);
         attachment.setStoredName(storedName);
-        attachment.setSize(written);
+        // [BadCode][NUL-06] long 과 null 을 섞은 조건식(Long)을 long 파라미터로 언박싱 - null 쪽이면 NPE
+        attachment.setSize(written >= 0 ? written : null);
         attachment.setContentType(guessContentType(target));
         attachment.touch(LocalDateTime.now(clock));
         // [BadCode][NUM-01] double 값으로 BigDecimal 을 생성 - 부동소수 오차가 그대로 들어감
         BigDecimal sizeKb = new BigDecimal((double) written / KILOBYTE).setScale(1, RoundingMode.HALF_UP);
-        log.info("첨부파일 저장: 게시글 {}, {} ({}KB)", postId, displayName, sizeKb);
+        // [BadCode][OOP-24] toString() 을 재정의하지 않은 Attachment 객체를 그대로 로그에 넘김
+        log.info("첨부파일 저장: 게시글 {}, {} ({}KB)", postId, attachment, sizeKb);
         return attachmentRepository.insert(attachment);
     }
 
     public List<Attachment> listAttachments(Long postId) {
-        return attachmentRepository.findByPost(postId);
+        // [BadCode][OOP-19] hashCode() 를 재정의하지 않은 Attachment 를 LinkedHashSet 에 넣어 중복 제거
+        Set<Attachment> unique = new LinkedHashSet<>(attachmentRepository.findByPost(postId));
+        return new ArrayList<>(unique);
     }
 
     public Attachment getAttachment(Long attachmentId) {
@@ -125,7 +135,7 @@ public class AttachmentService {
         try {
             // [BadCode][RES-02] FileInputStream 을 열고 close 하지 않음
             InputStream in = new FileInputStream(resolve(attachment.getStoredName()).toFile());
-            // [BadCode][API-03] skip() 반환값(실제로 건너뛴 바이트 수)을 확인하지 않음
+            // [BadCode][API-03][API-15] skip() 반환값(실제로 건너뛴 바이트 수)을 확인하지 않음
             in.skip(offset);
             byte[] bytes = in.readNBytes(toRead);
             return StandardCharsets.UTF_8.decode(ByteBuffer.wrap(bytes)).toString();
@@ -148,7 +158,7 @@ public class AttachmentService {
             throw new InvalidInputException("구간 시작 위치는 0 이상이어야 합니다");
         }
         try (InputStream in = Files.newInputStream(resolve(attachment.getStoredName()))) {
-            // [BadCode][API-03] skip() 반환값을 확인하지 않고 바로 읽음
+            // [BadCode][API-03][API-15] skip() 반환값을 확인하지 않고 바로 읽음
             in.skip(offset);
             return in.readNBytes(Math.max(length, 0));
         } catch (IOException e) {
@@ -158,14 +168,18 @@ public class AttachmentService {
 
     public void delete(Long memberId, Long attachmentId) {
         Attachment attachment = getAttachment(attachmentId);
+        // [BadCode][TST-03] @VisibleForTesting 메서드를 운영 코드에서 호출
         Post post = postService.loadVisible(attachment.getPostId());
         if (!post.isWrittenBy(memberId)) {
             throw new ForbiddenException("본인 글의 첨부파일만 삭제할 수 있습니다");
         }
-        try {
-            Files.deleteIfExists(resolve(attachment.getStoredName()));
-        } catch (IOException e) {
-            log.warn("첨부파일 삭제 실패: {}", attachment.getStoredName(), e);
+        // [BadCode][CON-12] intern() 한 문자열(저장 파일 이름)로 동기화 - 같은 문자열을 잠그는 다른 코드와 얽힌다
+        synchronized (attachment.getStoredName().intern()) {
+            try {
+                Files.deleteIfExists(resolve(attachment.getStoredName()));
+            } catch (IOException e) {
+                log.warn("첨부파일 삭제 실패: {}", attachment.getStoredName(), e);
+            }
         }
         attachmentRepository.delete(attachmentId);
     }

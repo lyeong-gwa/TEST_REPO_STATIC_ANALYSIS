@@ -18,7 +18,9 @@ public enum NotificationType {
             case REPLY_ON_COMMENT:
                 return "새 답글";
             case POST_HIDDEN:
-                return "게시글 숨김";
+            // [BadCode][CTL-11][CTL-10] case 가 빠진 WEEKLY_DIGEST: 는 레이블일 뿐이라 주간 요약은 기본 제목으로 떨어짐
+            WEEKLY_DIGEST:
+                return "운영 알림";
         }
         return "알림";
     }

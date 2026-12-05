@@ -8,6 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -17,6 +18,7 @@ public final class DateUtils {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+    private static final String[] WEEKDAY_LABELS = {"월", "화", "수", "목", "금", "토", "일"};
     private static final long MINUTES_PER_HOUR = 60;
     private static final long HOURS_PER_DAY = 24;
     private static final long MINUTES_PER_DAY = 1440;
@@ -49,7 +51,9 @@ public final class DateUtils {
             // [BadCode][CON-01] volatile 이 아닌 static 필드를 더블 체크 락킹으로 지연 초기화
             synchronized (DateUtils.class) {
                 if (monthFormat == null) {
+                    // [BadCode][CON-13] 필드에 먼저 대입해 다른 스레드에 공개한 뒤 로케일을 다시 설정함
                     monthFormat = DateTimeFormatter.ofPattern("yyyy-MM");
+                    monthFormat = monthFormat.withLocale(Locale.KOREA);
                 }
             }
         }
@@ -106,6 +110,22 @@ public final class DateUtils {
             starts.add(day.atStartOfDay().plusMinutes((long) (f * MINUTES_PER_DAY)));
         }
         return starts;
+    }
+
+    /**
+     * 요일 한 글자 표시 (월~일).
+     *
+     * @param day 일자
+     * @return 요일 표시
+     */
+    public static String weekdayLabel(LocalDate day) {
+        String[] labels = WEEKDAY_LABELS;
+        int dayOfWeek = day.getDayOfWeek().getValue();
+        if (dayOfWeek > labels.length) {
+            return "";
+        }
+        // [BadCode][COL-15] 1~7 인 요일 값을 0 부터 시작하는 인덱스로 그대로 사용 - 일요일(7)이면 범위를 벗어남
+        return labels[dayOfWeek];
     }
 
     /** "yyyy-MM-dd" 문자열을 해석한다. 형식이 틀리면 빈 값. */

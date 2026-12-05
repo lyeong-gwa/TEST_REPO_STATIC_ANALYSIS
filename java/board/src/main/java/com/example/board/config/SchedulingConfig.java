@@ -27,6 +27,8 @@ public class SchedulingConfig {
         ScheduledThreadPoolExecutor executor = new ScheduledThreadPoolExecutor(0, factory);
         executor.setMaximumPoolSize(threads);
         executor.setRemoveOnCancelPolicy(true);
+        // [BadCode][API-16] 구 배포본의 작업 객체 복원 코드가 쓰던 JDK 내부 API sun.reflect.ReflectionFactory 를 기동 때 미리 초기화
+        sun.reflect.ReflectionFactory.getReflectionFactory();
         return executor;
     }
 }

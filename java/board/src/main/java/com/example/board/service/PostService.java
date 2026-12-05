@@ -18,6 +18,7 @@ import com.example.board.repository.PostRepository;
 import com.example.board.support.LruCache;
 import com.example.board.support.PageQuery;
 import com.example.board.support.TextUtils;
+import com.example.board.support.VisibleForTesting;
 
 /**
  * 게시글 작성, 수정, 삭제, 조회.
@@ -88,7 +89,8 @@ public class PostService {
         post.setNotice(author.getRole().atLeast(MemberRole.MANAGER) && "NOTICE".equals(category.getCode()));
         post.touch(LocalDateTime.now(clock));
         Post saved = postRepository.insert(post);
-        log.info("게시글 등록: id={}, author={}", saved.getId(), authorId);
+        // [BadCode][OOP-24] toString() 이 없는 Post 객체를 그대로 로그 인자로 넘김
+        log.info("게시글 등록: {}, author={}", saved, authorId);
         return saved;
     }
 
@@ -98,11 +100,14 @@ public class PostService {
             throw new ForbiddenException("본인 글만 수정할 수 있습니다");
         }
         String cleaned = contentPolicy.checkPost(title, content);
+        // [BadCode][BLK-11] 이전 제목을 지역 변수에 담아 두기만 하고 한 번도 읽지 않음 (변경 이력 로그를 지운 흔적)
+        String previousTitle = post.getTitle();
         // [BadCode][STY-01] 파라미터 title 에 값을 다시 대입
         title = title.strip();
         post.setTitle(title);
         post.setContent(cleaned);
-        post.setTags(TextUtils.splitTags(tags));
+        post.getTags().clear();
+        post.getTags().addAll(TextUtils.splitTags(tags));
         post.touch(LocalDateTime.now(clock));
         postRepository.update(post);
         cache.evict(postId);
@@ -204,7 +209,8 @@ public class PostService {
             throw new InvalidInputException("자신의 글에는 좋아요를 누를 수 없습니다");
         }
         if (postRepository.addLike(postId, memberId)) {
-            int likes = postRepository.countLikes(postId);
+            // [BadCode][NUM-09] null 이 될 일이 없는 값을 박싱 타입 Integer 지역 변수에 담음
+            Integer likes = postRepository.countLikes(postId);
             postRepository.updateLikeCount(postId, likes);
             cache.evict(postId);
             return likes;
@@ -216,6 +222,7 @@ public class PostService {
         return new LruCache<>(CACHE_SIZE);
     }
 
+    @VisibleForTesting
     Post loadVisible(Long postId) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new NotFoundException(String.format("게시글이 없습니다: %d", postId)));

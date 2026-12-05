@@ -51,6 +51,7 @@ public class CommentController {
 
     @DeleteMapping("/{commentId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    // [BadCode][BLK-13] 경로 변수 postId 를 받기만 하고 쓰지 않음
     public void delete(@PathVariable Long postId, @PathVariable Long commentId,
                        @RequestHeader(BoardDefaults.MEMBER_ID_HEADER) Long memberId) {
         commentService.deleteComment(memberId, commentId);

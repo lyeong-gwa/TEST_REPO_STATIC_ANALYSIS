@@ -70,7 +70,10 @@ public class SearchService {
             int score = matchCounts.get("title") * TITLE_WEIGHT + matchCounts.get("summary");
             hits.add(new SearchHit(post, highlighter.highlight(summary), score));
         }
-        hits.sort(Comparator.comparingInt(SearchHit::score).reversed());
+        // [GoodCode][COL-16][CTL-05] 정렬이 필요한 경우(2건 이상)만 정렬
+        if (hits.size() > 1) {
+            hits.sort(Comparator.comparingInt(SearchHit::score).reversed());
+        }
         return hits;
     }
 

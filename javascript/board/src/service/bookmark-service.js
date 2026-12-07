@@ -98,3 +98,14 @@ class BookmarkService {
   exportRows() {
     const rows = [];
     for (const entry of this.items.values()) {
+      // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+      rows.push(`${this.label(entry)},${entry.url}`);
+    }
+    return rows;
+  }
+
+  changeUrl(memberId, postId, url) {
+    const entry = this.items.get(this.label({ memberId, postId }));
+    if (!entry) {
+      return null;
+    }

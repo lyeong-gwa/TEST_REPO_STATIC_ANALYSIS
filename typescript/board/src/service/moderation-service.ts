@@ -108,7 +108,7 @@ export async function canComment(blockedIds: number[], memberId: number): Promis
 }
 
 export async function reportStatus(store: Report[], report: Report): Promise<string> {
-  // [BadCode][CON-15][CTL-05] await 누락으로 조건식이 항상 참으로 평가됨
-  const label = isDuplicateReport(store, report.postId, report.reporterId) ? 'DUPLICATE' : 'NEW';
+  // [GoodCode][CON-15][CTL-05] await 로 결과를 기다림
+  const label = (await isDuplicateReport(store, report.postId, report.reporterId)) ? 'DUPLICATE' : 'NEW';
   return label;
 }

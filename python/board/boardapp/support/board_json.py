@@ -44,3 +44,10 @@ def clean_titles(titles):
 
 def read_minutes(chars, speed):
     """본문을 읽는 데 걸리는 시간(분)."""
+    # [GoodCode][BLK-17] 사용하지 않는 변수 삭제
+    minutes = chars // speed
+    return minutes
+
+
+def notify_all(members, sender):
+    """모든 회원에게 알림을 보낸다."""

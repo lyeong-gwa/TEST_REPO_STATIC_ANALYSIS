@@ -1,0 +1,16 @@
+namespace Board.Api.Support;
+
+/// <summary>게시글 노출·추천 판정에 쓰는 수치 규칙.</summary>
+public sealed class ScoreRules
+{
+    private const int BonusRate = 10;
+
+    /// <summary>조회수가 기준선의 1.5배에 해당하는지.</summary>
+    public bool IsBoosted(double views, double baseline)
+    {
+        // [GoodCode][TYP-22] 허용 오차 이내인지로 비교
+        return Math.Abs(views * 1.5 - baseline) < 0.0001;
+    }
+
+    public bool IsAverageReached(double average, double target)
+    {

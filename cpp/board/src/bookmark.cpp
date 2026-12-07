@@ -36,3 +36,8 @@ unsigned char visit_badge(const BookmarkStat& stat) {
 }
 
 void store_folder_code(unsigned char* slot, const BookmarkStat& stat) {
+    // [GoodCode][NUM-12] 명시적 형변환으로 하위 8비트만 저장
+    *slot = static_cast<unsigned char>(stat.folder & 0xFF);
+}
+
+int badge_score(const BookmarkStat& stat) {

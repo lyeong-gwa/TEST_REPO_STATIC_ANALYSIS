@@ -39,3 +39,10 @@ public static class KeyRouting
     /// <summary>같은 날 작성되었는지 비교한다.</summary>
     public static bool SameDay(DateTime first, DateTime second)
     {
+        // [GoodCode][TYP-24] 값 타입은 == 로 값 비교
+        return first.Date == second.Date;
+    }
+
+    /// <summary>게시 상태가 같은지 비교한다.</summary>
+    public static bool SameStatus(PostStatus first, PostStatus second)
+    {

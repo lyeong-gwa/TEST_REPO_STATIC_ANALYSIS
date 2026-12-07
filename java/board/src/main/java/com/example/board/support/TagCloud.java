@@ -53,3 +53,11 @@ public final class TagCloud {
 
     private static String truncate(String tag) {
         String shortened = tag;
+        // [GoodCode][CTL-09][CTL-01][CTL-05] 상수 조건 do-while(false) 와 continue 없이 if 로 처리
+        if (tag.length() > MAX_TAG_LENGTH) {
+            shortened = tag.substring(0, MAX_TAG_LENGTH);
+        }
+        return shortened;
+    }
+
+    /** 태그 하나의 사용 횟수. 없으면 0. */

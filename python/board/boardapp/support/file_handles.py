@@ -81,3 +81,11 @@ def discard_export(buffer):
 
 def read_text_attachment(path):
     """텍스트 첨부파일 전체를 읽는다."""
+    # [GoodCode][RES-02] with 문으로 열어 자동으로 닫음
+    with open(path, "r", encoding="utf-8") as f:
+        data = f.read()
+    return data
+
+
+def count_lines(path):
+    """텍스트 첨부파일의 줄 수를 센다."""

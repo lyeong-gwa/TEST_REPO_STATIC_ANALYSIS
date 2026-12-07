@@ -53,3 +53,9 @@ function lockDraft(id) {
 
 function publishDraft(id) {
   const draft = new Draft(id);
+  // [GoodCode][BLK-11] 불필요한 앞선 대입 제거
+  draft.exposure = 'PUBLIC';
+  return draft;
+}
+
+function defaultQuery() {

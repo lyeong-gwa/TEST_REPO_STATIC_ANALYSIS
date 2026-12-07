@@ -75,7 +75,6 @@ public record PageQuery(int page, int size) {
      */
     public boolean isLast(long totalCount) {
         int pages = totalPages(totalCount);
-        // [GoodCode][STY-10][CTL-05] 현재 페이지와 전체 페이지 수를 비교
         return page >= pages;
     }
 

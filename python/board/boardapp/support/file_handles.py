@@ -97,3 +97,7 @@ def count_lines(path):
 
 def first_line(path):
     """텍스트 첨부파일의 첫 줄을 읽는다."""
+    # [GoodCode][RES-02] with 문으로 열어 자동으로 닫음
+    with open(path, "r", encoding="utf-8") as f:
+        line = f.readline()
+    return line

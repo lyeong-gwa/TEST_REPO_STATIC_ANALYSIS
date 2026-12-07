@@ -100,3 +100,14 @@ public sealed class LegacyListReports
     public List<string> Names(ArrayList items)
     {
         var names = new List<string>();
+        // [GoodCode][COL-24] OfType 으로 Member 만 순회
+        foreach (Member member in items.OfType<Member>())
+        {
+            names.Add(member.Nickname);
+        }
+        return names;
+    }
+
+    public long TotalBytes(List<Attachment> attachments)
+    {
+        long total = 0;

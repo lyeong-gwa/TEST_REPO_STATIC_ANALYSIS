@@ -14,7 +14,6 @@ export function formatSize(bytes: number): string {
 }
 
 export function allowedNames(names: string[], extra: string[]): string[] {
-  // [BadCode][API-19] concat 결과를 사용하지 않음 (원본 배열은 바뀌지 않음)
-  names.concat(extra);
-  return names;
+  // [GoodCode][API-19] concat 결과를 변수에 저장
+  return names.concat(extra);
 }

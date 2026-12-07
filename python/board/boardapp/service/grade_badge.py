@@ -186,3 +186,44 @@ class BadgeKey:
         """소유자와 번호가 같으면 같은 키다."""
         return self.owner == other.owner and self.number == other.number
 
+
+# [GoodCode][OOP-49] 추가한 속성까지 비교하도록 __eq__ 를 재정의함
+class BadgePinKey(BadgeKey):
+    """고정 여부가 붙은 키."""
+
+    def __init__(self, owner, number, pinned):
+        """상위 키에 고정 여부를 더한다."""
+        BadgeKey.__init__(self, owner, number)
+        self.pinned = pinned
+
+    def __eq__(self, other):
+        """고정 여부까지 같아야 같은 키다."""
+        return BadgeKey.__eq__(self, other) and self.pinned == other.pinned
+
+
+class BadgeConnection:
+    """배지 연결."""
+
+    def __del__(self):
+        """연결 정리를 기록한다."""
+        CLOSED.append("connection")
+
+
+class BadgeBoardSession(BadgeConnection):
+    """게시판 쪽 배지 세션."""
+
+    def __del__(self):
+        """상위 연결을 정리한다."""
+        super().__del__()
+
+
+class BadgeMemberSession(BadgeConnection):
+    """회원 쪽 배지 세션."""
+
+    def __del__(self):
+        """상위 연결을 정리한다."""
+        super().__del__()
+
+
+class BadgePortalSession(BadgeBoardSession, BadgeMemberSession):
+    """게시판과 회원 세션을 함께 쓰는 배지 세션."""

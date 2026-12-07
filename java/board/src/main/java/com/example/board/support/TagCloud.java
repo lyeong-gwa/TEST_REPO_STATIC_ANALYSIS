@@ -106,3 +106,19 @@ public final class TagCloud {
     public long summaryKey() {
         int tagCount = stats.size();
         int total = totalWeight();
+        // [GoodCode][NUM-07] long 으로 넓힌 뒤 32비트 시프트
+        return ((long) tagCount << 32) | (total & 0xFFFFFFFFL);
+    }
+
+    /** 사용 횟수가 minWeight 이상인 태그들. */
+    public Iterable<String> tagsAbove(int minWeight) {
+        List<String> names = new ArrayList<>();
+        for (TagStat stat : stats.values()) {
+            if (stat.count() >= minWeight) {
+                names.add(stat.tag());
+            }
+        }
+        return new TagNames(names);
+    }
+
+    /** 태그 하나의 통계. */

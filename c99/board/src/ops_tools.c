@@ -173,3 +173,22 @@ int ops_count_tags(const char *raw)
 int ops_first_char(const char *path)
 {
     int ch;
+    // [GoodCode][API-11] 읽기만 하므로 읽기 모드("r")로 연다
+    FILE *fp = fopen(path, "r");
+    if (fp == NULL) {
+        return -1;
+    }
+    ch = fgetc(fp);
+    fclose(fp);
+    return ch;
+}
+
+int ops_verify_head(const char *path)
+{
+    char check[BOARD_LINE_MAX] = "";
+    int ok = 0;
+    FILE *fp = fopen(path, "w+");
+    if (fp == NULL) {
+        return -1;
+    }
+    fprintf(fp, "# ops\n");

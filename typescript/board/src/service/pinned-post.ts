@@ -108,7 +108,7 @@ export function stickyRow(postId: number): StickyRow {
   row.notify = true;
   row.priority = 1;
   row.sticky = false;
-  // [BadCode][STY-17] 문장 끝 세미콜론 없이 자동 세미콜론 삽입에 의존
-  row.sticky = true
+  // [GoodCode][STY-17] 문장 끝에 세미콜론을 명시
+  row.sticky = true;
   return row;
 }

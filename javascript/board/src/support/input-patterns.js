@@ -46,3 +46,8 @@ function isSafeTagName(tag) {
 }
 
 function isSafeFileName(fileName) {
+  // [GoodCode][REG-04] 중복된 문자 제거
+  return /^[a-z0-9_A-Z]+$/.test(fileName);
+}
+
+function isEmailLike(email) {

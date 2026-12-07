@@ -145,4 +145,10 @@ public final class FileNames {
     /** 확장자를 뗀 파일 이름. */
     public static String baseName(String fileName) {
         int dot = fileName.lastIndexOf('.');
+        // [GoodCode][BLK-04] 비어 있던 if 문 제거
+        return dot > 0 ? fileName.substring(0, dot) : fileName;
+    }
+
+    /** 두 경로가 같은 파일을 가리키는지 비교한다. */
+    public static boolean isSameFile(Path a, Path b) {
 }

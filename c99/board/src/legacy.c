@@ -99,3 +99,14 @@ int legacy_label(const struct legacy_record *record, char *out, size_t cap)
     char code[LEGACY_CODE_MAX] = "";
     do {
         if (record == NULL || cap == 0) {
+            // [GoodCode][CTL-09] 한 번만 도는 블록이므로 break 로 빠져나감
+            break;
+        }
+        legacy_copy_code(code, record->code);
+        written = snprintf(out, cap, "L-%s", code);
+    } while (0);
+    return written;
+}
+
+int legacy_has_next(const struct legacy_record *record)
+{

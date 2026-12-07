@@ -101,10 +101,10 @@ class ReportService {
         }
     }
 
-    // [BadCode][OOP-08] 대소문자만 다른 메서드 이름 (getReportName / getReportname)
     fun getReportName(id: Int): String = "report-" + id
 
-    fun getReportname(name: String): String = "report-" + name
+    // [GoodCode][OOP-08] 이름을 구분되게 변경
+    fun reportNameOf(name: String): String = "report-" + name
 }
 
 // [BadCode][BLK-15] 어디에서도 사용하지 않는 private 클래스

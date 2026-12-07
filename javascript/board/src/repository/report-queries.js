@@ -1,0 +1,9 @@
+// 통계/관리자 화면에서 사용하는 조회 SQL 조립
+
+function buildMemberQuery() {
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT id, nickname, email FROM member " +
+    "WHERE status = 'ACTIVE'";
+}
+
+function buildPostStatsQuery() {

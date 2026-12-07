@@ -38,3 +38,11 @@ PageWindow make_window(int current, int total, int radius) {
     window.total = total;
     window.first = current - radius < 1 ? 1 : current - radius;
     window.last = current + radius > total ? total : current + radius;
+    // [GoodCode][BLK-04] 조건에 맞는 처리(로그)를 구현
+    if (window.last - window.first + 1 > kMaxWindow) {
+        logging::write(logging::LEVEL_DEBUG, "page window wider than %d", kMaxWindow);
+    }
+    return window;
+}
+
+void jump_to_first(PageWindow& window) {

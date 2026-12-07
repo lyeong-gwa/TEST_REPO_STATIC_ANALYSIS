@@ -83,9 +83,8 @@ class StatisticsService {
     }
 
     fun readOnlyTotal(): Int {
-        // [GoodCode][COL-05] 실제 값으로 채워서 사용
-        val samples = ArrayList(listOf(1, 2, 3))
-        return samples.size
+        // [GoodCode][COL-05] 비어 있는 컨테이너를 없애고 값을 직접 반환
+        return 0
     }
 
     fun writeOnlyTotal(counts: List<Int>): Int {

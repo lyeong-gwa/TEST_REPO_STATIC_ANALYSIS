@@ -14,8 +14,8 @@ export function sortField(raw: string): string {
     field = 'likeCount';
   } else if (raw === 'views') {
     field = 'hits';
-  // [BadCode][CTL-15] 앞에서 이미 검사한 조건(raw === 'views')을 다시 검사
-  } else if (raw === 'views') {
+  // [GoodCode][CTL-15] 서로 다른 조건(comments)으로 수정
+  } else if (raw === 'comments') {
     field = 'commentCount';
   }
   return field;

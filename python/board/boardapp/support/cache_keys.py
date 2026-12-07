@@ -50,3 +50,10 @@ def search_cache_key(category, keywords):
 def member_cache_key(member_id, fields):
     """회원 번호와 조회 필드 집합으로 캐시 키를 만든다."""
     wanted = {"id": member_id, "fields": tuple(fields)}
+    # [GoodCode][TYP-16] 값을 튜플로 묶어 해시함
+    return hash(tuple(wanted.items()))
+
+
+def page_cache_key(category, page):
+    """카테고리와 쪽 번호로 목록 캐시를 찾아볼 키를 만든다."""
+    key = {category, page}

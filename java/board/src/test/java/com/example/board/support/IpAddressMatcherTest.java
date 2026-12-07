@@ -17,7 +17,6 @@ class IpAddressMatcherTest {
 
     @BeforeAll
     static void loadFixtures() {
-        // [GoodCode][RES-02] try-with-resources 로 스트림을 닫음
         try (InputStream in = IpAddressMatcherTest.class.getResourceAsStream("/ip-fixtures.properties")) {
             IPS.load(in);
         } catch (IOException e) {

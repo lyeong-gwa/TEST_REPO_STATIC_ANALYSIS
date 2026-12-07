@@ -232,3 +232,15 @@ std::string first_open_summary(const std::vector<Report>& reports) {
     while (idx < reports.size()) {
         if (reports[idx].state != REPORT_OPEN) {
             idx++;
+            // [GoodCode][CTL-09] 실제 반복 조건(while)을 사용하므로 continue 가 다음 반복으로 이어진다
+            continue;
+        }
+        out.append(describe_report(reports[idx]));
+        out.append("\n");
+        idx++;
+    }
+    return out;
+}
+
+std::string reporter_label(MemberRole role) {
+    char label[32];

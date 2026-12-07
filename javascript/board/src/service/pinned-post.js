@@ -75,3 +75,9 @@ function orderPins(pins) {
 function releaseExpired(pins, now) {
   var holder = { items: pins.filter(pin => pin.expiresAt < now) };
   var ids = holder.items.map(pin => pin.postId);
+  // [GoodCode][API-17] 객체의 속성만 delete 로 삭제
+  delete holder.items;
+  return ids;
+}
+
+function markPinned(pin) {

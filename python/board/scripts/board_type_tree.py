@@ -41,3 +41,28 @@ class QuoteReply(ReplyItem):
         """답글 표시 문구를 돌려준다."""
         return "quote"
 
+
+# [GoodCode][OOP-39] 하위 클래스를 앞에 두어 MRO 를 일관되게 함
+class ThreadView(QuoteReply, ReplyItem):
+    """답글 묶음 화면."""
+
+    def name(self):
+        """화면 이름을 돌려준다."""
+        return "thread"
+
+
+class FileItem(object):
+    """첨부파일 항목."""
+
+    def kind(self):
+        """파일 종류를 돌려준다."""
+        return "file"
+
+
+class ImageFile(FileItem):
+    """이미지 첨부파일 항목."""
+
+    def kind(self):
+        """파일 종류를 돌려준다."""
+        return "image"
+

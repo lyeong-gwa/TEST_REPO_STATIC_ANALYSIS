@@ -12,3 +12,11 @@ export function mountPostView(): Vue {
       showAuthor: function (this: VueData) {
         return this.author;
       },
+      // [GoodCode][FRM-14] 일반 함수로 정의하여 this 가 인스턴스에 바인딩
+      countHit: function (this: VueData) {
+        this.hits += 1;
+      },
+    },
+  });
+  return app;
+}

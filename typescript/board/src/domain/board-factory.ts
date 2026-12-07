@@ -22,18 +22,18 @@ export interface BookmarkFactory {
 }
 
 export interface TagFactory {
-  // [BadCode][OOP-31] 인터페이스의 constructor 는 생성자 선언이 아니라 같은 이름의 일반 메서드 선언
-  constructor(label: string): Tag;
+  // [GoodCode][OOP-31] 생성자 시그니처는 new 로 선언
+  new (label: string): Tag;
 }
 
 export function createNotice(factory: NoticeFactory, title: string): Notice {
-  return factory.constructor(title);
+  return new factory(title);
 }
 
 export function createBookmark(factory: BookmarkFactory, postId: number): Bookmark {
-  return factory.constructor(postId);
+  return new factory(postId);
 }
 
 export function createTag(factory: TagFactory, label: string): Tag {
-  return factory.constructor(label);
+  return new factory(label);
 }

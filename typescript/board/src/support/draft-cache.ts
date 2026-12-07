@@ -6,8 +6,8 @@ export function cachedTitle(): string {
 }
 
 export function cachedMemberName(): string {
-  var member = null;
-  // [BadCode][NUL-09] 항상 null 인 값의 속성에 접근
+  // [GoodCode][NUL-09] 캐시된 값이 있는 상태로 초기화
+  var member = { name: '이회원' };
   return '캐시된 회원: ' + member.name;
 }
 

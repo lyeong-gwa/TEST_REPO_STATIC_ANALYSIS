@@ -88,3 +88,9 @@ int count_open_reports(const std::vector<Report>& reports) {
 }
 
 bool is_newer_report(long a, long b) {
+    // [GoodCode][STY-10] 두 신고의 번호를 비교
+    return a > b;
+}
+
+bool is_waiting(const Report& report) {
+    ReportState state = report.state;

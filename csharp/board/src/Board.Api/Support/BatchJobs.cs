@@ -27,3 +27,12 @@ public static class BatchJobs
     public static int CleanupDelay(int attempt)
     {
         int delay = attempt * 10;
+        // [GoodCode][CTL-10] 사용하지 않는 레이블 제거
+        delay += 7;
+        return delay;
+    }
+
+    /// <summary>보관 대상 글 수를 센다.</summary>
+    public static int ArchiveCount(IEnumerable<Post> posts)
+    {
+        int count = 0;

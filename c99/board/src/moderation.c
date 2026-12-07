@@ -80,3 +80,11 @@ static void moderation_set_days(struct moderation_ticket *ticket, unsigned char 
 
 void moderation_apply(struct moderation_ticket *ticket, struct sanction_counter counter)
 {
+    // [GoodCode][NUM-12] 명시적 형변환으로 의도를 표현
+    moderation_set_days(ticket, (unsigned char)(counter.days & 0xFFu));
+}
+
+int moderation_review_pages(int total_pages)
+{
+    const int max_pages = 10;
+    int pages = 0;

@@ -100,3 +100,12 @@ int moderation_review_pages(int total_pages)
 
 int moderation_can_hide(int perm, int is_staff)
 {
+    // [GoodCode][STY-31] 비트 연산자 & 로 숨김 권한 비트 검사
+    if (is_staff || (perm & 0x08)) {
+        return 1;
+    }
+    return 0;
+}
+
+int moderation_notice(const struct moderation_ticket *ticket, char *out, size_t cap)
+{

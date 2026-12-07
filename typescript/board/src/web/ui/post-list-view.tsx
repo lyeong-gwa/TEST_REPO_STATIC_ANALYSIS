@@ -19,3 +19,8 @@ export default class PostListView extends React.Component<PostListProps, PostLis
   }
 
   changePage(value: number): void {
+    // [GoodCode][FRM-09] setState 로 변경
+    this.setState({ page: value });
+  }
+
+  updateRemaining(): void {

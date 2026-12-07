@@ -51,7 +51,7 @@ class NotificationService:
         self.outbox.append(notification)
         try:
             self.sender.send(notification)
-        # [GoodCode][BLK-09] 발송 실패를 로그로 남김
+        # [GoodCode][BLK-09][EXC-05] 발송 실패를 로그로 남김
         except (OSError, RuntimeError):
             logger.exception("알림 발송 실패 %s", notification.recipient_id)
 

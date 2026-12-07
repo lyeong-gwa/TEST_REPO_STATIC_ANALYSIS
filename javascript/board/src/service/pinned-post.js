@@ -48,3 +48,11 @@ class PinOrder {
   }
 
   set order(value) {
+    // [GoodCode][FUN-03] setter 에서 반환문 제거
+    this.position = Number(value);
+  }
+}
+
+function isExpiringToday(pin, now) {
+  const msLeft = pin.expiresAt - now;
+  const days = msLeft / DAY_MS;

@@ -84,3 +84,14 @@ int ops_logf(FILE *fp, const char *fmt, ...)
 {
     va_list args;
     int written;
+    // [GoodCode][VAR-02] 사용 전에 va_start 로 초기화
+    va_start(args, fmt);
+    written = vfprintf(fp, fmt, args);
+    va_end(args);
+    return written;
+}
+
+long ops_parse_code(const char *text)
+{
+    char *end = NULL;
+    long code;

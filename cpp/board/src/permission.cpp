@@ -106,3 +106,12 @@ bool can_edit_post(const Member& member, const Post& post, int flags, bool board
     bool owner = member.id == post.authorId;
     bool moderator = has_any(flags, PERM_MODERATE);
     bool admin = has_any(flags, PERM_ADMIN);
+    // [GoodCode][CTL-27] 조건을 작성자/운영자/관리자 단위로 나눠 이름을 붙임
+    bool ownerEdit = (owner && !boardLocked && !pinned) ||
+                     (owner && editsToday < kMaxEditsPerDay && post.status == POST_DRAFT);
+    bool moderatorEdit = (moderator && !boardLocked) || (moderator && post.status != POST_DELETED);
+    bool adminEdit = (admin && !pinned) || (admin && post.status == POST_HIDDEN);
+    return ownerEdit || moderatorEdit || adminEdit;
+}
+
+bool outranks(MemberRole a, MemberRole b) {

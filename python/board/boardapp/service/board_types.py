@@ -79,3 +79,25 @@ def register_notice():
 
 class ReplyFormat:
     """답글 표시 형식."""
+
+    # [GoodCode][OOP-40] 재정의 메서드와 같은 인자 구성으로 맞춤
+    def render(self, width):
+        """주어진 폭으로 답글 표시를 만든다."""
+        return "reply" * width
+
+
+class PinnedReplyFormat(ReplyFormat):
+    """고정 답글 표시 형식."""
+
+    def render(self, width=1):
+        """주어진 폭으로 고정 답글 표시를 만든다."""
+        return "pinned" * width
+
+
+def render_pinned():
+    """폭 2 로 고정 답글 표시를 만든다."""
+    return PinnedReplyFormat().render(2)
+
+
+class ExportJob:
+    """내보내기 작업."""

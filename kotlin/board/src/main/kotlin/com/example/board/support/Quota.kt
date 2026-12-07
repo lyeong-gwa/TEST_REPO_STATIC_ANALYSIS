@@ -33,8 +33,8 @@ object Quota {
     }
 
     fun windowEnd(start: Int, length: Int, step: Int): Int {
-        // [BadCode][STY-04] 공백이 연산자 우선순위와 다르게 보이는 식
-        return start+length * step
+        // [GoodCode][STY-04] 공백을 우선순위에 맞게 정리
+        return start + length * step
     }
 
     fun slotMask(slot: Int): Int {

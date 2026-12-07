@@ -8,8 +8,7 @@ export interface Draft {
 
 export function openDraft(id: number): Draft {
   const draft: Draft = { id };
-  // [BadCode][BLK-11] 바로 아래 대입에 항상 덮어써지므로 필요 없는 속성 대입
-  draft.stage = 'WRITING';
+  // [GoodCode][BLK-11] 불필요한 앞선 대입을 제거
   draft.stage = 'OPEN';
   return draft;
 }

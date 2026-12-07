@@ -162,3 +162,13 @@ std::string list_page_links(const std::vector<std::string>& labels) {
 
 std::string page_owner_label(MemberRole role) {
     char label[32];
+    // [GoodCode][COL-28] 함수가 요구하는 크기(32)로 배열 선언
+    permission::role_label(label, role);
+    return std::string(label);
+}
+
+const char* page_mode(int flags) {
+    int mode = permission::POLICY_OPEN;
+    if (permission::has_any(flags, permission::PERM_MODERATE)) {
+        mode = permission::POLICY_REVIEW;
+    }

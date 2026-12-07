@@ -22,10 +22,11 @@ export class ModerationService {
   readonly history: HistoryEntry[] = [];
 
   hidePost(post: Post, valid: boolean): Post {
-    if (valid)
+    // [GoodCode][STY-03] 중괄호로 두 문장을 모두 조건에 포함
+    if (valid) {
       this.history.push({ action: 'hide', targetId: post.id });
-      // [BadCode][STY-03] 들여쓰기는 조건에 속한 것처럼 보이나 항상 실행됨
       post.status = 'HIDDEN';
+    }
     return post;
   }
 

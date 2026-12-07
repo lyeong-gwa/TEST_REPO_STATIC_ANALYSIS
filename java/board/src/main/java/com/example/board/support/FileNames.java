@@ -151,4 +151,14 @@ public final class FileNames {
 
     /** 두 경로가 같은 파일을 가리키는지 비교한다. */
     public static boolean isSameFile(Path a, Path b) {
+        // [GoodCode][EXC-07] 빈 try 블록 없이 바로 비교한다
+        return a.toAbsolutePath().normalize().equals(b.toAbsolutePath().normalize());
+    }
+
+    /** 파일을 읽을 수 있는지 확인한다. */
+    public static boolean canRead(Path file) {
+        try {
+            return Files.isReadable(file);
+        } catch (SecurityException e) {
+            return false;
 }

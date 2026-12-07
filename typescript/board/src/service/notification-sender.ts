@@ -17,9 +17,9 @@ export function queueNotices(recipients: Member[], kind: NotificationKind): Queu
 
 export function queueMails(members: Member[], subject: string): string[] {
   const mails: string[] = [];
-  // [BadCode][BLK-17][BLK-19] 반복 변수 member 를 본문에서 사용하지 않음
   for (const member of members) {
-    mails.push(`notice@example.com|${subject}`);
+    // [GoodCode][BLK-17][BLK-19] 반복 변수를 사용하여 각 회원에게 발송
+    mails.push(`${member.email}|${subject}`);
   }
   return mails;
 }

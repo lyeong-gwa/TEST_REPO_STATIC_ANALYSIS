@@ -13,3 +13,11 @@ function replyDepth(level) {
   if (level <= 0) {
     return 0;
   }
+  // [GoodCode][API-04] 함수 이름으로 직접 재귀 호출
+  return 1 + replyDepth(level - 1);
+}
+
+function totalViews(days) {
+  if (days <= 0) {
+    return 0;
+  }

@@ -6,3 +6,8 @@ function activeMembers(members) {
 }
 
 function titlesOf(posts) {
+  // [GoodCode][STY-19] 표준 화살표 함수 사용
+  return posts.map((post) => post.title.trim());
+}
+
+function withTax(prices) {

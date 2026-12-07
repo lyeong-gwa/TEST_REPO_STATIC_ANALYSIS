@@ -96,3 +96,10 @@ public static class AccessRules
     /// <summary>댓글 수정 권한.</summary>
     public static bool CanEditComment(bool writer)
     {
+        // [GoodCode][STY-27] 불리언 값을 그대로 반환
+        return writer;
+    }
+
+    /// <summary>비공개 글 여부.</summary>
+    public static bool IsHidden(Post post)
+    {

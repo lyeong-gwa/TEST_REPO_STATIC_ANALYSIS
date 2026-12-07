@@ -23,3 +23,8 @@ function notificationTarget(notification) {
   if (receiver === null) {
     return 'ALL';
   }
+  // [GoodCode][DCL-05] 변수명 철자 수정
+  return `member:${receiver}`;
+}
+
+module.exports = { memberLabel, breadcrumb, notificationTarget };

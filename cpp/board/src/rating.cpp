@@ -82,3 +82,13 @@ double average_stars(const std::vector<Review>& reviews) {
     for (std::size_t i = 0; i < reviews.size(); ++i) {
         sum += reviews[i].stars();
     }
+    // [GoodCode][DOC-03] 반올림 없이 그대로 반환한다는 설명으로 대체
+    // 반올림은 화면에서 처리한다
+    return sum / static_cast<double>(reviews.size());
+}
+
+int count_rated(const std::vector<Review>& reviews) {
+    int hasStars = 0;
+    int rated = 0;
+    for (std::size_t i = 0; i < reviews.size(); ++i) {
+        const Review& current = reviews[i];

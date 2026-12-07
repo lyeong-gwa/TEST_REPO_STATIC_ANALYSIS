@@ -5,3 +5,5 @@ import re
 NUMBER_TOKEN = re.compile(r"\b\d+\b")
 # [GoodCode][REG-04] 중복된 ',' 제거
 DELIMITER = re.compile(r"[\s,.]+")
+# [GoodCode][REG-10] '?' 를 포함한 이름 있는 그룹
+LOCALE = re.compile(r"(?P<lang>[a-z]{2})-(?P<region>[A-Z]{2})")

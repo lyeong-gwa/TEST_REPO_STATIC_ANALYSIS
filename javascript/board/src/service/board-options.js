@@ -74,3 +74,14 @@ function createBoardOptions() {
 
 function mergeOptions(base, override) {
   const merged = Object.assign({}, base);
+  // [GoodCode][COL-11] Object.keys() 로 자기 속성만 순회
+  for (const key of Object.keys(override)) {
+    merged[key] = override[key];
+  }
+  return merged;
+}
+
+module.exports = {
+  DEFAULT_OPTIONS, buildOptions, lastPageNumber, pageCountOf, hasPinRoom, replyModeLabel, closingNotice,
+  createBoardOptions, mergeOptions
+};

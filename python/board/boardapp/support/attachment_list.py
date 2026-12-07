@@ -136,3 +136,16 @@ def attachment_list_discount(number, rate):
 
 def attachment_list_summary(title, writer, count):
     """첨부 요약 문구를 만든다."""
+    # [GoodCode][STR-23] 값 개수를 지정자와 맞춤
+    message = "제목 %s 작성자 %s 수 %d" % (title, writer, count)
+    return message
+
+
+def attachment_list_save(rows, item):
+    """첨부 목록에 항목을 저장한다."""
+    rows.append(item)
+    return item
+
+
+def attachment_list_register(rows, item):
+    """항목을 저장하고 저장 결과를 돌려준다."""

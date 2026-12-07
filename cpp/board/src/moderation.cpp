@@ -1,0 +1,80 @@
+#include "../include/board/moderation.h"
+
+#include <cstdlib>
+#include <cstring>
+#include <new>
+
+#include "../include/board/permission.h"
+#include "../include/board/text_utils.h"
+
+// C 라이브러리의 해제 함수 (구 헤더와 호환되도록 직접 선언)
+extern "C" void free(void* memory);
+
+namespace board {
+namespace moderation {
+
+namespace {
+
+const int kEscalateCount = 3;
+
+// 항목별 표시 문구
+const char* reason_text(ReportReason reason) {
+    switch (reason) {
+        case REASON_SPAM:
+            return "스팸";
+        case REASON_ABUSE:
+            return "욕설";
+        case REASON_ADS:
+            return "광고";
+        default:
+            return "기타";
+    }
+}
+
+const char* state_text(ReportState state) {
+    switch (state) {
+        case REPORT_REVIEWING:
+            return "검토중";
+        case REPORT_RESOLVED:
+            return "처리완료";
+        case REPORT_DISMISSED:
+            return "반려";
+        default:
+            return "접수";
+    }
+}
+
+const char* severity_text(Severity severity) {
+    switch (severity) {
+        case SEVERITY_HIGH:
+            return "높음";
+        case SEVERITY_MID:
+            return "보통";
+        default:
+            return "낮음";
+    }
+}
+
+const char* escalation_text(Escalation escalation) {
+    switch (escalation) {
+        case ESCALATE_TEAM:
+            return "운영팀";
+        case ESCALATE_ADMIN:
+            return "관리자";
+        default:
+            return "없음";
+    }
+}
+
+}  // namespace
+
+Report::Report(long id, long postId) : id_(id), postId_(postId) {}
+
+// [GoodCode][OOP-58] 초기화 목록에서 위임 생성자 사용
+Report::Report(long id) : Report(id, 0) {}
+
+int count_open_reports(const std::vector<Report>& reports) {
+    int flagged = 0;
+    int total = 0;
+    for (std::size_t i = 0; i < reports.size(); ++i) {
+        const Report& current = reports[i];

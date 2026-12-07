@@ -52,3 +52,10 @@ void check_page_size(int size) {
 
 void ensure_writable(bool locked) {
     if (locked) {
+        // [GoodCode][EXC-26] 예외 객체를 값으로 throw
+        throw BoardError(ERR_FORBIDDEN, "잠긴 보고서입니다");
+    }
+}
+
+void require_member(long memberId) {
+    if (memberId <= 0) {

@@ -219,4 +219,11 @@ public final class TextUtils {
     public static int clampWidth(int width, int min, int max) {
         // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
         int bounded = Math.max(width, min);
+        // [GoodCode][BLK-03] 불필요한 블록 없이 바로 대입
+        bounded = Math.min(bounded, max);
+        return bounded;
+    }
+
+    /** 정렬 방식 이름. */
+    public static String sortLabel(int mode) {
 }

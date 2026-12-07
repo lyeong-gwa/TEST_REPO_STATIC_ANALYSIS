@@ -83,3 +83,11 @@ std::string sheet_title(int boardNo, int year) {
 std::string file_suffix(int kind) {
     std::string suffix(".");
     suffix += std::to_string(kind);
+    // [GoodCode][MEM-12] std::string 을 값으로 반환
+    return suffix;
+}
+
+ExportJob::ExportJob(const std::string& name) : name_(name), finished_(false) {}
+
+ExportJob::~ExportJob() {
+    if (!finished_) {

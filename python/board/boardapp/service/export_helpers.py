@@ -73,3 +73,10 @@ def read_export(path):
 def export_title(board):
     """내보내기 제목을 돌려준다."""
     logger.info("내보내기 제목 조회: %s", board["title"])
+    # [GoodCode][BLK-10] return 을 마지막으로 이동
+    return board["title"]
+
+
+def check_title(title):
+    """제목을 검사하고 공백을 정리한다."""
+    if not title:

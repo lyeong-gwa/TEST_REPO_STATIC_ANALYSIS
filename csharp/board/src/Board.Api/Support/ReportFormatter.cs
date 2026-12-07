@@ -140,3 +140,10 @@ public static class ReportFormatter
     /// <summary>글당 평균 조회수.</summary>
     public static double AverageViews(int totalViews, int posts)
     {
+        // [GoodCode][NUM-10] 피연산자를 먼저 double 로 변환한 뒤 나눗셈
+        return (double)totalViews / posts;
+    }
+
+    /// <summary>전체 대비 비율(%).</summary>
+    public static double Percent(int part, int whole)
+    {

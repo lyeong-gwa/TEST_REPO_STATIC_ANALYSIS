@@ -67,15 +67,9 @@ class PostWindow(private val posts: List<Post>) : Iterable<Post> {
 }
 
 /** 댓글 목록을 한 건씩 훑는다. */
-// [BadCode][COL-10] 자기 자신을 반복자로 돌려주는 Iterable (두 번째 순회가 비어 있음)
-class CommentWindow(private val comments: List<Comment>) : Iterator<Comment>, Iterable<Comment> {
-    private var index = 0
-
-    override fun hasNext(): Boolean = index < comments.size
-
-    override fun next(): Comment = comments[index++]
-
-    override fun iterator(): Iterator<Comment> = this
+class CommentWindow(private val comments: List<Comment>) : Iterable<Comment> {
+    // [GoodCode][COL-10] 호출마다 새 반복자를 돌려줌
+    override fun iterator(): Iterator<Comment> = comments.iterator()
 }
 
 /** 알림 목록을 한 건씩 훑는다. */

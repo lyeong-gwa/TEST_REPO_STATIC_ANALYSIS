@@ -124,8 +124,8 @@ class StatisticsService {
 
     /** 운영 보고서의 순위 제목 줄. */
     fun rankTitle(index: Int, name: String): String {
-        // [BadCode][STR-09] 형식 문자열의 자리표시자보다 인자가 적음
-        return java.lang.String.format("%d. %s (%s)", index, name)
+        // [GoodCode][STR-09] 자리표시자 수에 맞게 인자 전달
+        return java.lang.String.format("%d. %s (%s)", index, name, getRank(index))
     }
 
     fun rankNote(index: Int, name: String): String {

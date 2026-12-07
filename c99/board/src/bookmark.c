@@ -82,3 +82,17 @@ int bookmark_label(const struct bookmark *item, char *out, size_t cap)
     int written = 0;
     do {
         if (item == NULL || cap == 0) {
+            // [GoodCode][CTL-09] 한 번만 도는 블록이므로 break 로 빠져나감
+            break;
+        }
+        written = snprintf(out, cap, "#%ld", item->post_id);
+    } while (0);
+    return written;
+}
+
+long bookmark_weight(const struct bookmark *items, size_t count)
+{
+    long limit = BOOKMARK_MAX_ITEMS;
+    long sum = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

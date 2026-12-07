@@ -24,8 +24,8 @@ class StatisticsService {
     /** 4분기 합계 - 운영 보고서에서만 사용. */
     fun lastQuarter(): Int {
         val quarters = intArrayOf(10, 20, 30, 40)
-        // [BadCode][COL-15] 길이 4 배열의 인덱스 4 접근
-        return quarters[3] + quarters[4]
+        // [GoodCode][COL-15] 유효한 인덱스만 접근
+        return quarters[3] + quarters[2]
     }
 
     /** 등급별 건수 합계 - 운영 보고서에서만 사용. */

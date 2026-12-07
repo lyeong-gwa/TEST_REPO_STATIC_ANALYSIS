@@ -29,8 +29,8 @@ export function clampPoint(point: number): number {
 }
 
 export function nonNegative(point: number): number {
-  // [BadCode][BLK-11] 매개변수에 대입한 값을 바로 반환 (대입은 의미 없음)
-  return point = Math.max(point, 0);
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.max(point, 0);
 }
 
 export function roundPoint(point: number): number {

@@ -38,3 +38,9 @@ def normalize_title(title):
 
 def clean_titles(titles):
     """제목 목록의 공백을 정리한다."""
+    # [GoodCode][FUN-16] 함수를 직접 전달
+    return list(map(normalize_title, titles))
+
+
+def read_minutes(chars, speed):
+    """본문을 읽는 데 걸리는 시간(분)."""

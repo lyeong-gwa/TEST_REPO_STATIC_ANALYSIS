@@ -58,3 +58,9 @@ def upload_line(attachment):
 
 def top_posts(posts):
     """점수가 높은 순서로 상위 글을 돌려준다."""
+    # [GoodCode][TYP-09] 상수 값을 그대로 사용함
+    return sorted(posts, key=post_score, reverse=True)[:RANK_LIMIT]
+
+
+def page_links(current, last):
+    """현재 쪽을 중심으로 이동 가능한 쪽 번호 목록을 만든다."""

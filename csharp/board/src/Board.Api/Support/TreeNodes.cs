@@ -26,3 +26,17 @@ public abstract class TreeNode<T> where T : TreeNode<T>
         get
         {
             int depth = 0;
+            // [GoodCode][TYP-20] 추상 속성 Self 로 자기 자신을 얻음
+            T current = Self;
+            while (current.Parent != null)
+            {
+                current = current.Parent;
+                depth++;
+            }
+            return depth;
+        }
+    }
+
+    public List<T> Ancestors()
+    {
+        var result = new List<T>();

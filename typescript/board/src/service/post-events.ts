@@ -49,8 +49,8 @@ export function subscribeAll(memberIds: number[]): Subscriber[] {
 
 export function subscriberIds(subscribers: Subscriber[]): number[] {
   const ids: number[] = [];
-  // [BadCode][COL-15] length 이하(<=) 비교 후 배열을 읽어 범위를 벗어남
-  for (var i = 0; i <= subscribers.length; i++) {
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < subscribers.length; i++) {
     ids.push(subscribers[i].memberId);
   }
   return ids;

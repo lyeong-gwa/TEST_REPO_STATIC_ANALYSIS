@@ -7,8 +7,8 @@ function escapeHtml(text: string): string {
 
 export function renderFiles(files: Attachment[]): string {
   let html = '';
-  // [BadCode][COL-19] files.length 대신 배열 자체와 비교
-  for (let i = 0; i < files; i++) {
+  // [GoodCode][COL-19] length 와 비교
+  for (let i = 0; i < files.length; i++) {
     html += `<li>${escapeHtml(files[i].name)}</li>`;
   }
   return html;

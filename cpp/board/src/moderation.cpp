@@ -267,3 +267,9 @@ char* copy_evidence(const std::string& text) {
 }
 
 void release_evidence(char* evidence) {
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(evidence);
+}
+
+}  // namespace moderation
+}  // namespace board

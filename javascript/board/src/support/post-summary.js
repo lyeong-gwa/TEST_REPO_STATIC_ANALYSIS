@@ -1,0 +1,9 @@
+// 목록/상세 화면에 표시할 한 줄 요약 문자열
+
+function summarizePost(post) {
+  // [GoodCode][DCL-08] 변수명이 겹치지 않도록 분리
+  var { id, title: heading } = post;
+  return `${id}: ${heading}`;
+}
+
+function summarizeComment(comment) {

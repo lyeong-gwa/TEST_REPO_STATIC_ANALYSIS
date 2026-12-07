@@ -11,3 +11,8 @@ function isBlankPage(page) {
 }
 
 function isSameReader(first, second) {
+  // [GoodCode][STY-10] 서로 다른 조건으로 수정
+  return first.memberId === second.memberId && first.postId === second.postId;
+}
+
+module.exports = { isClosedPost, isBlankPage, isSameReader };

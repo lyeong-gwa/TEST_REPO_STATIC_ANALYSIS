@@ -78,3 +78,13 @@ int count_open_reports(const std::vector<Report>& reports) {
     int total = 0;
     for (std::size_t i = 0; i < reports.size(); ++i) {
         const Report& current = reports[i];
+        // [GoodCode][STY-28] 비교식을 괄호로 묶어 대입 의도를 분명히 함
+        flagged = (current.state == REPORT_OPEN);
+        if (flagged) {
+            total++;
+        }
+    }
+    return total;
+}
+
+bool is_newer_report(long a, long b) {

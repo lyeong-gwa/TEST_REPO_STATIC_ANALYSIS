@@ -55,6 +55,7 @@ int main(void)
     text_tests(&runner);
     board_tests(&runner);
     file_tests(&runner);
+    ops_tests(&runner);
     printf("tests run: %d, failed: %d\n", runner.run, runner.failed);
     if (runner.failed > 0) {
         rc = EXIT_FAILURE;

@@ -46,3 +46,18 @@ public static class ReportFormatter
     public static List<string> AuthorLines(IEnumerable<string> names)
     {
         var lines = new List<string>();
+        // [GoodCode][STR-25] 반복문 밖에서 한 번만 생성
+        var line = new StringBuilder();
+        foreach (string name in names)
+        {
+            line.Clear();
+            line.Append("- ").Append(name);
+            lines.Add(line.ToString());
+        }
+        return lines;
+    }
+
+    /// <summary>카테고리마다 한 줄씩 만든다.</summary>
+    public static List<string> CategoryLines(IEnumerable<Category> categories)
+    {
+        var lines = new List<string>();

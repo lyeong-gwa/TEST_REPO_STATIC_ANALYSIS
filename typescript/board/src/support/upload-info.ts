@@ -1,9 +1,8 @@
 // 첨부 업로드 규칙과 크기 표시
 export const UPLOAD_RULES = {
-  // [BadCode][COL-17] maxFiles 속성이 뒤에서 같은 값으로 다시 정의됨
+  // [GoodCode][COL-17] 중복 정의된 속성을 제거
   maxFiles: 5,
   maxBytes: 5242880,
-  maxFiles: 5,
 };
 
 export function formatSize(bytes: number): string {

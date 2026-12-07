@@ -89,3 +89,11 @@ def stop_if_blocked(blocked):
     """차단된 회원이면 발송을 중단한다."""
     if blocked:
         sys.stderr.write("차단된 회원이라 알림 발송을 중단합니다\n")
+        # [GoodCode][API-24] sys.exit() 사용
+        sys.exit(3)
+
+
+def safe_count(values):
+    """구독 건수를 센다. 구독 오류는 0 으로 처리한다."""
+    try:
+        total = len(values)

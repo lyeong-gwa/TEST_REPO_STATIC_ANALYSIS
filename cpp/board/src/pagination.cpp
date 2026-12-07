@@ -121,3 +121,15 @@ int parse_page_number(const std::string& text) {
 int page_or_first(const std::string& text) {
     try {
         return parse_page_number(text);
+    // [GoodCode][EXC-22] const 참조로 catch
+    } catch (const BoardError& error) {
+        logging::write(logging::LEVEL_DEBUG, "bad page number (%d)", static_cast<int>(error.code()));
+        return 1;
+    }
+}
+
+int page_or_none(const std::string& text) {
+    try {
+        return parse_page_number(text);
+    } catch (const std::bad_alloc&) {
+        return -1;

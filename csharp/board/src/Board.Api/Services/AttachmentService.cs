@@ -89,7 +89,8 @@ public sealed class AttachmentService
     /// <summary>다운로드용 실제 경로.</summary>
     public string PathOf(Attachment attachment)
     {
-        string path = Path.Combine(_root, attachment.StoredName);
+        // [GoodCode][API-27] Path.Join 은 앞 인자를 버리지 않고 이어 붙임
+        string path = Path.Join(_root, attachment.StoredName);
         if (!File.Exists(path))
         {
             throw new NotFoundException("첨부파일이 저장소에 없습니다.");

@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define TEXT_FORBIDDEN_WORD_COUNT 4
 // [GoodCode][MEM-10] 배열 크기를 명시해서 선언

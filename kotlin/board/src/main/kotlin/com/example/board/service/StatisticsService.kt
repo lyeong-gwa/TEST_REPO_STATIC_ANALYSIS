@@ -134,8 +134,8 @@ class StatisticsService {
     }
 
     fun sameCount(a: Long?, b: Long?): Boolean {
-        // [BadCode][TYP-08] 박싱된 값을 === 로 비교
-        return a === b
+        // [GoodCode][TYP-08] 박싱된 값을 == 로 비교
+        return a == b
     }
 }
 

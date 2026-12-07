@@ -46,3 +46,17 @@ int thumbnail_header_length(const char* original, int width) {
     }
     line[length] = '@';
     int total = length + 1 + width % 10;
+    // [GoodCode][MEM-02] new[] 에 맞춰 delete[] 로 해제
+    delete[] line;
+    return total;
+}
+
+int count_zero_bytes(const char* data, int size) {
+    if (size <= 0) {
+        return 0;
+    }
+    int* histogram = new int[256]();
+    for (int i = 0; i < size; ++i) {
+        ++histogram[static_cast<unsigned char>(data[i])];
+    }
+    int zeros = histogram[0];

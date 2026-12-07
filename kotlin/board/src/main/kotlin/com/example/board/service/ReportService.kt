@@ -96,8 +96,8 @@ class ReportService {
         if (item is Comment) {
             return item as? Reply
         } else {
-            // [BadCode][TYP-03] Comment 가 아님을 확인한 뒤 Comment 의 하위 타입 Reply 로 캐스트
-            return item as Reply
+            // [GoodCode][TYP-03] 도달할 수 없는 캐스트 대신 null 반환
+            return null
         }
     }
 

@@ -142,3 +142,13 @@ public sealed class CategoryKey
 
     public override bool Equals(object? obj)
     {
+        // [GoodCode][OOP-23] as 로 안전하게 변환
+        CategoryKey? other = obj as CategoryKey;
+        return other != null && Code == other.Code;
+    }
+
+    public override int GetHashCode()
+    {
+        return Code.GetHashCode();
+    }
+}

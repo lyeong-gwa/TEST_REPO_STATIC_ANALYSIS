@@ -5,8 +5,8 @@ import java.util.Date
 
 object DateFormats {
     fun postDate(date: Date): String {
-        // [BadCode][STR-16] 주 기준 연도(YYYY) 패턴 사용
-        val format = SimpleDateFormat("YYYY-MM-dd")
+        // [GoodCode][STR-16] 달력 연도(yyyy) 패턴 사용
+        val format = SimpleDateFormat("yyyy-MM-dd")
         return format.format(date)
     }
 

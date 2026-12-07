@@ -35,3 +35,16 @@ public sealed class MemberImportJob
         {
             return DateTime.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
         }
+        // [GoodCode][EXC-14] 날짜 형식 오류만 catch
+        catch (FormatException)
+        {
+            return DateTime.MinValue;
+        }
+    }
+
+    public string ReadHeader(string path)
+    {
+        try
+        {
+            return File.ReadLines(path).First();
+        }

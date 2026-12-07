@@ -17,3 +17,6 @@ class NoticePin extends PinnedItem {
 }
 
 function pinNotice(post, expiresAt) {
+  // [GoodCode][API-20] new 로 호출
+  return new NoticePin(post.id, post.title, expiresAt);
+}

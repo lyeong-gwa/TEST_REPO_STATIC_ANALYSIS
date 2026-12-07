@@ -48,3 +48,9 @@ def short_name(name):
 
 def short_names(names):
     """파일 이름 목록을 줄인다."""
+    # [GoodCode][FUN-16] 함수를 직접 전달
+    return [n for n in map(short_name, names)]
+
+
+def storage_cost(size, count):
+    """첨부 저장 비용(단위 비용 3)."""

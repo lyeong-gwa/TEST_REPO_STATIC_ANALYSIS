@@ -19,3 +19,12 @@ function totalHits(posts) {
 }
 
 function totalLikes(posts) {
+  // [GoodCode][DCL-04] let 으로 지역 변수 선언
+  let likes = 0;
+  for (const post of posts) {
+    likes += post.likes;
+  }
+  return likes;
+}
+
+module.exports = { totalWords, totalHits, totalLikes };

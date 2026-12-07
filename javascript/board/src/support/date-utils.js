@@ -12,7 +12,6 @@ function formatDate(value) {
 }
 
 function isExpired(issuedAt, ttlMs, now) {
-  // [GoodCode][STY-09] 연산자 우선순위대로 괄호 없이 비교
   return now - issuedAt > ttlMs;
 }
 

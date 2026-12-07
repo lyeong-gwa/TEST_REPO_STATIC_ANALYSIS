@@ -61,3 +61,9 @@ public sealed class PageWindow
 
     public bool IsLastPage()
     {
+        // [GoodCode][STY-10] 현재 페이지와 마지막 페이지를 비교
+        return Page == LastPage;
+    }
+
+    public bool IsOwnWriting()
+    {

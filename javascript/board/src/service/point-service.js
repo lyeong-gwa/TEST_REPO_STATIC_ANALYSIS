@@ -39,3 +39,9 @@ function roundPoint(point) {
 }
 
 function addBonus(total, bonus) {
+  // [GoodCode][BLK-20] 비교(==)가 아니라 대입(=)으로 수정
+  total = total + bonus;
+  return total;
+}
+
+function addStreak(total, streak) {

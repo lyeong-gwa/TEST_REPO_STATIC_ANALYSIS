@@ -41,12 +41,12 @@ class PostService(private val repo: PostRepository) {
     }
 
     fun viewTotal(posts: List<Post>): Int {
-        // [BadCode][NUM-09] null 이 될 수 없는 값에 Int? 사용
-        var total: Int? = 0
+        // [GoodCode][NUM-09] 기본 타입 Int 사용
+        var total = 0
         for (post in posts) {
-            total = total!! + post.views
+            total += post.views
         }
-        return total!!
+        return total
     }
 
     fun summary(post: Post): String {

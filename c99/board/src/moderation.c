@@ -59,3 +59,12 @@ long moderation_penalty(const struct moderation_ticket *items, size_t count)
 
 int moderation_has_next(const struct moderation_ticket *ticket)
 {
+    // [GoodCode][NUL-05] 필드의 값을 NULL 과 비교
+    if (ticket->next == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+int moderation_ban_days(int reason)
+{

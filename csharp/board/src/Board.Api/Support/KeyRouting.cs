@@ -53,3 +53,10 @@ public static class KeyRouting
     /// <summary>글이 저장될 샤드 번호.</summary>
     public static int PostShard(int postId, int shards)
     {
+        // [GoodCode][API-28] 값을 직접 사용
+        return postId % shards;
+    }
+
+    /// <summary>댓글이 저장될 샤드 번호.</summary>
+    public static int CommentShard(int commentId, int shards)
+    {

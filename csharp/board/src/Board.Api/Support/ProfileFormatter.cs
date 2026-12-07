@@ -73,3 +73,14 @@ public sealed class ProfileFormatter
     /// <summary>별칭을 쓰도록 했으면 별칭 길이를, 아니면 로그인 ID 길이를 돌려준다.</summary>
     public int ShownNameLength(string loginId, string? alias, bool useAlias)
     {
+        // [GoodCode][NUL-08] shown 의 기본값을 로그인 ID 로 지정
+        string? shown = loginId;
+        if (useAlias)
+        {
+            shown = alias;
+        }
+        return shown?.Length ?? 0;
+    }
+
+    public int ShownTitleLength(string title, string? subtitle, bool useSubtitle)
+    {

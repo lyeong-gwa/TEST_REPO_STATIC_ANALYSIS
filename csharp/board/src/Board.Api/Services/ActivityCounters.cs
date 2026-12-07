@@ -61,3 +61,14 @@ public sealed class PendingNotices
 
     public List<string> FlushMessages()
     {
+        // [GoodCode][CON-19] 잠금 전용 readonly 객체 사용
+        lock (_sync)
+        {
+            List<string> snapshot = _messages;
+            _messages = new List<string>();
+            return snapshot;
+        }
+    }
+
+    public List<string> FlushRecipients()
+    {

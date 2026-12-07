@@ -24,3 +24,20 @@ class MemberKey:
         """회원 번호로 해시 값을 만든다."""
         return hash(self.member_id)
 
+
+# [GoodCode][OOP-03] __hash__ 와 함께 __eq__ 를 정의함
+class TagName:
+    """태그 이름으로 식별하는 값."""
+
+    def __init__(self, name):
+        """태그 이름을 기억한다."""
+        self.name = name
+
+    def __eq__(self, other):
+        """같은 이름이면 같은 태그로 본다."""
+        return isinstance(other, TagName) and self.name == other.name
+
+    def __hash__(self):
+        """태그 이름으로 해시 값을 만든다."""
+        return hash(self.name)
+

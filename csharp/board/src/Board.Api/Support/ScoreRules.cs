@@ -73,3 +73,7 @@ public sealed class PageWindow
 
     public bool IsDefaultCategory()
     {
+        // [GoodCode][STY-10] 선택한 카테고리와 기본 카테고리를 비교
+        return Category == DefaultCategory;
+    }
+}

@@ -264,3 +264,11 @@ int open_filter_pipe() {
 std::string numbered_line(int number, const char* prefix) {
     char line[kLineMax] = {0};
     std::snprintf(line, sizeof(line), "%d:%s", number, prefix);
+    // [GoodCode][API-08] 출력 버퍼와 입력 버퍼를 분리하고 크기를 제한
+    char tagged[kLineMax * 2] = {0};
+    std::snprintf(tagged, sizeof(tagged), "%s;", line);
+    return std::string(tagged);
+}
+
+long parse_hex_id(const char* digits) {
+    char* end = nullptr;

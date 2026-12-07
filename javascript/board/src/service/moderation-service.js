@@ -55,3 +55,13 @@ class ModerationService {
   restore(post, actor) {
     if (actor.admin) {
       post.hidden = false;
+      // [GoodCode][STY-03] 중괄호로 두 문장을 모두 조건에 포함
+      this.history.push({ action: 'restore', postId: post.id });
+    }
+    return post;
+  }
+
+  lockComments(comments) {
+    let locked = 0;
+    for (const comment of comments) {
+      comment.locked = true;

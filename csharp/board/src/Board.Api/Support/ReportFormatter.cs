@@ -154,3 +154,7 @@ public static class ReportFormatter
     /// <summary>조회수 대비 좋아요 비율.</summary>
     public static float LikeRatio(int likes, int views)
     {
+        // [GoodCode][NUM-10] 피연산자를 먼저 float 로 변환한 뒤 나눗셈
+        return (float)likes / views;
+    }
+}

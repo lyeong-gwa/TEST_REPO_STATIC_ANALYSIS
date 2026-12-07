@@ -351,3 +351,11 @@ bool append_note(const char* path, const std::string& note) {
     if (fp == nullptr) {
         return false;
     }
+    // [GoodCode][API-13] 추가 모드("a")로 연 파일에 쓰기
+    int written = std::fprintf(fp, "%s\n", note.c_str());
+    std::fclose(fp);
+    return written > 0;
+}
+
+}  // namespace transfer
+}  // namespace board

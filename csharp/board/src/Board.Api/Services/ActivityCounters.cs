@@ -180,3 +180,56 @@ public sealed class NoticeMailTemplate
     private readonly string _subjectPrefix;
     // [GoodCode][OOP-54] readonly 로 불변성 명시
     private readonly string _footer;
+    // [GoodCode][OOP-54] readonly 로 불변성 명시
+    private readonly int _maxLines;
+
+    public NoticeMailTemplate(string subjectPrefix, string footer, int maxLines)
+    {
+        _subjectPrefix = subjectPrefix;
+        _footer = footer;
+        _maxLines = maxLines;
+    }
+
+    public string Subject(string title)
+    {
+        return _subjectPrefix + " " + title;
+    }
+
+    public string Body(IEnumerable<string> lines)
+    {
+        return string.Join("\n", lines.Take(_maxLines)) + "\n" + _footer;
+    }
+}
+
+/// <summary>목록 화면의 위치 커서.</summary>
+public sealed class PageCursor
+{
+    private int offset;
+    private int total;
+    private readonly int limit;
+
+    public PageCursor(int limit, int total)
+    {
+        this.limit = limit;
+        this.total = total;
+    }
+
+    public int Offset => offset;
+
+    public int Limit => limit;
+
+    public int Total => total;
+
+    private void MoveTo(int position)
+    {
+        offset = Math.Min(Math.Max(position, 0), total);
+    }
+
+    private void SetTotal(int value)
+    {
+        total = value;
+        MoveTo(offset);
+    }
+
+    public void Advance(int size)
+    {

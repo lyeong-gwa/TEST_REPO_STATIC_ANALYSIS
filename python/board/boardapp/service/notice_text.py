@@ -37,3 +37,6 @@ def welcome_notice(member_name, join_date):
 
 def pinned_notice(subject, author, hits):
     """상단 고정 공지 문구."""
+    # [GoodCode][STR-10] 사용하지 않는 키워드 인자를 제거
+    text = "[공지] {title} - 작성자 {writer}".format(title=subject, writer=author)
+    return text + " (조회 " + str(hits) + ")"

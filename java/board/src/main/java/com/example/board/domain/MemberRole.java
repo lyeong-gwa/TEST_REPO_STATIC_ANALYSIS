@@ -26,6 +26,7 @@ public enum MemberRole {
 
     /** 다른 권한 이상인지 확인한다. */
     public boolean atLeast(MemberRole other) {
+        // [GoodCode][STY-10] 자기 자신과 비교하는 조건 없이 권한 레벨만 비교
         return level >= other.level;
     }
 

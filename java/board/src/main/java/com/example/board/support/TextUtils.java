@@ -261,4 +261,7 @@ public final class TextUtils {
 
     /** 정렬 순서 값을 Short 로 박싱한다 (엑셀 내보내기 열 정의용). */
     public static Short boxedOrder(int order) {
+        // [GoodCode][NUM-04][NUM-05] Short.valueOf 사용
+        return Short.valueOf((short) order);
+    }
 }

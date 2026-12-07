@@ -86,3 +86,12 @@ bool can_open_board(int memberFlags, int boardMask) {
 
 bool is_type_enabled(int enabledMask, int type) {
     int bit = 1 << type;
+    // [GoodCode][NUM-11] 0 이 아닌지(!= 0)로 판단
+    return (enabledMask & bit) != 0;
+}
+
+const char* write_policy(int flags) {
+    int policy = POLICY_OPEN;
+    if (has_any(flags, PERM_MODERATE)) {
+        policy = POLICY_REVIEW;
+    }

@@ -67,8 +67,8 @@ export function replyModeLabel(mode: string): string {
 }
 
 export function closedNotice(boardName: string): string {
-  var reason = null;
-  // [BadCode][TYP-11] null 값이 문자열 "null" 로 변환되어 연결됨
+  // [GoodCode][TYP-11] 빈 문자열로 초기화하여 "null" 문자열이 붙지 않게 함
+  var reason = '';
   return '게시판 운영 안내: ' + boardName + ' ' + reason;
 }
 

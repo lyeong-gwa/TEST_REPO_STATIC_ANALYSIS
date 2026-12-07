@@ -20,3 +20,15 @@ class ValueObjectTests(unittest.TestCase):
 
     def test_refs(self):
         """참조 객체의 부등 비교와 등급 서열."""
+        # [GoodCode][AST-02] assertEqual 로 비교해 실패 시 값을 보여 줌
+        self.assertEqual(value_objects.grade_rank("GOLD"), 2)
+        self.assertNotEqual(value_objects.AuthorRef(1), value_objects.AuthorRef(2))
+        self.assertNotEqual(value_objects.CategoryRef("A"), value_objects.CategoryRef("B"))
+        self.assertNotEqual(value_objects.AttachmentRef("a"), value_objects.AttachmentRef("b"))
+
+
+class ExportTests(unittest.TestCase):
+    """내보내기 결과 비교."""
+
+    def test_rank_lines(self):
+        """순위 표시 줄."""

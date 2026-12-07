@@ -21,3 +21,49 @@ public class BoardEntry
     {
         return false;
     }
+
+    // [GoodCode][TYP-21] 가상 메서드로 타입별 동작을 위임
+    public virtual string Prefix()
+    {
+        return "글";
+    }
+}
+
+/// <summary>공지 항목.</summary>
+public sealed class NoticeEntry : BoardEntry
+{
+    public NoticeEntry(string title) : base(title)
+    {
+    }
+
+    public override string Badge()
+    {
+        return "[공지] " + Title;
+    }
+}
+
+/// <summary>투표 항목.</summary>
+public sealed class PollEntry : BoardEntry
+{
+    public PollEntry(string title) : base(title)
+    {
+    }
+
+    public override bool IsClosable()
+    {
+        return true;
+    }
+}
+
+/// <summary>행사 항목.</summary>
+public sealed class EventEntry : BoardEntry
+{
+    public EventEntry(string title) : base(title)
+    {
+    }
+
+    public override string Prefix()
+    {
+        return "행사";
+    }
+}

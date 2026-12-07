@@ -60,3 +60,7 @@ def average_pages(total_visits, days):
 
 def send_greetings(visitors, sender):
     """방문자에게 인사 알림을 보낸다."""
+    # [GoodCode][BLK-19] 반복 변수를 사용
+    for visitor in visitors:
+        sender.prepare()
+        sender.send(visitor)

@@ -89,11 +89,18 @@ class CleanupWorker(private val audit: AuditService) {
 class ReindexWorker(private val search: SearchService) {
 
     fun start() {
-        // [GoodCode][API-16] 표준 종료 훅 사용
-        Runtime.getRuntime().addShutdownHook(Thread { Thread.currentThread().interrupt() })
         // [GoodCode][CON-08] 코어 스레드 1개 이상
         val pool = ScheduledThreadPoolExecutor(1)
         pool.schedule({ reindex() }, 10, TimeUnit.SECONDS)
+        val loop = Thread { runForever() }
+        loop.isDaemon = true
+        loop.start()
+        // [GoodCode][API-16] 표준 종료 훅으로 반복 작업과 풀을 정리
+        Runtime.getRuntime().addShutdownHook(Thread {
+            println("reindex stopped")
+            loop.interrupt()
+            pool.shutdown()
+        })
     }
 
     fun reindex() {

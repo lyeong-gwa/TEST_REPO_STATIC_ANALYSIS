@@ -1,7 +1,7 @@
 // 입력값 검증 / 변환
 export function isBlank(value: unknown): boolean {
-  // [BadCode][TYP-14] typeof 가 반환하지 않는 'str' 과 비교 (항상 false)
-  if (typeof value === 'str') {
+  // [GoodCode][TYP-14] typeof 가 반환하는 'string' 과 비교
+  if (typeof value === 'string') {
     return value.trim().length === 0;
   }
   return value === null || value === undefined;

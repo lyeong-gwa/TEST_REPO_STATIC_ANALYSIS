@@ -9,3 +9,8 @@ export default class PostListView extends React.Component {
   }
 
   nextPage() {
+    // [GoodCode][FRM-09] setState 로 변경
+    this.setState((s) => ({ page: s.page + 1 }));
+  }
+
+  addPosts() {

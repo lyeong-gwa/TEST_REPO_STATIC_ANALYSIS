@@ -34,3 +34,8 @@ function nonNegative(point) {
 }
 
 function roundPoint(point) {
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.round(point);
+}
+
+function addBonus(total, bonus) {

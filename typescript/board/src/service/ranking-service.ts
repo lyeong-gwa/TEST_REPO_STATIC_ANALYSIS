@@ -24,11 +24,11 @@ export function normalizePage(page: number): number {
 }
 
 export function topPosts(posts: Post[], legacy: boolean): Post[] {
+  // [GoodCode][DCL-06] limit 를 사용하기 전에 먼저 선언
+  let limit = Math.min(posts.length, 10);
   if (legacy) {
-    // [BadCode][DCL-06] limit 가 선언되기 전에 접근 (TDZ)
     return posts.slice(limit);
   }
-  let limit = Math.min(posts.length, 10);
   return posts.slice(0, limit);
 }
 

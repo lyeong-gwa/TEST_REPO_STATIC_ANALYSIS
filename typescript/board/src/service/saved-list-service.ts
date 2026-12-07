@@ -46,9 +46,9 @@ export function commentBodies(comments: Comment[]): string[] {
 
 export function fileNames(files: Attachment[]): string[] {
   const out: string[] = [];
-  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
   for (let i = 0; i < files.length; i++) {
-    out.push(files[0].name);
+    out.push(files[i].name);
   }
   return out;
 }

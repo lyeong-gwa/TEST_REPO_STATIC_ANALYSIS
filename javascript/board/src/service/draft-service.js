@@ -71,3 +71,22 @@ function defaultPaging() {
 }
 
 function defaultSort() {
+  // [GoodCode][DCL-07][DCL-02] 중복 초기화 제거
+  var field = 'created', order = 'desc';
+  return { field, order };
+}
+
+module.exports = {
+  persistDraft,
+  archiveDraft,
+  discardDraft,
+  submitDraft,
+  shelveDraft,
+  removeDraft,
+  openDraft,
+  lockDraft,
+  publishDraft,
+  defaultQuery,
+  defaultPaging,
+  defaultSort
+};

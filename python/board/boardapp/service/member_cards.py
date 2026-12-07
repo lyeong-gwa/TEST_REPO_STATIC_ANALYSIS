@@ -67,3 +67,9 @@ def simple_card(member):
 
 def plain_badge(grade):
     """등급 코드만으로 배지를 만든다."""
+    # [GoodCode][FUN-10] __init__ 과 같은 개수의 인자를 넘김
+    return BadgeLabel(grade, grade.title())
+
+
+def default_greeting(member):
+    """시각을 모를 때 쓰는 기본 인사말 객체를 만든다."""

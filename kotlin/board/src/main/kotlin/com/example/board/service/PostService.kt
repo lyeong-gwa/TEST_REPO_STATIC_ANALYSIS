@@ -51,10 +51,8 @@ class PostService(private val repo: PostRepository) {
 
     fun summary(post: Post): String {
         val out = StringBuilder()
-        // [BadCode][NUL-05] 생성 직후 StringBuilder 에 대한 null 검사
-        if (out != null) {
-            out.append(post.title)
-        }
+        // [GoodCode][NUL-05] 불필요한 null 검사 제거
+        out.append(post.title)
         return out.toString()
     }
 

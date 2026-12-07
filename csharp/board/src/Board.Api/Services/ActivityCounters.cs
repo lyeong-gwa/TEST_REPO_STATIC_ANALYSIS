@@ -240,3 +240,10 @@ public sealed class PageCursor
 
     public void Rewind(int size)
     {
+        // [GoodCode][STY-05] 멤버와 겹치지 않는 지역 변수명 사용
+        int previousOffset = Offset - size;
+        MoveTo(previousOffset);
+    }
+
+    public void Resize(int newTotal)
+    {

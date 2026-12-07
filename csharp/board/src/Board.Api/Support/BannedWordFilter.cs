@@ -19,3 +19,8 @@ public sealed class BannedWordFilter
 
     public bool IsReservedNickname(string nickname)
     {
+        // [GoodCode][COL-05] 예약 닉네임을 채운 목록을 조회
+        List<string> reserved = new List<string> { "admin", "운영자" };
+        return reserved.Contains(nickname);
+    }
+}

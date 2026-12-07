@@ -22,3 +22,16 @@ public sealed class MemberImportJob
         {
             return long.Parse(text);
         }
+        // [GoodCode][EXC-14] 숫자 형식 오류만 catch
+        catch (FormatException ex)
+        {
+            return ex.Message.Length > 0 ? -1 : -2;
+        }
+    }
+
+    public DateTime ParseJoined(string text)
+    {
+        try
+        {
+            return DateTime.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
+        }

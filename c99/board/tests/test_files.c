@@ -4,11 +4,11 @@
 #include <string.h>
 #include <unistd.h>
 
-#include "board/attachment.h"
-#include "board/board.h"
-#include "board/member.h"
-#include "board/report.h"
-#include "board/text.h"
+#include "../include/board/attachment.h"
+#include "../include/board/board.h"
+#include "../include/board/member.h"
+#include "../include/board/report.h"
+#include "../include/board/text.h"
 #include "unit.h"
 
 #define TEST_DIR_MAX 64

@@ -18,8 +18,8 @@ interface MemberSnapshot {
 
 /** 임시 점검 상태. */
 interface MaintenanceState {
-    // [BadCode][OOP-11] Object.finalize() 와 반환 타입이 충돌해 구현할 수 없는 메서드
-    fun finalize(): Boolean
+    // [GoodCode][OOP-11] 충돌하지 않는 이름으로 변경
+    fun finished(): Boolean
 
     fun name(): String
 }

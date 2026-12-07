@@ -44,3 +44,18 @@ int badge_score(const BookmarkStat& stat) {
     // [GoodCode][NUM-12] 인자를 명시적으로 형변환
     return level_score(static_cast<unsigned char>(stat.visits & 0xFF));
 }
+
+// [GoodCode][NUM-13] 음수 검사가 필요하므로 부호 있는 타입으로 받음
+bool valid_folder(int folder) {
+    return folder >= 0 && folder < kMaxFolders;
+}
+
+BookmarkCard make_card(long postId, const std::string& title, const std::string& memo,
+                       const std::string& folderName) {
+    BookmarkCard card = BookmarkCard();
+    card.postId = postId;
+    copy_field(card.title, sizeof(card.title), title);
+    copy_field(card.memo, sizeof(card.memo), memo);
+    copy_field(card.folderName, sizeof(card.folderName), folderName);
+    return card;
+}

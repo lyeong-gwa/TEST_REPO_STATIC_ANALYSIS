@@ -13,3 +13,9 @@ function buildPostStatsQuery() {
 }
 
 function buildCommentQuery() {
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT id, post_id, body FROM comment " +
+    "ORDER BY created_at DESC";
+}
+
+module.exports = { buildMemberQuery, buildPostStatsQuery, buildCommentQuery };

@@ -81,3 +81,19 @@ function releaseExpired(pins, now) {
 }
 
 function markPinned(pin) {
+  // [GoodCode][OOP-28] 객체를 prototype 으로 지정
+  Object.setPrototypeOf(pin, PinnedItem.prototype);
+  return pin;
+}
+
+function toRow(pin) {
+  const row = {};
+  row.postId = pin.postId;
+  row.title = pin.title;
+  row.expiresAt = pin.expiresAt;
+  row.order = pin.order;
+  row.pinned = true;
+  row.badge = '공지';
+  row.color = 'red';
+  row.icon = 'pin';
+  row.visible = true;

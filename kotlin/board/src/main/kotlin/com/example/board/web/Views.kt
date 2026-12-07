@@ -7,8 +7,8 @@ import com.example.board.domain.Post
 // [GoodCode][OOP-07] 상위 클래스와 구분되는 이름으로 변경
 class PostDetailView(id: Long, title: String, val views: Int) : com.example.board.domain.PostView(id, title)
 
-// [BadCode][OOP-07] 상위 클래스(domain.CommentView)와 같은 이름의 하위 클래스
-class CommentView(id: Long, text: String, val author: Long) : com.example.board.domain.CommentView(id, text)
+// [GoodCode][OOP-07] 상위 클래스와 구분되는 이름으로 변경
+class CommentDetailView(id: Long, text: String, val author: Long) : com.example.board.domain.CommentView(id, text)
 
 // [BadCode][OOP-07] 상위 클래스(domain.MemberView)와 같은 이름의 하위 클래스
 class MemberView(id: Long, name: String, val email: String) : com.example.board.domain.MemberView(id, name)

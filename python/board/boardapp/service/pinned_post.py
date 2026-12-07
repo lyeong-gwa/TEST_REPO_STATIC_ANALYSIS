@@ -185,3 +185,44 @@ class PinnedKey:
         """소유자와 번호가 같으면 같은 키다."""
         return self.owner == other.owner and self.number == other.number
 
+
+# [GoodCode][OOP-49] 추가한 속성까지 비교하도록 __eq__ 를 재정의함
+class PinnedPinKey(PinnedKey):
+    """고정 여부가 붙은 키."""
+
+    def __init__(self, owner, number, pinned):
+        """상위 키에 고정 여부를 더한다."""
+        PinnedKey.__init__(self, owner, number)
+        self.pinned = pinned
+
+    def __eq__(self, other):
+        """고정 여부까지 같아야 같은 키다."""
+        return PinnedKey.__eq__(self, other) and self.pinned == other.pinned
+
+
+class PinnedConnection:
+    """고정글 연결."""
+
+    def __del__(self):
+        """연결 정리를 기록한다."""
+        CLOSED.append("connection")
+
+
+class PinnedBoardSession(PinnedConnection):
+    """게시판 쪽 고정글 세션."""
+
+    def __del__(self):
+        """상위 연결을 정리한다."""
+        super().__del__()
+
+
+class PinnedMemberSession(PinnedConnection):
+    """회원 쪽 고정글 세션."""
+
+    def __del__(self):
+        """상위 연결을 정리한다."""
+        super().__del__()
+
+
+class PinnedPortalSession(PinnedBoardSession, PinnedMemberSession):
+    """게시판과 회원 세션을 함께 쓰는 고정글 세션."""

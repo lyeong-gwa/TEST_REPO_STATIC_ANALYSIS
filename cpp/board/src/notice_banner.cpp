@@ -68,3 +68,10 @@ BannerPublisher::~BannerPublisher() {
 
 NoticeLock::~NoticeLock() {
     if (held_) {
+        // [GoodCode][EXC-25] 소멸자에서는 예외를 던지지 않고 로그만 남김
+        logging::write(logging::LEVEL_WARN, "해제하지 않은 편집 잠금입니다");
+    }
+}
+
+}  // namespace notice_banner
+}  // namespace board

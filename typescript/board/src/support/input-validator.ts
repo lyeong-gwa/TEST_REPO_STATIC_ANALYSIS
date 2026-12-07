@@ -8,8 +8,8 @@ export function isBlank(value: unknown): boolean {
 }
 
 export function toPageNumber(value: unknown): number {
-  // [BadCode][TYP-14] typeof 가 반환하지 않는 'int' 와 비교 (항상 false)
-  if (typeof value === 'int') {
+  // [GoodCode][TYP-14] typeof 가 반환하는 'number' 와 비교
+  if (typeof value === 'number') {
     return value;
   }
   return Number.parseInt(String(value), 10);

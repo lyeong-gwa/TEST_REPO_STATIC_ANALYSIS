@@ -57,8 +57,8 @@ export function feedPages(total: number): number {
 }
 
 export function markActive(entry: ActivityEntry): ActivityEntry {
-  // [BadCode][OOP-28] 문자열은 prototype 으로 지정할 수 없음
-  Object.setPrototypeOf(entry, 'activity');
+  // [GoodCode][OOP-28] 객체를 prototype 으로 지정
+  Object.setPrototypeOf(entry, Object.prototype);
   return entry;
 }
 

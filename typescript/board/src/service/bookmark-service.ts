@@ -32,12 +32,12 @@ export function bookmarkBadge(entry: Bookmark, formatter: (count: number) => str
 }
 
 export class BookmarkPrinter {
-  trimTitle(title: string): string {
+  // [GoodCode][OOP-30] 인스턴스 메서드가 아니라 static 메서드로 선언
+  static trimTitle(title: string): string {
     return title.trim();
   }
 
   static printTitle(entry: Bookmark): string {
-    // [BadCode][OOP-30] static 메서드에서 this 로 인스턴스 메서드에 접근
     return this.trimTitle(entry.title);
   }
 

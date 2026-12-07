@@ -87,8 +87,8 @@ class ReportService {
     }
 
     fun pendingRows(): Int {
-        // [BadCode][COL-05] 한 번도 채워지지 않고 읽기만 하는 컨테이너
-        val queue = ArrayList<ReportRow>()
+        // [GoodCode][COL-05] 실제 값으로 채워서 사용
+        val queue = ArrayList<ReportRow>(listOf(row(Post(0, "-", "-", 0, 0), Member(0, "-", "-"))))
         return queue.size
     }
 

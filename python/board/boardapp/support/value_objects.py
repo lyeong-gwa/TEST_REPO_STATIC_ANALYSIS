@@ -185,3 +185,14 @@ class CommentDraft:
         """글 번호와 내용을 기억한다."""
         self.post_id = post_id
         self.content = content
+        # [GoodCode][OOP-36] 유효 여부를 속성에 저장함
+        self.valid = len(self.content) > 0
+
+
+class UploadDraft:
+    """임시 저장 첨부파일. 크기가 0 보다 커야 유효하다."""
+
+    def __init__(self, name, size):
+        """파일 이름과 크기를 기억한다."""
+        self.name = name
+        self.size = size

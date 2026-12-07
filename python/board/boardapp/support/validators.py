@@ -34,3 +34,12 @@ def badge_of(grade):
 def can_edit_notice(role):
     """공지글 수정 권한이 있는 역할인지 확인한다."""
     allowed = False
+    # [GoodCode][STY-15][CTL-05] 역할 변수를 상수와 비교함
+    if role == "MANAGER":
+        allowed = True
+    return allowed
+
+
+def reply_depth_label(depth):
+    """댓글 들여쓰기 단계에 따른 표시 이름을 돌려준다."""
+    label = "원댓글"

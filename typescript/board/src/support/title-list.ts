@@ -28,8 +28,8 @@ export function mergeTitles(first: string[], second: string[]): string[] {
 
 export function recentTitles(posts: Post[], count: number): string[] {
   const result: string[] = [];
-  // [BadCode][CTL-14] 조건(i < posts.length)은 증가 방향인데 갱신식은 감소(i--)
-  for (let i = posts.length - 1; i < posts.length; i--) {
+  // [GoodCode][CTL-14] 감소 방향 조건(i >= 0)으로 통일
+  for (let i = posts.length - 1; i >= 0; i--) {
     if (i < posts.length - count) {
       break;
     }

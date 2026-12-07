@@ -326,3 +326,16 @@ std::string read_back(const char* path) {
     std::fputs("board\n", fp);
     std::fseek(fp, 0, SEEK_SET);
     char buffer[kLineMax] = {0};
+    // [GoodCode][API-11] 읽기/쓰기 모드("w+")로 열고 되감은 뒤 읽기
+    char* got = std::fgets(buffer, sizeof(buffer), fp);
+    std::fclose(fp);
+    return got == nullptr ? std::string() : std::string(buffer);
+}
+
+bool stamp_file(const char* path, const std::string& header) {
+    std::FILE* fp = std::fopen(path, "r+b");
+    if (fp == nullptr) {
+        return false;
+    }
+    char existing[16] = {0};
+    std::size_t got = std::fread(existing, 1, sizeof(existing) - 1, fp);

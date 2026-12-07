@@ -107,7 +107,8 @@ public sealed class AttachmentService
         {
             throw new ForbiddenException("작성자 또는 관리자만 삭제할 수 있습니다.");
         }
-        string path = Path.Combine(_root, attachment.StoredName);
+        // [GoodCode][API-27] Path.Join 은 앞 인자를 버리지 않고 이어 붙임
+        string path = Path.Join(_root, attachment.StoredName);
         // [GoodCode][EXC-09] 파일 삭제와 DB 삭제를 각각 별도의 try 로 분리
         try
         {

@@ -2,8 +2,8 @@ package com.example.board.support
 
 object TextUtils {
     fun isEmptyText(text: String): Boolean {
-        // [BadCode][STR-06] 빈 문자열 검사에 equals("") 사용
-        return text.equals("")
+        // [GoodCode][STR-06] 길이로 검사하는 isEmpty() 사용
+        return text.isEmpty()
     }
 
     fun displayName(name: String): String {

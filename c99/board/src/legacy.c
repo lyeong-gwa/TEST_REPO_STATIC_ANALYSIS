@@ -126,3 +126,13 @@ int legacy_amount_matches(double expected, double paid)
     // [GoodCode][TYP-22] 허용 오차 이내인지 비교
     return diff < 0.001;
 }
+
+// [GoodCode][FUN-18] const 포인터로 전달
+long legacy_post_weight(const struct post *post)
+{
+    return (long)post->view_count + post->like_count * 3L;
+}
+
+int legacy_fee_steps(void)
+{
+    int steps = 0;

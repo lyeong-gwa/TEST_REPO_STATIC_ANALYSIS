@@ -72,3 +72,11 @@ def board_label(board_type):
 def fullness_label(post_count):
     """게시글 수에 따른 게시판 상태 표시를 만든다."""
     label = "여유"
+    # [GoodCode][TYP-15] == 로 값을 비교함
+    if post_count == 1000:
+        label = "가득 참"
+    return label
+
+
+def is_archived(state):
+    """보관 상태 코드인지 확인한다."""

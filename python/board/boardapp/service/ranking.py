@@ -28,3 +28,9 @@ def post_score(post):
 
 def rank_line(position, title):
     """순위와 제목으로 표시 줄을 만든다."""
+    # [GoodCode][FUN-10] 정의와 같은 개수의 인자를 넘김
+    return format_rank(position, title)
+
+
+def file_line(attachment):
+    """첨부파일 한 건의 표시 문자열을 만든다."""

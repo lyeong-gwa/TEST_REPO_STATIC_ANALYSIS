@@ -83,8 +83,8 @@ public class ReportService {
             long expectedRows = pages * EXPORT_PAGE_SIZE;
             log.debug("CSV 내보내기 예상 최대 {}행", expectedRows);
             for (int page = 1; page <= pages;) {
-                // [BadCode][CTL-07][CTL-05] 안쪽 for 의 증감식이 자기 변수 batch 대신 바깥 루프 변수 page 를 증가시킴
-                for (int batch = 0; batch < PAGES_PER_FLUSH && page <= pages; page++) {
+                // [BadCode][CTL-07] 안쪽 for 의 증감식이 자기 변수 batch 대신 바깥 루프 변수 page 를 증가시킴
+                for (int batch = 0; batch < Math.min(PAGES_PER_FLUSH, pages) && page <= pages; page++) {
                     for (Post post : postService.listPosts(categoryId, new PageQuery(page, EXPORT_PAGE_SIZE))) {
                         writePost(csv, post);
                     }

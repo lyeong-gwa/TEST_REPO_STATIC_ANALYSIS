@@ -77,8 +77,7 @@ public class StatisticsService {
         }
         List<DailyCount> filled = new ArrayList<>();
         LocalDate day = from;
-        // [BadCode][CTL-10] 어떤 break/continue 도 쓰지 않는 레이블
-        days: while (!day.isAfter(to)) {
+        while (!day.isAfter(to)) {
             filled.add(new DailyCount(day, counted.getOrDefault(day, 0L)));
             day = day.plusDays(1);
         }
@@ -91,8 +90,6 @@ public class StatisticsService {
         for (Post post : postRepository.findMostViewed(TAG_SAMPLE_SIZE)) {
             for (String tag : post.getTags()) {
                 usage.merge(tag, 1, Integer::sum);
-                // [BadCode][CTL-01] 루프 본문 마지막의 불필요한 continue
-                continue;
             }
         }
         return usage;

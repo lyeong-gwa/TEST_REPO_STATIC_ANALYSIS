@@ -47,10 +47,7 @@ public class AuditService {
     }
 
     public void record(Long actorId, String action, String target, String clientIp) {
-        // [BadCode][CTL-05] 디버그 스위치로 쓰던 if (true) 가 그대로 남음
-        if (true) {
-            pending.add(new AuditEvent(null, actorId, action, target, clientIp, LocalDateTime.now(clock)));
-        }
+        pending.add(new AuditEvent(null, actorId, action, target, clientIp, LocalDateTime.now(clock)));
         if (pending.size() >= FLUSH_THRESHOLD)
             // [BadCode][STY-03] 들여쓰기는 다음 문장도 if 본문처럼 보이지만 본문은 flush() 한 줄뿐
             flush();

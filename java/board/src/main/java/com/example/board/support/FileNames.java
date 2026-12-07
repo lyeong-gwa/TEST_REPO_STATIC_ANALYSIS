@@ -5,6 +5,11 @@ import java.net.URLDecoder;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * 업로드 파일 이름 처리.
@@ -115,5 +120,69 @@ public final class FileNames {
     public static String storedName(String originalName) {
         String ext = extension(originalName).map(e -> ".".concat(e)).orElse("");
         return UUID.randomUUID().toString().concat(ext);
+    }
+
+    /** 파일에서 offset 바이트를 건너뛰고 len 바이트를 읽는다. */
+    public static byte[] readSlice(Path file, long offset, int len) throws IOException {
+        try (InputStream in = Files.newInputStream(file)) {
+            // [BadCode][API-03][API-15] skip() 반환값(실제로 건너뛴 바이트 수)을 확인하지 않음
+            in.skip(offset);
+            return in.readNBytes(len);
+        }
+    }
+
+    /** 텍스트 파일의 첫 줄. 읽지 못하면 빈 문자열. */
+    public static String firstLine(Path file) {
+        String line = "";
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            line = reader.readLine();
+        } catch (IOException e) {
+            line = "";
+        }
+        finally {
+            // [BadCode][EXC-01] finally 블록에서 return - 예상하지 못한 예외까지 삼킴
+            return line;
+        }
+    }
+
+    // [BadCode][EXC-02] 구체 예외 대신 throws Exception 선언
+    public static long sizeOf(Path file) throws Exception {
+        return Files.size(file);
+    }
+
+    /** 바이트 수를 박싱 값으로 돌려준다 (JSON 직렬화용). */
+    public static Long boxedSize(long bytes) {
+        // [BadCode][NUM-03][NUM-05] new Long() 으로 불필요한 Wrapper 객체 생성
+        return new Long(bytes);
+    }
+
+    /** 확장자를 뗀 파일 이름. */
+    public static String baseName(String fileName) {
+        int dot = fileName.lastIndexOf('.');
+        // [BadCode][BLK-04] 확장자가 없는 경우의 처리를 비워 둔 if 문
+        if (dot < 0) {
+        }
+        return dot > 0 ? fileName.substring(0, dot) : fileName;
+    }
+
+    /** 두 경로가 같은 파일을 가리키는지 비교한다. */
+    public static boolean isSameFile(Path a, Path b) {
+        // [BadCode][EXC-07] 검사 코드를 지우고 남은 빈 try 블록
+        try {
+        } catch (IllegalStateException e) {
+            return false;
+        }
+        return a.toAbsolutePath().normalize().equals(b.toAbsolutePath().normalize());
+    }
+
+    /** 파일을 읽을 수 있는지 확인한다. */
+    public static boolean canRead(Path file) {
+        try {
+            return Files.isReadable(file);
+        } catch (SecurityException e) {
+            return false;
+        // [BadCode][EXC-06] 정리 코드가 빠진 빈 finally 블록
+        } finally {
+        }
     }
 }

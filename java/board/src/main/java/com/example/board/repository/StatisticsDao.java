@@ -126,10 +126,8 @@ public class StatisticsDao {
     public Optional<String> topWriterLoginId() {
         String sql = "SELECT m.login_id FROM members m JOIN posts p ON p.author_id = m.id "
                 .concat("GROUP BY m.login_id ORDER BY COUNT(p.id) DESC, m.login_id LIMIT 1");
-        try {
-            // [BadCode][RES-01] Connection 을 열고 어느 경로에서도 close 하지 않음
-            Connection conn = dataSource.getConnection();
-            // [BadCode][RES-01] PreparedStatement/ResultSet 도 close 하지 않음
+        try (Connection conn = dataSource.getConnection()) {
+            // [BadCode][RES-01] PreparedStatement/ResultSet 은 close 하지 않음
             PreparedStatement ps = conn.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
             // [BadCode][API-02] next() 의 반환값을 확인하지 않고 바로 값을 읽음 (행이 없으면 SQLException)
@@ -145,9 +143,7 @@ public class StatisticsDao {
         Map<Long, Integer> result = new LinkedHashMap<>();
         String sql = "SELECT author_id, COUNT(*) AS cnt FROM comments WHERE deleted = FALSE "
                 .concat("GROUP BY author_id ORDER BY cnt DESC LIMIT ?");
-        try {
-            // [BadCode][RES-01] Connection 누수 (ResultSet 만 닫음)
-            Connection conn = dataSource.getConnection();
+        try (Connection conn = dataSource.getConnection()) {
             // [BadCode][RES-01] PreparedStatement 누수 (ResultSet 만 닫음)
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, limit);
@@ -173,6 +169,19 @@ public class StatisticsDao {
             // [BadCode][API-02] next() 결과를 무시하고 getLong 호출
             rs.next();
             return rs.getLong(1);
+        }
+    }
+
+    /** 전체 회원 수. 회원이 없으면 0. */
+    public long memberCount() {
+        try (Connection conn = dataSource.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM members")) {
+            // [BadCode][API-02] next() 의 반환값을 확인하지 않고 바로 값을 읽음
+            rs.next();
+            return rs.getLong(1);
+        } catch (SQLException e) {
+            throw new DataRetrievalFailureException("회원 수 조회 실패", e);
         }
     }
 }

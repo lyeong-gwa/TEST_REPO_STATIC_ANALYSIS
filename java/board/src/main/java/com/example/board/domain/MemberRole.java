@@ -26,7 +26,8 @@ public enum MemberRole {
 
     /** 다른 권한 이상인지 확인한다. */
     public boolean atLeast(MemberRole other) {
-        return level >= other.level;
+        // [BadCode][STY-10] 비교 대상 other 를 자기 자신과 비교하는 불필요한 조건 (항상 true)
+        return other == other && level >= other.level;
     }
 
     /** 하루에 쓸 수 있는 게시글 수. */

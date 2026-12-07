@@ -103,8 +103,7 @@ public class AdminController {
         if (roleName == null) {
             throw new InvalidInputException("role 을 지정하세요");
         }
-        MemberRole role = null;
-        // [BadCode][CTL-03] default 가 없는 switch
+        MemberRole role;
         switch (roleName) {
             case "USER":
                 role = MemberRole.USER;
@@ -115,9 +114,8 @@ public class AdminController {
             case "ADMIN":
                 role = MemberRole.ADMIN;
                 break;
-        }
-        if (role == null) {
-            throw new InvalidInputException("role 은 USER, MANAGER, ADMIN 중 하나여야 합니다");
+            default:
+                throw new InvalidInputException("role 은 USER, MANAGER, ADMIN 중 하나여야 합니다");
         }
         return MemberResponse.from(memberService.changeRole(adminId, memberId, role));
     }

@@ -5,6 +5,9 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import com.example.board.domain.Tag;
 
 /**
  * 문자열 처리 유틸리티.
@@ -180,5 +183,103 @@ public final class TextUtils {
 
         // [BadCode][OOP-11][OOP-21] Object.clone() 과 반환형이 충돌(void)해 어떤 클래스도 구현할 수 없다
         void clone();
+    }
+
+    /** 전체 대비 비율(%)을 소수 첫째 자리까지 문자열로 만든다. 통계 화면용. */
+    public static String percentLabel(long part, long total) {
+        if (total <= 0) {
+            return "0.0%";
+        }
+        // [BadCode][NUM-01] double 값으로 BigDecimal 을 생성 - 부동소수 오차가 그대로 들어감
+        BigDecimal ratio = new BigDecimal(part * 100.0 / total);
+        return ratio.setScale(1, RoundingMode.HALF_UP).toPlainString().concat("%");
+    }
+
+    /** 페이지 번호 배열에서 [from, to) 구간을 잘라 새 배열로 돌려준다. */
+    public static int[] slice(int[] pages, int from, int to) {
+        int[] part = new int[to - from];
+        // [BadCode][COL-02] for 루프로 배열을 한 칸씩 복사
+        for (int i = from; i < to; i++) {
+            part[i - from] = pages[i];
+        }
+        return part;
+    }
+
+    /** 목록 화면 숫자 칸에 쓰는 박싱 값. */
+    public static Integer boxedCount(int count) {
+        // [BadCode][NUM-02][NUM-05] new Integer() 로 불필요한 Wrapper 객체 생성
+        return new Integer(count);
+    }
+
+    /** 오류 메시지용 '필드: 메시지' 목록 문자열. */
+    public static String joinFieldErrors(List<String> fields, List<String> messages) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < fields.size(); i++) {
+            if (i > 0) {
+                sb.append("; ");
+            }
+            // [BadCode][STR-03][STR-02] StringBuilder.append 안에서 + 로 문자열을 이어 붙임
+            sb.append(fields.get(i) + " - " + messages.get(i));
+        }
+        return sb.toString();
+    }
+
+    /** 이미 정리된 값인지 확인하는 보조 판정. */
+    public static boolean isPresent(String value) {
+        // [BadCode][STY-02] 부정 연산자 ! 를 두 번 반복
+        return !!(value != null && !isBlank(value));
+    }
+
+    /** 표시 너비를 [min, max] 범위로 맞춘다. */
+    public static int clampWidth(int width, int min, int max) {
+        // [BadCode][BLK-02] 세미콜론을 두 번 써서 빈 문장이 생김
+        int bounded = Math.max(width, min);;
+        // [BadCode][BLK-03] 의미 없는 독립 블록으로 감싼 대입
+        {
+            bounded = Math.min(bounded, max);
+        }
+        return bounded;
+    }
+
+    /** 정렬 방식 이름. */
+    public static String sortLabel(int mode) {
+        // [BadCode][BLK-07][CTL-03] case 가 하나도 없는 빈 switch (default 도 없음)
+        switch (mode) {
+        }
+        return mode == 1 ? "최신순" : "오래된순";
+    }
+
+    /** 문자열 앞쪽의 공백 개수. */
+    public static int leadingBlanks(String text) {
+        int idx = 0;
+        // [BadCode][BLK-08] 조건식에서만 일하는 빈 for 루프
+        for (; idx < text.length() && Character.isWhitespace(text.charAt(idx)); idx++) {
+        }
+        return idx;
+    }
+
+    /** 목록을 size 개씩 나눈다 (엑셀 시트 분할용). */
+    public static List<List<String>> chunk(List<String> items, int size) {
+        List<List<String>> chunks = new ArrayList<>();
+        for (int i = 0; i < items.size(); ) {
+            List<String> part = new ArrayList<>();
+            // [BadCode][CTL-07] 안쪽 루프가 자기 카운터 n 대신 바깥 카운터 i 를 증가시킴
+            for (int n = 0; n < size && i < items.size(); i++) {
+                part.add(items.get(i));
+            }
+            chunks.add(part);
+        }
+        return chunks;
+    }
+
+    /** 쉼표로 구분된 태그 문자열을 태그 객체 목록으로 바꾼다. */
+    public static List<Tag> toTagList(String csv) {
+        return splitTags(csv).stream().map(Tag::new).collect(Collectors.toList());
+    }
+
+    /** 정렬 순서 값을 Short 로 박싱한다 (엑셀 내보내기 열 정의용). */
+    public static Short boxedOrder(int order) {
+        // [BadCode][NUM-04][NUM-05] new Short() 로 불필요한 Wrapper 객체 생성
+        return new Short((short) order);
     }
 }

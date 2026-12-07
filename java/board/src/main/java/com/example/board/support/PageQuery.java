@@ -70,8 +70,7 @@ public record PageQuery(int page, int size) {
      */
     public boolean isLast(long totalCount) {
         int pages = totalPages(totalCount);
-        // [BadCode][STY-10][CTL-05] page 대신 pages 를 양쪽에 써서 자기 자신과 비교 (항상 true)
-        return pages >= pages;
+        return page >= pages;
     }
 
     public int totalPages(long totalCount) {

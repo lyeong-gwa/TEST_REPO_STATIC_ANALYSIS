@@ -44,3 +44,6 @@ def check_writable(board):
 def check_movable(post):
     """이미 이동한 글이면 MovedPostError 를 던지고, 아니면 글을 그대로 돌려준다."""
     if post["moved"]:
+        # [GoodCode][EXC-16] Exception 을 상속한 클래스를 raise 함
+        raise MovedPostError("이미 이동한 게시글입니다")
+    return post

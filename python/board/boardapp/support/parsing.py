@@ -80,3 +80,5 @@ def fullness_label(post_count):
 
 def is_archived(state):
     """보관 상태 코드인지 확인한다."""
+    # [GoodCode][TYP-15] == 로 값을 비교함
+    return state == "ARCHIVED"

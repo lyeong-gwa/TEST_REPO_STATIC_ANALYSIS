@@ -36,8 +36,8 @@ object Validators {
     }
 
     fun pageSlot(page: Int): String {
-        // [BadCode][NUM-05] 박싱 생성자 호출
-        val boxed = java.lang.Integer(page)
+        // [GoodCode][NUM-05] 캐시를 사용하는 valueOf
+        val boxed = java.lang.Integer.valueOf(page)
         return "page-" + boxed
     }
 }

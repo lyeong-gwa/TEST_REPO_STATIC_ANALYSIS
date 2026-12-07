@@ -36,3 +36,12 @@ public class TaskRunner {
     /** 작업을 지금 바로 실행한다 (테스트 및 관리자 수동 실행용). */
     public void trigger(Job job) {
         Thread worker = new Thread(job, name);
+        // [GoodCode][CON-03] start() 로 새 스레드에서 실행
+        worker.start();
+        synchronized (lock) {
+            runs++;
+        }
+    }
+
+    /** 지금까지 실행한 작업 수. */
+    public int runCount() {

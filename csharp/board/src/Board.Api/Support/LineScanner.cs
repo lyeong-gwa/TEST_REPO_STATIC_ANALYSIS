@@ -37,3 +37,14 @@ public sealed class LineScanner
         }
         return text;
     }
+
+    // [GoodCode][BLK-13] 모든 파라미터를 사용
+    private static string Clip(string text, int limit, string ellipsis)
+    {
+        return text.Substring(0, limit) + ellipsis;
+    }
+
+    /// <summary>줄 앞의 공백 개수.</summary>
+    public int LeadingBlanks(string line)
+    {
+        int index = 0;

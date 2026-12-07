@@ -67,3 +67,7 @@ public static class PostListings
     /// <summary>댓글에 답글이 달렸는지 확인한다.</summary>
     public static bool HasReplies(ICollection<Comment> replies)
     {
+        // [GoodCode][COL-16] 답글이 있는지는 0 보다 큰지 비교
+        return replies.Count > 0;
+    }
+}

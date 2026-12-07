@@ -78,3 +78,12 @@ long inquiry_total_wait(const struct inquiry *items, size_t count)
 
 int inquiry_escalate(struct inquiry *item)
 {
+    // [GoodCode][BLK-04] 재시도 한도를 넘으면 우선순위를 올림
+    if (item->attempts > INQUIRY_MAX_ATTEMPTS) {
+        item->priority++;
+    }
+    return item->priority;
+}
+
+void inquiry_clear(struct inquiry *item)
+{

@@ -42,8 +42,8 @@ export function remainingWrites(limit: number, usedToday: number): number {
 }
 
 export function gradeNote(name: string): string {
-  var note = null;
-  // [BadCode][TYP-11] null 값이 문자열 "null" 로 변환되어 연결됨
+  // [GoodCode][TYP-11] 빈 문자열로 초기화하여 "null" 문자열이 붙지 않게 함
+  var note = '';
   return '등급 변경 안내: ' + name + ' ' + note;
 }
 

@@ -1,0 +1,8 @@
+// 게시판 입력값 형식 검사용 정규식 모음
+
+function isNumericPostId(postId) {
+  // [GoodCode][REG-01] 한 자리 이상 숫자만 허용하고 전체 문자열을 검사
+  return /^[0-9]+$/.test(postId);
+}
+
+function isSortKey(sortKey) {

@@ -80,3 +80,12 @@ def first_subscriber(subscribers):
 def check_member(member_id):
     """구독 회원 번호를 검사한다."""
     if member_id <= 0:
+        # [GoodCode][EXC-20] raise 로 예외를 발생
+        raise ValueError("회원 번호가 올바르지 않습니다")
+    return member_id
+
+
+def stop_if_blocked(blocked):
+    """차단된 회원이면 발송을 중단한다."""
+    if blocked:
+        sys.stderr.write("차단된 회원이라 알림 발송을 중단합니다\n")

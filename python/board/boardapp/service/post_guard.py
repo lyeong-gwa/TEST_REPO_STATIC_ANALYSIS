@@ -36,3 +36,11 @@ def check_editable(post):
 def check_writable(board):
     """닫힌 게시판이면 ClosedBoardError 를 던지고, 아니면 게시판을 그대로 돌려준다."""
     if board["closed"]:
+        # [GoodCode][EXC-16] Exception 을 상속한 클래스를 raise 함
+        raise ClosedBoardError("닫힌 게시판에는 글을 쓸 수 없습니다")
+    return board
+
+
+def check_movable(post):
+    """이미 이동한 글이면 MovedPostError 를 던지고, 아니면 글을 그대로 돌려준다."""
+    if post["moved"]:

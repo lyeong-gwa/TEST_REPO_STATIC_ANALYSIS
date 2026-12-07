@@ -128,3 +128,13 @@ const char* column_name(int column) {
     }
     return name;
 }
+
+// [GoodCode][EXC-11] 예외 명세 없이 선언
+int checked_column(int column) {
+    if (column < 0 || column > kMaxColumn) {
+        throw BoardError(ERR_INVALID_INPUT, "열 번호가 올바르지 않습니다.");
+    }
+    return column;
+}
+
+long* grow_ids(long* ids, std::size_t count) {

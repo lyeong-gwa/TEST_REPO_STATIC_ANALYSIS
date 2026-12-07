@@ -80,3 +80,16 @@ long point_sum(const long *amounts, size_t count)
 
 long point_expire(struct point_account *account)
 {
+    // [GoodCode][BLK-04] 음수 잔액은 0 으로 보정
+    if (account->balance < 0) {
+        account->balance = 0;
+    }
+    return account->balance;
+}
+
+int point_balanced(double earned, double used)
+{
+    double diff = earned - used;
+    if (diff < 0) {
+        diff = -diff;
+    }

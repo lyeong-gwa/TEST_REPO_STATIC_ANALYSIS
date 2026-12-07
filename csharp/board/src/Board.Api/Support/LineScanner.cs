@@ -48,3 +48,13 @@ public sealed class LineScanner
     public int LeadingBlanks(string line)
     {
         int index = 0;
+        // [GoodCode][BLK-08] 반복 본문에서 위치를 이동
+        while (index < line.Length && line[index] == ' ') {
+            index++;
+        }
+        return index;
+    }
+
+    public int Weight(char marker)
+    {
+        int weight = 1;

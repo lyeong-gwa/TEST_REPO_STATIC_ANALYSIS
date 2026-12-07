@@ -61,15 +61,9 @@ class ChecksumOutputStream(private val target: OutputStream) : OutputStream() {
 }
 
 /** 목록 화면에서 게시글을 한 건씩 훑는다. */
-// [BadCode][COL-10] 자기 자신을 반복자로 돌려주는 Iterable (두 번째 순회가 비어 있음)
-class PostWindow(private val posts: List<Post>) : Iterator<Post>, Iterable<Post> {
-    private var index = 0
-
-    override fun hasNext(): Boolean = index < posts.size
-
-    override fun next(): Post = posts[index++]
-
-    override fun iterator(): Iterator<Post> = this
+class PostWindow(private val posts: List<Post>) : Iterable<Post> {
+    // [GoodCode][COL-10] 호출마다 새 반복자를 돌려줌
+    override fun iterator(): Iterator<Post> = posts.iterator()
 }
 
 /** 댓글 목록을 한 건씩 훑는다. */

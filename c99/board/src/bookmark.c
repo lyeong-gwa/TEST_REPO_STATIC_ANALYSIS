@@ -119,3 +119,9 @@ static void bookmark_set_rank(struct bookmark *item, unsigned char rank)
 
 void bookmark_apply_counter(struct bookmark *item, struct bookmark_counter counter)
 {
+    // [GoodCode][NUM-12] 명시적 형변환으로 의도를 표현
+    bookmark_set_rank(item, (unsigned char)(counter.views & 0xFFu));
+}
+
+int bookmark_can_remove(int perm, int is_owner)
+{

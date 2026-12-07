@@ -43,3 +43,29 @@ class CommentRow extends React.Component<CommentRowProps> {
       <li>
         {this.props.text}
         <button
+          // [GoodCode][FRM-13] 화살표 함수로 감싸서 this 를 유지
+          onClick={() => this.handleReport()}
+        >
+          신고
+        </button>
+      </li>
+    );
+  }
+}
+
+interface FileRowProps {
+  fileId: number;
+  name: string;
+  onDownload: (id: number) => void;
+}
+
+class FileRow extends React.Component<FileRowProps> {
+  handleDownload(): void {
+    this.props.onDownload(this.props.fileId);
+  }
+
+  render(): React.ReactNode {
+    return (
+      <li>
+        {this.props.name}
+        <button

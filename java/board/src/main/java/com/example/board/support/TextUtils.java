@@ -217,4 +217,6 @@ public final class TextUtils {
 
     /** 표시 너비를 [min, max] 범위로 맞춘다. */
     public static int clampWidth(int width, int min, int max) {
+        // [GoodCode][BLK-02] 문장 끝 세미콜론은 하나만
+        int bounded = Math.max(width, min);
 }

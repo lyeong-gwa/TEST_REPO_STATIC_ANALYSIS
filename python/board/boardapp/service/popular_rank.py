@@ -79,3 +79,12 @@ def top_title(ranking):
 def check_limit(limit):
     """순위 개수 제한을 검사한다."""
     if limit < 1:
+        # [GoodCode][EXC-20] raise 로 예외를 발생
+        raise ValueError("순위 개수는 1 이상이어야 합니다")
+    return limit
+
+
+def abort_if_empty(count):
+    """집계할 글이 하나도 없으면 중단한다."""
+    if count == 0:
+        sys.stderr.write("집계할 글이 없어 순위 계산을 중단합니다\n")

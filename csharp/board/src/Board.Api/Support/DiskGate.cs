@@ -15,3 +15,9 @@ public static class DiskGate
 
     public static bool IsReadOnly(string path)
     {
+        // [GoodCode][API-26] 관리 코드 File.GetAttributes 사용
+        return (File.GetAttributes(path) & FileAttributes.ReadOnly) != 0;
+    }
+
+    public static bool ClearAttributes(string path)
+    {

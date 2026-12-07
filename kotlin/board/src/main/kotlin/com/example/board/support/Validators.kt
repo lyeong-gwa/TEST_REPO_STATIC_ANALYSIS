@@ -26,16 +26,12 @@ object Validators {
 
     fun validateFileName(name: String): List<String> {
         val errors = ArrayList<String>()
-        do {
-            if (name.isBlank()) {
-                errors.add("file name required")
-                // [BadCode][CTL-09] 한 번만 실행되는 do-while(false) 안의 continue
-                continue
-            }
-            if (name.contains('/')) {
-                errors.add("file name invalid")
-            }
-        } while (false)
+        // [GoodCode][CTL-09] continue 대신 if / else if 로 분기
+        if (name.isBlank()) {
+            errors.add("file name required")
+        } else if (name.contains('/')) {
+            errors.add("file name invalid")
+        }
         return errors
     }
 

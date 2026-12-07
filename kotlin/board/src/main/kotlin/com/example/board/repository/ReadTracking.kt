@@ -6,7 +6,7 @@ import com.example.board.support.PostKey
 
 /** 회원별 마지막 열람 시각. */
 class ReaderHistory {
-    // [BadCode][OOP-19] hashCode 가 없는 MemberKey 를 해시 맵 키로 사용
+    // [GoodCode][OOP-19] MemberKey 가 hashCode 를 재정의하므로 해시 맵 키로 사용 가능
     private val lastRead = HashMap<MemberKey, Long>()
 
     fun touch(key: MemberKey, at: Long) {

@@ -27,3 +27,19 @@ int jump_total(int pageCount) {
         return total;
     }
     const int window = 5;
+    // [GoodCode][CTL-14] 증감 방향을 종료 조건과 일치시킴
+    for (int back = window; back > 0; back--) {
+        if (back <= pageCount) {
+            total += back;
+        }
+    }
+    return total;
+}
+
+// 페이지 표시 창의 너비
+int label_width(int pageCount) {
+    int width = 0;
+    if (pageCount <= 0) {
+        return width;
+    }
+    const int maxShortcut = 3;

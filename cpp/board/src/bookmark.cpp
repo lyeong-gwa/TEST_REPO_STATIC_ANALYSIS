@@ -41,3 +41,6 @@ void store_folder_code(unsigned char* slot, const BookmarkStat& stat) {
 }
 
 int badge_score(const BookmarkStat& stat) {
+    // [GoodCode][NUM-12] 인자를 명시적으로 형변환
+    return level_score(static_cast<unsigned char>(stat.visits & 0xFF));
+}

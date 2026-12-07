@@ -73,3 +73,10 @@ def read_subscribers(path):
 def first_subscriber(subscribers):
     """첫 구독자 이름."""
     logger.info("첫 구독자 조회: %s", subscribers[0]["name"])
+    # [GoodCode][BLK-10] return 을 마지막으로 이동
+    return subscribers[0]["name"]
+
+
+def check_member(member_id):
+    """구독 회원 번호를 검사한다."""
+    if member_id <= 0:

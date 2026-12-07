@@ -31,8 +31,8 @@ export function hasDoubleSpace(title: string): boolean {
 }
 
 export function isAllowedNickname(nickname: string): boolean {
-  // [BadCode][REG-03] 부정 전방탐색 안의 그룹을 역참조
-  return /^(?!(admin))\1\w+$/.test(nickname);
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!admin)\w+$/.test(nickname);
 }
 
 export function isPublicPath(path: string): boolean {

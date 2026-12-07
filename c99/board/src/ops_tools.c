@@ -66,3 +66,13 @@ int ops_join_path(char *out, size_t cap, const char *dir, const char *name)
 {
     char path[BOARD_PATH_MAX] = "";
     text_copy(path, sizeof(path), dir);
+    // [GoodCode][API-08] 대상과 다른 버퍼를 소스로 쓰고 snprintf 로 크기를 제한
+    snprintf(path, sizeof(path), "%s/%s", dir, name);
+    return (int)text_copy(out, cap, path);
+}
+
+void ops_tracef(const char *fmt, ...)
+{
+    va_list args;
+    va_start(args, fmt);
+    vfprintf(stderr, fmt, args);

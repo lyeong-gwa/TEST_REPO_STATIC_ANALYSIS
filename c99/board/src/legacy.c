@@ -152,3 +152,12 @@ int legacy_set_name(char *dest, size_t cap, const char *name)
     strcpy(dest, name);
     return 0;
 }
+
+// [GoodCode][NUM-13] 음수 비교가 필요하면 부호 있는 타입 사용
+int legacy_can_archive(int idle_days)
+{
+    if (idle_days >= 0) {
+        return idle_days >= LEGACY_RETENTION_DAYS;
+    }
+    return 0;
+}

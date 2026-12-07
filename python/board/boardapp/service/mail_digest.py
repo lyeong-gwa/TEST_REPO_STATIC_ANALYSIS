@@ -312,3 +312,46 @@ class DigestSession:
         self.files = files
         self.conn = conn
         self.log = log
+
+    # [GoodCode][OOP-48] 정리 로직을 close() 로 분리하고 소멸자는 호출만 함
+    def close(self):
+        """연결과 파일과 로그를 한꺼번에 정리한다."""
+        if self.conn:
+            CLOSED.append("conn")
+        for name in self.files:
+            if name.endswith(".tmp"):
+                CLOSED.append("tmp")
+            elif name.endswith(".bak"):
+                CLOSED.append("bak")
+        if self.log and self.log.endswith(".log"):
+            CLOSED.append("log")
+
+    def __del__(self):
+        """정리 메서드를 호출한다."""
+        self.close()
+
+
+UNSAFE = (DigestLoader, DigestList)
+
+
+def mail_digest_overview():
+    """요약 클래스들을 한 번씩 써 보고 결과를 모은다."""
+    board = DigestPinBoard("mail_digest")
+    reader = DigestReader(["a", "b"])
+    key = DigestPinKey("kim", 1, True)
+    holder = DigestHolder.create("kim")
+    holder.level = 3
+    result = {
+        "mail": DigestMailer().send("kim"),
+        "mailers": [DigestMailer, DigestBulkMailer],
+        "rows": board.rows,
+        "read": list(reader),
+        "same": key == DigestPinKey("kim", 1, True),
+        "name": holder.get_name(),
+        "level": holder.level,
+        "entry": DigestEntry().writer,
+        "accounts": len(DigestPortalAccount().logs),
+        "sessions": len(DigestSession(["a.tmp"], True, "x.log").files),
+        "cleaners": [DigestCleaner, DigestPortalSession],
+    }
+    return result

@@ -48,3 +48,15 @@ public static class BatchJobs
     public static int PurgeCount(IEnumerable<Comment> comments)
     {
         int count = 0;
+        // [GoodCode][COL-04] 사용하지 않는 목록을 두지 않음
+        foreach (Comment comment in comments)
+        {
+            count++;
+        }
+        return count;
+    }
+
+    /// <summary>알림 대상 회원 수를 센다.</summary>
+    public static int NotifyCount(IEnumerable<Member> members)
+    {
+        int count = 0;

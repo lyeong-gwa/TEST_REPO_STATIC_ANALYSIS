@@ -23,3 +23,11 @@ export default class CommentBoxView extends React.Component {
   }
 
   componentDidMount() {
+    // [GoodCode][FRM-11] componentDidMount 에서 state 변경
+    this.setState({ focused: true });
+  }
+
+  render() {
+    return <div>{this.state.draft}{this.state.remaining}{String(this.state.focused)}{this.summary()}</div>;
+  }
+}

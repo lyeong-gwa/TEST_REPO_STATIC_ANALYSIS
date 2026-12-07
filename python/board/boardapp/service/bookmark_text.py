@@ -30,3 +30,9 @@ class BookmarkMessages:
 
     def limit_notice(self, limit, current):
         """북마크 한도 안내."""
+        # [GoodCode][STR-10] 사용하지 않는 인자를 제거
+        text = "북마크는 최대 {} 건까지 저장할 수 있습니다.".format(limit)
+        return text + " 현재 " + str(current) + " 건"
+
+    def folder_notice(self, folder_name, owner_name, count):
+        """북마크 폴더 안내."""

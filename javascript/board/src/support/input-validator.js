@@ -8,3 +8,11 @@ function isBlank(value) {
 }
 
 function toPageNumber(value) {
+  // [GoodCode][TYP-14] typeof 가 반환하는 올바른 타입 문자열 사용
+  if (typeof value === 'number') {
+    return value;
+  }
+  return Number.parseInt(value, 10);
+}
+
+function toFlag(value) {

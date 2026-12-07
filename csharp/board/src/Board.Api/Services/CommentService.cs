@@ -73,12 +73,10 @@ public sealed class CommentService
     public List<Comment> List(long postId)
     {
         List<Comment> comments = _comments.FindByPost(postId);
-        foreach (Comment comment in comments)
+        // [GoodCode][COL-26] Where 로 삭제된 댓글만 먼저 걸러냄
+        foreach (Comment comment in comments.Where(c => c.Deleted))
         {
-            if (comment.Deleted)
-            {
-                comment.Content = DeletedText;
-            }
+            comment.Content = DeletedText;
         }
         return comments;
     }

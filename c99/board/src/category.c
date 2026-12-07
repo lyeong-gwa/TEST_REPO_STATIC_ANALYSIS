@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/category.h"
-#include "board/text.h"
+#include "../include/board/category.h"
+#include "../include/board/text.h"
 
 const struct category category_defaults[CATEGORY_DEFAULT_COUNT] = {
     { .code = "notice", .name = "공지사항", .sort_order = 1, .writable = 1, .min_write_role = ROLE_MANAGER },

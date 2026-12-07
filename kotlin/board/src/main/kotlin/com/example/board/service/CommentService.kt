@@ -22,8 +22,8 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
     fun listFor(postId: Long): List<Comment> = repo.findByPost(postId)
 
     fun describe(comment: Comment): String {
-        // [BadCode][OOP-24] toString() 을 재정의하지 않은 객체를 문자열에 이어 붙임
-        return "comment: " + comment
+        // [GoodCode][OOP-24] 필요한 필드를 직접 사용
+        return "comment: " + comment.text
     }
 
     fun sameAuthor(authorId: Long, otherId: Long): Boolean {

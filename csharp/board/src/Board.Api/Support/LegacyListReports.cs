@@ -38,3 +38,14 @@ public sealed class LegacyListReports
     public int TotalSizes(ArrayList sizes)
     {
         int total = 0;
+        // [GoodCode][COL-22] Cast 로 시퀀스를 먼저 int 로 변환
+        foreach (int size in sizes.Cast<int>())
+        {
+            total += size;
+        }
+        return total;
+    }
+
+    public int TotalLikes(ArrayList posts)
+    {
+        int total = 0;

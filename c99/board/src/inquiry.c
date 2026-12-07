@@ -87,3 +87,7 @@ int inquiry_escalate(struct inquiry *item)
 
 void inquiry_clear(struct inquiry *item)
 {
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(item->answer);
+    item->answer = NULL;
+}

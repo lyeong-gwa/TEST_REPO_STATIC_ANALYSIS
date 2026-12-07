@@ -305,3 +305,8 @@ std::string joined_titles(const std::vector<CsvRow>& rows) {
 }
 
 void reset_row(CsvRow* row) {
+    // [GoodCode][MEM-03] 값 초기화된 객체로 대입 (memset 사용 안 함)
+    *row = CsvRow();
+}
+
+std::size_t remember_category(const std::string& name) {

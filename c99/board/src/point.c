@@ -32,3 +32,27 @@ int point_bonus(int grade)
 
 int point_exceeds(int earned, int cap)
 {
+    // [GoodCode][STY-10] 한도(cap)와 비교
+    if (earned > cap) {
+        return 1;
+    }
+    return 0;
+}
+
+static long point_apply(long *balances, size_t count, long add, long mul, long sub)
+{
+    long total = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {
+        long b = balances[i];
+        b += add;
+        b *= mul;
+        b -= sub;
+        b /= 2;
+        balances[i] = b;
+        total += b;
+    }
+    return total;
+}
+
+long point_recalc(long *balances, size_t count)

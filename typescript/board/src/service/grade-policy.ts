@@ -75,8 +75,8 @@ export function buildMemberCard(member: Member): MemberCard {
   card.active = member.active;
   card.likes = 0;
   card.badge = member.grade.toLowerCase();
-  // [BadCode][STY-17] 문장 끝 세미콜론 없이 자동 세미콜론 삽입에 의존
-  card.bonus = bonusTotal(member.point)
+  // [GoodCode][STY-17] 문장 끝에 세미콜론을 명시
+  card.bonus = bonusTotal(member.point);
   return card;
 }
 

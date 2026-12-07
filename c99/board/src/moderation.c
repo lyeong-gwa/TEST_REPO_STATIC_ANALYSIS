@@ -37,3 +37,16 @@ void moderation_resolve(struct moderation_ticket *ticket)
 
 int moderation_score_ok(int low, int score, int high)
 {
+    // [GoodCode][STY-20] 논리 연산자로 두 범위 조건을 결합
+    if (low < score && score < high) {
+        return 1;
+    }
+    return 0;
+}
+
+long moderation_penalty(const struct moderation_ticket *items, size_t count)
+{
+    long limit = 30;
+    long sum = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

@@ -6,8 +6,8 @@ export function memberLabel(member: Member): string {
   if (member.name === '') {
     return address;
   }
-  // [BadCode][DCL-05] address 의 오타로 의심되는 변수 사용
-  return `${member.name}: ${adress}`;
+  // [GoodCode][DCL-05] 변수명 철자 수정
+  return `${member.name}: ${address}`;
 }
 
 export function breadcrumb(parts: string[]): string {

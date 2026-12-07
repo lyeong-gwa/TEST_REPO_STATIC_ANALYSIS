@@ -1,0 +1,22 @@
+import React from 'react';
+
+interface CommentBoxProps {
+  maxLength: number;
+}
+
+interface CommentBoxViewState {
+  draft: string;
+  remaining: number;
+  focused: boolean;
+  totalCount: number;
+}
+
+// 댓글 입력 영역 컴포넌트
+export default class CommentBoxView extends React.Component<CommentBoxProps, CommentBoxViewState> {
+  constructor(props: CommentBoxProps) {
+    super(props);
+    // [GoodCode][FRM-12] state 에 읽는 속성 totalCount 를 정의
+    this.state = { draft: '', remaining: 0, focused: false, totalCount: 0 };
+  }
+
+  changeDraft(value: string): void {

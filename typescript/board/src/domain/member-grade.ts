@@ -15,9 +15,7 @@ export function badgeLabel(level: number): string {
 
 export function notifyOptions(email: string): { email: string; push: boolean } | null {
   const options = { email, push: true };
-  // [BadCode][NUL-05] 방금 만든 객체에 대한 typeof 검사는 항상 false 인 방어 코드
-  if (typeof options === 'undefined') {
-    return null;
-  }
+  // [GoodCode][NUL-05] 항상 거짓인 불필요한 방어 코드를 제거
+  // 방금 생성한 객체이므로 typeof 검사는 필요 없다
   return options;
 }

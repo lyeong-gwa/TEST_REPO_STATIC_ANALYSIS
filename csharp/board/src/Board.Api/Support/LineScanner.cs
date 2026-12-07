@@ -91,3 +91,31 @@ public sealed class LineScanner
     public string DropEscapes(string text)
     {
         var builder = new StringBuilder(text.Length);
+        // [GoodCode][CTL-07] 제어 변수를 직접 관리하는 while 로 변경
+        int i = 0;
+        while (i < text.Length)
+        {
+            char c = text[i];
+            if (c == '^' && i + 1 < text.Length)
+            {
+                i++;
+                c = text[i];
+            }
+            builder.Append(c);
+            i++;
+        }
+        return builder.ToString();
+    }
+
+    public int CountQuotedLines(string[] lines)
+    {
+        int count = 0;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (IsQuoteLine(lines[i]))
+            {
+                count++;
+            }
+        }
+        return count;
+    }

@@ -23,3 +23,10 @@ def grade_notice(member_name, grade, upgraded=False):
     """회원 등급 공지 문구."""
     text = "{0} 님의 등급은 {1} 입니다.".format(member_name, grade)
     if upgraded:
+        # [GoodCode][STR-24] 명시적 번호 필드로 통일
+        text = "{0} 님의 등급이 {1} 로 올랐습니다.".format(member_name, grade)
+    return text
+
+
+def welcome_notice(member_name, join_date):
+    """가입 환영 공지 문구."""

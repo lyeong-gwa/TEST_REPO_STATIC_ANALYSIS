@@ -96,8 +96,8 @@ export function isAdminPath(path: string): boolean {
 }
 
 export function isPostDetailPath(path: string): boolean {
-  // [BadCode][REG-07] ^ 앞에 문자가 있어 절대 일치하지 않음
-  return /\/posts^\/\d+/.test(path);
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\/posts\/\d+/.test(path);
 }
 
 export function startsWithNotice(title: string): boolean {

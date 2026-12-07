@@ -182,3 +182,12 @@ std::string normalize_name(const char* raw) {
 }
 
 std::size_t pending_count(std::size_t rows) {
+    // [GoodCode][MEM-07] 컨테이너에는 unique_ptr 를 담는다
+    std::vector<std::unique_ptr<CsvRow> > pending;
+    for (std::size_t i = 0; i < rows; ++i) {
+        pending.emplace_back(new CsvRow());
+    }
+    return pending.size();
+}
+
+int weighted_total(std::size_t count) {

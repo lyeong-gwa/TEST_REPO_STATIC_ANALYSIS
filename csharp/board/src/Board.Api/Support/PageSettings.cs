@@ -17,3 +17,10 @@ public sealed class PageSettings
     public int MaxTags
     {
         get { return _maxTags; }
+        // [GoodCode][OOP-57] 전달된 value 를 저장
+        set { _maxTags = value; }
+    }
+
+    public int PreviewLength
+    {
+        get { return _previewLength; }

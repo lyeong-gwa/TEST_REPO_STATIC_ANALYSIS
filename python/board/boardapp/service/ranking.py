@@ -34,3 +34,9 @@ def rank_line(position, title):
 
 def file_line(attachment):
     """첨부파일 한 건의 표시 문자열을 만든다."""
+    # [GoodCode][FUN-10] 정의와 같은 개수의 인자를 넘김
+    return attach_label(attachment["name"], attachment["size"])
+
+
+def hot_score(post):
+    """최근 게시글의 인기 점수를 계산한다."""

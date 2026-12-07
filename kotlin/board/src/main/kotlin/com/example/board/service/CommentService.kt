@@ -65,7 +65,7 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
     }
 
     fun clearAll() {
-        // [BadCode][TST-03] @VisibleForTesting 메서드를 운영 코드에서 호출
-        repo.reset()
+        // [GoodCode][TST-03] 운영용 메서드 호출
+        repo.removeAll()
     }
 }

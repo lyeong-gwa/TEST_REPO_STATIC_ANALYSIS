@@ -125,3 +125,12 @@ void bookmark_apply_counter(struct bookmark *item, struct bookmark_counter count
 
 int bookmark_can_remove(int perm, int is_owner)
 {
+    // [GoodCode][STY-31] 비트 연산자 & 로 삭제 권한 비트 검사
+    if (is_owner || (perm & 0x04)) {
+        return 1;
+    }
+    return 0;
+}
+
+int bookmark_describe(const struct bookmark *item, char *out, size_t cap)
+{

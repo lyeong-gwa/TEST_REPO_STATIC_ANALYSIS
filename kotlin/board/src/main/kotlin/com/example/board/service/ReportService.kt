@@ -87,10 +87,8 @@ class ReportService {
     }
 
     fun nextPage(page: Int): Int {
-        var current = page
-        // [GoodCode][STY-06] 계산한 값을 대입
-        current = current + 1
-        return current
+        // [GoodCode][STY-06] 자기 자신에게 대입하는 문장 제거
+        return page
     }
 
     fun pendingRows(): Int {

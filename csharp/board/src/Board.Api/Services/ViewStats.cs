@@ -28,3 +28,18 @@ public sealed class ViewStats
 
     public void Shared()
     {
+        // [GoodCode][CON-05] 증가 연산을 lock 안으로 이동
+        lock (_sync)
+        {
+            _shares++;
+        }
+    }
+
+    public int Total()
+    {
+        lock (_sync)
+        {
+            return _views + _likes + _shares;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+namespace Board.Api.Support;
+
+/// <summary>갤러리형 게시판의 칸 수 계산.</summary>
+public static class GridLayout
+{
+    /// <summary>행 x 열 칸 수.</summary>
+    public static int CellCount(int rows, int cols)
+    {
+        int count = 0;
+        for (int i = 0; i < rows; i++)
+        {
+            // [GoodCode][CTL-24] 안쪽 반복문에 별도 변수 j 사용
+            for (int j = 0; j < cols; j++)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /// <summary>줄 x 좌석 수.</summary>
+    public static int SlotCount(int lines, int seats)
+    {
+        int count = 0;
+        for (int line = 0; line < lines; line++)
+        {

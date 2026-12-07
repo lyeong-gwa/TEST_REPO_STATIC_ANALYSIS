@@ -1,0 +1,32 @@
+using System.Collections.Concurrent;
+using System.Net.Sockets;
+using Microsoft.Data.Sqlite;
+
+namespace Board.Api.Services;
+
+/// <summary>푸시 중계 점검: 게이트웨이 접속 확인, 큐 중계 루프, 중계 DB 버전 조회.</summary>
+public sealed class PushRelayProbe
+{
+    public bool CanConnect(string host, int port)
+    {
+        // [GoodCode][RES-04][RES-07] using 으로 소켓을 자동 해제하고 명시적으로 Close
+        using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
+        {
+            try
+            {
+                socket.Connect(host, port);
+                return true;
+            }
+            catch (SocketException)
+            {
+                return false;
+            }
+            finally
+            {
+                socket.Close();
+            }
+        }
+    }
+
+    public void Relay(BlockingCollection<string> queue, List<string> relayed, CancellationToken token)
+    {

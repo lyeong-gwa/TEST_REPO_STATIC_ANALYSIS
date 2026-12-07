@@ -233,4 +233,16 @@ public final class TextUtils {
     /** 문자열 앞쪽의 공백 개수. */
     public static int leadingBlanks(String text) {
         int idx = 0;
+        // [GoodCode][BLK-08] 본문에서 증가시키는 while 루프
+        while (idx < text.length() && Character.isWhitespace(text.charAt(idx))) {
+            idx++;
+        }
+        return idx;
+    }
+
+    /** 목록을 size 개씩 나눈다 (엑셀 시트 분할용). */
+    public static List<List<String>> chunk(List<String> items, int size) {
+        List<List<String>> chunks = new ArrayList<>();
+        for (int i = 0; i < items.size(); ) {
+            List<String> part = new ArrayList<>();
 }

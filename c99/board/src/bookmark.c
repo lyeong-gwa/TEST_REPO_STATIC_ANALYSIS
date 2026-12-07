@@ -134,3 +134,10 @@ int bookmark_can_remove(int perm, int is_owner)
 
 int bookmark_describe(const struct bookmark *item, char *out, size_t cap)
 {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치
+    return snprintf(out, cap, "즐겨찾기 글 %ld", item->post_id);
+}
+
+int bookmark_page_size(int page)
+{
+    int limit;

@@ -192,4 +192,15 @@ public final class TextUtils {
 
     /** 목록 화면 숫자 칸에 쓰는 박싱 값. */
     public static Integer boxedCount(int count) {
+        // [GoodCode][NUM-02][NUM-05] Integer.valueOf 로 캐시된 값을 사용
+        return Integer.valueOf(count);
+    }
+
+    /** 오류 메시지용 '필드: 메시지' 목록 문자열. */
+    public static String joinFieldErrors(List<String> fields, List<String> messages) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < fields.size(); i++) {
+            if (i > 0) {
+                sb.append("; ");
+            }
 }

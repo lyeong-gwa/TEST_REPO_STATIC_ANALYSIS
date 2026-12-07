@@ -59,3 +59,10 @@
 
 - `java/board/src/legacy/java` 는 Java 8 로 따로 컴파일합니다(`pom.xml` 의 `legacy-java8` 실행). 밑줄 하나짜리 이름(STY-16)이 최신 Java 에서는 컴파일되지 않기 때문입니다.
 - 한 줄이 원래 smell 과 새 smell 을 함께 가지면 코드를 이어 씁니다(예: `[EXC-05][RES-01]`). 같은 코드가 겹치면 한 번만 적습니다.
+
+## 7개 언어 추가분 (2026-12-07)
+
+- 모든 언어에서 smell 종류마다 BadCode 에 3~4곳을 두었습니다(같은 냄새를 여러 모양으로 보기 위해서).
+- 새 영역: DCL(선언과 변수), MOD(모듈과 import), REG(정규식), FRM(프레임워크와 마크업), AST(assert 사용).
+- JavaScript 에는 브라우저 쪽 코드가 함께 있습니다: `public/` (AngularJS 조각, HTML), `src/web/ui/*.jsx`·`src/web/client/` (React·Vue 스타일 조각).
+- 한 줄에 같은 분류코드가 겹치면 한 번만 적습니다.

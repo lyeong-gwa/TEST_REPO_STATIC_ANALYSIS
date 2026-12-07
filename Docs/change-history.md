@@ -11,3 +11,5 @@
 | 2026-12-05 | 분류표 확장: 새 영역 FUN(함수), MEM(메모리), VAR(가변 인자), PRE(전처리기), SQL. 같은 냄새는 언어가 달라도 같은 코드 |
 | 2026-12-05 | Python 쓰지 않는 import 정리: BadCode `c18f249` (posts.py), GoodCode `72bfb63` (audit.py), `045d16f` (merge 로 빠진 PostDraft import 복원) |
 | 2026-12-05 | Java smell 50종 추가: `BadCode` 1커밋, `GoodCode` 는 merge 후 개선 커밋 78개. 이미 있던 smell 위치와 겹치는 곳은 표시만 덧붙임. 알림 제목 하나("운영 알림")와 답글 알림 접두어("[댓글]") 문구가 바뀜 |
+| 2026-12-07 | 7개 언어 smell 확대: smell 종류마다 BadCode 에 3~4곳. `BadCode` 언어별 1커밋(7개), `GoodCode` 는 merge 후 개선 커밋 1290개 (Java 110, JavaScript 296, Python 311, C# 233, C++ 192, C 147, SQL 1) |
+| 2026-12-07 | 분류표 확장: smell 432종, 위치 1838곳. 새 영역 DCL(선언과 변수), MOD(모듈과 import), REG(정규식), FRM(프레임워크와 마크업), AST(assert 사용). 여러 언어가 함께 쓰는 코드는 설명을 언어 중립적으로 다듬음 |

@@ -159,3 +159,28 @@ class AttachmentStore:
 
     def save(self, name):
         """이름으로 저장한다. 하위 클래스가 구현한다."""
+        # [GoodCode][EXC-17] NotImplementedError 를 사용함
+        raise NotImplementedError("save 를 구현해야 합니다")
+
+
+class AttachmentMemoryStore(AttachmentStore):
+    """메모리에 저장하는 첨부 저장소."""
+
+    def __init__(self):
+        """저장된 이름 목록을 준비한다."""
+        self.names = []
+
+    def save(self, name):
+        """이름을 목록에 저장한다."""
+        self.names.append(name)
+        return len(self.names)
+
+class AttachmentRenamer:
+    """첨부 이름을 바꾸는 도구."""
+
+    def __init__(self, name):
+        """이름을 정한다."""
+        self.name = name
+
+    def rename(self, name):
+        """새 이름으로 바꾸고 현재 이름을 돌려준다."""

@@ -134,3 +134,9 @@ bool is_valid_stars(int minStars, int stars, int maxStars) {
 bool is_featured(const Review& review, int likes, bool verified, bool pinned) {
     bool best = review.badge == BADGE_BEST;
     bool top = review.grade == GRADE_BEST;
+    // [GoodCode][CTL-27] 조건을 의미 단위로 나눠 이름을 붙임
+    bool byLikes = (verified && likes >= 10) || (pinned && likes >= 5) || (best && likes >= 3);
+    bool byBadge = (verified && pinned) || (top && likes >= 20);
+    bool byStars = top && verified && review.stars() == kMaxStars;
+    return byLikes || byBadge || byStars;
+}

@@ -1,7 +1,6 @@
 const { AuditEvent } = require('../domain/entities');
 
 function createEvent(entry) {
-  // [GoodCode][API-04] 호출 위치는 arguments.callee.caller 대신 호출자가 source 로 명시
   const source = entry.source || 'app';
   return new AuditEvent({
     actorId: entry.actorId || null,

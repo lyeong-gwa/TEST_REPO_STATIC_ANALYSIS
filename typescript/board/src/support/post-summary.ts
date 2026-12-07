@@ -12,7 +12,7 @@ export function summarizeComment(comment: { author: string; writer: string }): s
 }
 
 export function summarizeAttachment(file: { name: string; label: string }): string {
-  // [BadCode][DCL-08] 같은 구조 분해 패턴에서 name 이 두 번 바인딩됨
-  var { name, label: name } = file;
-  return String(name);
+  // [GoodCode][DCL-08] 변수명이 겹치지 않도록 변경
+  var { name, label: fileLabel } = file;
+  return `${name} ${fileLabel}`;
 }

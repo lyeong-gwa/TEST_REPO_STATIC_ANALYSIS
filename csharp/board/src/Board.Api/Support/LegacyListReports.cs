@@ -1,0 +1,16 @@
+using System.Collections;
+using Board.Api.Domain;
+
+namespace Board.Api.Support;
+
+/// <summary>구 모듈이 넘기는 목록(ArrayList 포함)을 집계하는 리포트 도우미.</summary>
+public sealed class LegacyListReports
+{
+    public bool AllSizesValid(List<int> sizes, int limit)
+    {
+        // [GoodCode][COL-21] All 로 모든 요소를 검사
+        return sizes.All(size => size <= limit);
+    }
+
+    public bool AllTitlesFilled(string[] titles)
+    {

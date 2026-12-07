@@ -55,3 +55,14 @@ class DigestPinBoard(DigestBoard):
 
 class DigestLoader:
     """요약 을 하나씩 내보내는 로더."""
+
+    # [GoodCode][OOP-41] yield 를 일반 메서드로 분리함
+    def __init__(self, rows):
+        """항목을 보관한다."""
+        self.rows = rows
+
+    def load(self):
+        """항목을 하나씩 내보낸다."""
+        for row in self.rows:
+            yield row
+

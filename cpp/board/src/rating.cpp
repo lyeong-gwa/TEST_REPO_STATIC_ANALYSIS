@@ -124,3 +124,13 @@ bool is_better(int a, int b) {
 }
 
 bool is_valid_stars(int minStars, int stars, int maxStars) {
+    // [GoodCode][STY-20] 논리 연산자로 범위 검사
+    if (minStars <= stars && stars <= maxStars) {
+        return true;
+    }
+    return false;
+}
+
+bool is_featured(const Review& review, int likes, bool verified, bool pinned) {
+    bool best = review.badge == BADGE_BEST;
+    bool top = review.grade == GRADE_BEST;

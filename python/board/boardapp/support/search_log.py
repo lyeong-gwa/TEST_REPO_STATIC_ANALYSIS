@@ -136,3 +136,16 @@ def search_log_discount(number, rate):
 
 def search_log_summary(title, writer, count):
     """검색 요약 문구를 만든다."""
+    # [GoodCode][STR-23] 값 개수를 지정자와 맞춤
+    message = "제목 %s 작성자 %s 수 %d" % (title, writer, count)
+    return message
+
+
+def search_log_save(rows, item):
+    """검색 목록에 항목을 저장한다."""
+    rows.append(item)
+    return item
+
+
+def search_log_register(rows, item):
+    """항목을 저장하고 저장 결과를 돌려준다."""

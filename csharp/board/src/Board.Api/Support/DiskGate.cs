@@ -21,3 +21,8 @@ public static class DiskGate
 
     public static bool ClearAttributes(string path)
     {
+        // [GoodCode][API-26] 관리 코드 File.SetAttributes 사용
+        File.SetAttributes(path, FileAttributes.Normal);
+        return true;
+    }
+}

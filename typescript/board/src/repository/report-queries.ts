@@ -1,7 +1,7 @@
 // 운영 리포트용 SQL 문자열
 export function buildMemberQuery(): string {
-  // [BadCode][STR-07] 'member' 뒤에 공백이 없어 WHERE 가 붙음
-  return "SELECT id, name, email FROM member" +
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT id, name, email FROM member " +
     "WHERE status = 'ACTIVE'";
 }
 

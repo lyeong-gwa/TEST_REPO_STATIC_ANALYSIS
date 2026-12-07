@@ -65,3 +65,12 @@ function summarizeBatch(uploads) {
 function normalizeMirror(url) {
   let parsed;
   try {
+    // [GoodCode][OOP-15] 생성한 URL 객체를 변수에 담아 사용
+    parsed = new URL(String(url));
+  } catch (error) {
+    throw new Error(`미러 주소가 올바르지 않습니다: ${error.message}`);
+  }
+  return parsed.href;
+}
+
+module.exports = { UPLOAD_LIMITS, describeUpload, sumSizes, formatSize, averageSize, attachNames, summarizeBatch, normalizeMirror };

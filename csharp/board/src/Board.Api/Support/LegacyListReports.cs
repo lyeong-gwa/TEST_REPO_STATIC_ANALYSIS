@@ -71,3 +71,10 @@ public sealed class LegacyListReports
 
     public Category? FindCategory(List<Category> categories, string code)
     {
+        // [GoodCode][COL-23] FirstOrDefault 로 첫 요소 검색
+        return categories.FirstOrDefault(category => category.Code == code);
+    }
+
+    public List<string> Titles(ArrayList items)
+    {
+        var titles = new List<string>();

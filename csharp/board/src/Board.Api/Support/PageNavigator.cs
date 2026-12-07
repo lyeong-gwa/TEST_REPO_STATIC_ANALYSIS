@@ -15,3 +15,11 @@ public static class PageNavigator
     public static int SkipCount(int page, int size)
     {
         int skip = (Math.Max(page, 1) - 1) * size;
+        // [GoodCode][STY-06] 의미 없는 자기 대입 제거
+        return skip;
+    }
+
+    /// <summary>전체 글 수로 마지막 페이지를 구한다.</summary>
+    public static int LastPage(int total, int size)
+    {
+        int last = (total + size - 1) / size;

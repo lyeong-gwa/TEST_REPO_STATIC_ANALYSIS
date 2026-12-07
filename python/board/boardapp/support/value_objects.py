@@ -1,0 +1,26 @@
+"""회원 키, 점수, 참조 번호 같은 값 객체."""
+import functools
+
+
+@functools.lru_cache(maxsize=None)
+def grade_rank(grade):
+    """회원 등급 이름의 서열 번호를 돌려준다."""
+    return ("BRONZE", "SILVER", "GOLD").index(grade)
+
+
+# [GoodCode][OOP-03] __hash__ 와 함께 __eq__ 를 정의함
+class MemberKey:
+    """회원 번호로 식별하는 키."""
+
+    def __init__(self, member_id):
+        """회원 번호를 기억한다."""
+        self.member_id = member_id
+
+    def __eq__(self, other):
+        """같은 회원 번호이면 같은 키로 본다."""
+        return isinstance(other, MemberKey) and self.member_id == other.member_id
+
+    def __hash__(self):
+        """회원 번호로 해시 값을 만든다."""
+        return hash(self.member_id)
+

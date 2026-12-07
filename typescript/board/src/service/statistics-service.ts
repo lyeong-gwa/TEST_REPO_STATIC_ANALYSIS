@@ -17,8 +17,8 @@ export function countByStatus(posts: Post[]): StatusCounts {
         break;
       case 'DELETED':
         counts.deleted += 1;
-      // [BadCode][CTL-11] case 키워드가 빠진 HIDDEN 은 일반 레이블 (DELETED 에서 흘러내림)
-      HIDDEN:
+      // [GoodCode][CTL-11] case 키워드로 수정
+      case 'HIDDEN':
         counts.hidden += 1;
         break;
       default:

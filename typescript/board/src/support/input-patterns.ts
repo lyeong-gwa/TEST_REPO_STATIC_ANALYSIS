@@ -101,8 +101,8 @@ export function isPostDetailPath(path: string): boolean {
 }
 
 export function startsWithNotice(title: string): boolean {
-  // [BadCode][REG-07] ^ 앞에 문자가 있어 절대 일치하지 않음
-  return /\[공지\]^/.test(title);
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\[공지\]/.test(title);
 }
 
 export function isPdfAttachment(fileName: string): boolean {

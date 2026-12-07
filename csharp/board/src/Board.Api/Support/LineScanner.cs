@@ -1,0 +1,33 @@
+using System.Text;
+
+namespace Board.Api.Support;
+
+/// <summary>게시글 본문을 줄 단위로 전처리한다(인용 기호 제거, 미리보기, 이스케이프 해제).</summary>
+public sealed class LineScanner
+{
+    private readonly char _quoteMark;
+
+    public LineScanner(char quoteMark)
+    {
+        _quoteMark = quoteMark;
+    }
+
+    // [GoodCode][BLK-14] StripQuotes 에서 사용하는 private 필드
+    private readonly int _maxQuoteDepth = 3;
+
+    /// <summary>줄 앞의 인용 기호를 최대 깊이까지 벗긴다.</summary>
+    public string StripQuotes(string line)
+    {
+        int index = 0;
+        int depth = 0;
+        while (depth < _maxQuoteDepth && index < line.Length && line[index] == _quoteMark)
+        {
+            index++;
+            depth++;
+        }
+        return line.Substring(index).TrimStart();
+    }
+
+    public string Preview(string line, int limit)
+    {
+        string text = line.Trim();

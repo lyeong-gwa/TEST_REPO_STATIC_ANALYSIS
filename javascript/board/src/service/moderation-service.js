@@ -65,3 +65,16 @@ class ModerationService {
     let locked = 0;
     for (const comment of comments) {
       comment.locked = true;
+      // [GoodCode][STY-03] 중괄호로 두 문장을 모두 반복에 포함
+      locked += 1;
+    }
+    return locked;
+  }
+
+  review(report, actor) {
+    let verdict = 'PENDING';
+    if (actor.admin) {
+      if (report.valid) {
+        verdict = 'ACCEPTED';
+      }
+    } else {

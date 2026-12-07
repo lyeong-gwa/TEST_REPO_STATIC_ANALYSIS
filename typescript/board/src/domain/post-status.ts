@@ -9,8 +9,8 @@ export function statusLabel(status: PostStatus): string {
       break;
     case 'DRAFT':
       labels.push('임시저장');
-    // [BadCode][CTL-11] case 키워드가 빠진 HIDDEN 은 일반 레이블 (DRAFT 에서 흘러내림)
-    HIDDEN:
+    // [GoodCode][CTL-11] case 키워드로 수정
+    case 'HIDDEN':
       labels.push('숨김');
       break;
     default:

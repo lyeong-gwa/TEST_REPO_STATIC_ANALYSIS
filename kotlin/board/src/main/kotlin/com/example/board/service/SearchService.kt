@@ -45,8 +45,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun sameViews(a: Int?, b: Int?): Boolean {
-        // [BadCode][TYP-08] 박싱된 값을 === 로 비교
-        return a === b
+        // [GoodCode][TYP-08] 박싱된 값을 == 로 비교
+        return a == b
     }
 
     fun label(keyword: String): String {

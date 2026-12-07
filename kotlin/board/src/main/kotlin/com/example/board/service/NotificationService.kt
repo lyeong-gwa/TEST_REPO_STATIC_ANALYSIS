@@ -18,8 +18,8 @@ class NotificationService(private val repo: NotificationRepository) {
     fun inbox(memberId: Long): List<Notification> = repo.findByMember(memberId)
 
     fun mentionLine(mention: Mention): String {
-        // [BadCode][OOP-24] toString() 을 재정의하지 않은 객체를 문자열에 이어 붙임
-        return "mention: " + mention
+        // [GoodCode][OOP-24] 필요한 필드를 직접 사용
+        return "mention: " + mention.member.name + " " + mention.text
     }
 
     /** 운영 중 발송 현황을 콘솔에 남긴다. */

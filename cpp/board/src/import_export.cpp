@@ -214,3 +214,14 @@ void note_stats(std::string& out, const char* fmt, ...) {
 std::string legacy_note(const char* fmt, ...) {
     char line[kLineMax] = {0};
     va_list args;
+    // [GoodCode][VAR-02] va_start 로 va_list 를 초기화한 뒤 사용
+    va_start(args, fmt);
+    std::vsnprintf(line, sizeof(line), fmt, args);
+    va_end(args);
+    return std::string(line);
+}
+
+std::string doubled_note(const char* fmt, ...) {
+    char line[kLineMax] = {0};
+    va_list args;
+    va_start(args, fmt);

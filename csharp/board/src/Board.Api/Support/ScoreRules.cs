@@ -33,3 +33,9 @@ public sealed class ScoreRules
 
     public int ApplyPinBonus(int points)
     {
+        // [GoodCode][CTL-05] 실행되지 않는 분기를 제거
+        return points;
+    }
+
+    public int ApplyLegacyBonus(int points)
+    {

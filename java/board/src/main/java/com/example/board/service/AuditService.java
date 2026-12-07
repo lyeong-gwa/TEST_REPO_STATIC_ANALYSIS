@@ -47,7 +47,6 @@ public class AuditService {
     }
 
     public void record(Long actorId, String action, String target, String clientIp) {
-        // [GoodCode][CTL-05] 항상 참인 조건문 없이 바로 큐에 넣는다
         pending.add(new AuditEvent(null, actorId, action, target, clientIp, LocalDateTime.now(clock)));
         if (pending.size() >= FLUSH_THRESHOLD) {
             // [GoodCode][STY-03] 중괄호로 if 본문의 범위를 명확히 한다

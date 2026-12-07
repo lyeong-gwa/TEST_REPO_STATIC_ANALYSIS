@@ -1,0 +1,41 @@
+package com.example.board.repository
+
+import com.example.board.support.CommentKey
+import com.example.board.support.MemberKey
+import com.example.board.support.PostKey
+
+/** 회원별 마지막 열람 시각. */
+class ReaderHistory {
+    // [BadCode][OOP-19] hashCode 가 없는 MemberKey 를 해시 맵 키로 사용
+    private val lastRead = HashMap<MemberKey, Long>()
+
+    fun touch(key: MemberKey, at: Long) {
+        lastRead[key] = at
+    }
+
+    fun total(): Long = lastRead.values.sum()
+}
+
+/** 게시글별 열람 기록. */
+class PostReadLog {
+    // [BadCode][OOP-19] hashCode 가 없는 PostKey 를 해시 맵 키로 사용
+    private val counts = HashMap<PostKey, Int>()
+
+    fun read(key: PostKey) {
+        counts[key] = 1
+    }
+
+    fun distinct(): Int = counts.size
+}
+
+/** 댓글 읽음 위치. */
+class CommentPointers {
+    // [BadCode][OOP-19] hashCode 가 없는 CommentKey 를 해시 맵 키로 사용
+    private val seen = HashMap<CommentKey, Boolean>()
+
+    fun markSeen(key: CommentKey) {
+        seen[key] = true
+    }
+
+    fun seenCount(): Int = seen.size
+}

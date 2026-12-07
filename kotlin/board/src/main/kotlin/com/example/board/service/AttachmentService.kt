@@ -1,0 +1,54 @@
+package com.example.board.service
+
+import com.example.board.domain.Attachment
+import com.example.board.repository.AttachmentRepository
+import com.example.board.support.Quota
+
+class AttachmentService(private val repo: AttachmentRepository) {
+    private var nextId = 1L
+
+    fun attach(postId: Long, fileName: String, size: Long): Attachment =
+        repo.save(Attachment(nextId++, postId, fileName, size))
+
+    fun usedBytes(postId: Long): Long = repo.findByPost(postId).sumOf { it.size }
+
+    fun totalFor(count: Int, size: Int): Long = Quota.totalBytes(count, size)
+
+    /** 업로드 폼의 크기 파라미터(KB). */
+    fun parseSizeKb(raw: String): Long {
+        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseLong
+        return java.lang.Long.parseLong(raw.trim()) * 1024L
+    }
+
+    fun slotLabel(slot: Int): String {
+        // [BadCode][NUM-05] 박싱 생성자 호출
+        val boxed = Integer(slot)
+        return "slot-" + boxed
+    }
+
+    fun sameChecksum(a: IntArray, b: IntArray): Boolean {
+        // [BadCode][COL-14] 배열에 equals 사용 (참조 비교)
+        return a.equals(b)
+    }
+
+    fun checksumKey(sum: IntArray): Int {
+        // [BadCode][COL-14] 배열에 hashCode 사용 (참조 기반)
+        return sum.hashCode()
+    }
+
+    fun storeTime(postId: Long): Long {
+        // [BadCode][BLK-11] 읽지 않는 지역 변수
+        val startedAt = System.nanoTime()
+        return usedBytes(postId)
+    }
+
+    fun checksumLine(sum: IntArray): String {
+        // [BadCode][STR-14] 배열을 문자열에 이어 붙임 (참조 문자열 출력)
+        return "checksum=" + sum
+    }
+
+    fun isTextFile(name: String): Boolean {
+        // [BadCode][TYP-02] String 변수에 CharSequence 타입 검사 (항상 참)
+        return name is CharSequence && name.endsWith(".txt")
+    }
+}

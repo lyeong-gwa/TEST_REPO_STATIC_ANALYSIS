@@ -1,0 +1,54 @@
+import type { Attachment, Comment, Post } from '../domain/types';
+
+// 저장 목록(스크랩) 화면용 조회
+export function findSaved(posts: Post[], memberId: number): Post[] | null {
+  let found: Post[] = [];
+  for (const post of posts) {
+    if (post.authorId === memberId) {
+      found.push(post);
+    }
+  }
+  // [BadCode][CTL-05] 배열은 항상 참이므로 조건이 항상 true
+  if (found) {
+    return found;
+  }
+  return null;
+}
+
+export function mentionedIn(comments: Comment[], keyword: string): Comment[] | null {
+  let mentions: Comment[] = [];
+  for (const comment of comments) {
+    if (comment.body.includes(keyword)) {
+      mentions.push(comment);
+    }
+  }
+  // [BadCode][CTL-05] 배열은 항상 참이므로 조건이 항상 true
+  return mentions ? mentions : null;
+}
+
+export function firstTitles(posts: Post[]): string[] {
+  const out: string[] = [];
+  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  for (let i = 0; i < posts.length; i++) {
+    out.push(posts[0].title);
+  }
+  return out;
+}
+
+export function commentBodies(comments: Comment[]): string[] {
+  const out: string[] = [];
+  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  for (let i = 0; i < comments.length; i++) {
+    out.push(comments[0].body);
+  }
+  return out;
+}
+
+export function fileNames(files: Attachment[]): string[] {
+  const out: string[] = [];
+  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  for (let i = 0; i < files.length; i++) {
+    out.push(files[0].name);
+  }
+  return out;
+}

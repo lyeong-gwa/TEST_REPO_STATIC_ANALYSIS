@@ -8,7 +8,8 @@ export function copyAttachment(from: string, to: string): fs.WriteStream {
   const src = fs.createReadStream(from);
   const dest = fs.createWriteStream(to);
   dest.on('error', (error) => appLogger.warn(`첨부 복사 실패: ${to} ${error.message}`));
-  // [BadCode][EXC-13] 대상 스트림의 error 만 처리하고 원본 스트림(src)의 error 처리가 없음
+  // [GoodCode][EXC-13] 원본 스트림 error 도 처리
+  src.on('error', (error) => appLogger.warn(`첨부 읽기 실패: ${from} ${error.message}`));
   src.pipe(dest);
   return dest;
 }

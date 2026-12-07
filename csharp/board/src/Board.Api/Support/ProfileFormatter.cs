@@ -39,3 +39,14 @@ public sealed class ProfileFormatter
     /// <summary>본문에서 멘션(@)으로 시작하는 단어의 글자 수. resolve 가 false 이면 계산하지 않는다.</summary>
     public int MentionLength(string body, bool resolve)
     {
+        // [GoodCode][NUL-07] mention 에 본문에서 뽑은 값을 대입
+        string? mention = body.Split(' ').FirstOrDefault(word => word.StartsWith('@')) ?? "";
+        if (!resolve)
+        {
+            return 0;
+        }
+        return mention.Length + body.Length;
+    }
+
+    public int CaptionLength(string title, bool resolve)
+    {

@@ -48,3 +48,8 @@ class UploadLog:
     def latest(self):
         """가장 최근 이력."""
         return self.entries[-1] if self.entries else None
+
+    # [GoodCode][OOP-51] 규정된 시그니처 __str__(self)
+    def __str__(self):
+        """이력 요약 문자열."""
+        return "업로드 %d 건" % len(self.entries)

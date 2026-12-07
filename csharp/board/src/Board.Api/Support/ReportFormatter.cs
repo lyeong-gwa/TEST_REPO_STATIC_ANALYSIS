@@ -110,3 +110,12 @@ public static class ReportFormatter
     /// <summary>제목 앞에 구분선을 붙인다.</summary>
     public static string Divider(string title)
     {
+        // [GoodCode][STR-15] 문자열로 초기값 지정
+        var sb = new StringBuilder("-");
+        sb.Append(' ').Append(title);
+        return sb.ToString();
+    }
+
+    /// <summary>글 번호 표기.</summary>
+    public static string PostLabel(long postId)
+    {

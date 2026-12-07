@@ -32,8 +32,8 @@ export function withLabel(): unknown {
 }
 
 export function withRank(): unknown {
-  var grade = 'A';
-  // [BadCode][TYP-13] 문자열 원시 값에 속성 대입
+  // [GoodCode][TYP-13] 객체로 만들어 속성을 저장
+  var grade = { value: 'A', rank: 0 };
   grade.rank = 1;
   return grade;
 }

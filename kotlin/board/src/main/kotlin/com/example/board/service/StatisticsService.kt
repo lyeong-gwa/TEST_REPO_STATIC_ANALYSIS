@@ -17,8 +17,8 @@ class StatisticsService {
     /** 주말(토, 일) 합계 - 운영 보고서에서만 사용. */
     fun weekendTotal(): Int {
         val buckets = intArrayOf(0, 0, 0, 0, 0, 0, 0)
-        // [BadCode][COL-15] 길이 7 배열의 인덱스 7 접근
-        return buckets[5] + buckets[6] + buckets[7]
+        // [GoodCode][COL-15] 유효한 인덱스만 접근
+        return buckets[5] + buckets[6]
     }
 
     /** 4분기 합계 - 운영 보고서에서만 사용. */

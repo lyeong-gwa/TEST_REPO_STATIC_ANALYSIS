@@ -31,3 +31,21 @@ function parseScore(text) {
 }
 
 function totalScore(entries) {
+  // [GoodCode][STY-11][VAR-05] 다른 변수명 사용
+  var scores = entries.map(entry => entry.score);
+  var total = 0;
+  for (var i = 0; i < scores.length; i++) {
+    total += scores[i];
+  }
+  return total;
+}
+
+function sumScores(entries) {
+  var sum = 0, index = 0;
+  for (index = 0; index < entries.length; index++) {
+    sum += entries[index].score;
+  }
+  return sum;
+}
+
+function streakBonus(streak) {

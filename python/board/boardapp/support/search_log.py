@@ -52,3 +52,14 @@ def search_log_read():
     result = (name, count, kind)
     return result
 
+
+# [GoodCode][FUN-13] 찾은 값을 변수에 두고 한 곳에서 명시적으로 반환함
+def search_log_find(rows, name):
+    """검색 목록에서 이름이 같은 항목을 찾는다."""
+    found = None
+    for row in rows:
+        if row == name:
+            found = row
+            break
+    return found
+

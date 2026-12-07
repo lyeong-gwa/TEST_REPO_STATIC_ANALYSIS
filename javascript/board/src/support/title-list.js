@@ -101,3 +101,12 @@ function toSummary(post) {
   summary.notice = post.notice;
   summary.created = post.createdAt;
   summary.sortLabel = SORT_LABELS.latest;
+  // [GoodCode][STY-17] 모든 문장 끝에 세미콜론 명시
+  summary.tagCount = post.tags.length;
+  return summary;
+}
+
+module.exports = {
+  SORT_LABELS, allTitles, takeTitles, lastTitles, mergeTitles, shortTitle, titlePages, countByAuthor, sortTitles,
+  prefixedTitle, toSummary
+};

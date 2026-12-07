@@ -37,9 +37,8 @@ public sealed class ViewCountBuffer
     /// <summary>모인 조회수를 DB 에 반영하고 반영한 게시글 수를 돌려준다.</summary>
     public int Flush()
     {
-        // [GoodCode][BLK-08] 대기하는 동안 Thread.Yield 로 CPU 를 양보
-        while (Interlocked.CompareExchange(ref _flushing, 1, 0) != 0)
-        {
+        // [GoodCode][BLK-08][BLK-09] 대기하는 동안 Thread.Yield 로 CPU 를 양보
+        while (Interlocked.CompareExchange(ref _flushing, 1, 0) != 0) {
             Thread.Yield();
         }
         try

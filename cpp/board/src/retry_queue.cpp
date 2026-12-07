@@ -27,3 +27,25 @@ int drain_queue(int& pending, int limit, bool (*deliver)(int)) {
     if (removed == 0) return 2;
     return 0;
 }
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환으로 흐름을 구성
+int flush_audit(int& lines, int limit, bool (*write)(int)) {
+    int rounds = 0;
+    int written = 0;
+    do {
+        rounds++;
+        if (written < lines && write(written)) {
+            written++;
+        }
+    } while (written < lines && rounds < limit);
+    while (lines > kMaxBacklog) {
+        lines--;
+    }
+    if (written < lines) {
+        lines -= written;
+        return 1;
+    }
+    if (written == 0) return 2;
+    lines = 0;
+    return 0;
+}

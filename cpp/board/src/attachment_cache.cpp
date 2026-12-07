@@ -86,3 +86,14 @@ int upload_parts(int nameLength) {
     info->length = nameLength;
     info->parts = nameLength / 64 + 1;
     int parts = info->parts;
+    // [GoodCode][MEM-02] new 에 맞춰 delete 로 해제
+    delete info;
+    return parts;
+}
+
+long quota_left(long limit, long used) {
+    if (limit <= 0) {
+        return 0;
+    }
+    long* left = new long(limit - used);
+    long result = *left;

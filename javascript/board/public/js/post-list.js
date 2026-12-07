@@ -32,3 +32,15 @@ angular.module('postApp').config(['$httpProvider', function ($httpProvider) {
 angular.module('postApp').controller('PostLimitCtrl', ['$scope', '$http', function ($scope, $http) {
   $scope.timeout = $http.defaults.timeout;
 }]);
+
+// [GoodCode][FRM-05] 명시적 주입 배열 사용
+angular.module('postApp').controller('PostDetailCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.load = function (id) {
+    $http.get('/api/posts/' + id).then(function (res) {
+      $scope.detail = res.data;
+    });
+  };
+}]);
+
+(function () {
+  angular.module('postApp2', []);

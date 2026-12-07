@@ -1,0 +1,84 @@
+#include "../include/board/rating.h"
+
+#include <cmath>
+#include <cstdlib>
+#include <cstring>
+#include <new>
+
+#include "../include/board/permission.h"
+#include "../include/board/text_utils.h"
+
+// C 라이브러리의 해제 함수 (구 헤더와 호환되도록 직접 선언)
+extern "C" void free(void* memory);
+
+namespace board {
+namespace rating {
+
+namespace {
+
+const int kMaxStars = 5;
+const int kDefaultStars = 3;
+const double kAverageEpsilon = 0.0001;
+
+// 항목별 표시 문구
+const char* grade_text(ReviewGrade grade) {
+    switch (grade) {
+        case GRADE_BAD:
+            return "별로";
+        case GRADE_GOOD:
+            return "좋음";
+        case GRADE_BEST:
+            return "최고";
+        default:
+            return "보통";
+    }
+}
+
+const char* source_text(ReviewSource source) {
+    switch (source) {
+        case SOURCE_MOBILE:
+            return "모바일";
+        case SOURCE_IMPORT:
+            return "이전 시스템";
+        default:
+            return "웹";
+    }
+}
+
+const char* state_text(ReviewState state) {
+    switch (state) {
+        case REVIEW_HIDDEN:
+            return "숨김";
+        case REVIEW_REPORTED:
+            return "신고됨";
+        default:
+            return "공개";
+    }
+}
+
+const char* badge_text(ReviewBadge badge) {
+    switch (badge) {
+        case BADGE_BEST:
+            return "베스트";
+        case BADGE_VERIFIED:
+            return "인증";
+        default:
+            return "없음";
+    }
+}
+
+}  // namespace
+
+Review::Review(long id, int stars) : id_(id), stars_(stars) {}
+
+// [GoodCode][OOP-58] 초기화 목록에서 위임 생성자 사용
+Review::Review(long id) : Review(id, kDefaultStars) {}
+
+double average_stars(const std::vector<Review>& reviews) {
+    if (reviews.empty()) {
+        return 0.0;
+    }
+    double sum = 0.0;
+    for (std::size_t i = 0; i < reviews.size(); ++i) {
+        sum += reviews[i].stars();
+    }

@@ -48,12 +48,10 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
 
     fun countBlank(items: List<Comment>): Int {
         var blank = 0
-        // [BadCode][COL-04] 쓰기만 하고 읽지 않는 컨테이너
-        val skipped = ArrayList<Long>()
+        // [GoodCode][COL-04] 쓰이지 않는 컨테이너 제거
         for (c in items) {
             if (c.text.isBlank()) {
                 blank++
-                skipped.add(0, c.id)
             }
         }
         return blank

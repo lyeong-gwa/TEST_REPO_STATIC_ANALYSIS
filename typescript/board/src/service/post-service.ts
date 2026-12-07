@@ -37,8 +37,8 @@ export class PostService {
   }
 
   canEdit(post: Post, member: Member): boolean {
-    // [GoodCode][STY-10] 서로 다른 조건(관리자 등급)으로 수정
-    return post.authorId === member.id || member.grade === 'VIP';
+    // [GoodCode][STY-10] 중복된 피연산자를 제거 (조건 의미는 그대로)
+    return post.authorId === member.id;
   }
 
   remove(member: Member, id: number): Post {

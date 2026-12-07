@@ -25,3 +25,10 @@ public static class KeyRouting
     public static bool IsEmptyComment(long id)
     {
         Comment target = new Comment { Id = id };
+        // [GoodCode][NUL-01] == null 로 null 여부 검사
+        return target == null;
+    }
+
+    /// <summary>작성자가 같은지 비교한다.</summary>
+    public static bool SameAuthor(long writerId, long loginId)
+    {

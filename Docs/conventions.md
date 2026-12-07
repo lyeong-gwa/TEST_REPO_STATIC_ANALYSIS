@@ -66,3 +66,9 @@
 - 새 영역: DCL(선언과 변수), MOD(모듈과 import), REG(정규식), FRM(프레임워크와 마크업), AST(assert 사용).
 - JavaScript 에는 브라우저 쪽 코드가 함께 있습니다: `public/` (AngularJS 조각, HTML), `src/web/ui/*.jsx`·`src/web/client/` (React·Vue 스타일 조각).
 - 한 줄에 같은 분류코드가 겹치면 한 번만 적습니다.
+
+## TypeScript, Kotlin 추가분 (2026-12-08)
+
+- 같은 냄새는 TypeScript 는 JavaScript 와, Kotlin 은 Java 와 같은 분류코드를 씁니다. 언어에 없는 냄새(예: Kotlin 의 record)는 넣지 않았습니다.
+- 주석 기호는 둘 다 `//` 입니다. smell 종류마다 BadCode 에 3~4곳을 둡니다.
+- TypeScript 테스트는 빌드 산출물(`dist/tests`)에서 돌기 때문에 `npm run build` 를 먼저 합니다.

@@ -1,7 +1,7 @@
 # TEST_REPO_STATIC_ANALYSIS
 
 코드 정적분석과 **code smell** 을 개인적으로 공부하기 위한 저장소입니다.
-같은 게시판 서비스를 여러 언어(Java, JavaScript, Python, C#, C++, C, SQL)로 만들어, 일부러 smell 을 넣은 버전(BadCode)과 그것을 한 건씩 고쳐 나간 버전(GoodCode)을 나란히 둡니다.
+같은 게시판 서비스를 여러 언어(Java, JavaScript, Python, C#, C++, C, SQL, TypeScript, Kotlin)로 만들어, 일부러 smell 을 넣은 버전(BadCode)과 그것을 한 건씩 고쳐 나간 버전(GoodCode)을 나란히 둡니다.
 "이 코드는 왜 냄새가 나는가, 어떻게 고치면 되는가"를 커밋 단위로 따라가 보는 것이 목적입니다.
 
 ## 브랜치
@@ -31,6 +31,8 @@ GoodCode    ●──●──●── ... ──●   (개선 1건마다 커�
 | `cpp/board` | C++ (GCC, C++14), Makefile | `make test` |
 | `c99/board` | C99 (GCC), Makefile | `make test` |
 | `sql/board` | PostgreSQL 16 스크립트 | `./run_all.sh board` (README 참고) |
+| `typescript/board` | TypeScript 5.9 (strict), Node.js 20+ | `npm install && npm run build && npm test` |
+| `kotlin/board` | Kotlin 2.1, JVM 17, Maven | `mvn test` |
 
 모든 언어가 같은 도메인(회원, 게시글, 댓글, 카테고리, 첨부, 검색, 알림, 감사 로그, 통계, 관리자)을 다룹니다.
 BadCode 도 빌드와 테스트는 통과합니다. 실행하면 위험한 smell 은 테스트가 지나가지 않는 경로에 두었습니다.

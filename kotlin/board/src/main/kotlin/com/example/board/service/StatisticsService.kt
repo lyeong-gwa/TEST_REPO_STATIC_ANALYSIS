@@ -57,8 +57,8 @@ class StatisticsService {
     }
 
     fun isEmptyStat(counts: List<Int>): Boolean {
-        // [BadCode][COL-16][CTL-05] 컬렉션 크기가 0 보다 작은지 검사 (항상 거짓)
-        return counts.size < 0
+        // [GoodCode][COL-16][CTL-05] 비어 있는지 검사
+        return counts.isEmpty()
     }
 
     fun slotsFor(count: Int, size: Int): Long = Quota.totalBytes(count, size)

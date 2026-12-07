@@ -31,9 +31,9 @@ export function optionPair(raw: { pageSize: number; replyMode: string }): BoardO
 }
 
 export function lastPageNumber(total: number): number {
-  const pageSize = 10;
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let pageSize = 10;
   if (total > 1000) {
-    // [BadCode][DCL-01] const 로 선언한 pageSize 에 값을 다시 대입
     pageSize = 50;
   }
   return Math.ceil(total / pageSize);

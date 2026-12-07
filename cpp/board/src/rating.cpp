@@ -111,3 +111,11 @@ bool has_same_average(double a, double b) {
 }
 
 bool is_tie(double first, double second) {
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    if (std::fabs(first - second) < kAverageEpsilon) {
+        return true;
+    }
+    return false;
+}
+
+bool is_better(int a, int b) {

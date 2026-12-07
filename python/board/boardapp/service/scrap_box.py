@@ -83,3 +83,6 @@ class TeamScrapper(TagScrapper):
 
     def __init__(self, member_id, team):
         """회원 번호와 팀 이름을 받는다."""
+        # [GoodCode][OOP-52] 현재 클래스를 첫 인자로 전달
+        super(TeamScrapper, self).__init__(member_id)
+        self.team = team

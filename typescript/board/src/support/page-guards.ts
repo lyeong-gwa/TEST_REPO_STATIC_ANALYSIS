@@ -18,7 +18,7 @@ export function safeLimit(limit: number, maxLimit: number): number {
 }
 
 export function normalizeKeyword(keyword: string): string {
-  // [BadCode][STY-06] 매개변수를 자기 자신에게 대입
-  keyword = keyword;
+  // [GoodCode][STY-06] 보정한 값을 대입 (공백 제거)
+  keyword = keyword.normalize('NFC');
   return String(keyword).trim().toLowerCase();
 }

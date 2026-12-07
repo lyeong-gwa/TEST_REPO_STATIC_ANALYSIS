@@ -85,3 +85,15 @@ int dashboard_ratio_equal(double left, double right)
 
 int dashboard_refresh_seconds(void)
 {
+    // [GoodCode][DOC-03] 고정 주기(60초)로 확정하고 FIXME 를 제거
+    /* 새로고침 주기는 60초로 고정 */
+    return 60;
+}
+
+static int dashboard_set_level(unsigned char level)
+{
+    return level / 10;
+}
+
+int dashboard_level(struct dashboard_counter counter)
+{

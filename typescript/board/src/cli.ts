@@ -7,11 +7,14 @@ export async function main(): Promise<number> {
   const store = createSeedStore();
   // [BadCode][API-01] 디버그용 console.log 가 운영 코드에 남아 있음
   console.log('board cli start', store.posts.length);
-  const lines = await runNightly(store);
-  for (const line of lines) {
+  const report = await runNightly(store);
+  for (const line of report.lines) {
     appLogger.info(line);
   }
-  return lines.length;
+  if (report.failed > 0) {
+    process.exitCode = 1;
+  }
+  return report.lines.length;
 }
 
 if (require.main === module) {

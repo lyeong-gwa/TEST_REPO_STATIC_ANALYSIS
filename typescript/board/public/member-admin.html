@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>회원 관리</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/board-bundle.js"></script>
+</head>
+<body ng-app="memberApp" ng-controller="MemberListCtrl">
+  <h1>회원 관리</h1>
+  <ul>
+    <li ng-repeat="item in items">
+      <!-- [BadCode][FRM-03] src 속성에 {{ }} 표현식을 직접 사용 -->
+      <img src="/upload/{{item.thumb}}">
+    </li>
+  </ul>
+  <form action="/api/members" method="post">
+    <!-- [BadCode][FRM-07] class 속성 중복 -->
+    <input type="text" name="userId" class="field" class="field">
+    <input type="password" name="secret">
+    <button type="submit">저장</button>
+  </form>
+</body>
+</html>

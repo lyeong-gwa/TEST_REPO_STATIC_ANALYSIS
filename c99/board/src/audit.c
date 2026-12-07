@@ -7,8 +7,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "board/audit.h"
-#include "board/text.h"
+#include "../include/board/audit.h"
+#include "../include/board/text.h"
 
 // [GoodCode][PRE-03] defined 는 #if 안에서 defined(이름) 형태로만 사용
 #if defined(__linux__)

@@ -23,8 +23,8 @@ object Quota {
     }
 
     fun reservedBytes(flags: Int): Int {
-        // [BadCode][STY-15] 항상 0 이 되는 비트 연산
-        return flags and 0
+        // [GoodCode][STY-15] 상수 0 을 직접 반환
+        return 0
     }
 
     fun spillBlocks(count: Int): Int {

@@ -75,3 +75,14 @@ function countByAuthor(posts, authorId) {
 function sortTitles(titles) {
   const sorted = titles.slice();
   if (sorted.length > 1) {
+    // [GoodCode][DCL-03] 함수를 한 번만 선언
+    function compare(a, b) {
+      return a.localeCompare(b);
+    }
+    sorted.sort(compare);
+  }
+  return sorted;
+}
+
+function prefixedTitle(post) {
+  var board = '';

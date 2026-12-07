@@ -129,3 +129,26 @@ bool is_grade_between(int minGrade, int grade, int maxGrade) {
     }
     return false;
 }
+
+// [GoodCode][FUN-17] 항목별 판단은 위의 도우미 함수로 분리하고 여기서는 조합만 한다
+std::string describe_access(const AccessRule& rule) {
+    std::string text;
+    text.append(role_text(rule.role));
+    text.append(" / ").append(status_text(rule.status));
+    text.append(" / ").append(scope_text(rule.scope));
+    text.append(" / ").append(channel_text(rule.channel));
+    return text;
+}
+
+void role_label(char out[32], MemberRole role) {
+    const char* name = "회원";
+    if (role == ROLE_ADMIN) {
+        name = "관리자";
+    } else if (role == ROLE_MODERATOR) {
+        name = "운영자";
+    }
+    std::snprintf(out, 32, "%s", name);
+}
+
+}  // namespace permission
+}  // namespace board

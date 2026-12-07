@@ -22,3 +22,7 @@ public sealed class WriterDirectory
 
     public bool MarkSeen(WriterKey key)
     {
+        // [GoodCode][OOP-19] GetHashCode 를 함께 재정의한 WriterKey 사용
+        return _seen.Add(key);
+    }
+}

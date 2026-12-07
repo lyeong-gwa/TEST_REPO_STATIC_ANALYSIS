@@ -74,3 +74,15 @@ class FileStore:
         """파일 저장 결과 문구를 만든다."""
         return "file:" + data
 
+
+# [GoodCode][OOP-35] 충돌하는 store 를 직접 재정의함
+class MirrorStore(DbStore, FileStore):
+    """DB 와 파일에 함께 저장하는 방식."""
+
+    def store(self, data):
+        """두 저장 방식의 결과를 이어 붙인다."""
+        return DbStore.store(self, data) + "," + FileStore.store(self, data)
+
+    def mode(self):
+        """저장 방식 이름을 돌려준다."""
+        return "mirror"

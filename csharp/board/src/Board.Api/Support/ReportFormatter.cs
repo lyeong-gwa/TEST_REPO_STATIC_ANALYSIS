@@ -147,3 +147,10 @@ public static class ReportFormatter
     /// <summary>전체 대비 비율(%).</summary>
     public static double Percent(int part, int whole)
     {
+        // [GoodCode][NUM-10] 피연산자를 먼저 double 로 변환한 뒤 나눗셈
+        return (double)part * 100 / whole;
+    }
+
+    /// <summary>조회수 대비 좋아요 비율.</summary>
+    public static float LikeRatio(int likes, int views)
+    {

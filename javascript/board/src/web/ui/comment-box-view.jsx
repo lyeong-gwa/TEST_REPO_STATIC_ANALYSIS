@@ -9,3 +9,8 @@ export default class CommentBoxView extends React.Component {
   }
 
   changeDraft(value) {
+    // [GoodCode][FRM-09] setState 로 변경
+    this.setState({ draft: value });
+  }
+
+  updateRemaining() {

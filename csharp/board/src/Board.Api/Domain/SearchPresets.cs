@@ -29,3 +29,15 @@ public class ListSetting
 }
 
 /// <summary>알림 메일 문구 틀.</summary>
+// [GoodCode][OOP-53] ICloneable 대신 반환 타입이 분명한 Copy 메서드
+public class MailTemplate
+{
+    public string Subject { get; set; } = "";
+
+    public string Body { get; set; } = "";
+
+    public MailTemplate Copy()
+    {
+        return (MailTemplate)MemberwiseClone();
+    }
+}

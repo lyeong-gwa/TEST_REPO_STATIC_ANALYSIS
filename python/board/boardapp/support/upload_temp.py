@@ -53,3 +53,33 @@ class UploadLog:
     def __str__(self):
         """이력 요약 문자열."""
         return "업로드 %d 건" % len(self.entries)
+
+    # [GoodCode][EXC-19] IndexError 를 발생시켜 반복, in 연산 규약을 지킴
+    def __getitem__(self, number):
+        """number 번째 이력."""
+        if number >= len(self.entries):
+            raise IndexError("이력 번호 오류: %d" % number)
+        return self.entries[number]
+
+
+class Uploader:
+    """업로드를 수행하는 주체."""
+
+    def __init__(self, name):
+        """이름을 받는다."""
+        self.name = name
+
+
+class ImageUploader(Uploader):
+    """이미지 업로더."""
+
+    def kind(self):
+        """업로드 종류."""
+        return "image:" + self.name
+
+
+class ThumbnailUploader(ImageUploader):
+    """썸네일 업로더."""
+
+    def __init__(self, name, size):
+        """이름과 썸네일 크기를 받는다."""

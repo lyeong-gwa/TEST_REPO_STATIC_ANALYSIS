@@ -31,8 +31,9 @@ class NotificationService(private val repo: NotificationRepository) {
     /** 즉시 발송이 필요한 알림을 별도 스레드에서 처리한다. */
     fun deliverNow(member: Member, text: String) {
         val task = Thread { notify(member, text) }
-        // [BadCode][CON-03] Thread.run() 직접 호출 (새 스레드가 만들어지지 않음)
-        task.run()
+        // [GoodCode][CON-03] start() 로 새 스레드에서 실행
+        task.start()
+        task.join()
     }
 
     fun isAuthorNotified(post: Post, member: Member): Boolean {

@@ -62,3 +62,8 @@ function orderedPoint(price, fee, qty) {
 }
 
 function levelPoint(base, bonus, weight) {
+  // [GoodCode][STY-04] 공백이 실제 계산 순서와 일치하도록 표기
+  return base + bonus * weight;
+}
+
+function popularityPoint(likes, replies, scraps) {

@@ -95,3 +95,14 @@ const char* write_policy(int flags) {
     if (has_any(flags, PERM_MODERATE)) {
         policy = POLICY_REVIEW;
     }
+    // [GoodCode][STY-29] 동등 비교 연산자(==) 사용
+    if (policy == POLICY_OPEN) {
+        return "open";
+    }
+    return "review";
+}
+
+bool can_edit_post(const Member& member, const Post& post, int flags, bool boardLocked, bool pinned, int editsToday) {
+    bool owner = member.id == post.authorId;
+    bool moderator = has_any(flags, PERM_MODERATE);
+    bool admin = has_any(flags, PERM_ADMIN);

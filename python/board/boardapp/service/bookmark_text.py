@@ -16,3 +16,11 @@ class BookmarkMessages:
         """북마크 삭제 안내."""
         text = "{member} 님이 '{title}' 북마크를 지웠습니다.".format(member=member_name, title=subject)
         if silent:
+            # [GoodCode][STR-09] title 키워드 인자 추가
+            text = "'{title}' 북마크가 {member} 님에 의해 정리되었습니다.".format(member=member_name, title=subject)
+        return text
+
+    def summary(self, member_name, count, detail=False):
+        """북마크 현황 안내."""
+        text = "{0} 님의 북마크는 {1} 건입니다.".format(member_name, count)
+        if detail:

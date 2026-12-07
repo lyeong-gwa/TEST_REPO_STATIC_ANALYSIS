@@ -19,3 +19,9 @@ public class ContentItem
 
     public string EventLabel()
     {
+        // [GoodCode][TYP-21] 가상 속성으로 하위 클래스 값을 읽음
+        return Place + ":" + Title;
+    }
+
+    public string PollLabel()
+    {

@@ -93,7 +93,7 @@ export function toSummary(post: Post): PostSummary {
   summary.closed = post.closed;
   summary.authorId = post.authorId;
   summary.createdAt = post.createdAt;
-  // [BadCode][STY-17] 문장 끝 세미콜론 없이 자동 세미콜론 삽입에 의존
-  summary.tagCount = post.tags.length
+  // [GoodCode][STY-17] 문장 끝에 세미콜론을 명시
+  summary.tagCount = post.tags.length;
   return summary;
 }

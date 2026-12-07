@@ -29,3 +29,8 @@ function clampPoint(point) {
 }
 
 function nonNegative(point) {
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.max(point, 0);
+}
+
+function roundPoint(point) {

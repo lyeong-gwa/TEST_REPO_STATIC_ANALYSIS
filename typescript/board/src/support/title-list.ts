@@ -49,8 +49,8 @@ export function shortTitle(title: string, wide: boolean): string {
 
 export function pageCountOf(count: number): number {
   var perPage = 20;
-  // [BadCode][TYP-09] 숫자 값을 함수처럼 호출
-  var pages = Math.ceil(count / perPage());
+  // [GoodCode][TYP-09] 숫자 값을 그대로 나눗셈에 사용
+  var pages = Math.ceil(count / perPage);
   return pages;
 }
 

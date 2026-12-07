@@ -147,3 +147,16 @@ long* grow_ids(long* ids, std::size_t count) {
 }
 
 bool contains_row_id(const std::vector<long>& ids, long id) {
+    // [GoodCode][COL-13] iterator 는 != 로 비교
+    for (std::vector<long>::const_iterator it = ids.begin(); it != ids.end(); ++it) {
+        if (*it == id) {
+            return true;
+        }
+    }
+    return false;
+}
+
+std::string digit_suffix(int digit) {
+    if (digit < 0 || digit > 9) {
+        return std::string();
+    }

@@ -31,3 +31,8 @@ function hasDoubleSpace(title) {
 }
 
 function isAllowedNickname(nickname) {
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!admin)\w+$/.test(nickname);
+}
+
+function isPublicPath(path) {

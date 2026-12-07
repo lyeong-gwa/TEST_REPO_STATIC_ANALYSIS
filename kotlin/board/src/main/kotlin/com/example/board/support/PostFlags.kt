@@ -4,8 +4,8 @@ object PostFlags {
     val NOTICE: Long = 1L
     val PINNED: Long = 1L shl 1
 
-    // [BadCode][NUM-07] Int 폭(32비트)보다 큰 값만큼 shl
-    val ARCHIVED: Long = (1 shl 32).toLong()
+    // [GoodCode][NUM-07] Long 으로 시프트
+    val ARCHIVED: Long = 1L shl 32
 
     // [BadCode][NUM-07] Int 폭(32비트)보다 큰 값만큼 shl
     val LOCKED: Long = (1 shl 33).toLong()

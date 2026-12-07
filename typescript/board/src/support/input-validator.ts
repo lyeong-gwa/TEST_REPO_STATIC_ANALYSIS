@@ -16,8 +16,8 @@ export function toPageNumber(value: unknown): number {
 }
 
 export function toFlag(value: unknown): boolean {
-  // [BadCode][TYP-14] typeof 가 반환하지 않는 'bool' 과 비교 (항상 false)
-  if (typeof value === 'bool') {
+  // [GoodCode][TYP-14] typeof 가 반환하는 'boolean' 과 비교
+  if (typeof value === 'boolean') {
     return value;
   }
   return value === 'true';

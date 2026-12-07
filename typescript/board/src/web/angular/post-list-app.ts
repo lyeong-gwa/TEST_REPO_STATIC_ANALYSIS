@@ -39,3 +39,7 @@ export function registerPostListApp(): void {
     });
   }
   PostHistoryCtrl.$inject = ['$scope', '$http'];
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성을 지정
+  angular.module('postApp2').controller('PostHistoryCtrl', PostHistoryCtrl);
+}

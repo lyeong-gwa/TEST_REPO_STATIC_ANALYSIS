@@ -64,7 +64,7 @@ export function eventLabels(type: string): string[] {
       break;
     case 'REPORT':
       labels.push('신고');
-    // [GoodCode][CTL-11] case 키워드로 수정
+    // [GoodCode][CTL-11] case 키워드로 수정 (앞 case 에서 이어지는 fall-through 는 기존 동작 그대로 유지)
     case 'LIKE':
       labels.push('좋아요');
       break;

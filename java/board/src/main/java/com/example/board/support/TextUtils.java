@@ -185,4 +185,11 @@ public final class TextUtils {
     /** 페이지 번호 배열에서 [from, to) 구간을 잘라 새 배열로 돌려준다. */
     public static int[] slice(int[] pages, int from, int to) {
         int[] part = new int[to - from];
+        // [GoodCode][COL-02] System.arraycopy 로 한 번에 복사
+        System.arraycopy(pages, from, part, 0, to - from);
+        return part;
+    }
+
+    /** 목록 화면 숫자 칸에 쓰는 박싱 값. */
+    public static Integer boxedCount(int count) {
 }

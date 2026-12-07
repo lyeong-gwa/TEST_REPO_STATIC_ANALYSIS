@@ -31,3 +31,9 @@ public sealed class LineScanner
     public string Preview(string line, int limit)
     {
         string text = line.Trim();
+        // [GoodCode][BLK-04][BLK-09] 제한을 넘는 줄은 잘라냄
+        if (text.Length > limit) {
+            text = Clip(text, limit, "...");
+        }
+        return text;
+    }

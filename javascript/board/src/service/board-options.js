@@ -41,3 +41,13 @@ function pageCountOf(total) {
 
 function hasPinRoom(pinnedCount) {
   const slotsLeft = MAX_PINS - pinnedCount;
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  return slotsLeft !== 0;
+}
+
+function replyModeLabel(mode) {
+  switch (mode) {
+    case 'ALL':
+      return '모두 허용';
+    case 'MEMBER':
+      return '회원만';

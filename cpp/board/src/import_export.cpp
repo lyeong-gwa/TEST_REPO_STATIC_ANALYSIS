@@ -299,3 +299,9 @@ std::string joined_titles(const std::vector<CsvRow>& rows) {
         std::snprintf(scratch, kLineMax, "%s;", rows[i].title.c_str());
         joined.append(scratch);
     }
+    // [GoodCode][MEM-02] new[] 와 짝이 맞는 delete[] 로 해제
+    delete[] scratch;
+    return joined;
+}
+
+void reset_row(CsvRow* row) {

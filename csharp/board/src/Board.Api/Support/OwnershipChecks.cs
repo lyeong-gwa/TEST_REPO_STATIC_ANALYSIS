@@ -13,3 +13,9 @@ public sealed class OwnershipChecks
 
     public bool BelongsToPost(Comment comment, Post post)
     {
+        // [GoodCode][TYP-04] 댓글의 게시글 ID 와 게시글 ID 를 비교
+        return comment.PostId.Equals(post.Id);
+    }
+
+    public bool IsAttachedTo(Attachment attachment, Post post)
+    {

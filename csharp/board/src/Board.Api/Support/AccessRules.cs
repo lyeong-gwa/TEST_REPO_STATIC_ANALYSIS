@@ -31,3 +31,14 @@ public static class AccessRules
     /// <summary>작성자 본인만 글을 고칠 수 있다.</summary>
     public static bool CanEditPost(Member? viewer, Post post)
     {
+        // [GoodCode][CTL-06] 두 조건을 && 로 결합
+        if (viewer != null && viewer.Id == post.AuthorId)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>작성자 본인만 댓글을 지울 수 있다.</summary>
+    public static bool CanDeleteComment(Member? viewer, Comment comment)
+    {

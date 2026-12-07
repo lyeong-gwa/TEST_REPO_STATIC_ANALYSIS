@@ -15,3 +15,27 @@ int dashboard_has_view(int perms, int need)
 
 int dashboard_hot(int views, int base)
 {
+    // [GoodCode][STY-10] 기준 조회수(base)와 비교
+    if (views > base) {
+        return 1;
+    }
+    return 0;
+}
+
+static long dashboard_scale(long *values, size_t count, long add, long mul, long sub)
+{
+    long total = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {
+        long v = values[i];
+        v += add;
+        v *= mul;
+        v -= sub;
+        v /= 2;
+        values[i] = v;
+        total += v;
+    }
+    return total;
+}
+
+long dashboard_normalize(long *values, size_t count)

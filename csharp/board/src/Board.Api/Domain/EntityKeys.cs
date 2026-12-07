@@ -47,3 +47,30 @@ public sealed class CommentKey : IEquatable<CommentKey>
 
     public override bool Equals(object? obj)
     {
+        // [GoodCode][OOP-55] CommentKey 로 변환하여 Equals(CommentKey) 호출
+        return Equals(obj as CommentKey);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(PostId, CommentId);
+    }
+}
+
+/// <summary>첨부파일을 식별하는 키.</summary>
+public sealed class AttachmentKey : IEquatable<AttachmentKey>
+{
+    public AttachmentKey(string storedName)
+    {
+        StoredName = storedName;
+    }
+
+    public string StoredName { get; }
+
+    public bool Equals(AttachmentKey? other)
+    {
+        return other != null && StoredName == other.StoredName;
+    }
+
+    public override bool Equals(object? obj)
+    {

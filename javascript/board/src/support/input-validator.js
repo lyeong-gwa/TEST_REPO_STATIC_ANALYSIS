@@ -16,3 +16,11 @@ function toPageNumber(value) {
 }
 
 function toFlag(value) {
+  // [GoodCode][TYP-14] typeof 가 반환하는 올바른 타입 문자열 사용
+  if (typeof value === 'boolean') {
+    return value;
+  }
+  return value === 'true';
+}
+
+module.exports = { isBlank, toPageNumber, toFlag };

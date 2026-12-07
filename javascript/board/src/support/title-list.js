@@ -86,3 +86,18 @@ function sortTitles(titles) {
 
 function prefixedTitle(post) {
   var board = '';
+  // [GoodCode][TYP-11] 빈 문자열로 초기화한 값을 연결
+  return '[' + board + '] ' + post.title;
+}
+
+function toSummary(post) {
+  const summary = {};
+  summary.id = post.id;
+  summary.title = shortTitle(post.title, false);
+  summary.author = post.authorId;
+  summary.views = post.viewCount;
+  summary.likes = post.likeCount;
+  summary.status = post.status;
+  summary.notice = post.notice;
+  summary.created = post.createdAt;
+  summary.sortLabel = SORT_LABELS.latest;

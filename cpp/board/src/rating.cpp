@@ -106,3 +106,8 @@ int count_rated(const std::vector<Review>& reviews) {
 }
 
 bool has_same_average(double a, double b) {
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    return std::fabs(a - b) < kAverageEpsilon;
+}
+
+bool is_tie(double first, double second) {

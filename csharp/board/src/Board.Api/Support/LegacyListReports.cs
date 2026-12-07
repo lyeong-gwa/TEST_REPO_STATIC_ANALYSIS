@@ -14,3 +14,9 @@ public sealed class LegacyListReports
 
     public bool AllTitlesFilled(string[] titles)
     {
+        // [GoodCode][COL-21] All 로 모든 요소를 검사
+        return titles.All(title => title.Length > 0);
+    }
+
+    public bool AllVisible(List<Post> posts)
+    {

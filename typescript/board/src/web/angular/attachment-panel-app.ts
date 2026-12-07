@@ -8,3 +8,11 @@ export function registerAttachmentPanelApp(): void {
       $scope.items = res.data;
     });
   }]);
+
+  // [GoodCode][FRM-02] 중복된 의존성 선언을 제거
+  angular.module('fileApp').controller('FileEditCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
+    $scope.saved = false;
+    $scope.save = function (item: unknown) {
+      $http.post('/api/files', item);
+    };
+  }]);

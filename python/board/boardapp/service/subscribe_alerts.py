@@ -64,3 +64,12 @@ def read_subscribers(path):
             data = handle.read()
     except FileNotFoundError:
         status = "empty"
+    # [GoodCode][EXC-12] 상위 예외 OSError 는 하위 예외 뒤에서 처리
+    except OSError:
+        status = "failed"
+    return status, data
+
+
+def first_subscriber(subscribers):
+    """첫 구독자 이름."""
+    logger.info("첫 구독자 조회: %s", subscribers[0]["name"])

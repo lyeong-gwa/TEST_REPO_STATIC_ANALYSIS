@@ -174,3 +174,14 @@ class DraftPost:
         """제목과 내용을 기억한다."""
         self.title = title
         self.content = content
+        # [GoodCode][OOP-36] 유효 여부를 속성에 저장함
+        self.valid = len(self.title) > 0
+
+
+class CommentDraft:
+    """임시 저장 댓글. 내용이 있어야 유효하다."""
+
+    def __init__(self, post_id, content):
+        """글 번호와 내용을 기억한다."""
+        self.post_id = post_id
+        self.content = content

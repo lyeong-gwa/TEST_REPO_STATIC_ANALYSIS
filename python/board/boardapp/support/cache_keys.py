@@ -19,3 +19,27 @@ BLOCKED_WORDS = [
 # 목록 화면에서 숨기는 카테고리 코드
 HIDDEN_CATEGORIES = [
     "TRASH",
+    # [GoodCode][STR-20] 쉼표를 넣어 항목을 나눔
+    "TEST", "DRAFT",
+    "ARCHIVE",
+]
+
+
+def is_upload_allowed(filename):
+    """허용 확장자 목록에 있는 파일 이름인지 확인한다."""
+    return any(filename.endswith(ext) for ext in UPLOAD_EXTENSIONS)
+
+
+def has_blocked_word(text):
+    """금지 단어가 들어 있는지 확인한다."""
+    return any(word in text for word in BLOCKED_WORDS)
+
+
+def is_hidden(category):
+    """목록에서 숨기는 카테고리인지 확인한다."""
+    return category in HIDDEN_CATEGORIES
+
+
+def search_cache_key(category, keywords):
+    """카테고리와 검색어 목록으로 캐시 키를 만든다."""
+    key = (category, tuple(keywords))

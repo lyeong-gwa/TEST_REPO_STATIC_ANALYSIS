@@ -24,7 +24,7 @@ export function listPopular(boardId: number, limit: number): ListEntry[] {
 }
 
 export function listRecent(boardId: number, days: number): { boardId: number; since: number } {
-  // [BadCode][STY-21] 알 수 없는 지시문 (use strict 오타)
-  'use strct';
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
   return { boardId, since: days };
 }

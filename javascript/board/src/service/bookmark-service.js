@@ -109,3 +109,10 @@ class BookmarkService {
     if (!entry) {
       return null;
     }
+    // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+    entry.url = this.normalize(url);
+    return entry;
+  }
+}
+
+module.exports = { BookmarkService, BookmarkFormatter, bookmarkLabel, bookmarkTooltip, bookmarkBadge };

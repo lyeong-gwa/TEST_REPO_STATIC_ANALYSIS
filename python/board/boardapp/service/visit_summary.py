@@ -53,3 +53,10 @@ def labels(days):
 
 def average_pages(total_visits, days):
     """하루 평균 페이지 수."""
+    # [GoodCode][BLK-17] 사용하지 않는 변수 삭제
+    average = total_visits // days
+    return average
+
+
+def send_greetings(visitors, sender):
+    """방문자에게 인사 알림을 보낸다."""

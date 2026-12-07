@@ -33,8 +33,8 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
 
     fun hasComments(postId: Long): Boolean {
         val list = repo.findByPost(postId)
-        // [BadCode][COL-16][CTL-05] 컬렉션 크기가 0 이상인지 검사 (항상 참)
-        return list.size >= 0
+        // [GoodCode][COL-16][CTL-05] 비어 있지 않은지 검사
+        return list.isNotEmpty()
     }
 
     fun parentOf(item: Any): Reply? {

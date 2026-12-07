@@ -13,3 +13,12 @@ function renderAttachmentRows(files) {
 
 function renderCommentItems(comments) {
   let html = '';
+  // [GoodCode][COL-19] length 와 비교
+  for (let j = 0; j < comments.length; j++) {
+    html += `<p>${escapeHtml(comments[j].body)}</p>`;
+  }
+  return html;
+}
+
+function renderTagLinks(tags) {
+  let html = '';

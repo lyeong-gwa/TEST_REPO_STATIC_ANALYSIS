@@ -11,8 +11,8 @@ object DateFormats {
     }
 
     fun fileStamp(date: Date): String {
-        // [BadCode][STR-16] 주 기준 연도(YYYY) 패턴 사용
-        val format = SimpleDateFormat("YYYYMMdd_HHmm")
+        // [GoodCode][STR-16] 달력 연도(yyyy) 패턴 사용
+        val format = SimpleDateFormat("yyyyMMdd_HHmm")
         return format.format(date)
     }
 

@@ -207,3 +207,13 @@ int stars_or_zero(const std::string& text) {
 int sum_helpful(const int* votes, int count) {
     int total = 0;
     for (int i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        int helpful = votes[i];
+        total += helpful;
+    }
+    return total;
+}
+
+int bonus_points(const int* stars, int n) {
+    int bonus = 0;
+    for (int i = 0; i < n; i++) {

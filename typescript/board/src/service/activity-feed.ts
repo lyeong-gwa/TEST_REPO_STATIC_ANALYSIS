@@ -64,8 +64,8 @@ export function markActive(entry: ActivityEntry): ActivityEntry {
 
 export function entryIds(entries: ActivityEntry[]): number[] {
   const ids: number[] = [];
-  // [BadCode][COL-15] length 이하(<=) 비교 후 배열을 읽어 범위를 벗어남
-  for (var i = 0; i <= entries.length; i++) {
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < entries.length; i++) {
     ids.push(entries[i].id);
   }
   return ids;

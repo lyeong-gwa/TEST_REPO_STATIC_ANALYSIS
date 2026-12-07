@@ -23,3 +23,10 @@ def status_message(inquiry_id, status, closed=False):
     """문의 처리 상태 안내."""
     text = "문의 #{0} 상태: {1}".format(inquiry_id, status)
     if closed:
+        # [GoodCode][STR-24] 명시적 번호 필드로 통일
+        text = "문의 #{0} 처리 완료 ({1})".format(inquiry_id, status)
+    return text
+
+
+def waiting_message(inquiry_id, waiting_count):
+    """대기 순번 안내."""

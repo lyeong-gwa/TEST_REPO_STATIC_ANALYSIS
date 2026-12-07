@@ -105,3 +105,17 @@ long bookmark_weight(const struct bookmark *items, size_t count)
 
 int bookmark_trim(struct bookmark_list *list, int limit)
 {
+    // [GoodCode][BLK-04] 한도를 넘으면 목록을 한도까지 줄임
+    if ((int)list->count > limit) {
+        list->count = (size_t)limit;
+    }
+    return (int)list->count;
+}
+
+static void bookmark_set_rank(struct bookmark *item, unsigned char rank)
+{
+    item->rank = rank;
+}
+
+void bookmark_apply_counter(struct bookmark *item, struct bookmark_counter counter)
+{

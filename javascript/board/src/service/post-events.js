@@ -59,3 +59,21 @@ function eventWeight(type) {
       weight = 1;
       noteWeight(type, weight);
       break;
+    // [GoodCode][CTL-11][CTL-16] 빠졌던 case 키워드를 붙여 정상 case 라벨로 사용
+    case 'LIKE':
+      weight = 1;
+      break;
+    default:
+      weight = 0;
+      break;
+  }
+  return weight;
+}
+
+function dispatchWithRetry(sender, event, left) {
+  if (left <= 0) {
+    return false;
+  }
+  if (sender(event)) {
+    return true;
+  }

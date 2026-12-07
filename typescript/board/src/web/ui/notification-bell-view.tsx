@@ -29,3 +29,11 @@ export default class NotificationBellView extends React.Component<NotificationBe
   }
 
   componentDidMount(): void {
+    // [GoodCode][FRM-11] componentDidMount 에서 state 변경
+    this.setState({ focused: true });
+  }
+
+  render(): React.ReactNode {
+    return <div>{this.state.unread}{this.state.remaining}{String(this.state.focused)}</div>;
+  }
+}

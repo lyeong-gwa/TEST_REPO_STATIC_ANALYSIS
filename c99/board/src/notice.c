@@ -121,3 +121,9 @@ size_t notice_visible_count(const struct member *viewer, const struct notice_ite
 
 void notice_release(struct notice_item *items)
 {
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(items);
+}
+
+int notice_policy_summary(int role)
+{

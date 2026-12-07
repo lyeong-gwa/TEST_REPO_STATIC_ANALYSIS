@@ -59,3 +59,9 @@ public sealed class LegacyListReports
 
     public Member? FindMember(List<Member> members, string loginId)
     {
+        // [GoodCode][COL-23] FirstOrDefault 로 첫 요소 검색
+        return members.FirstOrDefault(member => member.LoginId == loginId);
+    }
+
+    public Post? FindPost(List<Post> posts, long id)
+    {

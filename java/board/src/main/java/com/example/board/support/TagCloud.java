@@ -40,3 +40,6 @@ public final class TagCloud {
     /** 공백/대소문자를 정리하고 임시 표시와 연속된 하이픈을 없앤다. */
     static String normalize(String rawTag) {
         String tag = TextUtils.nullToEmpty(rawTag).strip().toLowerCase(Locale.ROOT);
+        // [GoodCode][STR-08] 단순 문자열 치환은 replace 사용
+        tag = tag.replace("temp", "");
+        int dash = tag.indexOf("--");

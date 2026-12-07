@@ -17,3 +17,7 @@ public sealed class MessageFormats
 
     public string NoticeLine(string title, DateTime at, string author)
     {
+        // [GoodCode][STR-23] 형식 문자열과 인자 개수를 일치시킴
+        return string.Format("[공지] {0} ({1:yyyy-MM-dd})", title, at);
+    }
+}

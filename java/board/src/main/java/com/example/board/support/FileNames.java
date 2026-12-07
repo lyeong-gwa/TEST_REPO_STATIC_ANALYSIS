@@ -161,4 +161,7 @@ public final class FileNames {
             return Files.isReadable(file);
         } catch (SecurityException e) {
             return false;
+        // [GoodCode][EXC-06] 빈 finally 블록 제거
+        }
+    }
 }

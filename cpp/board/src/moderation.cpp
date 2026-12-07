@@ -111,3 +111,15 @@ bool needs_escalation(const Report& report, bool repeatOffender, bool pinnedPost
     bool abuseCase = (abuse && repeatOffender) || (abuse && notice);
     return highCase || midCase || abuseCase;
 }
+
+// [GoodCode][FUN-17] 항목별 판단은 위의 도우미 함수로 분리하고 여기서는 조합만 한다
+std::string describe_report(const Report& report) {
+    std::string text;
+    text.append(reason_text(report.reason));
+    text.append(" / ").append(state_text(report.state));
+    text.append(" / ").append(severity_text(report.severity));
+    text.append(" / ").append(escalation_text(report.escalation));
+    return text;
+}
+
+void resolve_row(ReportLine& row) {

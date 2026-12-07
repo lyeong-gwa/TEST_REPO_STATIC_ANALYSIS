@@ -39,3 +39,25 @@ public sealed class ScoreRules
 
     public int ApplyLegacyBonus(int points)
     {
+        // [GoodCode][CTL-05] 실행되지 않는 분기를 제거
+        return points;
+    }
+}
+
+/// <summary>목록의 한 페이지 위치.</summary>
+public sealed class PageWindow
+{
+    public int Page { get; init; }
+
+    public int LastPage { get; init; }
+
+    public long WriterId { get; init; }
+
+    public long OwnerId { get; init; }
+
+    public string Category { get; init; } = "";
+
+    public string DefaultCategory { get; init; } = "";
+
+    public bool IsLastPage()
+    {

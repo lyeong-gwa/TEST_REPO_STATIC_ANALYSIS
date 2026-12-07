@@ -58,3 +58,10 @@ def count_visible(posts):
     visible = 0
     for post in posts:
         if post["visible"]:
+            # [GoodCode][STY-14][BLK-20] 증가 대입 연산자로 바꿈
+            visible += 1
+    return visible
+
+
+def size_text(size):
+    """바이트 수를 KB 단위 문자열로 바꾼다."""

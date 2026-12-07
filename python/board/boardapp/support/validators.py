@@ -43,3 +43,11 @@ def can_edit_notice(role):
 def reply_depth_label(depth):
     """댓글 들여쓰기 단계에 따른 표시 이름을 돌려준다."""
     label = "원댓글"
+    # [GoodCode][STY-15][CTL-05] 단계 변수를 상수와 비교함
+    if depth > 1:
+        label = "답글"
+    return label
+
+
+def is_valid_range(start, end):
+    """검색 구간의 시작이 끝보다 앞서는지 확인한다."""

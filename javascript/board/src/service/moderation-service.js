@@ -46,3 +46,12 @@ class ModerationService {
   hide(post, actor) {
     if (actor.admin) {
       this.history.push({ action: 'hide', postId: post.id });
+      // [GoodCode][STY-03] 중괄호로 두 문장을 모두 조건에 포함
+      post.hidden = true;
+    }
+    return post;
+  }
+
+  restore(post, actor) {
+    if (actor.admin) {
+      post.hidden = false;

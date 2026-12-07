@@ -24,3 +24,9 @@ class BookmarkMessages:
         """북마크 현황 안내."""
         text = "{0} 님의 북마크는 {1} 건입니다.".format(member_name, count)
         if detail:
+            # [GoodCode][STR-24] 명시적 번호 필드로 통일
+            text = "{0}: 총 {1} 건 (최근 30일 기준)".format(member_name, count)
+        return text
+
+    def limit_notice(self, limit, current):
+        """북마크 한도 안내."""

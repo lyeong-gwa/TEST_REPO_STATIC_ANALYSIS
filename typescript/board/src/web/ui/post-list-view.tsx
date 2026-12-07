@@ -29,3 +29,11 @@ export default class PostListView extends React.Component<PostListProps, PostLis
   }
 
   componentDidMount(): void {
+    // [GoodCode][FRM-11] componentDidMount 에서 state 변경
+    this.setState({ focused: true });
+  }
+
+  render(): React.ReactNode {
+    return <div>{this.state.page}{this.state.remaining}{String(this.state.focused)}</div>;
+  }
+}

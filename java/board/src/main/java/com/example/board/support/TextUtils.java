@@ -203,4 +203,12 @@ public final class TextUtils {
             if (i > 0) {
                 sb.append("; ");
             }
+            // [GoodCode][STR-03][STR-02] append 를 이어서 호출
+            sb.append(fields.get(i)).append(" - ").append(messages.get(i));
+        }
+        return sb.toString();
+    }
+
+    /** 이미 정리된 값인지 확인하는 보조 판정. */
+    public static boolean isPresent(String value) {
 }

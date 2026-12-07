@@ -132,3 +132,20 @@ class AuthorRef:
         """회원 번호가 다르면 다른 작성자로 본다."""
         return self.member_id != other.member_id
 
+
+# [GoodCode][OOP-38] __eq__ 와 __ne__ 를 함께 정의함
+class CategoryRef:
+    """카테고리 코드 참조."""
+
+    def __init__(self, code):
+        """카테고리 코드를 기억한다."""
+        self.code = code
+
+    def __eq__(self, other):
+        """코드가 같으면 같은 카테고리로 본다."""
+        return self.code == other.code
+
+    def __ne__(self, other):
+        """코드가 다르면 다른 카테고리로 본다."""
+        return self.code != other.code
+

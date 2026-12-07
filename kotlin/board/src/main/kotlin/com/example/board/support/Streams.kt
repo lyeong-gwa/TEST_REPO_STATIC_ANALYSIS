@@ -24,7 +24,6 @@ class CountingOutputStream(private val target: OutputStream) : OutputStream() {
 }
 
 /** 내려받기 크기를 제한한다. */
-// [BadCode][RES-03] write(int) 만 구현하여 배열 쓰기가 바이트마다 호출됨
 class LimitedOutputStream(private val target: OutputStream, private val limit: Int) : OutputStream() {
     private var written = 0
 
@@ -32,6 +31,13 @@ class LimitedOutputStream(private val target: OutputStream, private val limit: I
         if (written >= limit) throw IOException("limit exceeded")
         target.write(b)
         written++
+    }
+
+    // [GoodCode][RES-03] 배열 단위 write 도 구현
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        if (written + len > limit) throw IOException("limit exceeded")
+        target.write(b, off, len)
+        written += len
     }
 }
 

@@ -62,3 +62,11 @@ function closeNotice() {
 
 function showNotice(message) {
   document.getElementById('notice').textContent = message;
+  // [GoodCode][API-18] 함수를 직접 전달
+  setTimeout(closeNotice, 3000);
+}
+
+document.getElementById('noticeClose').onclick = closeNotice;
+document.getElementById('noticeOpen').onclick = function () {
+  showNotice('첨부 파일 알림');
+};

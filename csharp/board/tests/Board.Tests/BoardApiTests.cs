@@ -34,7 +34,7 @@ public sealed class BoardApiTests : IClassFixture<BoardApiFactory>
         string memberId = member.GetProperty("id").GetInt64().ToString(System.Globalization.CultureInfo.InvariantCulture);
         Assert.Equal("a******@example.com", member.GetProperty("email").GetString());
 
-        var create = new HttpRequestMessage(HttpMethod.Post, "/api/posts")
+        using var create = new HttpRequestMessage(HttpMethod.Post, "/api/posts")
         {
             Content = JsonContent.Create(new { categoryCode = "free", title = "통합 테스트 글", content = "WebApplicationFactory 본문", tags = "test" }),
         };
@@ -43,7 +43,7 @@ public sealed class BoardApiTests : IClassFixture<BoardApiFactory>
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
         long postId = (await created.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt64();
 
-        var comment = new HttpRequestMessage(HttpMethod.Post, "/api/posts/" + postId + "/comments")
+        using var comment = new HttpRequestMessage(HttpMethod.Post, "/api/posts/" + postId + "/comments")
         {
             Content = JsonContent.Create(new { content = "첫 댓글" }),
         };

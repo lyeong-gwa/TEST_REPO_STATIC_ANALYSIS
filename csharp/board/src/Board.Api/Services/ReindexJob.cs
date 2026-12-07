@@ -56,7 +56,7 @@ public sealed class ReindexJob
             if (_thread != null && _thread.IsAlive)
             {
 #pragma warning disable SYSLIB0006
-                // [BadCode][CON-09] Thread.Abort 로 재색인 스레드를 강제 종료
+                // [BadCode][CON-09][API-25] Thread.Abort 로 재색인 스레드를 강제 종료
                 _thread.Abort();
 #pragma warning restore SYSLIB0006
                 _logger.LogWarning("태그 재색인 취소 요청");

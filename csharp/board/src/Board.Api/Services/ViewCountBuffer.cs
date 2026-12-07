@@ -37,9 +37,8 @@ public sealed class ViewCountBuffer
     /// <summary>모인 조회수를 DB 에 반영하고 반영한 게시글 수를 돌려준다.</summary>
     public int Flush()
     {
-        // [BadCode][BLK-08] 본문이 빈 while 로 다른 Flush 가 끝나기를 바쁜 대기
-        while (Interlocked.CompareExchange(ref _flushing, 1, 0) != 0)
-        {
+        // [BadCode][BLK-08][BLK-09] 본문이 빈 while 로 다른 Flush 가 끝나기를 바쁜 대기
+        while (Interlocked.CompareExchange(ref _flushing, 1, 0) != 0) {
         }
         try
         {

@@ -31,9 +31,8 @@ public static class FileNames
             builder.Append(Array.IndexOf(Forbidden, c) >= 0 || char.IsControl(c) ? '_' : c);
         }
         string cleaned = builder.ToString().Trim();
-        // [BadCode][BLK-04] 빈 if 블록 - 이름이 비었을 때의 처리가 빠짐
-        if (cleaned.Length == 0)
-        {
+        // [BadCode][BLK-04][BLK-09] 빈 if 블록 - 이름이 비었을 때의 처리가 빠짐
+        if (cleaned.Length == 0) {
         }
         return cleaned.Length > MaxNameLength ? cleaned.Substring(cleaned.Length - MaxNameLength) : cleaned;
     }
@@ -46,7 +45,7 @@ public static class FileNames
         for (int attempt = 1; ; attempt++)
         {
             candidate = BuildName(extension);
-            if (!File.Exists(Path.Combine(directory, candidate)) || attempt >= MaxAttempts)
+            if (!File.Exists(Path.Join(directory, candidate)) || attempt >= MaxAttempts)
             {
                 break;
             }

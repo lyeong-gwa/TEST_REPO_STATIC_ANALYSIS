@@ -89,7 +89,7 @@ public sealed class AuditService
             content = buffer.ToString();
         }
         byte[] bytes = Encoding.UTF8.GetBytes(content);
-        // [BadCode][RES-02] FileStream 을 열고 Close 하지 않음 (Flush 만 호출)
+        // [BadCode][RES-02][RES-07] FileStream 을 열고 Close 하지 않음 (Flush 만 호출)
         FileStream stream = new FileStream(filePath, FileMode.Append, FileAccess.Write);
         try
         {

@@ -73,6 +73,7 @@ public sealed class CommentService
     public List<Comment> List(long postId)
     {
         List<Comment> comments = _comments.FindByPost(postId);
+        // [BadCode][COL-26] 삭제된 댓글만 처리하는데 Where 없이 foreach 안에서 거름
         foreach (Comment comment in comments)
         {
             if (comment.Deleted)

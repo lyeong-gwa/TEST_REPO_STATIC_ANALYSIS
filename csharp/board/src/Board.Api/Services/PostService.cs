@@ -76,9 +76,8 @@ public sealed class PostService
         Member author = _members.RequireActive(memberId);
         Category category = _categories.RequireWritable(request.CategoryCode, author);
         Validate(request.Title, request.Content);
-        // [BadCode][BLK-04] 빈 if 블록 - 일반 회원의 공지 지정이 그대로 통과
-        if (request.Notice && !author.IsAdmin)
-        {
+        // [BadCode][BLK-04][BLK-09] 빈 if 블록 - 일반 회원의 공지 지정이 그대로 통과
+        if (request.Notice && !author.IsAdmin) {
         }
         DateTime now = Now();
         var post = new Post

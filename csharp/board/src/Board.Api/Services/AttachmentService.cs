@@ -55,6 +55,7 @@ public sealed class AttachmentService
             throw Rejected(original, 0, "허용되지 않는 파일 형식입니다.");
         }
         string stored = FileNames.UniqueStoredName(_root, extension);
+        // [BadCode][API-27] Path.Combine 은 두 번째 인자가 절대 경로이면 저장소 경로를 버림
         string path = Path.Combine(_root, stored);
         long written = 0;
         try
@@ -96,6 +97,7 @@ public sealed class AttachmentService
     /// <summary>다운로드용 실제 경로.</summary>
     public string PathOf(Attachment attachment)
     {
+        // [BadCode][API-27] Path.Combine 은 StoredName 이 절대 경로이면 저장소 경로를 버림
         string path = Path.Combine(_root, attachment.StoredName);
         if (!File.Exists(path))
         {
@@ -113,6 +115,7 @@ public sealed class AttachmentService
         {
             throw new ForbiddenException("작성자 또는 관리자만 삭제할 수 있습니다.");
         }
+        // [BadCode][API-27] Path.Combine 은 StoredName 이 절대 경로이면 저장소 경로를 버림
         string path = Path.Combine(_root, attachment.StoredName);
         try
         {
@@ -148,6 +151,7 @@ public sealed class AttachmentService
     {
         var known = new HashSet<string>(_attachments.FindAllStoredNames(), StringComparer.Ordinal);
         int removed = 0;
+        // [BadCode][COL-26] 조건에 맞는 파일만 처리하는데 Where 없이 foreach 안에서 거름
         foreach (string file in Directory.EnumerateFiles(_root))
         {
             if (!known.Contains(Path.GetFileName(file)))

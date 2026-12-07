@@ -75,7 +75,7 @@ public sealed class NotificationDispatcher : IDisposable
             if (_worker != null)
             {
 #pragma warning disable CS0618
-                // [BadCode][CON-09] Thread.Suspend 로 발송 스레드를 강제로 멈춤
+                // [BadCode][CON-09][API-25] Thread.Suspend 로 발송 스레드를 강제로 멈춤
                 _worker.Suspend();
 #pragma warning restore CS0618
             }
@@ -90,7 +90,7 @@ public sealed class NotificationDispatcher : IDisposable
             if (_worker != null)
             {
 #pragma warning disable SYSLIB0006
-                // [BadCode][CON-09] Thread.Abort 로 발송 스레드를 강제 종료
+                // [BadCode][CON-09][API-25] Thread.Abort 로 발송 스레드를 강제 종료
                 _worker.Abort();
 #pragma warning restore SYSLIB0006
                 _worker = null;
@@ -151,7 +151,7 @@ public sealed class PushGatewayClient
     {
         string line = recipientId.ToString(CultureInfo.InvariantCulture) + "\t" + message.Replace('\n', ' ') + "\n";
         byte[] payload = Encoding.UTF8.GetBytes(line);
-        // [BadCode][RES-04] Socket 을 만들고 닫지 않음
+        // [BadCode][RES-04][RES-07] Socket 을 만들고 닫지 않음
         Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
         try
         {

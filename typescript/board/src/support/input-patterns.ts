@@ -86,8 +86,8 @@ export function hasRepeatedLine(text: string): boolean {
 }
 
 export function hasEchoedTag(html: string): boolean {
-  // [BadCode][REG-06] 3번 그룹이 존재하지 않음
-  return /<(\w+)>.*<\/\3>/.test(html);
+  // [GoodCode][REG-06] 존재하는 1번 그룹을 참조
+  return /<(\w+)>.*<\/\1>/.test(html);
 }
 
 export function isAdminPath(path: string): boolean {

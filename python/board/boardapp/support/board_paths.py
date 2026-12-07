@@ -54,3 +54,10 @@ def short_names(names):
 
 def storage_cost(size, count):
     """첨부 저장 비용(단위 비용 3)."""
+    # [GoodCode][BLK-17] 사용하지 않는 변수 삭제
+    cost = size * 3
+    return cost
+
+
+def notify_writers(writers, sender):
+    """글쓴이에게 알림을 보낸다."""

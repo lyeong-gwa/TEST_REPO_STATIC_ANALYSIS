@@ -26,3 +26,11 @@ public class TagSetService {
     }
 
     public int countUnique(String[] names) {
+        // [GoodCode][OOP-19] hashCode() 가 있는 Tag 를 해시 컬렉션에 저장
+        Set<Tag> tags = new HashSet<>();
+        for (String name : names) {
+            tags.add(new Tag(name));
+        }
+        return tags.size();
+    }
+}

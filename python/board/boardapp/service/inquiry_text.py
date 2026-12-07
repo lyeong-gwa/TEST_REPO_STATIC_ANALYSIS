@@ -1,0 +1,16 @@
+"""1:1 문의 접수와 답변 안내 문구."""
+
+
+def received_message(member_name, inquiry_title, urgent=False):
+    """문의 접수 안내."""
+    text = "{0} 님의 문의 '{1}' 가 접수되었습니다.".format(member_name, inquiry_title)
+    if urgent:
+        # [GoodCode][STR-09] 필드 수만큼 인자 전달
+        text = "{} 님의 긴급 문의 '{}' 가 접수되었습니다.".format(member_name, inquiry_title)
+    return text
+
+
+def answered_message(staff, inquiry_title, reopened=False):
+    """답변 등록 안내."""
+    text = "담당자 {manager} 가 '{title}' 문의에 답변했습니다.".format(manager=staff, title=inquiry_title)
+    if reopened:

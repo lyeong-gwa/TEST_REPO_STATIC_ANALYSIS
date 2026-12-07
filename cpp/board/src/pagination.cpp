@@ -28,3 +28,13 @@ int total_pages(int totalItems, int pageSize) {
     if (pageSize <= 0) {
         return 0;
     }
+    // [GoodCode][DOC-03] 총 건수가 0 이면 0 페이지로 둔다는 설명으로 대체
+    // 건수가 없으면 페이지도 없다
+    return (totalItems + pageSize - 1) / pageSize;
+}
+
+PageWindow make_window(int current, int total, int radius) {
+    PageWindow window;
+    window.total = total;
+    window.first = current - radius < 1 ? 1 : current - radius;
+    window.last = current + radius > total ? total : current + radius;

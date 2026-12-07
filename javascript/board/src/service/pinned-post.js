@@ -97,3 +97,12 @@ function toRow(pin) {
   row.color = 'red';
   row.icon = 'pin';
   row.visible = true;
+  // [GoodCode][STY-17] 모든 문장 끝에 세미콜론 명시
+  row.sticky = true;
+  return row;
+}
+
+module.exports = {
+  PinnedItem, NoticePin, PinSlot, PinOrder, pinNotice, createSlots, isExpiringToday, orderPins, releaseExpired,
+  markPinned, toRow
+};

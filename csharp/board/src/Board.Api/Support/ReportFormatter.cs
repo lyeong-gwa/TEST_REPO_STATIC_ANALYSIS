@@ -133,3 +133,10 @@ public static class ReportFormatter
     /// <summary>게시 상태 표기.</summary>
     public static string StatusLabel(PostStatus status)
     {
+        // [GoodCode][STR-17] ToString() 호출 제거
+        return "상태 " + status;
+    }
+
+    /// <summary>글당 평균 조회수.</summary>
+    public static double AverageViews(int totalViews, int posts)
+    {

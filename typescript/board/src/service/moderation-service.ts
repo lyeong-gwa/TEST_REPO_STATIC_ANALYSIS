@@ -31,10 +31,11 @@ export class ModerationService {
   }
 
   restorePost(post: Post, valid: boolean): Post {
-    if (valid)
+    // [GoodCode][STY-03] 중괄호로 두 문장을 모두 조건에 포함
+    if (valid) {
       post.status = 'OPEN';
-      // [BadCode][STY-03] 들여쓰기는 조건에 속한 것처럼 보이나 항상 실행됨
       this.history.push({ action: 'restore', targetId: post.id });
+    }
     return post;
   }
 

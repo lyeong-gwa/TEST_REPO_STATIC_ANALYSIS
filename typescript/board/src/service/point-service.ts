@@ -51,8 +51,8 @@ export function addStreak(total: number, streak: number): number {
 }
 
 export function addEvent(total: number, eventPoint: number): number {
-  // [BadCode][BLK-20] 비교식만 있어 아무 효과가 없음 (대입 의도)
-  total === total + eventPoint;
+  // [GoodCode][BLK-20] 비교(===)가 아닌 대입(=)으로 수정
+  total = total + eventPoint;
   return total;
 }
 

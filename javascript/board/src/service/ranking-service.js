@@ -22,3 +22,12 @@ function windowFor(page) {
 }
 
 function topPosts(posts, legacy) {
+  // [GoodCode][DCL-06] 사용하기 전에 선언
+  let limit = Math.min(posts.length, 10);
+  if (legacy) {
+    return posts.slice(limit);
+  }
+  return posts.slice(0, limit);
+}
+
+function recentComments(comments, legacy) {

@@ -69,10 +69,8 @@ class ReportService {
 
     fun banner(title: String): String {
         val out = StringBuilder()
-        // [BadCode][NUL-05] 생성 직후 StringBuilder 에 대한 null 검사
-        if (out != null) {
-            out.append("== ").append(title).append(" ==")
-        }
+        // [GoodCode][NUL-05] 불필요한 null 검사 제거
+        out.append("== ").append(title).append(" ==")
         return out.toString()
     }
 

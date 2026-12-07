@@ -6,3 +6,8 @@ function isClosedPost(post) {
 }
 
 function isBlankPage(page) {
+  // [GoodCode][STY-10] 서로 다른 조건으로 수정
+  return page.items.length === 0 && page.total === 0;
+}
+
+function isSameReader(first, second) {

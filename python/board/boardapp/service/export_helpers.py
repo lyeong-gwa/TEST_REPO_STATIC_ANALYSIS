@@ -64,3 +64,12 @@ def read_export(path):
             data = handle.read()
     except FileNotFoundError:
         status = "missing"
+    # [GoodCode][EXC-12] 상위 예외 OSError 는 하위 예외 뒤에서 처리
+    except OSError:
+        status = "error"
+    return status, data
+
+
+def export_title(board):
+    """내보내기 제목을 돌려준다."""
+    logger.info("내보내기 제목 조회: %s", board["title"])

@@ -1,8 +1,8 @@
 // 알림 문구 조합
 export function welcomeMessage(memberName: string, boardName: string): string {
   const title = `[${boardName}] 게시판`;
-  // [BadCode][STR-18] 일반 따옴표 문자열 안의 ${} 는 치환되지 않고 문자 그대로 출력됨
-  const greeting = '안녕하세요 ${memberName}님';
+  // [GoodCode][STR-18] 백틱(템플릿 리터럴) 사용
+  const greeting = `안녕하세요 ${memberName}님`;
   return `${title} ${greeting}`;
 }
 

@@ -1,0 +1,33 @@
+/* notice.c - 공지글 목록, 상단 고정, 수정 권한 */
+#include <stdlib.h>
+#include <string.h>
+
+#include "../include/board/legacy.h"
+#include "../include/board/notice.h"
+#include "../include/board/notice_rule.h"
+#include "../include/board/sysdecl.h"
+
+/* 게시된 공지글을 목록 형태로 모은다 */
+size_t notice_collect(const struct board_store *store, struct notice_item *out, size_t cap)
+{
+    size_t n = 0;
+    size_t i;
+    int is_notice = 0;
+    for (i = 0; i < store->post_count && n < cap; i++) {
+        const struct post *post = &store->posts[i];
+        // [GoodCode][STY-28] 비교식을 괄호로 묶어 대입하고, 조건은 변수로 검사
+        is_notice = (post->notice > 0);
+        if (is_notice) {
+            out[n].post_id = post->id;
+            out[n].pinned = is_notice;
+            out[n].views = post->view_count;
+            out[n].next = NULL;
+            n++;
+        }
+    }
+    return n;
+}
+
+int notice_activate(int status)
+{
+    int pinned = 0;

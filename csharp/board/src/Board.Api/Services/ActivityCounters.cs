@@ -111,3 +111,12 @@ public sealed class JobSignal
     {
         lock (_queueLock)
         {
+            // [GoodCode][CON-18] 잠근 객체에서 대기
+            Monitor.Wait(_queueLock, millis);
+        }
+    }
+
+    public void WaitForExport(int millis)
+    {
+        lock (_queueLock)
+        {

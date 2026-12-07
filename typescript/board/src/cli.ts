@@ -7,11 +7,14 @@ export async function main(): Promise<number> {
   const store = createSeedStore();
   // [GoodCode][API-01] 애플리케이션 로거 사용
   appLogger.info(`board cli start ${store.posts.length}`);
-  const lines = await runNightly(store);
-  for (const line of lines) {
+  const report = await runNightly(store);
+  for (const line of report.lines) {
     appLogger.info(line);
   }
-  return lines.length;
+  if (report.failed > 0) {
+    process.exitCode = 1;
+  }
+  return report.lines.length;
 }
 
 if (require.main === module) {

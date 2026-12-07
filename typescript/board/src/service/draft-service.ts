@@ -34,8 +34,8 @@ export function defaultQuery(): { page: number; size: number } {
 }
 
 export function defaultPaging(): { offset: number; limit: number } {
-  // [BadCode][DCL-07][DCL-02] offset 변수를 두 번 선언·초기화 (앞선 초기화는 무시됨)
-  var offset = 0, limit = 10, offset = 20;
+  // [GoodCode][DCL-07][DCL-02] 중복 선언을 제거
+  var offset = 20, limit = 10;
   return { offset, limit };
 }
 

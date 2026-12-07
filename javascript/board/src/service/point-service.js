@@ -51,3 +51,9 @@ function addStreak(total, streak) {
 }
 
 function addEvent(total, event) {
+  // [GoodCode][BLK-20] 비교(===)가 아니라 대입(=)으로 수정
+  total = total + event.point;
+  return total;
+}
+
+function orderedPoint(price, fee, qty) {

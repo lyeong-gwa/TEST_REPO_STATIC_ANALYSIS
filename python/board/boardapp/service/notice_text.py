@@ -30,3 +30,10 @@ def grade_notice(member_name, grade, upgraded=False):
 
 def welcome_notice(member_name, join_date):
     """가입 환영 공지 문구."""
+    # [GoodCode][STR-10] 사용하지 않는 인자를 제거
+    text = "{} 님, 환영합니다.".format(member_name)
+    return text + " (가입일 " + join_date + ")"
+
+
+def pinned_notice(subject, author, hits):
+    """상단 고정 공지 문구."""

@@ -14,12 +14,12 @@ export function attachPoint(files: number): number {
 }
 
 export function weeklyPoint(posts: number, comments: number, files: number): number {
-  // [BadCode][FUN-07] 선언된 매개변수(2개)보다 많은 인자(3개)를 전달
-  const writing = postPoint(posts, 5, 2);
-  // [BadCode][FUN-07] 선언된 매개변수(2개)보다 많은 인자(3개)를 전달
-  const reply = commentPoint(comments, 2, 1);
-  // [BadCode][FUN-07] 선언된 매개변수(1개)보다 많은 인자(2개)를 전달
-  const attached = attachPoint(files, 1);
+  // [GoodCode][FUN-07] 선언된 매개변수 수에 맞게 인자를 전달
+  const writing = postPoint(posts, 5);
+  // [GoodCode][FUN-07] 선언된 매개변수 수에 맞게 인자를 전달
+  const reply = commentPoint(comments, 2);
+  // [GoodCode][FUN-07] 선언된 매개변수 수에 맞게 인자를 전달
+  const attached = attachPoint(files);
   return writing + reply + attached;
 }
 

@@ -19,3 +19,11 @@ def score_bonus(score):
     bonus = 0
     if score > 100:
         bonus = 3
+        # [GoodCode][CTL-25] 중복된 비교를 제거
+        bonus += 2
+    return bonus
+
+
+def rank_lines(titles):
+    """순위 줄 목록을 만든다."""
+    lines = []

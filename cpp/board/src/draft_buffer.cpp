@@ -48,3 +48,37 @@ RevisionLog::RevisionLog(int capacity) : ids_(new int[capacity]()), capacity_(ca
 RevisionLog::~RevisionLog() {
     delete[] ids_;
 }
+
+// [GoodCode][OOP-60] 복사 생성자와 복사 대입 연산자를 함께 정의
+RevisionLog::RevisionLog(const RevisionLog& other)
+    : ids_(new int[other.capacity_]()), capacity_(other.capacity_), count_(other.count_) {
+    for (int i = 0; i < count_; ++i) {
+        ids_[i] = other.ids_[i];
+    }
+}
+
+RevisionLog& RevisionLog::operator=(const RevisionLog& other) {
+    if (this != &other) {
+        int* copy = new int[other.capacity_]();
+        for (int i = 0; i < other.count_; ++i) {
+            copy[i] = other.ids_[i];
+        }
+        delete[] ids_;
+        ids_ = copy;
+        capacity_ = other.capacity_;
+        count_ = other.count_;
+    }
+    return *this;
+}
+
+void RevisionLog::record(int id) {
+    if (count_ < capacity_) {
+        ids_[count_++] = id;
+    }
+}
+
+AutosaveSlot::AutosaveSlot(int size) : stamps_(new long[size]()), size_(size) {}
+
+AutosaveSlot::~AutosaveSlot() {
+    delete[] stamps_;
+}

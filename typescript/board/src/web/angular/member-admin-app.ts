@@ -1,0 +1,10 @@
+// 회원 관리 화면 스크립트 (AngularJS 1.x, 브라우저에서 angular.min.js 와 함께 로드)
+export function registerMemberAdminApp(): void {
+  angular.module('memberApp', []);
+
+  // [GoodCode][FRM-01] 사용하는 의존성을 모두 주입 배열에 선언함
+  angular.module('memberApp').controller('MemberListCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
+    $http.get('/api/members').then(function (res) {
+      $scope.items = res.data;
+    });
+  }]);

@@ -95,3 +95,12 @@ public sealed class ProfileFormatter
 
     public int ShownTagLength(string tag, string? alias, bool useAlias)
     {
+        // [GoodCode][NUL-08] shown 의 기본값을 태그로 지정
+        string? shown = tag;
+        if (useAlias)
+        {
+            shown = alias;
+        }
+        return shown?.Length ?? 0;
+    }
+}

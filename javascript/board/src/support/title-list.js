@@ -62,3 +62,16 @@ function titlePages(count) {
 }
 
 function countByAuthor(posts, authorId) {
+  // [GoodCode][DCL-02] 변수를 한 번만 선언
+  var count = 0, i = 0;
+  for (i = 0; i < posts.length; i++) {
+    if (posts[i].authorId === authorId) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+function sortTitles(titles) {
+  const sorted = titles.slice();
+  if (sorted.length > 1) {

@@ -50,3 +50,12 @@ long moderation_penalty(const struct moderation_ticket *items, size_t count)
     long sum = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 바깥 변수와 다른 이름 사용
+        long penalty = items[i].score * 3L;
+        sum += penalty;
+    }
+    return sum < limit ? sum : limit;
+}
+
+int moderation_has_next(const struct moderation_ticket *ticket)
+{

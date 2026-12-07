@@ -69,12 +69,12 @@ class StatisticsService {
         for (count in counts) {
             sum += count
         }
-        return (sum!! / counts.size).toInt()
+        return (sum / counts.size).toInt()
     }
 
     fun labelOf(index: Int): String {
-        // [BadCode][NUM-05] 박싱 생성자 호출
-        val boxed = java.lang.Long(index.toLong())
+        // [GoodCode][NUM-05] 캐시를 사용하는 valueOf
+        val boxed = java.lang.Long.valueOf(index.toLong())
         return "stat-" + boxed
     }
 

@@ -150,3 +150,15 @@ std::string list_page_links(const std::vector<std::string>& labels) {
     while (idx < labels.size()) {
         if (labels[idx].empty()) {
             idx++;
+            // [GoodCode][CTL-09] 실제 반복 조건(while)을 사용하므로 continue 가 다음 반복으로 이어진다
+            continue;
+        }
+        out.append(labels[idx]);
+        out.append(" ");
+        idx++;
+    }
+    return out;
+}
+
+std::string page_owner_label(MemberRole role) {
+    char label[32];

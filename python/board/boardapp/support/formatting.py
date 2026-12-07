@@ -20,3 +20,11 @@ def file_kind(kind):
 
 def clamp_page(page):
     """쪽 번호가 1 보다 작으면 1 로 맞춘다."""
+    # [GoodCode][STY-13] 본문을 다음 줄로 나눔
+    if page < 1:
+        page = 1
+    return page
+
+
+def page_count(total, size):
+    """전체 건수와 페이지 크기로 전체 쪽 수를 계산한다."""

@@ -13,3 +13,10 @@ function createProfile(seed) {
       return state.email;
     },
     set email(value) {
+      // [GoodCode][FUN-03] setter 에서 값을 반환하지 않고 내부 상태만 갱신
+      state.email = value.trim().toLowerCase();
+    },
+    get intro() {
+      return state.intro;
+    },
+    set intro(value) {

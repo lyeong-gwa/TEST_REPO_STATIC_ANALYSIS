@@ -45,15 +45,16 @@ export function defaultSort(): { field: string; order: string } {
   return { field, order };
 }
 
-export function discardDraft(drafts: Draft[], id: number): void {
+// [GoodCode][FUN-08] 삭제 여부를 반환하도록 수정하여 호출 결과를 사용할 수 있게 함
+export function discardDraft(drafts: Draft[], id: number): boolean {
   const index = drafts.findIndex((d) => d.id === id);
   if (index >= 0) {
     drafts.splice(index, 1);
   }
+  return index >= 0;
 }
 
 export function removeDraft(drafts: Draft[], id: number): { id: number; removed: boolean } {
-  // [BadCode][FUN-08] 반환값이 없는 함수의 결과를 변수에 저장해 사용
   const removed = discardDraft(drafts, id);
   return { id, removed };
 }

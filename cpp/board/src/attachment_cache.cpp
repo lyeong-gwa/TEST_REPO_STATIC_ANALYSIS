@@ -103,3 +103,29 @@ long quota_left(long limit, long used) {
 }
 
 ThumbnailBuffer::ThumbnailBuffer(int size) : size_(size), pixels_(0) {
+    // [GoodCode][RES-09] 생성자에서 할당한 버퍼 (소멸자에서 delete[] 로 해제)
+    pixels_ = new char[size];
+    clear();
+}
+
+ThumbnailBuffer::~ThumbnailBuffer() {
+    delete[] pixels_;
+}
+
+void ThumbnailBuffer::clear() {
+    for (int i = 0; i < size_; ++i) {
+        pixels_[i] = '\0';
+    }
+}
+
+void ThumbnailBuffer::set(int index, char value) {
+    if (index >= 0 && index < size_) {
+        pixels_[index] = value;
+    }
+}
+
+char ThumbnailBuffer::get(int index) const {
+    return index >= 0 && index < size_ ? pixels_[index] : '\0';
+}
+
+UploadSession::UploadSession() : progress_(0) {

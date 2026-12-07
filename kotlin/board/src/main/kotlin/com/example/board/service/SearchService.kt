@@ -76,8 +76,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun rebuild() {
-        // [BadCode][TST-03] @VisibleForTesting 메서드를 운영 코드에서 호출
-        posts.reset()
+        // [GoodCode][TST-03] 운영용 메서드 호출
+        posts.removeAll()
     }
 
     fun elapsedLabel(keyword: String): String {

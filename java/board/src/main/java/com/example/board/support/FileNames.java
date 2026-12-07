@@ -131,4 +131,11 @@ public final class FileNames {
         return line;
     }
 
+    // [GoodCode][EXC-02] 실제로 던지는 IOException 만 선언
+    public static long sizeOf(Path file) throws IOException {
+        return Files.size(file);
+    }
+
+    /** 바이트 수를 박싱 값으로 돌려준다 (JSON 직렬화용). */
+    public static Long boxedSize(long bytes) {
 }

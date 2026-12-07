@@ -36,3 +36,12 @@ def digest_lines(titles):
 
 def next_subscriber(pending, expected):
     """발송 대기 목록 맨 앞 회원을 꺼내 기대한 회원인지 확인한다."""
+    # [GoodCode][AST-03] 부작용이 있는 호출을 assert 밖으로 분리
+    member = pending.pop(0)
+    assert member == expected
+    return len(pending)
+
+
+def add_subscriber(subscribers, member_id):
+    """구독자를 추가한다."""
+    subscribers.add(member_id)

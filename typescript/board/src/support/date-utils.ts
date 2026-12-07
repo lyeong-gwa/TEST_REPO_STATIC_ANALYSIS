@@ -3,11 +3,8 @@ const DAY_MS = 86400000;
 
 export function lastDays(count: number, now: number): number[] {
   const days: number[] = [];
-  // [BadCode][CTL-14] 조건(i < count)은 증가 방향인데 갱신식은 감소(i--)
-  for (let i = count - 1; i < count; i--) {
-    if (i < 0) {
-      break;
-    }
+  // [GoodCode][CTL-14] 감소 방향 조건(i >= 0)으로 통일
+  for (let i = count - 1; i >= 0; i--) {
     days.push(now - i * DAY_MS);
   }
   return days;

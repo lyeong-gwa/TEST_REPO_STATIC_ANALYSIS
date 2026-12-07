@@ -6,3 +6,6 @@ public static class StorageLedger
     // [GoodCode][CON-16] 항상 PostLock -> AttachmentLock 순서로 잠금
     private static readonly object AttachmentLock = new();
     private static readonly object PostLock = new();
+    // [GoodCode][CON-16] 항상 MemberLock -> CommentLock 순서로 잠금
+    private static readonly object CommentLock = new();
+    private static readonly object MemberLock = new();

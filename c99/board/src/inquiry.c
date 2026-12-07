@@ -107,3 +107,23 @@ int inquiry_set_title(char *dest, size_t cap, const char *title)
     strcpy(dest, title);
     return 0;
 }
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환 사용
+int inquiry_deliver(int attempts, int limit)
+{
+    int mail_tries = 0;
+    int log_tries = 0;
+    do {
+        mail_tries++;
+    } while (mail_tries < attempts);
+    do {
+        log_tries++;
+    } while (log_tries < attempts);
+    if (mail_tries > limit) {
+        return 1;
+    }
+    if (log_tries > limit) {
+        return 2;
+    }
+    return 0;
+}

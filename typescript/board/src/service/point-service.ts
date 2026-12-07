@@ -24,8 +24,8 @@ export function weeklyPoint(posts: number, comments: number, files: number): num
 }
 
 export function clampPoint(point: number): number {
-  // [BadCode][BLK-11] 매개변수에 대입한 값을 바로 반환 (대입은 의미 없음)
-  return point = Math.min(point, MAX_POINT);
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.min(point, MAX_POINT);
 }
 
 export function nonNegative(point: number): number {

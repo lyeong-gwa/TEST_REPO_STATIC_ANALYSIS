@@ -94,3 +94,14 @@ bool is_newer_report(long a, long b) {
 
 bool is_waiting(const Report& report) {
     ReportState state = report.state;
+    // [GoodCode][STY-29] 동등 비교 연산자(==) 사용
+    if (state == REPORT_REVIEWING) {
+        return true;
+    }
+    return false;
+}
+
+bool needs_escalation(const Report& report, bool repeatOffender, bool pinnedPost, int reportCount, bool notice) {
+    bool high = report.severity == SEVERITY_HIGH;
+    bool mid = report.severity == SEVERITY_MID;
+    bool abuse = report.reason == REASON_ABUSE;

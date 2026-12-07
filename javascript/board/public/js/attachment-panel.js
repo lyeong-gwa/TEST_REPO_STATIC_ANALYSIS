@@ -9,3 +9,10 @@ function warnOldBrowser() {
   }
 }
 window.addEventListener('load', warnOldBrowser);
+
+// [GoodCode][FRM-01] 주입 순서와 매개변수 순서를 일치시킴
+angular.module('attachApp').controller('AttachListCtrl', ['$http', '$scope', function ($http, $scope) {
+  $http.get('/api/attachments').then(function (res) {
+    $scope.items = res.data;
+  });
+}]);

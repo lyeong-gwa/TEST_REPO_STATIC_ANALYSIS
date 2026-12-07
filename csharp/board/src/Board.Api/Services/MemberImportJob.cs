@@ -78,3 +78,11 @@ public sealed class MemberImportJob
             File.Delete(path);
             return true;
         }
+        // [GoodCode][EXC-05] 권한이 없으면 삭제 실패로 처리
+        catch (UnauthorizedAccessException)
+        {
+            return false;
+        }
+        return false;
+    }
+}

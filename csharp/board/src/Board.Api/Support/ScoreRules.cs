@@ -20,3 +20,10 @@ public sealed class ScoreRules
 
     public bool IsRatioEqual(int likes, int total, double ratio)
     {
+        // [GoodCode][TYP-22] 허용 오차 이내인지로 비교
+        return Math.Abs((double)likes / total - ratio) < 0.0001;
+    }
+
+    /// <summary>추천 보너스 점수.</summary>
+    public int ApplyBonus(int points)
+    {

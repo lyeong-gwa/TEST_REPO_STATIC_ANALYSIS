@@ -82,3 +82,32 @@ AutosaveSlot::AutosaveSlot(int size) : stamps_(new long[size]()), size_(size) {}
 AutosaveSlot::~AutosaveSlot() {
     delete[] stamps_;
 }
+
+// [GoodCode][OOP-60] 복사 생성자와 복사 대입 연산자를 함께 정의
+AutosaveSlot::AutosaveSlot(const AutosaveSlot& other) : stamps_(new long[other.size_]()), size_(other.size_) {
+    for (int i = 0; i < size_; ++i) {
+        stamps_[i] = other.stamps_[i];
+    }
+}
+
+AutosaveSlot& AutosaveSlot::operator=(const AutosaveSlot& other) {
+    if (this != &other) {
+        long* copy = new long[other.size_]();
+        for (int i = 0; i < other.size_; ++i) {
+            copy[i] = other.stamps_[i];
+        }
+        delete[] stamps_;
+        stamps_ = copy;
+        size_ = other.size_;
+    }
+    return *this;
+}
+
+void AutosaveSlot::set_stamp(int index, long stamp) {
+    if (index < size_) {
+        stamps_[index] = stamp;
+    }
+}
+
+}  // namespace drafts
+}  // namespace board

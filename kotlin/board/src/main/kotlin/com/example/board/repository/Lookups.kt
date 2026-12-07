@@ -2,12 +2,12 @@ package com.example.board.repository
 
 /** 이름으로 찾는 색인 - 회원 이름. */
 open class NameLookup(protected val entries: Map<String, String>) {
-    // [BadCode][OOP-09] 하위 클래스의 find(String) 과 혼동되는 find(Any) 오버로딩
     open fun find(key: Any): String? = entries[key.toString()]
 }
 
 class MemberNameLookup(entries: Map<String, String>) : NameLookup(entries) {
-    fun find(key: String): String? = entries[key.trim()]
+    // [GoodCode][OOP-09] 하위 클래스의 메서드 이름을 바꿔 오버로딩 혼동을 없앰
+    fun findByName(key: String): String? = entries[key.trim()]
 }
 
 /** 제목으로 찾는 색인 - 게시글 제목. */

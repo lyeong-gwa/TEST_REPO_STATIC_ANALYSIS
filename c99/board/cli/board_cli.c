@@ -9,17 +9,18 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/attachment.h"
-#include "board/audit.h"
-#include "board/board.h"
-#include "board/category.h"
-#include "board/comment.h"
-#include "board/member.h"
-#include "board/notify.h"
-#include "board/post.h"
-#include "board/report.h"
-#include "board/search.h"
-#include "board/text.h"
+#include "../include/board/attachment.h"
+#include "../include/board/audit.h"
+#include "../include/board/board.h"
+#include "../include/board/category.h"
+#include "../include/board/comment.h"
+#include "../include/board/member.h"
+#include "../include/board/notify.h"
+#include "../include/board/ops_tools.h"
+#include "../include/board/post.h"
+#include "../include/board/report.h"
+#include "../include/board/search.h"
+#include "../include/board/text.h"
 
 #define CLI_DEFAULT_UPLOAD_DIR "/tmp"
 #define CLI_DEFAULT_MAILER "/usr/sbin/sendmail"
@@ -425,6 +426,9 @@ static int dispatch(struct cli_context *ctx, int argc, char **argv)
     }
     if (strcmp(cmd, "snapshot") == 0) {
         return cmd_snapshot(arg1);
+    }
+    if (strcmp(cmd, "ops") == 0) {
+        return ops_run_all(arg1);
     }
     if (strcmp(cmd, "info") == 0) {
         return cmd_info(arg1);

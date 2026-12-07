@@ -105,3 +105,15 @@ int dashboard_page_links(int total_pages)
 {
     const int max_links = 10;
     int links = 0;
+    // [GoodCode][CTL-14] 카운터 증가 방향과 종료 조건을 일치
+    for (int page = 0; page < max_links; page++) {
+        if (page >= total_pages) {
+            break;
+        }
+        links++;
+    }
+    return links;
+}
+
+int dashboard_can_view(int perm, int is_admin)
+{

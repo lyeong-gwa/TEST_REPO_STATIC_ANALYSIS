@@ -208,3 +208,11 @@ int total_reports(const int* counts, int limit) {
 int report_score(const int* weights, int n) {
     int score = 0;
     for (int i = 0; i < n; i++) {
+        // [GoodCode][DCL-10] 다른 이름 사용
+        int weighted = weights[i] * 2;
+        score += weighted;
+    }
+    return score;
+}
+
+bool is_within_window(int from, int at, int to) {

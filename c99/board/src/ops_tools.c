@@ -216,3 +216,50 @@ int ops_scratch(size_t n)
 {
     long *cells;
     int first;
+    // [GoodCode][MEM-11] sizeof 로 원소 크기를 계산
+    cells = malloc(n * sizeof(*cells));
+    if (cells == NULL) {
+        return -1;
+    }
+    cells[0] = 7;
+    first = (int)cells[0];
+    free(cells);
+    return first;
+}
+
+/* 점검 명령: 운영자가 직접 실행할 때만 도는 항목들을 순서대로 호출한다 */
+int ops_run_all(const char *dir)
+{
+    char path[BOARD_PATH_MAX] = "";
+    char line[OPS_LINE_MAX] = "";
+    struct board_store store = { 0 };
+    struct inquiry item = { 0 };
+    struct legacy_record record = { 0 };
+    char *stamp = ops_stamp(3);
+    int total = 0;
+    if (stamp != NULL) {
+        printf("stamp %s\n", stamp);
+        free(stamp);
+    }
+    ops_join_path(path, sizeof(path), dir, "ops.txt");
+    ops_touch(path);
+    total += ops_verify_head(path);
+    total += ops_first_char(path);
+    total += (int)ops_file_size(path);
+    total += ops_buffer_size(8);
+    total += ops_pipe_probe();
+    total += (int)ops_parse_code("12");
+    total += ops_page_size();
+    total += ops_clear_line();
+    total += ops_count_tags("a,b,c");
+    total += ops_scratch(4);
+    total += (int)ops_total_likes(&store);
+    ops_tracef("ops total %d\n", total);
+    ops_logf(stdout, "ops path %s\n", path);
+    ops_warnf("ops done %d\n", total);
+    ops_format(line, sizeof(line), "ops %d", total);
+    puts(line);
+    inquiry_close(&item);
+    legacy_activate(&record);
+    return item.status + record.status > 0 ? EXIT_SUCCESS : EXIT_FAILURE;
+}

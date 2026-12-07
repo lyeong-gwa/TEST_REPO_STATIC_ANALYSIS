@@ -14,6 +14,6 @@ export function formatSize(bytes: number): string {
 }
 
 export function allowedNames(names: string[], extra: string[]): string[] {
-  // [GoodCode][API-19] concat 결과를 변수에 저장
+  // [GoodCode][API-19] concat 결과를 반환
   return names.concat(extra);
 }

@@ -61,3 +61,12 @@ size_t bookmark_count_flagged(const struct bookmark *items, size_t count)
 
 int bookmark_has_flag(int flags, int mask)
 {
+    // [GoodCode][NUM-11] 0 이 아닌지로 검사
+    if ((flags & mask) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+int bookmark_page_ok(int first, int page, int last)
+{

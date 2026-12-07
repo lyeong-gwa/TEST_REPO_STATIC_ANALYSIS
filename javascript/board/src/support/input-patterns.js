@@ -56,3 +56,8 @@ function isEmailLike(email) {
 }
 
 function isTagToken(token) {
+  // [GoodCode][REG-04] 중복된 문자 제거
+  return /^[#a-z0-9가-힣]+$/.test(token);
+}
+
+function extractComment(line) {

@@ -64,3 +64,10 @@ public static class AccessRules
     /// <summary>재고(남은 첨부 슬롯)가 있는지 확인한다.</summary>
     public static bool HasSlot(int[] slots, int index)
     {
+        // [GoodCode][STY-07] && 로 단락 평가
+        return index < slots.Length && slots[index] > 0;
+    }
+
+    /// <summary>해시 태그로 시작하는 검색어인지 확인한다.</summary>
+    public static bool IsTagKeyword(string keyword)
+    {

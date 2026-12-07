@@ -106,3 +106,11 @@ class ModerationService {
         target = 'WATCHERS';
       }
     } else {
+      // [GoodCode][STY-03] 중괄호로 바깥 if 의 else 임을 명확히 함
+      target = 'ADMINS';
+    }
+    return target;
+  }
+}
+
+module.exports = { ModerationService, fileReport, canComment, reportStatus };

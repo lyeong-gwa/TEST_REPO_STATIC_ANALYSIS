@@ -43,8 +43,8 @@ class ReportService {
     }
 
     fun authorName(row: ReportRow): String {
-        // [BadCode][STR-17] 이미 String 인 값에 toString() 호출
-        return row.author.name.toString()
+        // [GoodCode][STR-17] 불필요한 toString() 제거
+        return row.author.name
     }
 
     fun isAuthor(row: ReportRow): Boolean {

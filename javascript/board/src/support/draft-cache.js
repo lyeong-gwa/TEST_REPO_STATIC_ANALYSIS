@@ -12,3 +12,11 @@ function cachedMemberName(member) {
   if (member === null) {
     return '캐시 없음';
   }
+  // [GoodCode][NUL-09] null 여부를 확인한 뒤 속성 접근
+  return '캐시된 회원: ' + member.name;
+}
+
+function cachedCommentBody(comment) {
+  if (comment === null) {
+    return '캐시 없음';
+  }

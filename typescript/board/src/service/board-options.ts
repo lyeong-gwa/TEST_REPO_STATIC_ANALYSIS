@@ -58,8 +58,8 @@ export function replyModeLabel(mode: string): string {
       return '모두 허용';
     case 'MEMBER':
       return '회원만';
-    // [BadCode][CTL-15] 앞에서 이미 사용한 case 값(MEMBER)을 다시 사용
-    case 'MEMBER':
+    // [GoodCode][CTL-15] 서로 다른 case 값(NONE)으로 수정
+    case 'NONE':
       return '답글 금지';
     default:
       return '알 수 없음';

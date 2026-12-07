@@ -61,7 +61,6 @@ function deliverWithRetry(sender, notification, attemptsLeft) {
     if (attemptsLeft <= 1) {
       return false;
     }
-    // [GoodCode][API-04] arguments.callee 대신 함수 이름으로 재귀 호출
     return deliverWithRetry(sender, notification, attemptsLeft - 1);
   }
 }

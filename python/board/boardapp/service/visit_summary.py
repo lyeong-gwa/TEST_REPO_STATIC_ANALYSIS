@@ -34,3 +34,16 @@ def load_visits(text):
 def lookup_visits(visits, day):
     """일자별 방문 수를 찾는다."""
     count = visits.get(day)
+    # [GoodCode][NUL-10] is 연산자로 None 비교
+    if count is None:
+        raise KeyError("방문 기록이 없습니다: %s" % day)
+    return count
+
+
+def format_day(day):
+    """일자를 표시용으로 바꾼다."""
+    return day.replace("-", ".")
+
+
+def labels(days):
+    """일자 목록을 표시용으로 바꾼다."""

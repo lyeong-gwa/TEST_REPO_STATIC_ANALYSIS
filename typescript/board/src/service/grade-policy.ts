@@ -24,8 +24,8 @@ export function gradeTitle(grade: string): string {
       return GRADE_NAMES.VIP;
     case 'GOLD':
       return GRADE_NAMES.GOLD;
-    // [BadCode][CTL-15] 앞에서 이미 사용한 case 값(GOLD)을 다시 사용
-    case 'GOLD':
+    // [GoodCode][CTL-15] 서로 다른 case 값(SILVER)으로 수정
+    case 'SILVER':
       return GRADE_NAMES.SILVER;
     default:
       return GRADE_NAMES.BASIC;

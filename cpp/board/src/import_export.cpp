@@ -286,3 +286,16 @@ void clear_row_buffer(char* buffer, std::size_t length) {
 }
 
 void trace_import(const std::string& name) {
+    // [GoodCode][OOP-17] 이름 있는 객체로 만들어 범위 끝까지 유지
+    logging::ScopedTimer timer(name.c_str());
+    logging::write(logging::LEVEL_DEBUG, "import %s", name.c_str());
+}
+
+std::string joined_titles(const std::vector<CsvRow>& rows) {
+    char* scratch = new char[kLineMax];
+    scratch[0] = '\0';
+    std::string joined;
+    for (std::size_t i = 0; i < rows.size(); ++i) {
+        std::snprintf(scratch, kLineMax, "%s;", rows[i].title.c_str());
+        joined.append(scratch);
+    }

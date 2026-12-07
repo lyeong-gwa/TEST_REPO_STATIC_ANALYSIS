@@ -75,8 +75,7 @@ class ReportService {
     }
 
     fun elapsed(rows: List<ReportRow>): Int {
-        // [BadCode][BLK-11] 읽지 않는 지역 변수
-        val startedAt = System.nanoTime()
+        // [GoodCode][BLK-11] 읽지 않는 지역 변수 제거
         return rows.size
     }
 

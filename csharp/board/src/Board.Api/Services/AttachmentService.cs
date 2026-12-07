@@ -147,7 +147,8 @@ public sealed class AttachmentService
     {
         var known = new HashSet<string>(_attachments.FindAllStoredNames(), StringComparer.Ordinal);
         int removed = 0;
-        foreach (string file in Directory.EnumerateFiles(_root))
+        // [GoodCode][COL-26] Where 로 삭제 대상 파일을 먼저 걸러냄
+        foreach (string file in Directory.EnumerateFiles(_root).Where(f => !known.Contains(Path.GetFileName(f))))
         {
             if (!known.Contains(Path.GetFileName(file)))
             {

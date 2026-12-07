@@ -94,3 +94,12 @@ def stat_report_status(rows):
 
 def stat_report_price(unit, count):
     """통계 단가와 수량으로 금액을 계산한다."""
+    # [GoodCode][DCL-09] 계산한 값을 그대로 사용함
+    price = unit * count
+    return price
+
+
+def stat_report_titles_with_owner(rows):
+    """통계 항목, 하위 항목, 그리고 항목 소유자의 제목을 모은다."""
+    titles = []
+    for row in rows:

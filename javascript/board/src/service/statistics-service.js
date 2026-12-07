@@ -73,8 +73,6 @@ class StatisticsService {
 
   summary(now) {
     const current = now || Date.now();
-    // [BadCode][BLK-11] 값을 할당했지만 사용하지 않는 변수
-    const startedAt = Date.now();
     const posts = this.posts.findAll();
     const comments = this.comments.findAll(comment => !comment.deleted);
     const visible = posts.filter(post => post.status === PostStatus.PUBLISHED);

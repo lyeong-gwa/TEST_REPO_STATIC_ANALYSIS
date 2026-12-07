@@ -1,6 +1,6 @@
 const express = require('express');
 const { requireMember } = require('../middleware/auth');
-// [BadCode][BLK-11] require 했지만 사용하지 않는 변수
+// [BadCode][BLK-11][BLK-17] require 했지만 사용하지 않는 변수
 const logger = require('../../support/logger');
 const { parseId, toCommentResponse, toCommentThread } = require('../http-helpers');
 

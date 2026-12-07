@@ -1,0 +1,26 @@
+// 게시판 서비스 인터페이스 (TypeScript 타입 선언)
+export interface PostItem {
+  id: number;
+}
+
+export interface CommentItem {
+  id: number;
+}
+
+export interface PostService {
+  listPosts(): PostItem[];
+  // [BadCode][OOP-32] 앞의 시그니처가 항상 선택되어 도달할 수 없는 오버로드
+  listPosts(): number[];
+}
+
+export interface CommentService {
+  listComments(): CommentItem[];
+  // [BadCode][OOP-32] 앞의 시그니처가 항상 선택되어 도달할 수 없는 오버로드
+  listComments(): string[];
+}
+
+export interface TagService {
+  collect<T>(): Array<T>;
+  // [BadCode][OOP-32] 타입 매개변수 차이만 있어 도달할 수 없는 오버로드
+  collect(): Array<any>;
+}

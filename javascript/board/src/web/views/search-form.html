@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>검색</title>
+</head>
+<body>
+  <form action="/search" method="get">
+    <!-- [BadCode][FRM-08] id 값에 공백 포함 -->
+    <input type="text" id="search keyword" name="q" value="{{keyword}}">
+    <button type="submit">검색</button>
+  </form>
+</body>
+</html>

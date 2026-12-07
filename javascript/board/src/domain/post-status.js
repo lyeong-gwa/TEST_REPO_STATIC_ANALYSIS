@@ -40,6 +40,7 @@ function statusWeight(code) {
       weight = 3;
       break;
     case PostStatus.DRAFT:
+      // [BadCode][BLK-11] 아래 라벨로 흘러내려 이 대입이 덮어써짐
       weight = 1;
     // [BadCode][CTL-11][CTL-16] case 키워드가 빠져 HIDDEN 이 일반 라벨이 됨 (DRAFT 가 흘러내림)
     HIDDEN:

@@ -30,8 +30,6 @@ class Post {
 
   set title(value) {
     this.titleText = String(value).trim();
-    // [BadCode][FUN-03] setter 에서 값을 반환
-    return this.titleText;
   }
 
   get visibility() {

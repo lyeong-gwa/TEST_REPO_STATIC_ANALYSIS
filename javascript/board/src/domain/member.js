@@ -40,8 +40,6 @@ class Member {
 
   set nickname(value) {
     this.nicknameText = normalizeWhitespace(value);
-    // [BadCode][FUN-03] setter 에서 값을 반환
-    return this.nicknameText;
   }
 }
 

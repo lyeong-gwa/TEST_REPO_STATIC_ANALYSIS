@@ -52,8 +52,7 @@ class MemberService {
     if (isBlank(source.nickname)) {
       throw new InvalidInputError('닉네임을 입력하세요.');
     }
-    // [BadCode][CTL-16] if 문에 라벨 사용
-    emailCheck: if (typeof source.email !== 'string' || !EMAIL_PATTERN.test(source.email)) {
+    if (typeof source.email !== 'string' || !EMAIL_PATTERN.test(source.email)) {
       throw new InvalidInputError('이메일 형식이 올바르지 않습니다.');
     }
     if (typeof source.password !== 'string' || source.password.length < PASSWORD_MIN_LENGTH) {

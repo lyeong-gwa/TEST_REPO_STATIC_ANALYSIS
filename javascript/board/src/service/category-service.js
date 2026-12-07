@@ -16,8 +16,7 @@ class CategoryService {
 
   list(writableOnly) {
     const all = this.categories.findAll();
-    // [BadCode][STY-10] - 양쪽이 같은 표현식(a.sortOrder)이라 항상 0
-    all.sort((a, b) => a.sortOrder - a.sortOrder || a.id - b.id);
+    all.sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id);
     if (writableOnly) {
       return all.filter(category => category.writable);
     }
@@ -66,8 +65,6 @@ class CategoryService {
 
   rename(admin, id, name) {
     this.assertAdmin(admin);
-    // [BadCode][STY-06] 매개변수를 자기 자신에게 재할당
-    name = name;
     const trimmed = normalizeWhitespace(String(name || ''));
     if (trimmed.length === 0) {
       throw new InvalidInputError('게시판 이름을 입력하세요.');

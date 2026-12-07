@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>글쓰기</title>
+</head>
+<body>
+  <form action="/posts" method="post">
+    <!-- [BadCode][FRM-08] id 값에 공백 포함 -->
+    <input type="text" id="post title" name="title" value="{{title}}">
+    <textarea name="body">{{body}}</textarea>
+    <button type="submit">등록</button>
+  </form>
+</body>
+</html>

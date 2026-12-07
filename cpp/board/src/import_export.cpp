@@ -111,3 +111,20 @@ bool validate_rows(const std::vector<CsvRow>& rows) {
 
 const char* column_name(int column) {
     const char* name = "";
+    // [GoodCode][CTL-03] default 를 추가한 switch
+    switch (column) {
+        case 0:
+            name = "제목";
+            break;
+        case 1:
+            name = "작성자";
+            break;
+        case 2:
+            name = "조회수";
+            break;
+        default:
+            name = "";
+            break;
+    }
+    return name;
+}

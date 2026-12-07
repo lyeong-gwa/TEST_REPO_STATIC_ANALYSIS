@@ -45,8 +45,8 @@ export function addBonus(total: number, bonus: number): number {
 }
 
 export function addStreak(total: number, streak: number): number {
-  // [BadCode][BLK-20] 비교식만 있어 아무 효과가 없음 (대입 의도)
-  total == total + streak * 2;
+  // [GoodCode][BLK-20] 비교(==)가 아닌 대입(=)으로 수정
+  total = total + streak * 2;
   return total;
 }
 

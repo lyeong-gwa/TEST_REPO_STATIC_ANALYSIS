@@ -12,8 +12,8 @@ object TextUtils {
     }
 
     fun scoreWithBonus(base: Int, extra: Int, ratio: Int): Int {
-        // [BadCode][STY-04] 공백이 연산자 우선순위와 다르게 보이는 식
-        return base+extra * ratio
+        // [GoodCode][STY-04] 공백을 우선순위에 맞게 정리
+        return base + extra * ratio
     }
 
     fun excerpt(text: String, max: Int): String =

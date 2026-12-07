@@ -27,3 +27,12 @@ def view_bonus(views):
 def export_lines(rows):
     """내보낼 행을 줄 목록으로 만든다."""
     lines = []
+    # [GoodCode][CTL-26] else 를 제거하고 반복문 뒤로 이동
+    for row in rows:
+        lines.append(",".join(row))
+    lines.append("# 끝")
+    return lines
+
+
+def take_next(queue, expected):
+    """대기열 맨 앞 번호를 꺼내 기대한 번호인지 확인한다."""

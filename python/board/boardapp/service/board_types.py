@@ -57,3 +57,25 @@ class ReplyNode(CommentNode):
 
 class BoardPost:
     """일반 게시글 저장 처리."""
+
+    # [GoodCode][OOP-40] 재정의 메서드와 같은 인자 구성으로 맞춤
+    def save(self, writer):
+        """일반 게시글을 저장한 결과 문구를 돌려준다."""
+        return "post by " + writer
+
+
+class NoticePost(BoardPost):
+    """공지 게시글 저장 처리."""
+
+    def save(self, writer=""):
+        """공지 게시글을 저장한 결과 문구를 돌려준다."""
+        return "notice by " + writer
+
+
+def register_notice():
+    """관리자 이름으로 공지 게시글을 저장한다."""
+    return NoticePost().save("admin")
+
+
+class ReplyFormat:
+    """답글 표시 형식."""

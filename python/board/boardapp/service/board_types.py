@@ -153,3 +153,25 @@ class ProfileView:
 
 class AdminProfileView(ProfileView):
     """관리자 프로필 화면 처리."""
+
+    # [GoodCode][OOP-40] 상위 메서드와 같은 인자를 받음
+    def rename(self, new_name):
+        """관리자 별명을 바꾼 결과 문구를 만든다."""
+        return "admin rename " + new_name
+
+
+def rename_admin():
+    """관리자 별명을 바꾼다."""
+    return AdminProfileView().rename("운영자")
+
+
+class CommentEditor:
+    """댓글 수정 처리."""
+
+    def edit(self, text):
+        """새 내용으로 수정한 결과 문구를 만든다."""
+        return "edit " + text
+
+
+class LockedCommentEditor(CommentEditor):
+    """잠긴 댓글 수정 처리."""

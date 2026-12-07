@@ -92,3 +92,9 @@ int count_rated(const std::vector<Review>& reviews) {
     int rated = 0;
     for (std::size_t i = 0; i < reviews.size(); ++i) {
         const Review& current = reviews[i];
+        // [GoodCode][STY-28] 비교식을 괄호로 묶어 대입 의도를 분명히 함
+        hasStars = (current.stars() > 0);
+        if (hasStars) {
+            rated++;
+        }
+    }

@@ -233,3 +233,15 @@ std::string first_visible_text(const std::vector<Review>& reviews) {
     while (idx < reviews.size()) {
         if (reviews[idx].state != REVIEW_VISIBLE) {
             idx++;
+            // [GoodCode][CTL-09] 실제 반복 조건(while)을 사용하므로 continue 가 다음 반복으로 이어진다
+            continue;
+        }
+        out.append(reviews[idx].text);
+        out.append("\n");
+        idx++;
+    }
+    return out;
+}
+
+std::string reviewer_label(MemberRole role) {
+    char label[32];

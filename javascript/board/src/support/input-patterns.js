@@ -86,3 +86,8 @@ function hasRepeatedLine(text) {
 }
 
 function hasEchoedTag(html) {
+  // [GoodCode][REG-06] 존재하는 1번 그룹을 참조
+  return /<(\w+)>.*<\/\1>/.test(html);
+}
+
+function isAdminPath(path) {

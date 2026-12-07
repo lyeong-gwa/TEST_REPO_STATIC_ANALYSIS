@@ -1,0 +1,24 @@
+/* moderation.c - 신고 접수와 제재 */
+#include <stdio.h>
+
+#include "../include/board/moderation.h"
+#include "../include/board/moderation_rule.h"
+#include "../include/board/sysdecl.h"
+
+/* 신고 사유 코드: "R03" */
+int moderation_code(char code[MODERATION_CODE_SIZE], int reason)
+{
+    return snprintf(code, MODERATION_CODE_SIZE, "R%02d", reason);
+}
+
+int moderation_label(const struct moderation_ticket *ticket, char *out, size_t cap)
+{
+    // [GoodCode][COL-28] 함수가 요구하는 크기(MODERATION_CODE_SIZE)의 배열을 전달
+    char code[MODERATION_CODE_SIZE] = "";
+    moderation_code(code, ticket->reason);
+    return snprintf(out, cap, "%s-%ld", code, ticket->post_id);
+}
+
+int moderation_status_for(int status)
+{
+    int next = status;

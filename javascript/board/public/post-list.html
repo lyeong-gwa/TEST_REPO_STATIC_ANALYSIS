@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>게시글 목록</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/post-list.js"></script>
+</head>
+<body ng-app="postApp" ng-controller="PostListCtrl">
+  <h1>게시글 목록</h1>
+  <ul>
+    <li ng-repeat="item in items">
+      <!-- [GoodCode][FRM-03] ng-href 사용 -->
+      <a ng-href="/api/posts/{{item.id}}">{{item.title}}</a>
+    </li>
+  </ul>
+  <form action="/api/posts" method="post">

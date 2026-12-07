@@ -33,8 +33,8 @@ class ReportService {
 
     /** 작성자 줄. */
     fun byline(row: ReportRow): String {
-        // [BadCode][STR-10] 형식 문자열이 쓰지 않는 인자를 전달
-        return Formatter().format("by %s", row.author.name, row.author.email).toString()
+        // [GoodCode][STR-10] 자리표시자와 인자 수를 맞춤
+        return Formatter().format("by %s <%s>", row.author.name, row.author.email).toString()
     }
 
     fun idsLine(ids: IntArray): String {

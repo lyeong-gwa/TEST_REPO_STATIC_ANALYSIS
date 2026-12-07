@@ -126,3 +126,10 @@ public static class ReportFormatter
     /// <summary>페이지 표기.</summary>
     public static string PageLabel(int page, int total)
     {
+        // [GoodCode][STR-17] ToString() 호출 제거
+        return "쪽 " + page + "/" + total;
+    }
+
+    /// <summary>게시 상태 표기.</summary>
+    public static string StatusLabel(PostStatus status)
+    {

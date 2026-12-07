@@ -16,3 +16,13 @@ function archiveAttachment(path, archivePath) {
   const input = fs.createReadStream(path);
   const output = fs.createWriteStream(archivePath);
   output.on('error', error => logger.error('보관 쓰기 실패', { archivePath, message: error.message }));
+  // [GoodCode][EXC-13] 원본 스트림에도 error 핸들러 등록
+  input.on('error', error => logger.error('보관 읽기 실패', { path, message: error.message }));
+  input.pipe(output);
+  return output;
+}
+
+function mirrorAttachment(source, target) {
+  const reader = fs.createReadStream(source);
+  const writer = fs.createWriteStream(target);
+  writer.on('error', error => logger.error('미러 쓰기 실패', { target, message: error.message }));

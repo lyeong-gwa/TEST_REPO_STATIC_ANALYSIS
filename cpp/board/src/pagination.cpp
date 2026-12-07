@@ -172,3 +172,15 @@ const char* page_mode(int flags) {
     if (permission::has_any(flags, permission::PERM_MODERATE)) {
         mode = permission::POLICY_REVIEW;
     }
+    // [GoodCode][STY-29] 동등 비교 연산자(==) 사용
+    if (mode == permission::POLICY_OPEN) {
+        return "normal";
+    }
+    return "moderated";
+}
+
+char* make_page_buffer(std::size_t length) {
+    return static_cast<char*>(std::calloc(length + 1, sizeof(char)));
+}
+
+void release_page_buffer(char* buffer) {

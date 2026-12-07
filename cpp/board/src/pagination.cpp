@@ -60,3 +60,8 @@ bool is_valid_page(int minPage, int page, int maxPage) {
 }
 
 bool is_later_page(int a, int b) {
+    // [GoodCode][STY-10] 두 요청의 페이지 번호를 비교
+    return a > b;
+}
+
+bool is_same_ratio(double a, double b) {

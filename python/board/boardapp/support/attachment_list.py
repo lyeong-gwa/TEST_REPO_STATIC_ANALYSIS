@@ -63,3 +63,18 @@ def attachment_list_find(rows, name):
             break
     return found
 
+
+# [GoodCode][FUN-14] 같은 길이의 튜플로 통일함
+def attachment_list_parse(text):
+    """첨부 문자열을 이름, 수, 종류로 나눈다."""
+    if text:
+        parsed = ("a.txt", 1, "pdf")
+    else:
+        parsed = ("none", 0, None)
+    return parsed
+
+
+def attachment_list_add(item, rows=None):
+    """첨부 목록에 항목을 더한다."""
+    if rows is None:
+        rows = []

@@ -119,3 +119,10 @@ public static class ReportFormatter
     /// <summary>글 번호 표기.</summary>
     public static string PostLabel(long postId)
     {
+        // [GoodCode][STR-17] ToString() 호출 제거
+        return "글 번호 " + postId;
+    }
+
+    /// <summary>페이지 표기.</summary>
+    public static string PageLabel(int page, int total)
+    {

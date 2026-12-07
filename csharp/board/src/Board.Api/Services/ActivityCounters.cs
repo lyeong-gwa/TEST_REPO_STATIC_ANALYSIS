@@ -34,3 +34,30 @@ public sealed class ActivityCounters
 
     public void RecordDownload()
     {
+        // [GoodCode][CON-17] 전용 private 객체로 잠금
+        lock (_sync)
+        {
+            _downloads++;
+        }
+    }
+}
+
+/// <summary>알림 문구, 메일 주소, 중복 방지 키를 모았다가 비우는 대기열.</summary>
+public sealed class PendingNotices
+{
+    private readonly object _sync = new object();
+    private List<string> _messages = new List<string>();
+    private List<string> _recipients = new List<string>();
+    private HashSet<string> _seen = new HashSet<string>();
+
+    public void Add(string recipient, string message)
+    {
+        _messages.Add(message);
+        _recipients.Add(recipient);
+        _seen.Add(recipient + ":" + message);
+    }
+
+    public int Count => _messages.Count;
+
+    public List<string> FlushMessages()
+    {

@@ -46,3 +46,10 @@ public static class PostListings
     /// <summary>태그 배열을 복사한다.</summary>
     public static string[] TagArray(IEnumerable<string> tags)
     {
+        // [GoodCode][COL-27] Select 없이 ToArray 만 호출
+        return tags.ToArray();
+    }
+
+    /// <summary>글이 하나도 없는지 확인한다.</summary>
+    public static bool HasNoPosts(List<Post> posts)
+    {

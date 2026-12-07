@@ -33,3 +33,9 @@ public sealed class PostDraft
     {
         return new List<string>(_tags);
     }
+
+    // [GoodCode][OOP-20] 첨부 이름 목록의 복사본을 반환
+    public List<string> GetAttachmentNames()
+    {
+        return new List<string>(_attachmentNames);
+    }

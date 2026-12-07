@@ -91,8 +91,8 @@ export function hasEchoedTag(html: string): boolean {
 }
 
 export function isAdminPath(path: string): boolean {
-  // [BadCode][REG-07] ^ 앞에 문자가 있어 절대 일치하지 않음
-  return /[a-z]+^[0-9]+/.test(path);
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\/admin\/[0-9]+/.test(path);
 }
 
 export function isPostDetailPath(path: string): boolean {

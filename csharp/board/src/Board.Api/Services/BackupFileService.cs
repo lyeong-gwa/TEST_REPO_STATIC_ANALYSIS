@@ -23,3 +23,13 @@ public sealed class BackupFileService
     {
         long length = 0;
         length = new FileInfo(path).Length;
+        // [GoodCode][EXC-01] 검사와 예외는 finally 없이 일반 흐름에서 처리
+        if (length == 0)
+        {
+            throw new InvalidInputException("빈 백업 파일입니다.");
+        }
+        return length;
+    }
+
+    public void Rotate(string path)
+    {

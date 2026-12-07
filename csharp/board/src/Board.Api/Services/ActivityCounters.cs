@@ -120,3 +120,24 @@ public sealed class JobSignal
     {
         lock (_queueLock)
         {
+            // [GoodCode][CON-18] 잠근 객체에서 대기
+            Monitor.Wait(_queueLock, millis);
+        }
+    }
+}
+
+/// <summary>사이트 전체 통계. 모든 인스턴스가 같은 static 카운터를 공유한다.</summary>
+public sealed class SiteStatistics
+{
+    private static int _pageViews;
+    private static int _logins;
+    private static int _searches;
+
+    public static int PageViews => Volatile.Read(ref _pageViews);
+
+    public static int Logins => Volatile.Read(ref _logins);
+
+    public static int Searches => Volatile.Read(ref _searches);
+
+    public void RecordPageView()
+    {

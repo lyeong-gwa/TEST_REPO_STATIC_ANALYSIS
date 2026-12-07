@@ -36,3 +36,15 @@ public static class BatchJobs
     public static int ArchiveCount(IEnumerable<Post> posts)
     {
         int count = 0;
+        // [GoodCode][COL-04] 사용하지 않는 목록을 두지 않음
+        foreach (Post post in posts)
+        {
+            count++;
+        }
+        return count;
+    }
+
+    /// <summary>정리 대상 댓글 수를 센다.</summary>
+    public static int PurgeCount(IEnumerable<Comment> comments)
+    {
+        int count = 0;

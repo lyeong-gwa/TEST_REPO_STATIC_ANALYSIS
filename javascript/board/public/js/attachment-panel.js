@@ -16,3 +16,10 @@ angular.module('attachApp').controller('AttachListCtrl', ['$http', '$scope', fun
     $scope.items = res.data;
   });
 }]);
+
+// [GoodCode][FRM-02] 중복된 의존성 선언을 제거함
+angular.module('attachApp').controller('AttachEditCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.save = function (item) {
+    $http.post('/api/attachments', item);
+  };
+}]);

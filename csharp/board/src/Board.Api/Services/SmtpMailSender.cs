@@ -32,7 +32,7 @@ public sealed class SmtpMailSender
             "DATA",
             "Subject: " + subject + "\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n" + body + "\r\n.",
         };
-        // [GoodCode][RES-04] using 으로 소켓을 자동 해제하고 명시적으로 Close
+        // [GoodCode][RES-04][RES-07] using 으로 소켓을 자동 해제하고 명시적으로 Close
         using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
         {
             try

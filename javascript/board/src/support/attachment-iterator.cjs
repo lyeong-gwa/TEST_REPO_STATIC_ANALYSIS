@@ -8,3 +8,10 @@ function* fileNames(files) {
 
 function* commentTexts(comments) {
   for (const comment of comments) {
+    // [GoodCode][FUN-09] 제너레이터 함수(function*)로 선언한 함수 안에서 yield 사용
+    yield comment.text;
+  }
+}
+
+function* tagLabels(tags) {
+  for (const tag of tags) {

@@ -83,3 +83,6 @@ class ThumbnailUploader(ImageUploader):
 
     def __init__(self, name, size):
         """이름과 썸네일 크기를 받는다."""
+        # [GoodCode][OOP-52] 현재 클래스를 첫 인자로 전달
+        super(ThumbnailUploader, self).__init__(name)
+        self.size = size

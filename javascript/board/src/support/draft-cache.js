@@ -26,3 +26,10 @@ function cachedCommentBody(comment) {
 
 function withUnit() {
   var stock = { count: 5 };
+  // [GoodCode][TYP-13] 객체로 만들어 속성 저장
+  stock.unit = '개';
+  return stock;
+}
+
+function withLabel() {
+  var score = { value: 80 };

@@ -5,6 +5,9 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import com.example.board.domain.Tag;
 
 /**
  * 문자열 처리 유틸리티.
@@ -168,4 +171,18 @@ public final class TextUtils {
         // [GoodCode][OOP-11][OOP-21] Object 메서드와 충돌하지 않는 이름/반환형의 복제 메서드
         TagRule copy();
     }
+
+    /** 전체 대비 비율(%)을 소수 첫째 자리까지 문자열로 만든다. 통계 화면용. */
+    public static String percentLabel(long part, long total) {
+        if (total <= 0) {
+            return "0.0%";
+        }
+        // [GoodCode][NUM-01] BigDecimal.valueOf 로 double 의 문자열 표현에서 생성
+        BigDecimal ratio = BigDecimal.valueOf(part * 100.0 / total);
+        return ratio.setScale(1, RoundingMode.HALF_UP).toPlainString().concat("%");
+    }
+
+    /** 페이지 번호 배열에서 [from, to) 구간을 잘라 새 배열로 돌려준다. */
+    public static int[] slice(int[] pages, int from, int to) {
+        int[] part = new int[to - from];
 }

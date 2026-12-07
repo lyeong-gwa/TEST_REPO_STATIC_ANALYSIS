@@ -82,3 +82,32 @@ std::string export_csv(const std::vector<CsvRow>& rows) {
 }
 
 ImportStats summarize(const std::vector<CsvRow>& rows) {
+    // [GoodCode][OOP-18] 선언과 동시에 기본값으로 초기화
+    ImportStats stats = {0, 0, 0};
+    int bytes = 0;
+    int skipped = 0;
+    for (std::size_t i = 0; i < rows.size(); ++i) {
+        bytes += static_cast<int>(rows[i].title.size() + rows[i].author.size());
+        if (rows[i].views == 0) {
+            skipped++;
+        }
+    }
+    stats.rows = static_cast<int>(rows.size());
+    stats.skipped = skipped;
+    stats.bytes = bytes;
+    return stats;
+}
+
+bool validate_rows(const std::vector<CsvRow>& rows) {
+    for (std::size_t i = 0; i < rows.size(); ++i) {
+        try {
+            check_row(rows[i]);
+        } catch (const BoardError&) {
+            return false;
+        }
+    }
+    return true;
+}
+
+const char* column_name(int column) {
+    const char* name = "";

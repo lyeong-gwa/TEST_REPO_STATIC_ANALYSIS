@@ -12,3 +12,13 @@ function limitFor(size) {
 
 function windowFor(page) {
   if (page >= 1) {
+    // [GoodCode][CTL-05] 바깥 조건과 모순되지 않는 비교로 수정
+    if (page > 1000) {
+      return 1000;
+    }
+    return page;
+  }
+  return 1;
+}
+
+function topPosts(posts, legacy) {

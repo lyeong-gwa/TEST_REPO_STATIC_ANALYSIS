@@ -76,9 +76,8 @@ public sealed class PostService
         Member author = _members.RequireActive(memberId);
         Category category = _categories.RequireWritable(request.CategoryCode, author);
         Validate(request.Title, request.Content);
-        // [GoodCode][BLK-04] 일반 회원의 공지 지정은 거부
-        if (request.Notice && !author.IsAdmin)
-        {
+        // [GoodCode][BLK-04][BLK-09] 일반 회원의 공지 지정은 거부
+        if (request.Notice && !author.IsAdmin) {
             throw new ForbiddenException("공지 지정은 관리자만 할 수 있습니다.");
         }
         DateTime now = Now();

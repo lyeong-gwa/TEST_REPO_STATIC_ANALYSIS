@@ -22,10 +22,10 @@ class PostTitleLookup(entries: Map<String, Long>) : TitleLookup(entries) {
 
 /** 태그로 찾는 색인. */
 open class TagLookup(protected val entries: Map<String, Int>) {
-    // [BadCode][OOP-09] 하위 클래스의 find(String) 과 혼동되는 find(Any) 오버로딩
     open fun find(key: Any): Int? = entries[key.toString()]
 }
 
 class CategoryTagLookup(entries: Map<String, Int>) : TagLookup(entries) {
-    fun find(key: String): Int? = entries[key.uppercase()]
+    // [GoodCode][OOP-09] 하위 클래스의 메서드 이름을 바꿔 오버로딩 혼동을 없앰
+    fun findByTag(key: String): Int? = entries[key.uppercase()]
 }

@@ -55,8 +55,8 @@ export function reserveSlots(count: number): PinSlot[] {
   for (let n = 0; n < count; n++) {
     slots.push(new PinSlot(n));
   }
-  // [BadCode][FUN-08] 반환값이 없는 생성자 함수의 결과를 일반 호출로 사용
-  const spare = PinSlot(count);
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  const spare = new PinSlot(count);
   slots.push(spare);
   return slots;
 }

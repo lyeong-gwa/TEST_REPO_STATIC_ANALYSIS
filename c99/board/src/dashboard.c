@@ -136,3 +136,6 @@ int dashboard_ratio_steps(void)
 
 int dashboard_retention(int days)
 {
+    // [GoodCode][DCL-11] legacy.h 에 원형을 선언해 두고 호출
+    return legacy_retention(days);
+}

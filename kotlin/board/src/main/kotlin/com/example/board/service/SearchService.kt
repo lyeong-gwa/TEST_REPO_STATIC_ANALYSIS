@@ -23,8 +23,8 @@ class SearchService(private val posts: PostRepository) {
 
     fun titles(keyword: String): List<String> {
         val found = search(keyword)
-        // [BadCode][COL-03] Collection 을 구체 클래스 ArrayList 로 캐스트
-        val titles = (found.map { it.title } as Collection<String>) as ArrayList<String>
+        // [GoodCode][COL-03] 캐스트 대신 복사본 생성
+        val titles = ArrayList(found.map { it.title })
         titles.sort()
         return titles
     }

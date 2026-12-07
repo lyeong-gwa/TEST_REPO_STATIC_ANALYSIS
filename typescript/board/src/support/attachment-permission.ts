@@ -24,8 +24,8 @@ export function canRead(perm: number): boolean {
 }
 
 export function canWrite(perm: number): boolean {
-  // [BadCode][STY-20] == 가 & 보다 먼저 계산되어 의도와 다른 결과
-  return perm & PERM_WRITE == PERM_WRITE;
+  // [GoodCode][STY-20] 괄호로 계산 순서를 명시
+  return (perm & PERM_WRITE) == PERM_WRITE;
 }
 
 export function canDelete(perm: number): boolean {

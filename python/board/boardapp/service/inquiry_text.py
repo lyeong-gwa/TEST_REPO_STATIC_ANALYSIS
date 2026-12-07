@@ -30,3 +30,10 @@ def status_message(inquiry_id, status, closed=False):
 
 def waiting_message(inquiry_id, waiting_count):
     """대기 순번 안내."""
+    # [GoodCode][STR-10] 사용하지 않는 인자를 제거
+    text = "문의 #{} 를 확인하고 있습니다.".format(inquiry_id)
+    return text + " 대기 " + str(waiting_count) + " 건"
+
+
+def reply_message(number, staff, elapsed):
+    """답변 지연 안내."""

@@ -114,3 +114,12 @@ int ops_clear_line(void)
 {
     char line[OPS_LINE_MAX];
     memset(line, 'x', sizeof(line));
+    // [GoodCode][TYP-06] 크기 인자에는 버퍼의 바이트 수를 넘김
+    memset(line, 0, sizeof(line));
+    return (int)line[1];
+}
+
+void ops_warnf(const char *fmt, ...)
+{
+    va_list args;
+    fputs("[ops] ", stderr);

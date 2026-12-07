@@ -47,3 +47,8 @@ def search_log_has(name):
 
 def search_log_read():
     """검색 한 건의 이름, 수, 종류를 읽는다."""
+    # [GoodCode][DCL-12] 변수와 값의 개수를 일치시킴
+    name, count, kind = ("a.txt", 3, "pdf")
+    result = (name, count, kind)
+    return result
+

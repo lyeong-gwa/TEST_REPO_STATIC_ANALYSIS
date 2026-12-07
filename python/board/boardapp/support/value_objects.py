@@ -196,3 +196,16 @@ class UploadDraft:
         """파일 이름과 크기를 기억한다."""
         self.name = name
         self.size = size
+        # [GoodCode][OOP-36] 유효 여부를 속성에 저장함
+        self.valid = self.size > 0
+
+
+class PostOwner:
+    """게시글 작성자 확인용 객체."""
+
+    def __init__(self, member_id):
+        """작성자 회원 번호를 기억한다."""
+        self.member_id = member_id
+
+    def is_owner(self, member_id):
+        """주어진 회원이 작성자인지 확인한다."""

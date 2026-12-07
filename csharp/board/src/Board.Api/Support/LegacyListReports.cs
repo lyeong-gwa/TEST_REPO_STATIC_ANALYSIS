@@ -20,3 +20,10 @@ public sealed class LegacyListReports
 
     public bool AllVisible(List<Post> posts)
     {
+        // [GoodCode][COL-21] All 로 모든 요소를 검사
+        return posts.All(post => post.IsVisible);
+    }
+
+    public int TotalNameLength(ArrayList names)
+    {
+        int total = 0;

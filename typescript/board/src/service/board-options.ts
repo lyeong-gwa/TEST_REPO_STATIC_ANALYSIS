@@ -17,7 +17,7 @@ interface BoardOptionConstructor {
   (key: string, value: string): BoardOption;
 }
 
-// [BadCode][API-21] new 로 호출하는 곳과 일반 호출하는 곳이 섞인 생성자 함수
+// [GoodCode][API-21] 모든 호출을 new 로 통일한 생성자 함수
 const BoardOption = function (this: BoardOption, key: string, value: string): void {
   this.key = key;
   this.value = value;

@@ -24,3 +24,8 @@ export default class NotificationBellView extends React.Component<NotificationBe
   }
 
   updateRemaining(): void {
+    // [GoodCode][FRM-10] 업데이터 함수의 인자 사용
+    this.setState((s, p) => ({ remaining: p.limit - s.unread }));
+  }
+
+  componentDidMount(): void {

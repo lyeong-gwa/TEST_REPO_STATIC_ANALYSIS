@@ -105,8 +105,8 @@ export class BookmarkService {
   }
 
   updateUrl(entry: Bookmark, url: string): Bookmark {
-    // [BadCode][OOP-29] this 없이 호출하여 클래스 메서드가 아닌 전역 함수를 참조
-    entry.url = normalize(url);
+    // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+    entry.url = this.normalize(url);
     return entry;
   }
 }

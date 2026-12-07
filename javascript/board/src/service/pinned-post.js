@@ -32,3 +32,19 @@ function createSlots(count) {
   for (let i = 0; i < count; i++) {
     slots.push(new PinSlot(i));
   }
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  const spare = new PinSlot(count);
+  slots.push(spare);
+  return slots;
+}
+
+class PinOrder {
+  constructor() {
+    this.position = 0;
+  }
+
+  get order() {
+    return this.position;
+  }
+
+  set order(value) {

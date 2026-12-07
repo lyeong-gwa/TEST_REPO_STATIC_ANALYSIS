@@ -71,3 +71,12 @@ long point_sum(const long *amounts, size_t count)
     long total = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        long amount = amounts[i];
+        total += amount;
+    }
+    return total;
+}
+
+long point_expire(struct point_account *account)
+{

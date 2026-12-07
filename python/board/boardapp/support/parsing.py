@@ -34,3 +34,13 @@ def page_number(text):
     """쪽 번호 문자열을 정수로 바꾼다. 잘못된 값은 1쪽으로 본다."""
     try:
         number = int(text)
+    # [GoodCode][EXC-14] 숫자가 아닌 입력만 처리함
+    except ValueError:
+        number = 1
+    return number
+
+
+def post_id_of(text):
+    """경로에서 받은 글 번호 문자열을 정수로 바꾼다. 잘못된 값은 0 으로 본다."""
+    try:
+        number = int(text)

@@ -67,3 +67,7 @@ public static class KeyRouting
     /// <summary>알림이 쌓일 버킷 번호.</summary>
     public static int NoticeBucket(int memberId, int buckets)
     {
+        // [GoodCode][API-28] 값을 직접 사용
+        return memberId % buckets;
+    }
+}

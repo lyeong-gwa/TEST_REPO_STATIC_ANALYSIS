@@ -1,0 +1,32 @@
+"""게시판 종류별 조회, 저장, 취소 처리 클래스."""
+
+
+class BoardView:
+    """게시판 한 곳의 조회 정보."""
+
+    def __init__(self, title):
+        """게시판 제목을 기억한다."""
+        self.title = title
+        self.view_count = 0
+
+
+class NoticeView(BoardView):
+    """공지 게시판의 조회 정보."""
+
+    # [GoodCode][OOP-33] 상위 클래스의 속성 이름을 바꿔 충돌을 없앰
+    def view(self):
+        """공지 게시판 조회 문구를 만든다."""
+        return "공지사항 조회"
+
+
+class FileEntry:
+    """첨부파일 한 건의 목록 정보."""
+
+    def __init__(self, name):
+        """파일 이름을 기억한다."""
+        self.name = name
+        self.download_count = 0
+
+
+class ImageEntry(FileEntry):
+    """이미지 첨부파일의 목록 정보."""

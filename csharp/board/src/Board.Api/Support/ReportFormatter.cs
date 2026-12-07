@@ -101,3 +101,12 @@ public static class ReportFormatter
     /// <summary>제목을 해시 태그로 만든다.</summary>
     public static string HashTag(string title)
     {
+        // [GoodCode][STR-15] 문자열로 초기값 지정
+        var sb = new StringBuilder("#");
+        sb.Append(title.Replace(" ", ""));
+        return sb.ToString();
+    }
+
+    /// <summary>제목 앞에 구분선을 붙인다.</summary>
+    public static string Divider(string title)
+    {

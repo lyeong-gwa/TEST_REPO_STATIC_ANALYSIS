@@ -25,3 +25,16 @@ def export_board(board, path):
 def find_board(board_id, boards):
     """게시판을 찾는다."""
     board = boards.get(board_id)
+    # [GoodCode][NUL-10] is 연산자로 None 비교
+    if board is None:
+        raise KeyError("게시판이 없습니다: %s" % board_id)
+    return board
+
+
+def normalize_title(title):
+    """제목 앞뒤 공백을 지운다."""
+    return title.strip()
+
+
+def clean_titles(titles):
+    """제목 목록의 공백을 정리한다."""

@@ -184,3 +184,15 @@ int parse_stars(const std::string& text) {
 int stars_or_default(const std::string& text) {
     try {
         return parse_stars(text);
+    // [GoodCode][EXC-22] const 참조로 catch
+    } catch (const BoardError& error) {
+        logging::write(logging::LEVEL_DEBUG, "bad stars (%d)", static_cast<int>(error.code()));
+        return kDefaultStars;
+    }
+}
+
+int stars_or_zero(const std::string& text) {
+    try {
+        return parse_stars(text);
+    } catch (const std::bad_alloc&) {
+        return -1;

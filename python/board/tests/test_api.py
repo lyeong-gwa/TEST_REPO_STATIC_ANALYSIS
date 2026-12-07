@@ -46,7 +46,9 @@ def test_comments_api(client):
     tree = client.get("/api/posts/3/comments").get_json()
     assert [c["content"] for c in tree][-1] == "123"
     login(client, USER2)
-    assert client.delete(f"/api/comments/{comment_id}").status_code == 403
+    # [GoodCode][AST-03] 요청 결과를 먼저 변수에 받고 그 값을 검사함
+    refused = client.delete(f"/api/comments/{comment_id}")
+    assert refused.status_code == 403
 
 
 def test_search_and_categories(client):
@@ -71,7 +73,8 @@ def test_attachment_upload_download(client):
     assert download.data == b"lunch menu"
     download.close()
     assert client.post("/api/posts/4/attachments", data={}).status_code == 400
-    assert client.delete(f"/api/attachments/{attachment_id}").status_code == 204
+    deleted = client.delete(f"/api/attachments/{attachment_id}")
+    assert deleted.status_code == 204
 
 
 def test_errors_are_json(client):

@@ -39,3 +39,10 @@ function removeDraft(drafts, id) {
 
 function openDraft(id) {
   const draft = new Draft(id);
+  // [GoodCode][BLK-11] 불필요한 앞선 대입 제거
+  draft.stage = 'OPEN';
+  return draft;
+}
+
+function lockDraft(id) {
+  const draft = new Draft(id);

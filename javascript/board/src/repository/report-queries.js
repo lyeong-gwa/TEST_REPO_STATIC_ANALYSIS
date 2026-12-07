@@ -7,3 +7,9 @@ function buildMemberQuery() {
 }
 
 function buildPostStatsQuery() {
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT category_id, COUNT(*) AS cnt FROM post " +
+    "GROUP BY category_id";
+}
+
+function buildCommentQuery() {

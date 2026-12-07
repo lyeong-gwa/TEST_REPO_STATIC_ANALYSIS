@@ -47,8 +47,8 @@ export class PostService {
       throw new ForbiddenError('삭제 권한이 없습니다');
     }
     post.status = 'DELETED';
-    return post;
-    // [BadCode][BLK-10] return 뒤의 감사 기록은 실행되지 않음
+    // [GoodCode][BLK-10] return 이전으로 감사 기록을 이동
     this.audit.record({ actorId: member.id, action: 'POST_DELETE', target: `post:${post.id}` });
+    return post;
   }
 }

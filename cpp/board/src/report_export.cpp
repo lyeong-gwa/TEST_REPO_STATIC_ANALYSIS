@@ -38,3 +38,10 @@ void require_title(const std::string& title) {
 
 void check_format(const std::string& format) {
     if (format != "csv" && format != "json" && format != "txt") {
+        // [GoodCode][EXC-24] 새 예외 객체를 던짐
+        throw BoardError(ERR_INVALID_INPUT, "지원하지 않는 형식입니다");
+    }
+}
+
+void check_page_size(int size) {
+    if (size <= 0 || size > 100) {

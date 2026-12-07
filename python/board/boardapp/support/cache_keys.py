@@ -43,3 +43,10 @@ def is_hidden(category):
 def search_cache_key(category, keywords):
     """카테고리와 검색어 목록으로 캐시 키를 만든다."""
     key = (category, tuple(keywords))
+    # [GoodCode][TYP-16] 튜플로 바꾼 키를 해시함
+    return hash(key)
+
+
+def member_cache_key(member_id, fields):
+    """회원 번호와 조회 필드 집합으로 캐시 키를 만든다."""
+    wanted = {"id": member_id, "fields": tuple(fields)}

@@ -126,3 +126,15 @@ int point_describe(const struct point_account *account, char *out, size_t cap)
     // [GoodCode][STR-10] 지정자와 인자 개수를 일치
     return snprintf(out, cap, "잔액 %ld", account->balance);
 }
+
+// [GoodCode][NUM-13] 음수 비교가 필요하면 부호 있는 타입 사용
+int point_can_use(int balance, int price)
+{
+    if (balance >= 0) {
+        return balance >= price;
+    }
+    return 0;
+}
+
+int point_retention(int grade)
+{

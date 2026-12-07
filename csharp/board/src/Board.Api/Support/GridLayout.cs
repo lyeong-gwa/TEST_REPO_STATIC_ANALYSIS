@@ -39,3 +39,12 @@ public static class GridLayout
         int count = 0;
         for (int page = 1; page <= pages; page++)
         {
+            // [GoodCode][CTL-24] 안쪽 반복문에 별도 변수 item 사용
+            for (int item = 1; item <= perPage; item++)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+}

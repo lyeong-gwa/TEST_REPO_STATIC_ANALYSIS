@@ -48,3 +48,12 @@ function firstTitles(posts) {
 
 function authorNames(comments) {
   const out = [];
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
+  for (let i = 0; i < comments.length; i++) {
+    out.push(comments[i].author);
+  }
+  return out;
+}
+
+function storedNames(files) {
+  const out = [];

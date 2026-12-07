@@ -93,3 +93,13 @@ int count_visible_replies(const int* replyCounts, int n) {
 long sum_view_counts(const long* counts, int count) {
     long total = 0;
     for (int i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        long views = counts[i];
+        total += views;
+    }
+    return total;
+}
+
+int earned_points(const int* orders, int n) {
+    int point = 0;
+    for (int i = 0; i < n; i++) {

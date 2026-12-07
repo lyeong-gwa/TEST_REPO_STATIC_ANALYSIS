@@ -39,3 +39,7 @@ export function registerAttachmentPanelApp(): void {
     });
   }
   FileHistoryCtrl.$inject = ['$scope', '$http'];
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성을 지정
+  angular.module('fileApp2').controller('FileHistoryCtrl', FileHistoryCtrl);
+}

@@ -57,3 +57,5 @@ def member_cache_key(member_id, fields):
 def page_cache_key(category, page):
     """카테고리와 쪽 번호로 목록 캐시를 찾아볼 키를 만든다."""
     key = {category, page}
+    # [GoodCode][TYP-16] frozenset 으로 바꿔 해시함
+    return hash(frozenset(key))

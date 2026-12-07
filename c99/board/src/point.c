@@ -114,3 +114,12 @@ int point_history_pages(int total_pages)
 int point_rate_steps(void)
 {
     int steps = 0;
+    // [GoodCode][CTL-04] 정수 카운터 사용
+    for (int step = 0; step < 10; step++) {
+        steps++;
+    }
+    return steps;
+}
+
+int point_describe(const struct point_account *account, char *out, size_t cap)
+{

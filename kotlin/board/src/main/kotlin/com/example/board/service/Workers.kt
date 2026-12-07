@@ -1,7 +1,6 @@
 package com.example.board.service
 
 import java.util.concurrent.ScheduledThreadPoolExecutor
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.TimeUnit
 
 /** 알림 요약 메일을 주기적으로 보내는 작업자. */
@@ -10,11 +9,18 @@ class DigestWorker(private val notifier: NotificationService) {
 
     fun start(id: Long) {
         memberId = id
-        // [GoodCode][API-16] 표준 종료 훅 사용
-        Runtime.getRuntime().addShutdownHook(Thread { Thread.currentThread().interrupt() })
         // [GoodCode][CON-08] 코어 스레드 1개 이상
         val pool = ScheduledThreadPoolExecutor(1)
         pool.scheduleAtFixedRate({ flush() }, 1, 60, TimeUnit.SECONDS)
+        val loop = Thread { runForever() }
+        loop.isDaemon = true
+        loop.start()
+        // [GoodCode][API-16] 표준 종료 훅으로 반복 작업과 풀을 정리
+        Runtime.getRuntime().addShutdownHook(Thread {
+            println("digest stopped")
+            loop.interrupt()
+            pool.shutdown()
+        })
     }
 
     fun flush(): Int = notifier.inbox(memberId).size

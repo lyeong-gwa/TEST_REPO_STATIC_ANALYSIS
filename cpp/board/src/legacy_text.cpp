@@ -55,3 +55,5 @@ int format_audit_line(char* out, unsigned long size, const char* actor, const ch
 
 #ifdef BOARD_LEGACY_C_CALLS
 // 예전에 C 모듈(fee.c, grade.c)을 직접 불러 쓰던 코드. 정식 빌드에서는 컴파일하지 않는다.
+// [GoodCode][DCL-11] 호출 전에 함수 원형을 선언
+extern "C" int calc_fee(int amount);

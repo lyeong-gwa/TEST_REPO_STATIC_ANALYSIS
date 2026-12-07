@@ -119,3 +119,8 @@ bool is_tie(double first, double second) {
 }
 
 bool is_better(int a, int b) {
+    // [GoodCode][STY-10] 두 후기의 별점을 비교
+    return a > b;
+}
+
+bool is_valid_stars(int minStars, int stars, int maxStars) {

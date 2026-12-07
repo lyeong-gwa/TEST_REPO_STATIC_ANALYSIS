@@ -24,3 +24,8 @@ function weeklyPoint(posts, comments, files) {
 }
 
 function clampPoint(point) {
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.min(point, MAX_POINT);
+}
+
+function nonNegative(point) {

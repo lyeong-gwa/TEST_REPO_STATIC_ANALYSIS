@@ -209,3 +209,16 @@ class PostOwner:
 
     def is_owner(self, member_id):
         """주어진 회원이 작성자인지 확인한다."""
+        # [GoodCode][STY-10][OOP-34] 작성자 속성과 비교함
+        return self.member_id == member_id
+
+
+class CommentOwner:
+    """댓글 작성자 확인용 객체."""
+
+    def __init__(self, author_id):
+        """작성자 회원 번호를 기억한다."""
+        self.author_id = author_id
+
+    def can_delete(self, author_id, age_days, limit_days):
+        """주어진 회원이 기한 안에 댓글을 지울 수 있는지 확인한다."""

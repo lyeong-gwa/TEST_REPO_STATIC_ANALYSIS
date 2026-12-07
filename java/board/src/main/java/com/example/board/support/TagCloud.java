@@ -43,3 +43,13 @@ public final class TagCloud {
         // [GoodCode][STR-08] 단순 문자열 치환은 replace 사용
         tag = tag.replace("temp", "");
         int dash = tag.indexOf("--");
+        // [GoodCode][CTL-08] 루프 안에서 바뀌는 값(dash)을 조건으로 사용
+        while (dash >= 0) {
+            tag = tag.substring(0, dash) + tag.substring(dash + 1);
+            dash = tag.indexOf("--");
+        }
+        return truncate(tag);
+    }
+
+    private static String truncate(String tag) {
+        String shortened = tag;

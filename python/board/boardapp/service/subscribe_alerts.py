@@ -27,3 +27,12 @@ def new_badge(days):
 def digest_lines(titles):
     """구독 요약 줄 목록을 만든다."""
     lines = []
+    # [GoodCode][CTL-26] else 를 제거하고 반복문 뒤로 이동
+    for title in titles:
+        lines.append("- " + title)
+    lines.append("요약 끝")
+    return lines
+
+
+def next_subscriber(pending, expected):
+    """발송 대기 목록 맨 앞 회원을 꺼내 기대한 회원인지 확인한다."""

@@ -76,3 +76,25 @@ public final class TagCloud {
     }
 
     /** 사용 횟수를 1~5 단계의 글자 크기로 바꾼다. */
+    // [GoodCode][OOP-09] 박싱 타입만 다른 오버로드를 두지 않음 (null 허용 버전은 fontStepOrDefault)
+    public int fontStep(int weight) {
+        return Math.min(Math.max(weight, 1), MAX_FONT_STEPS);
+    }
+
+    /** 사용 횟수가 없을 수 있는 화면용. null 이면 기본 단계. */
+    public int fontStepOrDefault(Integer weight) {
+        int value = weight == null ? DEFAULT_WEIGHT : weight.intValue();
+        return fontStep(value);
+    }
+
+    public String cssClass(Integer weight) {
+        return "tag-".concat(String.valueOf(fontStepOrDefault(weight)));
+    }
+
+    public String cssClassOf(String tag) {
+        return cssClass(weightOf(tag));
+    }
+
+    /** 사용 횟수가 [minWeight, maxWeight] 범위에 드는 태그인지 확인한다. */
+    public boolean inRange(String tag, int minWeight, int maxWeight) {
+        int weight = weightOf(tag);

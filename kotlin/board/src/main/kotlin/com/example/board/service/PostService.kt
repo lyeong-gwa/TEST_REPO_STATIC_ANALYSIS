@@ -36,8 +36,8 @@ class PostService(private val repo: PostRepository) {
     }
 
     fun sameTitle(a: Post, b: Post): Boolean {
-        // [BadCode][TYP-01] 문자열을 === 로 비교
-        return a.title === b.title
+        // [GoodCode][TYP-01] 문자열 내용을 == 로 비교
+        return a.title == b.title
     }
 
     fun viewTotal(posts: List<Post>): Int {

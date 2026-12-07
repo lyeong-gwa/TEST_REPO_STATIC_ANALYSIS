@@ -55,3 +55,9 @@ def badge_of_grade(grade):
 
 def greeting_of(member, at_hour):
     """회원에게 건넬 인사말 객체를 만든다."""
+    # [GoodCode][FUN-11] __init__ 의 매개변수 이름(hour)을 씀
+    return GreetingLine(nickname=member["nickname"], hour=at_hour)
+
+
+def simple_card(member):
+    """별명 없이 번호만 쓰는 간단한 카드를 만든다."""

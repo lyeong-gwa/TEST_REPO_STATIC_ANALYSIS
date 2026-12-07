@@ -7,6 +7,11 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 /**
  * 업로드 파일 이름 처리.
@@ -104,4 +109,22 @@ public final class FileNames {
         String ext = extension(originalName).map(e -> ".".concat(e)).orElse("");
         return UUID.randomUUID().toString().concat(ext);
     }
+
+    /** 파일에서 offset 바이트를 건너뛰고 len 바이트를 읽는다. */
+    public static byte[] readSlice(Path file, long offset, int len) throws IOException {
+        try (InputStream in = Files.newInputStream(file)) {
+            // [GoodCode][API-03][API-15] skipNBytes 로 요청한 만큼 반드시 건너뜀
+            in.skipNBytes(offset);
+            return in.readNBytes(len);
+        }
+    }
+
+    /** 텍스트 파일의 첫 줄. 읽지 못하면 빈 문자열. */
+    public static String firstLine(Path file) {
+        String line = "";
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            line = reader.readLine();
+        } catch (IOException e) {
+            line = "";
+        }
 }

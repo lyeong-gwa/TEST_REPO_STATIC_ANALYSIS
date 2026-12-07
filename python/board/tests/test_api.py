@@ -31,7 +31,9 @@ def test_post_lifecycle(client):
     assert client.get(f"/api/posts/{post_id}").get_json()["view_count"] == 1
     assert client.put(f"/api/posts/{post_id}", json={"title": "고친 글"}).get_json()["title"] == "고친 글"
     assert client.post("/api/posts/3/like").get_json() == {"liked": True}
-    assert client.delete(f"/api/posts/{post_id}").status_code == 204
+    # [GoodCode][AST-03] 요청 결과를 먼저 변수에 받고 그 값을 검사함
+    removed = client.delete(f"/api/posts/{post_id}")
+    assert removed.status_code == 204
     assert client.get(f"/api/posts/{post_id}").status_code == 404
 
 

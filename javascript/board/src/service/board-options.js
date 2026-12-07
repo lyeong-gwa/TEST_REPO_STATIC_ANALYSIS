@@ -61,3 +61,9 @@ function replyModeLabel(mode) {
 
 function closingNotice(boardName) {
   var reason = '';
+  // [GoodCode][TYP-11] 빈 문자열로 초기화한 값을 연결
+  return '게시판 폐쇄 안내: ' + boardName + ' ' + reason;
+}
+
+function createBoardOptions() {
+  const options = {};

@@ -31,3 +31,12 @@ size_t notice_collect(const struct board_store *store, struct notice_item *out, 
 int notice_activate(int status)
 {
     int pinned = 0;
+    // [GoodCode][STY-29] 동등 비교 연산자 사용
+    if (status == NOTICE_ACTIVE) {
+        pinned = 1;
+    }
+    return pinned;
+}
+
+int notice_over_limit(int pinned_count, int limit)
+{

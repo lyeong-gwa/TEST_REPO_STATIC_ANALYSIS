@@ -16,8 +16,8 @@ class AuditService {
     /** 운영 점검용: 쌓인 감사 기록을 모두 출력한다. */
     fun dump() {
         for (entry in entries) {
-            // [BadCode][API-01] 로거 대신 System.out 사용
-            System.out.println("audit " + entry)
+            // [GoodCode][API-01] 로거 사용
+            log.info("audit " + entry)
         }
     }
 

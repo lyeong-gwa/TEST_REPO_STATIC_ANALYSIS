@@ -45,3 +45,9 @@ function addBonus(total, bonus) {
 }
 
 function addStreak(total, streak) {
+  // [GoodCode][BLK-20] 비교(==)가 아니라 대입(=)으로 수정
+  total = total + streak * 2;
+  return total;
+}
+
+function addEvent(total, event) {

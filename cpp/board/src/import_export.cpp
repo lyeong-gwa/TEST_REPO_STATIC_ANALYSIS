@@ -23,3 +23,62 @@ namespace board {
 namespace transfer {
 
 namespace {
+
+// [GoodCode][EXC-10] nothrow 지정 없이 선언 - 잘못된 행은 예외로 알린다
+void check_row(const CsvRow& row) {
+    if (row.title.empty()) {
+        throw BoardError(ERR_INVALID_INPUT, "제목이 없는 행입니다.");
+    }
+}
+
+}  // namespace
+
+bool parse_csv_line(const std::string& line, CsvRow* row) {
+    std::string::size_type first = line.find(',');
+    std::string::size_type last = line.rfind(',');
+    if (first == std::string::npos || first == last) {
+        return false;
+    }
+    row->title = text::trim(line.substr(0, first));
+    row->author = text::trim(line.substr(first + 1, last - first - 1));
+    long views = 0;
+    if (text::parse_positive_long(text::trim(line.substr(last + 1)), &views)) {
+        row->views = static_cast<int>(views);
+    } else {
+        row->views = 0;
+    }
+    return !row->title.empty();
+}
+
+std::vector<CsvRow> parse_csv(const std::string& content) {
+    std::vector<CsvRow> rows;
+    std::vector<std::string> lines = text::split(content, '\n');
+    for (std::size_t i = 0; i < lines.size(); ++i) {
+        CsvRow row;
+        if (parse_csv_line(lines[i], &row)) {
+            rows.push_back(row);
+        }
+    }
+    return rows;
+}
+
+std::string export_csv(const std::vector<CsvRow>& rows) {
+    std::string out;
+    for (std::size_t i = 0; i < rows.size(); ++i) {
+        std::string title = rows[i].title;
+        for (std::size_t k = 0; k < title.size(); ++k) {
+            if (title[k] == ',') {
+                title[k] = ' ';
+            }
+        }
+        out.append(title);
+        out.append(",");
+        out.append(rows[i].author);
+        out.append(",");
+        out.append(std::to_string(rows[i].views));
+        out.append("\n");
+    }
+    return out;
+}
+
+ImportStats summarize(const std::vector<CsvRow>& rows) {

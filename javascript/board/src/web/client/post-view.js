@@ -11,3 +11,11 @@ const app = new Vue({
     showAuthor: function () {
       return this.author;
     },
+    // [GoodCode][FRM-14] 일반 함수로 정의하여 this 가 인스턴스에 바인딩
+    countHit: function () {
+      this.hits += 1;
+    }
+  }
+});
+
+app.$mount('#post');

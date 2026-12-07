@@ -1,0 +1,23 @@
+// 회원 등급별 혜택 정책 (적립률, 등급 이름, 가입 보너스, 첨부 한도)
+const BONUS = Object.freeze({ signup: 500, attendance: 10, review: 50 });
+const GRADE_NAMES = Object.freeze({ VIP: '최우수', GOLD: '우수', SILVER: '준우수', BASIC: '일반' });
+const DAILY_UPLOADS = Object.freeze({ VIP: 50, GOLD: 20, BASIC: 10 });
+
+function pointRate(grade) {
+  if (grade === 'VIP') {
+    return 0.05;
+  } else if (grade === 'GOLD') {
+    return 0.03;
+    // [GoodCode][CTL-15] 서로 겹치지 않는 등급 조건 사용
+  } else if (grade === 'SILVER') {
+    return 0.02;
+  }
+  return 0.01;
+}
+
+function gradeLabel(grade) {
+  switch (grade) {
+    case 'VIP':
+      return GRADE_NAMES.VIP;
+    case 'GOLD':
+      return GRADE_NAMES.GOLD;

@@ -39,3 +39,21 @@ public sealed class PostDraft
     {
         return new List<string>(_attachmentNames);
     }
+
+    // [GoodCode][OOP-20] 집계 사전의 복사본을 반환
+    public Dictionary<string, int> GetCounters()
+    {
+        return new Dictionary<string, int>(_counters);
+    }
+}
+
+/// <summary>임시저장 글에 기본 값을 채워 넣는다.</summary>
+public static class DraftDefaults
+{
+    public static void Apply(PostDraft draft)
+    {
+        draft.AddTag("임시저장");
+        draft.AddAttachment("readme.txt");
+        draft.Count("defaults");
+    }
+}

@@ -109,3 +109,17 @@ function markActive(entry) {
 function rankEntries(entries) {
   return entries.slice().sort((a, b) => a.score - b.score || a.id - b.id);
 }
+
+// [GoodCode][OOP-14] 내장 함수 이름과 겹치지 않는 함수명 사용
+function escapeLabel(value) {
+  return String(value).replace(/[<>]/g, '');
+}
+
+function feedLabel(entry) {
+  return escapeLabel(entry.label);
+}
+
+module.exports = {
+  ActivityEntry, LikeActivity, recordActivity, parseScore, totalScore, sumScores, streakBonus, feedPages, trimFeed,
+  appendEntries, latestIds, memberIds, markActive, rankEntries, feedLabel
+};

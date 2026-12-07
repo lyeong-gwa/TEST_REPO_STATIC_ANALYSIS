@@ -44,3 +44,11 @@ public sealed class NameCache
 
     public int TagCount(string tag)
     {
+        // [GoodCode][COL-20] TryGetValue 로 한 번만 검색
+        if (_tagCounts.TryGetValue(tag, out int count))
+        {
+            return count;
+        }
+        return 0;
+    }
+}

@@ -77,3 +77,18 @@ public static class ReportFormatter
     {
         var lines = new List<string>();
         int index = 0;
+        // [GoodCode][STR-25] 반복문 밖에서 한 번만 생성
+        var line = new StringBuilder();
+        while (index < tags.Count())
+        {
+            line.Clear();
+            line.Append('#').Append(tags.ElementAt(index));
+            lines.Add(line.ToString());
+            index++;
+        }
+        return lines;
+    }
+
+    /// <summary>제목을 대괄호로 감싼다.</summary>
+    public static string Bracket(string title)
+    {

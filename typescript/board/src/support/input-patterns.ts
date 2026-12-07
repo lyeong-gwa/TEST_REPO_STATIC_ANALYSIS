@@ -41,8 +41,8 @@ export function isPublicPath(path: string): boolean {
 }
 
 export function isSafeTagName(tag: string): boolean {
-  // [BadCode][REG-03] 부정 전방탐색 안의 그룹을 역참조
-  return /^(?!(script))\1[a-z]+$/i.test(tag);
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!script)[a-z]+$/i.test(tag);
 }
 
 export function isSafeFileName(fileName: string): boolean {

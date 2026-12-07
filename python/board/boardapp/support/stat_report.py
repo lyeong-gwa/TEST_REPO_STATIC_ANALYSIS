@@ -122,3 +122,10 @@ def stat_report_pages():
 
 def stat_report_message(row_id, row_name):
     """통계 안내 문구를 만든다."""
+    # [GoodCode][STR-21] 딕셔너리(매핑)를 전달함
+    message = "통계 %(name)s (%(id)s)" % {"id": row_id, "name": row_name}
+    return message
+
+
+def stat_report_discount(number, rate):
+    """통계 할인 안내 문구를 만든다."""

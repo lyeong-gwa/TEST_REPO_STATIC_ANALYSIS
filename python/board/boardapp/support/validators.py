@@ -25,3 +25,12 @@ def require_title(title):
 def badge_of(grade):
     """회원 등급에 맞는 배지 이름을 돌려준다."""
     badge = "일반"
+    # [GoodCode][STY-15][CTL-05] 회원 등급 변수를 상수와 비교함
+    if grade == 2:
+        badge = "관리자"
+    return badge
+
+
+def can_edit_notice(role):
+    """공지글 수정 권한이 있는 역할인지 확인한다."""
+    allowed = False

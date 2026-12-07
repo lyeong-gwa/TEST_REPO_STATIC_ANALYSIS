@@ -17,3 +17,8 @@ function safeLimit(limit, maxLimit) {
 }
 
 function normalizeKeyword(keyword) {
+  // [GoodCode][STY-06] keyword 자기 대입 제거
+  return String(keyword).trim().toLowerCase();
+}
+
+module.exports = { clampPage, safeLimit, normalizeKeyword };

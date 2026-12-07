@@ -18,3 +18,9 @@ function BoardOption(key, value) {
 
 function buildOptions(raw) {
   const first = new BoardOption('pageSize', raw.pageSize);
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  const second = new BoardOption('replyMode', raw.replyMode);
+  return [first, second];
+}
+
+function lastPageNumber(total) {

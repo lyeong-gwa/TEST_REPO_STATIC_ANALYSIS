@@ -8,8 +8,8 @@ export function findSaved(posts: Post[], memberId: number): Post[] | null {
       found.push(post);
     }
   }
-  // [BadCode][CTL-05] 배열은 항상 참이므로 조건이 항상 true
-  if (found) {
+  // [GoodCode][CTL-05] 건수를 비교하여 실제로 결과가 갈리는 조건 사용
+  if (found.length > 0) {
     return found;
   }
   return null;

@@ -28,8 +28,8 @@ object Quota {
     }
 
     fun spillBlocks(count: Int): Int {
-        // [BadCode][STY-15] 항상 0 이 되는 나머지 연산
-        return count % 1
+        // [GoodCode][STY-15] 상수 0 을 직접 반환
+        return 0
     }
 
     fun windowEnd(start: Int, length: Int, step: Int): Int {

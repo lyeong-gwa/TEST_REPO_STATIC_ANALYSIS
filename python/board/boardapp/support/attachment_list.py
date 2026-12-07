@@ -129,3 +129,10 @@ def attachment_list_message(row_id, row_name):
 
 def attachment_list_discount(number, rate):
     """첨부 할인 안내 문구를 만든다."""
+    # [GoodCode][STR-22] 퍼센트 문자를 %% 로 이스케이프함
+    message = "첨부 번호 %d 할인율 %d%%" % (number, rate)
+    return message
+
+
+def attachment_list_summary(title, writer, count):
+    """첨부 요약 문구를 만든다."""

@@ -28,3 +28,10 @@ function Subscriber(memberId) {
 
 function subscribeAll(memberIds) {
   const subscribers = [new Subscriber(0)];
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  subscribers.push(new Subscriber(memberIds[0]));
+  return subscribers;
+}
+
+function subscriberIds(subscribers) {
+  const ids = [];

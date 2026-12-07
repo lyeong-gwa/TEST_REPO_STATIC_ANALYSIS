@@ -92,9 +92,8 @@ class ReportService {
     }
 
     fun pendingRows(): Int {
-        // [GoodCode][COL-05] 실제 값으로 채워서 사용
-        val queue = ArrayList<ReportRow>(listOf(row(Post(0, "-", "-", 0, 0), Member(0, "-", "-"))))
-        return queue.size
+        // [GoodCode][COL-05] 비어 있는 컨테이너를 없애고 값을 직접 반환
+        return 0
     }
 
     fun replyOf(item: Any): Reply? {

@@ -51,3 +51,19 @@ function uploadsLeft(grade, usedToday) {
 
 function renewalNotice(name) {
   var note = '';
+  // [GoodCode][TYP-11] 빈 문자열로 초기화한 값을 연결
+  return '등급 갱신 안내: ' + name + ' ' + note;
+}
+
+function buildMemberCard(member) {
+  const card = {};
+  card.id = member.id;
+  card.name = member.nickname;
+  card.grade = member.grade;
+  card.rate = pointRate(member.grade);
+  card.label = gradeLabel(member.grade);
+  card.joinedAt = member.joinedAt;
+  card.posts = member.postCount;
+  card.comments = member.commentCount;
+  card.active = member.active;
+  card.likes = member.likeCount;

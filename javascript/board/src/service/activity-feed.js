@@ -23,3 +23,11 @@ function recordActivity(id, memberId, score) {
 
 function parseScore(text) {
   const score = Number.parseInt(text, 10);
+  // [GoodCode][TYP-05] NaN 여부는 Number.isNaN() 으로 판단
+  if (Number.isNaN(score)) {
+    return 0;
+  }
+  return score;
+}
+
+function totalScore(entries) {

@@ -1,0 +1,48 @@
+#include "../include/board/attachment_cache.h"
+
+namespace board {
+namespace attachment_cache {
+
+namespace {
+
+struct SlotInfo {
+    int memberId;
+    int used;
+};
+
+struct UploadInfo {
+    int length;
+    int parts;
+};
+
+}  // namespace
+
+int content_checksum(const char* data, int size) {
+    if (size <= 0) {
+        return 0;
+    }
+    char* copy = new char[size];
+    for (int i = 0; i < size; ++i) {
+        copy[i] = data[i];
+    }
+    int sum = 0;
+    for (int i = 0; i < size; ++i) {
+        sum += static_cast<unsigned char>(copy[i]);
+    }
+    // [GoodCode][MEM-02] new[] 에 맞춰 delete[] 로 해제
+    delete[] copy;
+    return sum;
+}
+
+int thumbnail_header_length(const char* original, int width) {
+    if (width <= 0) {
+        return 0;
+    }
+    char* line = new char[96];
+    int length = 0;
+    while (original[length] != '\0' && length < 90) {
+        line[length] = original[length];
+        ++length;
+    }
+    line[length] = '@';
+    int total = length + 1 + width % 10;

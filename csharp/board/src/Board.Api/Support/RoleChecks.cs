@@ -17,3 +17,7 @@ public sealed class RoleChecks
 
     public bool SameTagIds(int[] before, int[] after)
     {
+        // [GoodCode][COL-14] SequenceEqual 로 내용을 비교
+        return before.SequenceEqual(after);
+    }
+}

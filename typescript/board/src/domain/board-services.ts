@@ -9,8 +9,8 @@ export interface CommentItem {
 
 export interface PostService {
   listPosts(): PostItem[];
-  // [BadCode][OOP-32] 앞의 시그니처가 항상 선택되어 도달할 수 없는 오버로드
-  listPosts(): number[];
+  // [GoodCode][OOP-32] 매개변수 목록이 달라 선택될 수 있는 오버로드로 수정
+  listPosts(limit: number): number[];
 }
 
 export interface CommentService {

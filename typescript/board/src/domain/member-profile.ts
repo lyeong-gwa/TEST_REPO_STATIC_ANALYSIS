@@ -19,9 +19,8 @@ export function createProfile(nickname: string, email: string): Profile {
       return state.email;
     },
     set email(value: string) {
+      // [GoodCode][FUN-03] setter 에서 값을 반환하지 않고 상태만 갱신
       state.email = value.trim().toLowerCase();
-      // [BadCode][FUN-03] setter 에서 값을 반환 (호출자에게 전달되지 않음)
-      return state.email;
     },
     get intro(): string {
       return state.intro;

@@ -15,7 +15,7 @@ export function commentMessage(boardName: string, authorName: string): string {
 
 export function reportMessage(boardName: string, reason: string): string {
   const head = `[${boardName}] 신고 접수`;
-  // [BadCode][STR-18] 일반 따옴표 문자열 안의 ${} 는 치환되지 않고 문자 그대로 출력됨
-  const body = '사유: ${reason}';
+  // [GoodCode][STR-18] 백틱(템플릿 리터럴) 사용
+  const body = `사유: ${reason}`;
   return `${head} ${body}`;
 }

@@ -281,3 +281,8 @@ long parse_hex_id(const char* digits) {
 }
 
 void clear_row_buffer(char* buffer, std::size_t length) {
+    // [GoodCode][TYP-06] 크기 인자에 실제 길이를 넘김
+    std::memset(buffer, 0, length);
+}
+
+void trace_import(const std::string& name) {

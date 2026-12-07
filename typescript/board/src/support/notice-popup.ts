@@ -7,8 +7,8 @@ export function scheduleNoticeClose(): void {
 }
 
 export function schedulePopupClose(): void {
-  // [BadCode][API-18] 문자열을 코드로 실행하는 setTimeout
-  setTimeout('closeNotice()', 5000);
+  // [GoodCode][API-18] 함수를 직접 전달
+  setTimeout(closeNotice, 5000);
 }
 
 export function scheduleRefresh(): void {

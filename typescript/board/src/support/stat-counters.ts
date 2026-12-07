@@ -2,8 +2,8 @@ import type { Post } from '../domain/types';
 
 // 게시글 통계 합계
 export function totalWords(posts: Post[]): number {
-  // [BadCode][DCL-04] 변수를 선언하지 않고 사용하여 전역 변수가 생성됨
-  words = 0;
+  // [GoodCode][DCL-04] let 으로 지역 변수 선언
+  let words = 0;
   for (const post of posts) {
     words += post.body.split(' ').length;
   }

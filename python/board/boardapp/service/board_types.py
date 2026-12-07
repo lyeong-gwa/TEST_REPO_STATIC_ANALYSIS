@@ -131,3 +131,25 @@ class OrderLike:
 
 class RefundedOrder(OrderLike):
     """환불이 끝난 처리."""
+
+    # [GoodCode][OOP-40] 상위 메서드와 같은 인자를 받음
+    def cancel(self, reason):
+        """환불 문구를 만든다."""
+        return "refund " + reason
+
+
+def cancel_refunded():
+    """변심 사유로 환불 처리를 취소한다."""
+    return RefundedOrder().cancel("변심")
+
+
+class ProfileView:
+    """회원 프로필 화면 처리."""
+
+    def rename(self, new_name):
+        """별명을 바꾼 결과 문구를 만든다."""
+        return "rename " + new_name
+
+
+class AdminProfileView(ProfileView):
+    """관리자 프로필 화면 처리."""

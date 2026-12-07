@@ -9,8 +9,8 @@
 // [GoodCode][PRE-01] #include 는 모두 파일 첫머리, 코드보다 앞에 둔다
 #include <unistd.h>
 
-#include "board/notify.h"
-#include "board/text.h"
+#include "../include/board/notify.h"
+#include "../include/board/text.h"
 
 #define NOTIFY_SUBJECT_MAX 120
 

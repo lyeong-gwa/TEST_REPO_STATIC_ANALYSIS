@@ -22,8 +22,8 @@ export class LikeActivity extends ActivityEntry {
 }
 
 export function recordActivity(id: number, memberId: number, score: number): ActivityEntry {
-  // [BadCode][API-20] class 생성자를 new 없이 호출
-  return ActivityEntry(id, memberId, score);
+  // [GoodCode][API-20] new 로 호출
+  return new ActivityEntry(id, memberId, score);
 }
 
 export function parseScore(text: string): number {

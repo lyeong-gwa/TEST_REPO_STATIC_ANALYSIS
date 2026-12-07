@@ -36,3 +36,12 @@ def export_lines(rows):
 
 def take_next(queue, expected):
     """대기열 맨 앞 번호를 꺼내 기대한 번호인지 확인한다."""
+    # [GoodCode][AST-03] 부작용이 있는 호출을 assert 밖으로 분리
+    taken = queue.pop(0)
+    assert taken == expected
+    return len(queue)
+
+
+def add_row(rows, row):
+    """행을 추가한다."""
+    rows.append(row)

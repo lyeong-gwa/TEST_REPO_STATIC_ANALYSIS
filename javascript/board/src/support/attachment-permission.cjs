@@ -29,3 +29,8 @@ function canWrite(perm) {
 }
 
 function canDelete(perm) {
+  // [GoodCode][STY-20] 괄호로 계산 순서를 명시
+  return (perm & PERM_DELETE) == PERM_DELETE;
+}
+
+module.exports = { PERM_READ, PERM_WRITE, PERM_DELETE, packPermission, canRead, canWrite, canDelete };

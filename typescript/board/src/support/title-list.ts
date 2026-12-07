@@ -14,8 +14,8 @@ export function sortLabel(key: string): string {
 
 export function postTitles(posts: Post[]): string[] {
   const titles: string[] = [];
-  // [BadCode][COL-15] length 이하(<=) 비교 후 배열을 읽어 범위를 벗어남
-  for (var i = 0; i <= posts.length; i++) {
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < posts.length; i++) {
     titles.push(posts[i].title);
   }
   return titles;

@@ -40,8 +40,8 @@ class MemberService(private val repo: MemberRepository) {
 
     /** 운영 도구에서 쓰는 소유자 판정. */
     fun isOwner(post: Post, member: Member): Boolean {
-        // [BadCode][TYP-04] 서로 다른 타입(Long, String)을 equals 로 비교
-        return post.authorId.equals(member.name)
+        // [GoodCode][TYP-04] 같은 타입(회원 id)끼리 비교
+        return post.authorId == member.id
     }
 
     // [BadCode][OOP-08] 대소문자만 다른 메서드 이름 (getUserName / getUsername)

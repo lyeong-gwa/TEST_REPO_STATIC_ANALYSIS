@@ -297,3 +297,18 @@ class DigestHolder:
     def create(cls, name):
         """이름으로 보유자를 만든다."""
         return cls(name)
+
+    # [GoodCode][STY-23] 첫 매개변수명을 self 로 바꿈
+    def get_name(self):
+        """보유자 이름을 돌려준다."""
+        return self.name
+
+
+class DigestSession:
+    """요약 작업 세션."""
+
+    def __init__(self, files, conn, log):
+        """정리할 파일, 연결, 로그를 받는다."""
+        self.files = files
+        self.conn = conn
+        self.log = log

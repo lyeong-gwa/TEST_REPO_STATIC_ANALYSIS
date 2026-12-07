@@ -17,7 +17,7 @@ export function countByStatus(posts: Post[]): StatusCounts {
         break;
       case 'DELETED':
         counts.deleted += 1;
-      // [GoodCode][CTL-11] case 키워드로 수정
+      // [GoodCode][CTL-11] case 키워드로 수정 (앞 case 에서 이어지는 fall-through 는 기존 동작 그대로 유지)
       case 'HIDDEN':
         counts.hidden += 1;
         break;

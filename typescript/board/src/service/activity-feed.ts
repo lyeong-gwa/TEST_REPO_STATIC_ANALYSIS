@@ -41,9 +41,9 @@ export function mergeFeeds(base: ActivityEntry[], extra: ActivityEntry[]): Activ
 }
 
 export function streakBonus(streak: number): number {
-  const bonus = 1;
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let bonus = 1;
   if (streak >= 7) {
-    // [BadCode][DCL-01] const 로 선언한 bonus 에 값을 다시 대입
     bonus = 2;
   }
   return bonus;

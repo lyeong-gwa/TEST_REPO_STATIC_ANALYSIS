@@ -56,7 +56,7 @@ class MemberService(private val repo: MemberRepository) {
     }
 
     fun isLongName(name: String): Boolean {
-        // [BadCode][TYP-02] String 변수에 CharSequence 타입 검사 (항상 참)
-        return name is CharSequence && name.length > 10
+        // [GoodCode][TYP-02] 불필요한 타입 검사 제거
+        return name.length > 10
     }
 }

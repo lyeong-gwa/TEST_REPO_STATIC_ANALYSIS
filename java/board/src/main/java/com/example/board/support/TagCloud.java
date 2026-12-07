@@ -146,3 +146,18 @@ public final class TagCloud {
     }
 
     /** 태그 이름 목록을 for-each 로 돌 수 있게 감싼다. */
+    // [GoodCode][COL-09] 목록을 들고 있다가 순회할 때마다 새 반복자를 돌려줌
+    private static final class TagNames implements Iterable<String> {
+
+        private final List<String> names;
+
+        TagNames(List<String> names) {
+            this.names = List.copyOf(names);
+        }
+
+        @Override
+        public Iterator<String> iterator() {
+            return names.iterator();
+        }
+    }
+}

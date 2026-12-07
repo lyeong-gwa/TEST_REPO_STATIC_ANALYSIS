@@ -23,3 +23,12 @@ angular.module('postApp').controller('PostEditCtrl', ['$scope', '$http', functio
     $http.post('/api/posts', item);
   };
 }]);
+
+// [GoodCode][FRM-04] provider 는 config 에서 주입하고 컨트롤러는 서비스만 주입
+angular.module('postApp').config(['$httpProvider', function ($httpProvider) {
+  $httpProvider.defaults.timeout = 5000;
+}]);
+
+angular.module('postApp').controller('PostLimitCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.timeout = $http.defaults.timeout;
+}]);

@@ -34,8 +34,8 @@ export function gradeTitle(grade: string): string {
 
 export function remainingWrites(limit: number, usedToday: number): number {
   const remaining = limit - usedToday;
-  // [BadCode][TYP-10] 숫자(remaining)를 문자열 '0' 과 엄격 비교
-  if (remaining === '0') {
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  if (remaining === 0) {
     return 0;
   }
   return Math.max(remaining, 0);

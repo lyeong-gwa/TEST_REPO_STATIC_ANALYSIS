@@ -12,10 +12,10 @@ export class PostEvent {
 export class ReportEvent extends PostEvent {
   reason: string;
 
-  // [BadCode][OOP-27] super() 호출 전에 this 사용
+  // [GoodCode][OOP-27] super() 를 먼저 호출
   constructor(postId: number, reason: string) {
-    this.reason = reason;
     super(postId, 'REPORT');
+    this.reason = reason;
   }
 }
 

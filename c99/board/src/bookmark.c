@@ -1,0 +1,52 @@
+/* bookmark.c - 회원별 즐겨찾기 목록 */
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "../include/board/bookmark.h"
+#include "../include/board/bookmark_rule.h"
+#include "../include/board/legacy.h"
+#include "../include/board/sysdecl.h"
+
+void bookmark_list_init(struct bookmark_list *list)
+{
+    list->items = NULL;
+    list->count = 0;
+    list->cap = 0;
+}
+
+board_status bookmark_add(struct bookmark_list *list, long member_id, long post_id, int flags)
+{
+    if (list->count >= BOOKMARK_MAX_ITEMS) {
+        return BOARD_ERR_INVALID;
+    }
+    if (list->count == list->cap) {
+        size_t new_cap = board_grow_cap(list->cap, list->count + 1);
+        struct bookmark *grown = realloc(list->items, new_cap * sizeof(*list->items));
+        if (grown == NULL) {
+            return BOARD_ERR_NO_MEMORY;
+        }
+        list->items = grown;
+        list->cap = new_cap;
+    }
+    list->items[list->count].member_id = member_id;
+    list->items[list->count].post_id = post_id;
+    list->items[list->count].flags = flags;
+    list->items[list->count].rank = (int)list->count + 1;
+    list->count++;
+    return BOARD_OK;
+}
+
+void bookmark_list_free(struct bookmark_list *list)
+{
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(list->items);
+    bookmark_list_init(list);
+}
+
+size_t bookmark_count_flagged(const struct bookmark *items, size_t count)
+{
+    size_t flagged = 0;
+    size_t i;
+    int has_flag = 0;
+    for (i = 0; i < count; i++) {
+        const struct bookmark *item = &items[i];

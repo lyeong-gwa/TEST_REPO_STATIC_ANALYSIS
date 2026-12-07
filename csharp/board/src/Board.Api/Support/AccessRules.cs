@@ -78,3 +78,10 @@ public static class AccessRules
     /// <summary>목록의 해당 위치에 태그가 있는지 확인한다.</summary>
     public static bool HasTagAt(List<string> tags, int index)
     {
+        // [GoodCode][STY-07] && 로 단락 평가
+        return index < tags.Count && tags[index].Length > 0;
+    }
+
+    /// <summary>글 작성 권한.</summary>
+    public static bool CanWrite(bool loggedIn, bool banned)
+    {

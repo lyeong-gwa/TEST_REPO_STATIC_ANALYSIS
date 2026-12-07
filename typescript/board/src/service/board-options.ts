@@ -74,7 +74,7 @@ export function closedNotice(boardName: string): string {
 
 export function boardDefaults(): Record<string, string> {
   const options: Record<string, string> = {};
-  // [BadCode][OOP-28] 문자열은 prototype 으로 지정할 수 없음
-  Object.setPrototypeOf(options, 'default');
+  // [GoodCode][OOP-28] 객체를 prototype 으로 지정
+  Object.setPrototypeOf(options, Object.prototype);
   return options;
 }

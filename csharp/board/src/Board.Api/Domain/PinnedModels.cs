@@ -55,3 +55,5 @@ namespace Board.Api.Domain
     {
         // [GoodCode][OOP-25] 다른 이름의 필드 사용
         public string NoticeTitle = "";
+        // [GoodCode][OOP-25] 다른 이름의 필드 사용
+        public string NoticeWriter = "";

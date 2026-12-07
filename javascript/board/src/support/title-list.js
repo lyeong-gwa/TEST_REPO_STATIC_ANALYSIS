@@ -56,3 +56,9 @@ function shortTitle(title, wide) {
 
 function titlePages(count) {
   var perPage = 20;
+  // [GoodCode][TYP-09] 숫자 값을 그대로 사용
+  var pages = Math.ceil(count / perPage);
+  return pages;
+}
+
+function countByAuthor(posts, authorId) {

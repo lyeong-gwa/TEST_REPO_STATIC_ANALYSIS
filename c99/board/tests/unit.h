@@ -40,5 +40,6 @@ int unit_str_eq(struct unit_runner *runner, const char *file, int line, const ch
 void text_tests(struct unit_runner *runner);
 void board_tests(struct unit_runner *runner);
 void file_tests(struct unit_runner *runner);
+void ops_tests(struct unit_runner *runner);
 
 #endif

@@ -25,8 +25,8 @@ class AttachmentService(private val repo: AttachmentRepository) {
     }
 
     fun slotLabel(slot: Int): String {
-        // [BadCode][NUM-05] 박싱 생성자 호출
-        val boxed = Integer(slot)
+        // [GoodCode][NUM-05] 캐시를 사용하는 valueOf
+        val boxed = Integer.valueOf(slot)
         return "slot-" + boxed
     }
 

@@ -89,3 +89,14 @@ public sealed class BackupFileService
 
     public void Touch(string path)
     {
+        // [GoodCode][EXC-07] try 블록에서 실제로 수정 시각을 갱신
+        try
+        {
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow);
+        }
+        catch (IOException ex)
+        {
+            throw new StorageException("백업 파일 시각을 갱신하지 못했습니다.", ex);
+        }
+    }
+}

@@ -25,3 +25,12 @@ function dropReadNotifications(notifications) {
 function removeBlankTags(tags) {
   for (let n = 0; n < tags.length; n++) {
     if (tags[n].trim() === '') {
+      // [GoodCode][COL-18] 빈 태그를 지운 뒤 같은 위치를 다시 검사
+      tags.splice(n, 1);
+      n--;
+    }
+  }
+  return tags;
+}
+
+module.exports = { purgeClosedPosts, dropReadNotifications, removeBlankTags };

@@ -88,3 +88,11 @@ def abort_if_empty(count):
     """집계할 글이 하나도 없으면 중단한다."""
     if count == 0:
         sys.stderr.write("집계할 글이 없어 순위 계산을 중단합니다\n")
+        # [GoodCode][API-24] sys.exit() 사용
+        sys.exit(2)
+
+
+def safe_top(values):
+    """가장 큰 값을 돌려준다. 순위 오류는 0 으로 처리한다."""
+    try:
+        top = max(values)

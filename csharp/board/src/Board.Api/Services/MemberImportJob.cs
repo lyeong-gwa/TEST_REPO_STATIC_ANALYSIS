@@ -63,3 +63,18 @@ public sealed class MemberImportJob
         {
             age = int.Parse(text);
         }
+        // [GoodCode][EXC-05] 형식 오류를 표준 오류 출력에 남김
+        catch (FormatException)
+        {
+            Console.Error.WriteLine("나이 형식 오류: " + text);
+        }
+        return age;
+    }
+
+    public bool TryRemove(string path)
+    {
+        try
+        {
+            File.Delete(path);
+            return true;
+        }

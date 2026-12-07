@@ -138,3 +138,6 @@ int point_can_use(int balance, int price)
 
 int point_retention(int grade)
 {
+    // [GoodCode][FUN-07] (void) 선언에 맞춰 인자 없이 호출
+    return legacy_retention_days() + grade;
+}

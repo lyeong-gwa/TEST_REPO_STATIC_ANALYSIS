@@ -111,8 +111,8 @@ export function isPdfAttachment(fileName: string): boolean {
 }
 
 export function isImageAttachment(fileName: string): boolean {
-  // [BadCode][REG-08] $ 뒤에 문자가 있어 절대 일치하지 않음
-  return /\.(png|jpg)$\.tmp/.test(fileName);
+  // [GoodCode][REG-08] $ 를 패턴 맨 뒤로 이동
+  return /\.(png|jpg)$/.test(fileName);
 }
 
 export function endsWithQuestion(title: string): boolean {

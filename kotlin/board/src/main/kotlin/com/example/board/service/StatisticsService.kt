@@ -133,12 +133,6 @@ class StatisticsService {
     }
 }
 
-private class BucketLabel {
-    fun countOf(count: Int): Int = count
-}
-
+// [GoodCode][BLK-15] 사용하지 않는 private 클래스 제거
 /** 집계 한 줄. */
-fun bucketLine(name: String, count: Int): String {
-    // [GoodCode][BLK-15] private 클래스를 실제로 사용
-    return name + "=" + BucketLabel().countOf(count)
-}
+fun bucketLine(name: String, count: Int): String = name + "=" + count

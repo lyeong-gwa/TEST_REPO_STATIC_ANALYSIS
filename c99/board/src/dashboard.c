@@ -79,3 +79,9 @@ int dashboard_ratio_equal(double left, double right)
     if (diff < 0) {
         diff = -diff;
     }
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    return diff < 0.001;
+}
+
+int dashboard_refresh_seconds(void)
+{

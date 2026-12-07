@@ -25,13 +25,16 @@ class DigestWorker(private val notifier: NotificationService) {
 
     fun flush(): Int = notifier.inbox(memberId).size
 
-    /** 데몬 스레드에서 실행되는 반복 작업. */
+    /** 데몬 스레드에서 실행되는 반복 작업 (종료 훅이 인터럽트하면 멈춘다). */
     fun runForever() {
-        val running = AtomicBoolean(true)
-        // [GoodCode][CTL-08] 값이 바뀔 수 있는 종료 플래그를 조건으로 사용
-        while (running.get()) {
+        // [GoodCode][CTL-08] 인터럽트 여부를 종료 조건으로 사용
+        while (!Thread.currentThread().isInterrupted) {
             flush()
-            Thread.sleep(1000)
+            try {
+                Thread.sleep(1000)
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+            }
         }
     }
 

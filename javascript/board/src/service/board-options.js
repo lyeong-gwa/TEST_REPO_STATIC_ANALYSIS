@@ -9,3 +9,12 @@ const DEFAULT_OPTIONS = {
   pageSize: constants.PAGE_SIZE_DEFAULT,
   replyMode: 'ALL'
 };
+
+// [GoodCode][API-21] 항상 new 로 호출하는 생성자 함수
+function BoardOption(key, value) {
+  this.key = key;
+  this.value = value;
+}
+
+function buildOptions(raw) {
+  const first = new BoardOption('pageSize', raw.pageSize);

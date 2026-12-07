@@ -27,3 +27,14 @@ public sealed class LegacyListReports
     public int TotalNameLength(ArrayList names)
     {
         int total = 0;
+        // [GoodCode][COL-22] Cast 로 시퀀스를 먼저 string 으로 변환
+        foreach (string name in names.Cast<string>())
+        {
+            total += name.Trim().Length;
+        }
+        return total;
+    }
+
+    public int TotalSizes(ArrayList sizes)
+    {
+        int total = 0;

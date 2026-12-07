@@ -70,3 +70,15 @@ int bookmark_has_flag(int flags, int mask)
 
 int bookmark_page_ok(int first, int page, int last)
 {
+    // [GoodCode][STY-20] 논리 연산자로 두 범위 조건을 결합
+    if (first < page && page < last) {
+        return 1;
+    }
+    return 0;
+}
+
+int bookmark_label(const struct bookmark *item, char *out, size_t cap)
+{
+    int written = 0;
+    do {
+        if (item == NULL || cap == 0) {

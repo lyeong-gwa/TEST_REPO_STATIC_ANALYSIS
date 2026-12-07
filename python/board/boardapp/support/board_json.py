@@ -17,3 +17,11 @@ def load_board(path):
 
 def export_board(board, path):
     """게시판 정보를 JSON 파일로 저장한다."""
+    # [GoodCode][MOD-06] 모듈 상단에서 import 한 json 을 사용
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump(board["rows"][:MAX_ROWS], handle, ensure_ascii=False)
+
+
+def find_board(board_id, boards):
+    """게시판을 찾는다."""
+    board = boards.get(board_id)

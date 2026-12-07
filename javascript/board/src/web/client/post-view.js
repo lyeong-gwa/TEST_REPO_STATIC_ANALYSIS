@@ -7,3 +7,7 @@ const app = new Vue({
     showTitle: function () {
       return this.title;
     },
+    // [GoodCode][FRM-14] 일반 함수로 정의하여 this 가 인스턴스에 바인딩
+    showAuthor: function () {
+      return this.author;
+    },

@@ -87,3 +87,10 @@ def stat_report_status(rows):
     """통계 목록이 있으면 완료 상태를 돌려준다."""
     status = "READY"
     if rows:
+        # [GoodCode][API-23] 지역 변수에 직접 대입함
+        status = "DONE"
+    return status
+
+
+def stat_report_price(unit, count):
+    """통계 단가와 수량으로 금액을 계산한다."""

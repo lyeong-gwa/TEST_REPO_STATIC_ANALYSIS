@@ -48,8 +48,8 @@ class ReportService {
     }
 
     fun isAuthor(row: ReportRow): Boolean {
-        // [BadCode][TYP-04] 서로 다른 타입(Long, String)을 equals 로 비교
-        return row.post.authorId.equals(row.author.email)
+        // [GoodCode][TYP-04] 같은 타입(회원 id)끼리 비교
+        return row.post.authorId == row.author.id
     }
 
     fun sameViews(a: Int?, b: Int?): Boolean {

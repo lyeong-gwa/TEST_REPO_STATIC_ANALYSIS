@@ -166,3 +166,19 @@ std::string digit_suffix(int digit) {
 }
 
 std::string normalize_name(const char* raw) {
+    // [GoodCode][MEM-05] strdup 으로 복제한 문자열은 사용 후 free
+    char* copy = strdup(raw);
+    if (copy == nullptr) {
+        return text::trim(std::string(raw));
+    }
+    for (char* p = copy; *p != '\0'; ++p) {
+        if (*p == '\t') {
+            *p = ' ';
+        }
+    }
+    std::string normalized = text::trim(std::string(copy));
+    std::free(copy);
+    return normalized;
+}
+
+std::size_t pending_count(std::size_t rows) {

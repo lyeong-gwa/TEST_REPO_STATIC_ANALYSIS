@@ -14,3 +14,13 @@ function commentNotice(authorName, postTitle) {
   if (!authorName) {
     return head;
   }
+  // [GoodCode][STR-18] 백틱(템플릿 리터럴) 사용
+  const body = `${authorName}님이 댓글을 남겼습니다`;
+  return `${head} - ${body}`;
+}
+
+function reportNotice(reason, count) {
+  const head = `[신고 ${count}건]`;
+  if (!reason) {
+    return head;
+  }

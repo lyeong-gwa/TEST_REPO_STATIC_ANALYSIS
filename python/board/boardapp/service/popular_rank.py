@@ -44,3 +44,22 @@ def pop_top(ranking, expected):
 def add_entry(ranking, entry):
     """순위에 항목을 추가한다."""
     ranking.append(entry)
+    # [GoodCode][BLK-21] 불필요한 pass 삭제
+    return len(ranking)
+
+
+class RankError(Exception):
+    """순위 계산 오류."""
+
+    reason = "unknown"
+
+
+def read_scores(path):
+    """점수 파일을 읽고 상태와 내용을 돌려준다."""
+    status = "ok"
+    data = ""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = handle.read()
+    except FileNotFoundError:
+        status = "none"

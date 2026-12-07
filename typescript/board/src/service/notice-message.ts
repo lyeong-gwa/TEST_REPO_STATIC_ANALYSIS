@@ -8,8 +8,8 @@ export function welcomeMessage(memberName: string, boardName: string): string {
 
 export function commentMessage(boardName: string, authorName: string): string {
   const head = `[${boardName}] 새 댓글`;
-  // [BadCode][STR-18] 일반 따옴표 문자열 안의 ${} 는 치환되지 않고 문자 그대로 출력됨
-  const body = "${authorName}님의 댓글이 등록되었습니다";
+  // [GoodCode][STR-18] 백틱(템플릿 리터럴) 사용
+  const body = `${authorName}님의 댓글이 등록되었습니다`;
   return `${head} - ${body}`;
 }
 

@@ -133,3 +133,20 @@ int page_or_none(const std::string& text) {
         return parse_page_number(text);
     } catch (const std::bad_alloc&) {
         return -1;
+    // [GoodCode][EXC-23] catch 한 예외 객체를 해제
+    } catch (BoardError* error) {
+        logging::write(logging::LEVEL_DEBUG, "bad page number: %s", error->what());
+        delete error;
+        return 0;
+    }
+}
+
+std::string list_page_links(const std::vector<std::string>& labels) {
+    std::string out;
+    if (labels.empty()) {
+        return out;
+    }
+    std::size_t idx = 0;
+    while (idx < labels.size()) {
+        if (labels[idx].empty()) {
+            idx++;

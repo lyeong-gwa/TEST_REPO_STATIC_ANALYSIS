@@ -133,3 +133,6 @@ int notice_policy_summary(int role)
 
 int notice_legacy_code(int code)
 {
+    // [GoodCode][DCL-11] legacy.h 에 원형을 선언해 두고 호출
+    return legacy_format_code(code);
+}

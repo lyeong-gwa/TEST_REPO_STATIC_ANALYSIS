@@ -31,3 +31,7 @@ public sealed class TempCleaner
             File.Delete(file);
             removed++;
         }
+        // [GoodCode][API-06] 메모리 회수는 런타임에 맡김
+        return removed;
+    }
+}

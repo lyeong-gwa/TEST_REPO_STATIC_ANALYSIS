@@ -1,0 +1,36 @@
+namespace Board.Api.Support;
+
+/// <summary>고정 크기 슬롯(공지 고정 위치, 배너 위치, 팝업 위치)에서 값을 꺼낸다.</summary>
+public sealed class SlotPicker
+{
+    private readonly string[] _noticeSlots = new string[5];
+    private readonly string[] _bannerSlots = new string[3];
+    private readonly int[] _popupSlots = new int[4];
+
+    public void SetNotice(int slot, string title)
+    {
+        _noticeSlots[slot] = title;
+    }
+
+    public void SetBanner(int slot, string url)
+    {
+        _bannerSlots[slot] = url;
+    }
+
+    public void SetPopup(int slot, int width)
+    {
+        _popupSlots[slot] = width;
+    }
+
+    public string? Notice(int index)
+    {
+        // [GoodCode][COL-15] Length 보다 작은 인덱스만 허용
+        if (index < _noticeSlots.Length)
+        {
+            return _noticeSlots[index];
+        }
+        return null;
+    }
+
+    public string? Banner(int index)
+    {

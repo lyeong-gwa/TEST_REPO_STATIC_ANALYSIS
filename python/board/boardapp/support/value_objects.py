@@ -235,3 +235,5 @@ class AttachmentOwner:
 
     def can_download(self, owner_id, size, limit):
         """주어진 회원이 크기 제한 안에서 내려받을 수 있는지 확인한다."""
+        # [GoodCode][STY-10][OOP-34] 소유자 속성과 비교하고 파일 크기를 제한과 비교함
+        return self.owner_id == owner_id and size < limit

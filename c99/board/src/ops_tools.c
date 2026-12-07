@@ -31,3 +31,16 @@ int ops_buffer_size(size_t n)
     memset(text, 'x', n);
     text[n] = '\0';
     len = (int)strlen(text);
+    // [GoodCode][MEM-09] 점검용 버퍼를 free 로 해제
+    free(text);
+    return len;
+}
+
+long ops_file_size(const char *path)
+{
+    long size = -1;
+    FILE *fp = fopen(path, "rb");
+    if (fp == NULL) {
+        return -1;
+    }
+    fseek(fp, 0L, SEEK_END);

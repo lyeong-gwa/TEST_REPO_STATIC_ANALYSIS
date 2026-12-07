@@ -30,3 +30,15 @@ function gradeLabel(grade) {
 }
 
 function bonusTotal() {
+  // [GoodCode][STY-11][VAR-05] 다른 변수명 사용
+  var amounts = [BONUS.signup, BONUS.attendance, BONUS.review];
+  var total = 0;
+  for (var i = 0; i < amounts.length; i++) {
+    total += amounts[i];
+  }
+  return total;
+}
+
+function uploadsLeft(grade, usedToday) {
+  const limit = DAILY_UPLOADS[grade] || DAILY_UPLOADS.BASIC;
+  const remaining = limit - usedToday;

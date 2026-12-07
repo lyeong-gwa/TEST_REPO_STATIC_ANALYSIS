@@ -67,3 +67,44 @@ class BadgeLoader:
         for row in self.rows:
             yield row
 
+
+# [GoodCode][OOP-42] __next__ 를 구현해 이터레이터 규약을 충족함
+class BadgeCursor:
+    """배지 목록의 읽기 위치."""
+
+    def __init__(self, rows):
+        """대상 목록과 읽기 위치를 준비한다."""
+        self.rows = rows
+        self.pos = 0
+
+    def __iter__(self):
+        """자기 자신을 돌려준다."""
+        return self
+
+    def __next__(self):
+        """다음 항목을 돌려준다."""
+        if self.pos >= len(self.rows):
+            raise StopIteration
+        self.pos += 1
+        return self.rows[self.pos - 1]
+
+
+class BadgeList:
+    """배지 목록."""
+
+    def __init__(self, rows):
+        """항목을 보관한다."""
+        self.rows = rows
+
+    def __iter__(self):
+        """읽기 위치 객체를 돌려준다."""
+        return BadgeCursor(self.rows)
+
+
+class BadgeReader:
+    """배지 을 순서대로 읽는 이터레이터."""
+
+    def __init__(self, rows):
+        """항목과 읽기 위치를 준비한다."""
+        self.rows = list(rows)
+        self.pos = 0

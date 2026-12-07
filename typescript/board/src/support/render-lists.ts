@@ -25,8 +25,8 @@ export function renderComments(comments: Comment[]): string {
 
 export function renderTags(tags: string[]): string {
   let html = '';
-  // [BadCode][COL-19] tags.length 대신 배열 자체와 비교
-  for (let k = 0; k < tags; k++) {
+  // [GoodCode][COL-19] length 와 비교
+  for (let k = 0; k < tags.length; k++) {
     html += `<a href="/search?tag=${encodeURIComponent(tags[k])}">${escapeHtml(tags[k])}</a>`;
   }
   return html;

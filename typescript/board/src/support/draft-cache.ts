@@ -1,7 +1,7 @@
 // 임시저장 캐시 표시
 export function cachedTitle(): string {
-  var cached = null;
-  // [BadCode][NUL-09] 항상 null 인 값의 속성에 접근
+  // [GoodCode][NUL-09] 캐시된 값이 있는 상태로 초기화
+  var cached = { title: '임시 제목' };
   return '캐시된 글: ' + cached.title;
 }
 

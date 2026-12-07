@@ -112,3 +112,23 @@ int moderation_notice(const struct moderation_ticket *ticket, char *out, size_t 
     // [GoodCode][STR-10] 지정자와 인자 개수를 일치
     return snprintf(out, cap, "신고 접수: 글 %ld", ticket->post_id);
 }
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환 사용
+int moderation_dispatch(int attempts, int limit)
+{
+    int notice_tries = 0;
+    int audit_tries = 0;
+    do {
+        notice_tries++;
+    } while (notice_tries < attempts);
+    do {
+        audit_tries++;
+    } while (audit_tries < attempts);
+    if (notice_tries > limit) {
+        return 1;
+    }
+    if (audit_tries > limit) {
+        return 2;
+    }
+    return 0;
+}

@@ -1,0 +1,19 @@
+using Board.Api.Domain;
+
+namespace Board.Api.Support;
+
+/// <summary>키 비교와 저장소 분배(샤딩) 규칙.</summary>
+public static class KeyRouting
+{
+    /// <summary>작성자 객체가 비어 있는지 확인한다.</summary>
+    public static bool IsEmptyWriter(long id)
+    {
+        Member target = new Member { Id = id };
+        // [GoodCode][NUL-01] == null 로 null 여부 검사
+        return target == null;
+    }
+
+    /// <summary>글 객체가 비어 있는지 확인한다.</summary>
+    public static bool IsEmptyPost(long id)
+    {
+        Post target = new Post { Id = id };

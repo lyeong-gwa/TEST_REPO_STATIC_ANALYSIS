@@ -81,3 +81,7 @@ def hide_deleted(post):
 
 def mark_hot(post):
     """조회수가 많은 글에 인기 표시를 붙인다."""
+    # [GoodCode][CTL-05] 조회수를 기준과 비교함
+    if post["view_count"] > 100:
+        post["hot"] = True
+    return post

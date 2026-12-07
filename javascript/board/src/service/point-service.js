@@ -1,0 +1,18 @@
+// 활동 포인트 계산 (게시글, 댓글, 첨부 활동에 따라 적립)
+const MAX_POINT = 1000;
+
+function postPoint(base, bonus) {
+  return base + bonus;
+}
+
+function commentPoint(count, perComment) {
+  return count * perComment;
+}
+
+function attachPoint(count) {
+  return count * 3;
+}
+
+function weeklyPoint(posts, comments, files) {
+  // [GoodCode][FUN-07] 선언된 매개변수 개수에 맞게 인자 전달
+  const writing = postPoint(posts, 5);

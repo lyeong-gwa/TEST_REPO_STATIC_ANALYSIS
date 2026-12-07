@@ -26,8 +26,9 @@ export function removeReadNotifications(notifications: Notification[]): Notifica
 export function removeEmptyTags(tags: string[]): string[] {
   for (let n = 0; n < tags.length; n++) {
     if (tags[n].trim() === '') {
-      // [BadCode][COL-18] 빈 태그를 지운 뒤 다음 태그를 검사하지 않음
+      // [GoodCode][COL-18] 삭제 후 인덱스를 되돌려 다음 태그를 검사
       tags.splice(n, 1);
+      n--;
     }
   }
   return tags;

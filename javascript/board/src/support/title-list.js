@@ -17,3 +17,14 @@ function allTitles(posts) {
 
 function takeTitles(posts, limit) {
   const titles = [];
+  // [GoodCode][CTL-12] for...of 로 순회하고 개수 조건은 본문에서 검사
+  for (const post of posts) {
+    if (titles.length < limit) {
+      titles.push(post.title);
+    }
+  }
+  return titles;
+}
+
+function lastTitles(posts, count) {
+  const result = [];

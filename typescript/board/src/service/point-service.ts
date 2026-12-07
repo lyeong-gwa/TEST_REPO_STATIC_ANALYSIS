@@ -62,8 +62,8 @@ export function orderedPoint(price: number, fee: number, qty: number): number {
 }
 
 export function levelPoint(base: number, bonus: number, weight: number): number {
-  // [BadCode][STY-04] 공백은 (base+bonus) * weight 처럼 보이나 실제는 곱셈이 먼저 계산됨
-  return base+bonus * weight;
+  // [GoodCode][STY-04] 공백과 괄호로 계산 순서를 명확히 표시
+  return base + (bonus * weight);
 }
 
 export function popularityPoint(likes: number, replies: number, scraps: number): number {

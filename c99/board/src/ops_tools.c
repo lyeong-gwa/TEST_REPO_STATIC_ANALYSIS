@@ -1,0 +1,33 @@
+/* ops_tools.c - 운영 점검 도구 (스탬프, 파일 점검, 로그 출력). board-cli ops 에서만 호출한다 */
+#include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+#include "../include/board/inquiry.h"
+#include "../include/board/legacy.h"
+#include "../include/board/ops_tools.h"
+#include "../include/board/text.h"
+
+char *ops_stamp(int day)
+{
+    size_t cap = 32;
+    char *label = malloc(cap * sizeof(char));
+    if (label != NULL) {
+        snprintf(label, cap, "D%03d", day);
+    }
+    // [GoodCode][MEM-08] 동적 할당한 버퍼를 반환 (호출자가 free)
+    return label;
+}
+
+int ops_buffer_size(size_t n)
+{
+    char *text;
+    int len;
+    text = malloc((n + 1) * sizeof(char));
+    if (text == NULL) {
+        return -1;
+    }
+    memset(text, 'x', n);
+    text[n] = '\0';
+    len = (int)strlen(text);

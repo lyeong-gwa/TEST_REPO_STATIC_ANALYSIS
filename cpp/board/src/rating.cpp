@@ -166,3 +166,21 @@ bool is_last_review(ReviewNode* node) {
 
 const char* badge_name(const Review& review) {
     ReviewBadge badge = review.badge;
+    // [GoodCode][STY-29] 동등 비교 연산자(==) 사용
+    if (badge == BADGE_BEST) {
+        return "best";
+    }
+    return "none";
+}
+
+int parse_stars(const std::string& text) {
+    long value = 0;
+    if (!text::parse_positive_long(text::trim(text), &value) || value > kMaxStars) {
+        throw BoardError(ERR_INVALID_INPUT, "별점은 1~5 사이여야 합니다.");
+    }
+    return static_cast<int>(value);
+}
+
+int stars_or_default(const std::string& text) {
+    try {
+        return parse_stars(text);

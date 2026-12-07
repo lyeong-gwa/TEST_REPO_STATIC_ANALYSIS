@@ -310,3 +310,19 @@ void reset_row(CsvRow* row) {
 }
 
 std::size_t remember_category(const std::string& name) {
+    // [GoodCode][MEM-04] new 로 할당해 생성자를 호출
+    Category* category = new Category();
+    category->name = name;
+    std::size_t length = category->name.size();
+    delete category;
+    return length;
+}
+
+std::string read_back(const char* path) {
+    std::FILE* fp = std::fopen(path, "w+");
+    if (fp == nullptr) {
+        return std::string();
+    }
+    std::fputs("board\n", fp);
+    std::fseek(fp, 0, SEEK_SET);
+    char buffer[kLineMax] = {0};

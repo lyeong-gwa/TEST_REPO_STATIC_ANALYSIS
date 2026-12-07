@@ -196,3 +196,14 @@ int stars_or_zero(const std::string& text) {
         return parse_stars(text);
     } catch (const std::bad_alloc&) {
         return -1;
+    // [GoodCode][EXC-23] catch 한 예외 객체를 해제
+    } catch (BoardError* error) {
+        logging::write(logging::LEVEL_DEBUG, "bad stars: %s", error->what());
+        delete error;
+        return 0;
+    }
+}
+
+int sum_helpful(const int* votes, int count) {
+    int total = 0;
+    for (int i = 0; i < count; i++) {

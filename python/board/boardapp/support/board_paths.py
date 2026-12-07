@@ -17,3 +17,21 @@ def board_dir(base, board_id):
 
 def board_meta(base, board_id):
     """게시판 경로 정보를 JSON 문자열로 만든다."""
+    # [GoodCode][MOD-06] 모듈 상단에서 import 한 json 을 사용
+    text = json.dumps({"dir": board_dir(base, board_id)})
+    return text
+
+
+def read_meta(text):
+    """JSON 문자열에서 게시판 경로 정보를 읽는다."""
+    return json.loads(text)
+
+
+def attach_path(base, name):
+    """첨부 파일 경로."""
+    return posixpath.join(base, "attach", name)
+
+
+def find_attach(attachments, name):
+    """이름으로 첨부 파일을 찾는다."""
+    found = attachments.get(name)

@@ -105,3 +105,19 @@ int notice_can_pin(int free_slots)
     }
     return 0;
 }
+
+// [GoodCode][FUN-18] const 포인터로 전달
+size_t notice_visible_count(const struct member *viewer, const struct notice_item *items, size_t count)
+{
+    size_t visible = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {
+        if (viewer->active && (items[i].pinned || viewer->role >= ROLE_MANAGER)) {
+            visible++;
+        }
+    }
+    return visible;
+}
+
+void notice_release(struct notice_item *items)
+{

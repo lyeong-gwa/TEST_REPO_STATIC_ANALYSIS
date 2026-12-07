@@ -16,3 +16,8 @@ function formatCount(count) {
 function bookmarkLabel(entry, formatter = formatTitle) {
   return formatter(entry.title) || formatTitle(entry.title);
 }
+
+// [GoodCode][FUN-06] 기본 매개변수가 참조하는 formatAddedAt 를 바깥 범위로 이동
+function bookmarkTooltip(entry, formatter = formatAddedAt) {
+  return formatter(entry.addedAt) || formatAddedAt(entry.addedAt);
+}

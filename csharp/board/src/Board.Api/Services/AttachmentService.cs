@@ -48,12 +48,13 @@ public sealed class AttachmentService
         }
         string original = FileNames.Sanitize(fileName);
         string extension = FileNames.Extension(original);
-        if (!_options.AllowedExtensions.Contains(extension) || Array.IndexOf(BlockedExtensions, extension) >= 0)
+        if (!_options.AllowedExtensions.Contains(extension))
         {
             throw Rejected(original, 0, "허용되지 않는 파일 형식입니다.");
         }
         string stored = FileNames.UniqueStoredName(_root, extension);
-        string path = Path.Combine(_root, stored);
+        // [GoodCode][API-27] Path.Join 은 앞 인자를 버리지 않고 이어 붙임
+        string path = Path.Join(_root, stored);
         long written = 0;
         written = Copy(content, path);
         // [GoodCode][EXC-01] 크기 검사와 예외는 finally 없이 일반 흐름에서 처리

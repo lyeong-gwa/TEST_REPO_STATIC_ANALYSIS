@@ -23,3 +23,16 @@ public class TaskRunner {
 
     /** 작업을 새 스레드에서 시작한다. */
     public Thread start(Job job) {
+        // [GoodCode][CON-02] ThreadGroup 없이 이름만 붙여 스레드를 생성
+        Thread worker = new Thread(job, name + ":" + job.title());
+        worker.setDaemon(true);
+        worker.start();
+        synchronized (lock) {
+            runs++;
+        }
+        return worker;
+    }
+
+    /** 작업을 지금 바로 실행한다 (테스트 및 관리자 수동 실행용). */
+    public void trigger(Job job) {
+        Thread worker = new Thread(job, name);

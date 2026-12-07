@@ -17,8 +17,8 @@ object Quota {
 
     fun blockBytes(blocks: Int, blockSize: Int): Long {
         var bytes = 0L
-        // [BadCode][NUM-08] Int 곱셈 결과를 Long 에 누적 (곱셈에서 이미 오버플로 가능)
-        bytes += blocks * blockSize
+        // [GoodCode][NUM-08] 곱셈 전에 Long 으로 변환
+        bytes += blocks.toLong() * blockSize
         return bytes
     }
 

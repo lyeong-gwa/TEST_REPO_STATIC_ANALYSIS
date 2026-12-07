@@ -1,0 +1,21 @@
+import React from 'react';
+
+interface NotificationBellProps {
+  limit: number;
+}
+
+interface NotificationBellViewState {
+  unread: number;
+  remaining: number;
+  focused: boolean;
+}
+
+// 알림 종 아이콘 컴포넌트
+export default class NotificationBellView extends React.Component<NotificationBellProps, NotificationBellViewState> {
+  constructor(props: NotificationBellProps) {
+    super(props);
+    // [GoodCode][FRM-12] 읽지 않는 state 속성 expanded 를 제거
+    this.state = { unread: 0, remaining: 0, focused: false };
+  }
+
+  changeUnread(value: number): void {

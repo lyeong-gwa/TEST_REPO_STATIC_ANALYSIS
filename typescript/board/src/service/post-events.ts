@@ -20,8 +20,8 @@ export class ReportEvent extends PostEvent {
 }
 
 export function createReport(postId: number, reason: string): ReportEvent {
-  // [BadCode][API-20] class 생성자를 new 없이 호출
-  return ReportEvent(postId, reason);
+  // [GoodCode][API-20] new 로 호출
+  return new ReportEvent(postId, reason);
 }
 
 export interface Subscriber {

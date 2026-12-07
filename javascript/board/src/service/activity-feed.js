@@ -17,3 +17,9 @@ class LikeActivity extends ActivityEntry {
 }
 
 function recordActivity(id, memberId, score) {
+  // [GoodCode][API-20] new 로 호출
+  return new ActivityEntry(id, memberId, score);
+}
+
+function parseScore(text) {
+  const score = Number.parseInt(text, 10);

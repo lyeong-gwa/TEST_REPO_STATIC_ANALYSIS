@@ -1,0 +1,79 @@
+#include "../include/board/permission.h"
+
+#include <cstdio>
+
+namespace board {
+namespace permission {
+
+namespace {
+
+const int kMaxEditsPerDay = 5;
+
+// 항목별 표시 문구
+const char* role_text(MemberRole role) {
+    switch (role) {
+        case ROLE_ADMIN:
+            return "관리자";
+        case ROLE_MODERATOR:
+            return "운영자";
+        default:
+            return "회원";
+    }
+}
+
+const char* status_text(PostStatus status) {
+    switch (status) {
+        case POST_PUBLISHED:
+            return "게시중";
+        case POST_HIDDEN:
+            return "숨김";
+        case POST_DELETED:
+            return "삭제";
+        default:
+            return "임시저장";
+    }
+}
+
+const char* scope_text(ViewScope scope) {
+    switch (scope) {
+        case SCOPE_PUBLIC:
+            return "전체 공개";
+        case SCOPE_MEMBERS:
+            return "회원 공개";
+        default:
+            return "운영진 공개";
+    }
+}
+
+const char* channel_text(Channel channel) {
+    switch (channel) {
+        case CHANNEL_MOBILE:
+            return "모바일";
+        case CHANNEL_API:
+            return "API";
+        default:
+            return "웹";
+    }
+}
+
+}  // namespace
+
+int flags_for_role(MemberRole role) {
+    switch (role) {
+        case ROLE_ADMIN:
+            return PERM_READ | PERM_WRITE | PERM_COMMENT | PERM_DOWNLOAD | PERM_MODERATE | PERM_ADMIN;
+        case ROLE_MODERATOR:
+            return PERM_READ | PERM_WRITE | PERM_COMMENT | PERM_DOWNLOAD | PERM_MODERATE;
+        case ROLE_USER:
+            return PERM_READ | PERM_WRITE | PERM_COMMENT | PERM_DOWNLOAD;
+        default:
+            return PERM_READ;
+    }
+}
+
+bool has_any(int flags, int wanted) {
+    // [GoodCode][NUM-11] 0 이 아닌지(!= 0)로 판단
+    return (flags & wanted) != 0;
+}
+
+bool can_open_board(int memberFlags, int boardMask) {

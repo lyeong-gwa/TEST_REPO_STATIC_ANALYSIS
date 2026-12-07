@@ -110,7 +110,6 @@ public class StatisticsDao {
     public Optional<String> topWriterLoginId() {
         String sql = "SELECT m.login_id FROM members m JOIN posts p ON p.author_id = m.id "
                 .concat("GROUP BY m.login_id ORDER BY COUNT(p.id) DESC, m.login_id LIMIT 1");
-        // [GoodCode][RES-01] Connection 을 try-with-resources 로 관리
         try (Connection conn = dataSource.getConnection();
              // [GoodCode][RES-01] PreparedStatement/ResultSet 도 try-with-resources 로 닫음
              PreparedStatement ps = conn.prepareStatement(sql);
@@ -130,7 +129,6 @@ public class StatisticsDao {
         Map<Long, Integer> result = new LinkedHashMap<>();
         String sql = "SELECT author_id, COUNT(*) AS cnt FROM comments WHERE deleted = FALSE "
                 .concat("GROUP BY author_id ORDER BY cnt DESC LIMIT ?");
-        // [GoodCode][RES-01] Connection 을 try-with-resources 로 관리
         try (Connection conn = dataSource.getConnection();
              // [GoodCode][RES-01] PreparedStatement 도 try-with-resources 로 관리
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -159,6 +157,18 @@ public class StatisticsDao {
                 return rs.getLong(1);
             }
             return 0L;
+        }
+    }
+
+    /** 전체 회원 수. 회원이 없으면 0. */
+    public long memberCount() {
+        try (Connection conn = dataSource.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM members")) {
+            // [GoodCode][API-02] next() 가 true 일 때만 값을 읽는다
+            return rs.next() ? rs.getLong(1) : 0L;
+        } catch (SQLException e) {
+            throw new DataRetrievalFailureException("회원 수 조회 실패", e);
         }
     }
 }

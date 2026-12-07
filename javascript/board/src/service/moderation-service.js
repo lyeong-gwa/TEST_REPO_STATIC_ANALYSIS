@@ -78,3 +78,17 @@ class ModerationService {
         verdict = 'ACCEPTED';
       }
     } else {
+      // [GoodCode][STY-03] 중괄호로 바깥 if 의 else 임을 명확히 함
+      verdict = 'REJECTED';
+    }
+    this.history.push({ action: 'review', reportId: report.id, verdict });
+    return verdict;
+  }
+
+  escalate(comment, actor) {
+    let level = 'NONE';
+    if (comment.reported) {
+      if (actor.moderator) {
+        level = 'REVIEW';
+      }
+    } else {

@@ -34,3 +34,9 @@ int inquiry_has_reply_right(int rights, int need)
 
 void inquiry_close(struct inquiry *item)
 {
+    // [GoodCode][STY-30] 대입 연산자로 상태를 설정
+    item->status = INQUIRY_CLOSED;
+}
+
+int inquiry_can_answer(int grade, int is_staff, int is_owner, int closed, int spam, int locked)
+{

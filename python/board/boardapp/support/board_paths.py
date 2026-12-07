@@ -35,3 +35,16 @@ def attach_path(base, name):
 def find_attach(attachments, name):
     """이름으로 첨부 파일을 찾는다."""
     found = attachments.get(name)
+    # [GoodCode][NUL-10] is 연산자로 None 비교
+    if found is None:
+        raise KeyError("첨부 파일이 없습니다: %s" % name)
+    return found
+
+
+def short_name(name):
+    """긴 파일 이름을 줄인다."""
+    return name[:20]
+
+
+def short_names(names):
+    """파일 이름 목록을 줄인다."""

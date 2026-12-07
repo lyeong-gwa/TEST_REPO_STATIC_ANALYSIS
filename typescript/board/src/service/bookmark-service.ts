@@ -50,12 +50,12 @@ export class BookmarkPrinter {
     return this.shorten(entry.title);
   }
 
-  badge(count: number): string {
+  // [GoodCode][OOP-30] 인스턴스 메서드가 아니라 static 메서드로 선언
+  static badge(count: number): string {
     return count > 99 ? '99+' : String(count);
   }
 
   static printBadge(entry: Bookmark): string {
-    // [BadCode][OOP-30] static 메서드에서 this 로 인스턴스 메서드에 접근
     return this.badge(entry.comments);
   }
 }

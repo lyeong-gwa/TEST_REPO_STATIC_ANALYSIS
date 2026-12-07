@@ -59,7 +59,7 @@ public sealed class ReindexJob
         {
             if (_thread != null && _thread.IsAlive)
             {
-                // [GoodCode][CON-09] 취소 토큰으로 협조적 종료를 요청
+                // [GoodCode][CON-09][API-25] 취소 토큰으로 협조적 종료를 요청
                 _cancellation?.Cancel();
                 _logger.LogWarning("태그 재색인 취소 요청");
             }

@@ -28,7 +28,8 @@ export function backupHistory(source: string, target: string): fs.WriteStream {
   const reader = fs.createReadStream(source);
   const writer = fs.createWriteStream(target);
   writer.on('error', (error) => appLogger.warn(`이력 백업 실패: ${target} ${error.message}`));
-  // [BadCode][EXC-13] 대상 스트림의 error 만 처리하고 원본 스트림(reader)의 error 처리가 없음
+  // [GoodCode][EXC-13] 원본 스트림 error 도 처리
+  reader.on('error', (error) => appLogger.warn(`이력 원본 읽기 실패: ${source} ${error.message}`));
   reader.pipe(writer);
   return writer;
 }

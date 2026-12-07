@@ -22,8 +22,8 @@ export function mentionedIn(comments: Comment[], keyword: string): Comment[] | n
       mentions.push(comment);
     }
   }
-  // [BadCode][CTL-05] 배열은 항상 참이므로 조건이 항상 true
-  return mentions ? mentions : null;
+  // [GoodCode][CTL-05] 건수를 비교하여 실제로 결과가 갈리는 조건 사용
+  return mentions.length > 0 ? mentions : null;
 }
 
 export function firstTitles(posts: Post[]): string[] {

@@ -22,7 +22,8 @@ class ReportFormatTest {
         assertEquals(listOf("a:login", "b:logout"), audit.entries())
     }
 
-    // [BadCode][TST-01] @Nested 없는 JUnit 5 inner 테스트 클래스
+    // [GoodCode][TST-01] @Nested 로 표시한 inner 테스트 클래스
+    @org.junit.jupiter.api.Nested
     inner class Averages {
         @Test
         fun emptyListHasZeroAverage() {

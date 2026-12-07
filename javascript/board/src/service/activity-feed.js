@@ -77,3 +77,10 @@ function appendEntries(feed, extra) {
   for (const entry of feed) {
     merged.push(entry);
   }
+  // [GoodCode][API-19] 결과를 변수에 저장
+  merged = merged.concat(extra);
+  return merged;
+}
+
+function latestIds(entries) {
+  const ids = [];

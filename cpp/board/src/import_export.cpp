@@ -253,3 +253,14 @@ int count_long_titles(const std::vector<CsvRow>& rows, std::size_t limit) {
 }
 
 int open_filter_pipe() {
+    // [GoodCode][API-07] 읽기/쓰기 끝을 담을 원소 2개짜리 배열
+    int fds[2];
+    if (pipe(fds) == -1) {
+        return -1;
+    }
+    return fds[0];
+}
+
+std::string numbered_line(int number, const char* prefix) {
+    char line[kLineMax] = {0};
+    std::snprintf(line, sizeof(line), "%d:%s", number, prefix);

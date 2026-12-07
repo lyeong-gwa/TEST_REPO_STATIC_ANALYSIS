@@ -119,3 +119,26 @@ public sealed class TagKey
 
     public override bool Equals(object? obj)
     {
+        // [GoodCode][OOP-23] as 로 안전하게 변환
+        TagKey? other = obj as TagKey;
+        return other != null && Name == other.Name;
+    }
+
+    public override int GetHashCode()
+    {
+        return Name.GetHashCode();
+    }
+}
+
+/// <summary>카테고리를 식별하는 키.</summary>
+public sealed class CategoryKey
+{
+    public CategoryKey(string code)
+    {
+        Code = code;
+    }
+
+    public string Code { get; }
+
+    public override bool Equals(object? obj)
+    {

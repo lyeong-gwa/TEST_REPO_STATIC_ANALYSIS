@@ -63,10 +63,12 @@ export class ModerationService {
 
   escalate(comment: Comment, actor: Actor): string {
     let level = 'NONE';
-    if (comment.locked)
+    // [GoodCode][STY-03] 중괄호로 else 가 바깥 if 의 else 임을 명확히 함
+    if (comment.locked) {
       if (actor.moderator) level = 'REVIEW';
-    // [BadCode][STY-03] 들여쓰기는 바깥 if 의 else 처럼 보이나 안쪽 if 에 연결됨
-    else level = 'IGNORE';
+    } else {
+      level = 'IGNORE';
+    }
     this.history.push({ action: 'escalate:' + level, targetId: comment.id });
     return level;
   }

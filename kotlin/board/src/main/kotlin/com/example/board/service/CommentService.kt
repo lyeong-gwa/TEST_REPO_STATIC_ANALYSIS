@@ -59,8 +59,8 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
 
     /** 승인 대기 중인 댓글 수 - 아직 대기열을 채우는 기능이 없다. */
     fun pendingCount(): Int {
-        // [BadCode][COL-05] 한 번도 채워지지 않고 읽기만 하는 컨테이너
-        val pending = ArrayList<Comment>()
+        // [GoodCode][COL-05] 실제 저장소 내용으로 채워서 사용
+        val pending = ArrayList(repo.findAll())
         return pending.size
     }
 

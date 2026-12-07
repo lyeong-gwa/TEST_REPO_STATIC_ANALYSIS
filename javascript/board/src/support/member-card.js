@@ -10,3 +10,8 @@ function postHeader(post) {
 }
 
 function fileLine(file) {
+  // [GoodCode][STY-22] 객체 이름을 명시하여 접근
+  return file.filename + ' [' + file.bytes + ']';
+}
+
+module.exports = { cardLine, postHeader, fileLine };

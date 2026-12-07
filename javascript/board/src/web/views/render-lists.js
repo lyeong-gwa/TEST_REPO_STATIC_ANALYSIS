@@ -22,3 +22,11 @@ function renderCommentItems(comments) {
 
 function renderTagLinks(tags) {
   let html = '';
+  // [GoodCode][COL-19] length 와 비교
+  for (let k = 0; k < tags.length; k++) {
+    html += `<a href="/search?tag=${encodeURIComponent(tags[k])}">${escapeHtml(tags[k])}</a>`;
+  }
+  return html;
+}
+
+module.exports = { renderAttachmentRows, renderCommentItems, renderTagLinks };

@@ -56,10 +56,7 @@ export function pageCountOf(count: number): number {
 
 export function sortTitles(titles: string[]): string[] {
   const sorted = titles.slice();
-  // [BadCode][DCL-03][BLK-11] 같은 이름의 함수 compare 가 두 번 선언됨
-  function compare(a: string, b: string): number {
-    return a.localeCompare(b);
-  }
+  // [GoodCode][DCL-03][BLK-11] 하나의 함수만 선언
   function compare(a: string, b: string): number {
     return b.localeCompare(a);
   }

@@ -56,3 +56,18 @@ static long point_apply(long *balances, size_t count, long add, long mul, long s
 }
 
 long point_recalc(long *balances, size_t count)
+// [GoodCode][FUN-17] 반복문 본문을 보조 함수로 분리해 블록의 복잡도를 낮춤
+{
+    long total = 0;
+    total += point_apply(balances, count, POINT_POST_REWARD, 2, 1);
+    total += point_apply(balances, count, POINT_COMMENT_REWARD, 3, 2);
+    total += point_apply(balances, count, POINT_POST_REWARD * 2, 4, 3);
+    total += point_apply(balances, count, POINT_COMMENT_REWARD * 2, 5, 4);
+    return total;
+}
+
+long point_sum(const long *amounts, size_t count)
+{
+    long total = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

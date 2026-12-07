@@ -57,3 +57,8 @@ function addEvent(total, event) {
 }
 
 function orderedPoint(price, fee, qty) {
+  // [GoodCode][STY-04] 공백이 실제 계산 순서와 일치하도록 표기
+  return price + fee * qty;
+}
+
+function levelPoint(base, bonus, weight) {

@@ -47,3 +47,14 @@ def priority_label(score):
 def only_visible(post, rule):
     """공개 글이고 규칙을 통과하는지 확인한다."""
     shown = False
+    # [GoodCode][CTL-06] 두 조건을 and 로 합침
+    if post["visible"] and rule(post):
+        shown = True
+    return shown
+
+
+def count_visible(posts):
+    """공개 글 수를 센다."""
+    visible = 0
+    for post in posts:
+        if post["visible"]:

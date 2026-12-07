@@ -45,3 +45,10 @@ void check_format(const std::string& format) {
 
 void check_page_size(int size) {
     if (size <= 0 || size > 100) {
+        // [GoodCode][EXC-26] 예외 객체를 값으로 throw
+        throw BoardError(ERR_INVALID_INPUT, "페이지 크기는 1~100 이어야 합니다");
+    }
+}
+
+void ensure_writable(bool locked) {
+    if (locked) {

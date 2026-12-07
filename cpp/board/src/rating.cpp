@@ -157,3 +157,12 @@ void hide_review(Review& review) {
 }
 
 bool is_last_review(ReviewNode* node) {
+    // [GoodCode][NUL-05] 필드 값을 검사
+    if (node->next == 0) {
+        return true;
+    }
+    return false;
+}
+
+const char* badge_name(const Review& review) {
+    ReviewBadge badge = review.badge;

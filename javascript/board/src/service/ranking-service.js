@@ -31,3 +31,12 @@ function topPosts(posts, legacy) {
 }
 
 function recentComments(comments, legacy) {
+  // [GoodCode][DCL-06] 사용하기 전에 선언
+  let size = Math.min(comments.length, 20);
+  if (legacy) {
+    return comments.slice(size);
+  }
+  return comments.slice(-size);
+}
+
+function hotTags(tags, legacy) {

@@ -61,3 +61,15 @@ public sealed class ProfileFormatter
 
     public int SignatureLength(string signature, bool resolve)
     {
+        // [GoodCode][NUL-07] cleaned 에 서명을 다듬은 값을 대입
+        string? cleaned = signature.Trim();
+        if (!resolve)
+        {
+            return 0;
+        }
+        return cleaned.Length + signature.Length;
+    }
+
+    /// <summary>별칭을 쓰도록 했으면 별칭 길이를, 아니면 로그인 ID 길이를 돌려준다.</summary>
+    public int ShownNameLength(string loginId, string? alias, bool useAlias)
+    {

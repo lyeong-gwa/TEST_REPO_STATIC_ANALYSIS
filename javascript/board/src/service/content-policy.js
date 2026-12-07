@@ -21,7 +21,7 @@ function moderationAction(reportCount) {
     action = 'hide';
   } else if (reportCount >= 5) {
     action = 'review';
-    // [GoodCode][CTL-15] 앞 조건과 겹치지 않는 조건(>= 1) 사용
+    // [GoodCode][CTL-15][CTL-05] 앞 조건과 겹치지 않는 조건(>= 1) 사용
   } else if (reportCount >= 1) {
     action = 'watch';
   }

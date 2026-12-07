@@ -28,3 +28,13 @@ int set_board_title(char* dest, unsigned long destSize, const char* src) {
 
 int set_nickname(char* dest, unsigned long destSize, const char* src) {
     int result = 0;
+    // [GoodCode][STR-26] 길이를 직접 비교해 오류를 판단한 뒤 복사
+    if (destSize == 0 || strlen(src) >= destSize) {
+        result = -1;
+    } else {
+        strcpy(dest, src);
+    }
+    return result;
+}
+
+int format_member_line(char* out, unsigned long size, const char* name, int age) {

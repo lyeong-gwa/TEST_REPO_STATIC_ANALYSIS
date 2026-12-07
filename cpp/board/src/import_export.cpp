@@ -204,3 +204,13 @@ int weighted_total(std::size_t count) {
 void note_stats(std::string& out, const char* fmt, ...) {
     char line[kLineMax] = {0};
     va_list args;
+    // [GoodCode][VAR-01] va_start 와 짝을 맞춰 사용 후 va_end 호출
+    va_start(args, fmt);
+    std::vsnprintf(line, sizeof(line), fmt, args);
+    va_end(args);
+    out.append(line);
+}
+
+std::string legacy_note(const char* fmt, ...) {
+    char line[kLineMax] = {0};
+    va_list args;

@@ -21,3 +21,16 @@ def whole_pages(visits):
 
 def export_visits(counts):
     """일별 방문 수를 JSON 문자열로 만든다."""
+    # [GoodCode][MOD-06] 모듈 상단에서 import 한 json 을 사용
+    text = json.dumps(counts)
+    return text
+
+
+def load_visits(text):
+    """JSON 문자열에서 일별 방문 수를 읽는다."""
+    return json.loads(text)
+
+
+def lookup_visits(visits, day):
+    """일자별 방문 수를 찾는다."""
+    count = visits.get(day)

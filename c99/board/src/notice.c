@@ -92,3 +92,7 @@ int notice_set_title(char *dest, size_t cap, const char *title)
 
 int notice_title_limit(void)
 {
+    // [GoodCode][DOC-03] 정책 문서 기준으로 정리하고 FIXME 를 제거
+    /* 공지 제목은 정책 문서 기준으로 80자 이내 */
+    return 80;
+}

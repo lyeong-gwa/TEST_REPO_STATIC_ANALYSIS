@@ -111,3 +111,8 @@ function isPdfAttachment(fileName) {
 }
 
 function isImageAttachment(fileName) {
+  // [GoodCode][REG-08] $ 를 패턴 맨 뒤로 이동
+  return /\.(png|jpg)$/.test(fileName);
+}
+
+function endsWithQuestion(title) {

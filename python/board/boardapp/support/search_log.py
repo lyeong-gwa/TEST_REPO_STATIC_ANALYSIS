@@ -184,3 +184,32 @@ class SearchRenamer:
 
     def rename(self, name):
         """새 이름으로 바꾸고 현재 이름을 돌려준다."""
+        # [GoodCode][STY-06] 매개변수 값을 대입함
+        self.name = name
+        return self.name
+
+
+UNSAFE = (search_log_has, search_log_read, search_log_pages, search_log_message, search_log_discount, search_log_summary)
+
+
+def search_log_overview():
+    """보조 함수들을 한 번씩 써 보고 결과를 모은다."""
+    child = SimpleNamespace(title="하위", children=[])
+    parent = SimpleNamespace(title="상위", children=[child])
+    rows = []
+    store = SearchMemoryStore()
+    result = {
+        "listing": search_log_listing(False),
+        "handlers": len(search_log_handlers(["a", "b"])),
+        "find": search_log_find(["a", "b"], "b"),
+        "parse": search_log_parse(""),
+        "add": len(search_log_add("a.txt", [])),
+        "status": search_log_status([1]),
+        "price": search_log_price(100, 2),
+        "owner_titles": search_log_titles_with_owner([parent]),
+        "register": search_log_register(rows, "a.txt"),
+        "stored": store.save("a.txt"),
+        "renamed": SearchRenamer("a").rename("b"),
+    }
+    return result
+

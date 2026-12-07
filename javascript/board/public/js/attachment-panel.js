@@ -23,3 +23,12 @@ angular.module('attachApp').controller('AttachEditCtrl', ['$scope', '$http', fun
     $http.post('/api/attachments', item);
   };
 }]);
+
+// [GoodCode][FRM-04] provider 는 config 에서 주입하고 컨트롤러는 서비스만 주입
+angular.module('attachApp').config(['$httpProvider', function ($httpProvider) {
+  $httpProvider.defaults.timeout = 5000;
+}]);
+
+angular.module('attachApp').controller('AttachLimitCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.timeout = $http.defaults.timeout;
+}]);

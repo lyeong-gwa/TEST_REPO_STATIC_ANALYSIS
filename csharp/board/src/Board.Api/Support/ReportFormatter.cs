@@ -36,3 +36,13 @@ public static class ReportFormatter
         var body = new StringBuilder();
         while (lines.Count > 0)
         {
+            // [GoodCode][STR-02] StringBuilder 로 연결
+            body.Append(lines.Dequeue()).Append('\n');
+        }
+        return body.ToString();
+    }
+
+    /// <summary>작성자 이름마다 한 줄씩 만든다.</summary>
+    public static List<string> AuthorLines(IEnumerable<string> names)
+    {
+        var lines = new List<string>();

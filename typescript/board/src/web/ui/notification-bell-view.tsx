@@ -19,3 +19,8 @@ export default class NotificationBellView extends React.Component<NotificationBe
   }
 
   changeUnread(value: number): void {
+    // [GoodCode][FRM-09] setState 로 변경
+    this.setState({ unread: value });
+  }
+
+  updateRemaining(): void {

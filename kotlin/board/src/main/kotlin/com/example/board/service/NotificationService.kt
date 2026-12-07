@@ -50,12 +50,12 @@ class NotificationService(private val repo: NotificationRepository) {
     }
 
     fun unreadTotal(counts: List<Int>): Int {
-        // [BadCode][NUM-09] null 이 될 수 없는 값에 Int? 사용
-        var total: Int? = 0
+        // [GoodCode][NUM-09] 기본 타입 Int 사용
+        var total = 0
         for (count in counts) {
-            total = total!! + count
+            total += count
         }
-        return total!!
+        return total
     }
 
     fun target(item: Any): String? {

@@ -36,8 +36,8 @@ class AttachmentService(private val repo: AttachmentRepository) {
     }
 
     fun checksumKey(sum: IntArray): Int {
-        // [BadCode][COL-14] 배열에 hashCode 사용 (참조 기반)
-        return sum.hashCode()
+        // [GoodCode][COL-14] 배열 내용 기반 contentHashCode
+        return sum.contentHashCode()
     }
 
     fun storeTime(postId: Long): Long {

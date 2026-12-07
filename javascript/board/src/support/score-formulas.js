@@ -16,3 +16,12 @@ function averageScore(scores) {
 }
 
 function gradeOf(scores) {
+  // [GoodCode][MOD-02] 지역 함수로 선언한 뒤 호출
+  const average = averageScore(scores);
+  if (average >= 8) {
+    return 'HOT';
+  }
+  return average >= 4 ? 'WARM' : 'COLD';
+}
+
+function summaryOf(scores) {

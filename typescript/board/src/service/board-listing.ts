@@ -14,8 +14,8 @@ export function listNotices(boardId: number): ListEntry[] {
 }
 
 export function listPopular(boardId: number, limit: number): ListEntry[] {
-  // [BadCode][STY-21] 알 수 없는 지시문 (use strict 오타)
-  'use stict';
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
   const list: ListEntry[] = [];
   for (let rank = 1; rank <= limit; rank++) {
     list.push({ boardId, rank });

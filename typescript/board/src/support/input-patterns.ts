@@ -6,8 +6,8 @@ export function isNumericPostId(postId: string): boolean {
 }
 
 export function isSortKey(sortKey: string): boolean {
-  // [BadCode][REG-01] 빈 문자열에도 일치하여 항상 true
-  return /[a-z_]*/.test(sortKey);
+  // [GoodCode][REG-01] 한 글자 이상 허용하고 전체 문자열을 검사
+  return /^[a-z_]+$/.test(sortKey);
 }
 
 export function isSearchKeyword(keyword: string): boolean {

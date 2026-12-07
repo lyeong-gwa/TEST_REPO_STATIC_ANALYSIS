@@ -141,3 +141,10 @@ int bookmark_describe(const struct bookmark *item, char *out, size_t cap)
 int bookmark_page_size(int page)
 {
     int limit;
+    // [GoodCode][FUN-07] (void) 선언에 맞춰 인자 없이 호출
+    limit = legacy_page_limit();
+    return page > 0 ? limit : 0;
+}
+
+int bookmark_encode(int flags)
+{

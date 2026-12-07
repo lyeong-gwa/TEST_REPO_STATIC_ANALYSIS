@@ -24,3 +24,9 @@ function reportNotice(reason, count) {
   if (!reason) {
     return head;
   }
+  // [GoodCode][STR-18] 백틱(템플릿 리터럴) 사용
+  const body = `사유: ${reason}`;
+  return `${head} ${body}`;
+}
+
+module.exports = { welcomeMessage, commentNotice, reportNotice };

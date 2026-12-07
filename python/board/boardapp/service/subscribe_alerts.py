@@ -45,3 +45,22 @@ def next_subscriber(pending, expected):
 def add_subscriber(subscribers, member_id):
     """구독자를 추가한다."""
     subscribers.add(member_id)
+    # [GoodCode][BLK-21] 불필요한 pass 삭제
+    return len(subscribers)
+
+
+class SubscribeError(Exception):
+    """구독 처리 오류."""
+
+    retry = False
+
+
+def read_subscribers(path):
+    """구독자 파일을 읽고 상태와 내용을 돌려준다."""
+    status = "ok"
+    data = ""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = handle.read()
+    except FileNotFoundError:
+        status = "empty"

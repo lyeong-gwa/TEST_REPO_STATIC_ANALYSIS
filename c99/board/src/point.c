@@ -93,3 +93,11 @@ int point_balanced(double earned, double used)
     if (diff < 0) {
         diff = -diff;
     }
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    return diff < 0.001;
+}
+
+int point_history_pages(int total_pages)
+{
+    const int max_links = 10;
+    int links = 0;

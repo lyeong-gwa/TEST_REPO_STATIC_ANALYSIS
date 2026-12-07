@@ -5,3 +5,8 @@ function cardLine(member) {
 }
 
 function postHeader(post) {
+  // [GoodCode][STY-22] 객체 이름을 명시하여 접근
+  return post.title + ' - ' + post.author;
+}
+
+function fileLine(file) {

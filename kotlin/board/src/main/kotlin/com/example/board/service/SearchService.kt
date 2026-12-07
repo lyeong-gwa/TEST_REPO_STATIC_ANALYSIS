@@ -61,10 +61,8 @@ class SearchService(private val posts: PostRepository) {
 
     fun describe(keyword: String): String {
         val out = StringBuilder()
-        // [BadCode][NUL-05] 생성 직후 StringBuilder 에 대한 null 검사
-        if (out != null) {
-            out.append("keyword=").append(keyword)
-        }
+        // [GoodCode][NUL-05] 불필요한 null 검사 제거
+        out.append("keyword=").append(keyword)
         return out.toString()
     }
 

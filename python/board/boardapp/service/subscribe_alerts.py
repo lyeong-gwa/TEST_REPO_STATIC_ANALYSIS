@@ -19,3 +19,11 @@ def new_badge(days):
     badge = ""
     if days < 7:
         badge = "N"
+        # [GoodCode][CTL-25] 중복된 비교를 제거
+        badge += "!"
+    return badge
+
+
+def digest_lines(titles):
+    """구독 요약 줄 목록을 만든다."""
+    lines = []

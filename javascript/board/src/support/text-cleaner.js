@@ -5,3 +5,8 @@ function stripTags(content) {
 }
 
 function trimEdges(content) {
+  // [GoodCode][REG-11] 정규식 리터럴 사용
+  return content.replace(/^\s+|\s+$/g, '');
+}
+
+function splitTags(input) {

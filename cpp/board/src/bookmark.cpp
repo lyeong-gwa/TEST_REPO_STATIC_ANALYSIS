@@ -1,0 +1,38 @@
+#include "../include/board/bookmark.h"
+
+#include <cstdio>
+#include <cstring>
+
+namespace board {
+namespace bookmark {
+
+namespace {
+
+const unsigned int kMaxVisits = 4095;
+const int kMaxFolders = 1000;
+
+int level_score(unsigned char level) {
+    return static_cast<int>(level) * 10;
+}
+
+void copy_field(char* dest, std::size_t size, const std::string& value) {
+    std::size_t length = value.size() < size - 1 ? value.size() : size - 1;
+    std::memcpy(dest, value.data(), length);
+    dest[length] = '\0';
+}
+
+}  // namespace
+
+void record_visit(BookmarkStat& stat) {
+    if (stat.visits < kMaxVisits) {
+        stat.visits = stat.visits + 1;
+    }
+}
+
+// 방문 횟수를 한 바이트 배지 값으로 줄여 목록에 표시한다.
+unsigned char visit_badge(const BookmarkStat& stat) {
+    // [GoodCode][NUM-12] 명시적 형변환으로 하위 8비트만 쓴다는 의도를 드러냄
+    return static_cast<unsigned char>(stat.visits & 0xFF);
+}
+
+void store_folder_code(unsigned char* slot, const BookmarkStat& stat) {

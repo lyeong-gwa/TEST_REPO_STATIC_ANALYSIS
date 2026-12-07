@@ -19,3 +19,11 @@ export default class NotificationBellView extends React.Component {
   }
 
   componentDidMount() {
+    // [GoodCode][FRM-11] componentDidMount 에서 state 변경
+    this.setState({ seen: true });
+  }
+
+  render() {
+    return <span>{this.state.unread}{String(this.state.seen)}</span>;
+  }
+}

@@ -9,3 +9,8 @@ export default class NotificationBellView extends React.Component {
   }
 
   markAllRead() {
+    // [GoodCode][FRM-09] setState 로 변경
+    this.setState({ unread: 0 });
+  }
+
+  receive() {

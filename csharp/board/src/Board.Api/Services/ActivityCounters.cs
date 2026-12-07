@@ -83,3 +83,22 @@ public sealed class PendingNotices
 
     public int ForgetSeen()
     {
+        // [GoodCode][CON-19] 잠금 전용 readonly 객체 사용
+        lock (_sync)
+        {
+            int forgotten = _seen.Count;
+            _seen = new HashSet<string>();
+            return forgotten;
+        }
+    }
+}
+
+/// <summary>작업 큐가 신호를 기다리는 대기 지점.</summary>
+public sealed class JobSignal
+{
+    private readonly object _queueLock = new object();
+
+    public void WaitForJob(int millis)
+    {
+        lock (_queueLock)
+        {

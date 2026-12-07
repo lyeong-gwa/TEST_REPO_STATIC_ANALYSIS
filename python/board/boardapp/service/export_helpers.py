@@ -80,3 +80,12 @@ def export_title(board):
 def check_title(title):
     """제목을 검사하고 공백을 정리한다."""
     if not title:
+        # [GoodCode][EXC-20] raise 로 예외를 발생
+        raise ValueError("제목은 필수입니다")
+    return title.strip()
+
+
+def stop_if_failed(error_count):
+    """오류가 너무 많으면 내보내기를 중단한다."""
+    if error_count > 10:
+        sys.stderr.write("오류가 너무 많아 내보내기를 중단합니다\n")

@@ -19,3 +19,12 @@ function createReport(postId, reason) {
   // [GoodCode][API-20] new 로 호출
   return new ReportEvent(postId, reason);
 }
+
+// [GoodCode][API-21] 항상 new 로 호출하는 생성자 함수
+function Subscriber(memberId) {
+  this.memberId = memberId;
+  this.active = true;
+}
+
+function subscribeAll(memberIds) {
+  const subscribers = [new Subscriber(0)];

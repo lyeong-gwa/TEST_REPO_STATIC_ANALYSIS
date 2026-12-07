@@ -58,8 +58,8 @@ class PostService(private val repo: PostRepository) {
 
     fun firstWords(lines: List<String>): List<String> {
         val words = ArrayList<String>()
-        // [BadCode][CTL-10] 사용하지 않는 라벨
-        lineLoop@ for (line in lines) {
+        // [GoodCode][CTL-10] 사용하지 않는 라벨 제거
+        for (line in lines) {
             words.add(line.substringBefore(' '))
         }
         return words

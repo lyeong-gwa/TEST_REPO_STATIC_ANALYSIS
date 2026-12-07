@@ -101,3 +101,8 @@ function isPostDetailPath(path) {
 }
 
 function startsWithNotice(title) {
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\[공지\]/.test(title);
+}
+
+function isPdfAttachment(fileName) {

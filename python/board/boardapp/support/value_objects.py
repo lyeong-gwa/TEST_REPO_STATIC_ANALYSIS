@@ -115,3 +115,20 @@ class FileSize:
         """크기가 작은 쪽이 앞선다."""
         return self.size < other.size
 
+
+# [GoodCode][OOP-38] __eq__ 와 __ne__ 를 함께 정의함
+class AuthorRef:
+    """작성자 회원 번호 참조."""
+
+    def __init__(self, member_id):
+        """회원 번호를 기억한다."""
+        self.member_id = member_id
+
+    def __eq__(self, other):
+        """회원 번호가 같으면 같은 작성자로 본다."""
+        return self.member_id == other.member_id
+
+    def __ne__(self, other):
+        """회원 번호가 다르면 다른 작성자로 본다."""
+        return self.member_id != other.member_id
+

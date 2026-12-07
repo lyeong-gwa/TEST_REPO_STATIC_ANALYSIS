@@ -12,12 +12,12 @@ class MemberNameLookup(entries: Map<String, String>) : NameLookup(entries) {
 
 /** 제목으로 찾는 색인 - 게시글 제목. */
 open class TitleLookup(protected val entries: Map<String, Long>) {
-    // [BadCode][OOP-09] 하위 클래스의 find(String) 과 혼동되는 find(Any) 오버로딩
     open fun find(key: Any): Long? = entries[key.toString()]
 }
 
 class PostTitleLookup(entries: Map<String, Long>) : TitleLookup(entries) {
-    fun find(key: String): Long? = entries[key.lowercase()]
+    // [GoodCode][OOP-09] 하위 클래스의 메서드 이름을 바꿔 오버로딩 혼동을 없앰
+    fun findByTitle(key: String): Long? = entries[key.lowercase()]
 }
 
 /** 태그로 찾는 색인. */

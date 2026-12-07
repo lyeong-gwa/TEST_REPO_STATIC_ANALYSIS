@@ -66,3 +66,20 @@ class ImageFile(FileItem):
         """파일 종류를 돌려준다."""
         return "image"
 
+
+# [GoodCode][OOP-39] 하위 클래스를 앞에 두어 MRO 를 일관되게 함
+class GalleryView(ImageFile, FileItem):
+    """갤러리 화면."""
+
+    def name(self):
+        """화면 이름을 돌려준다."""
+        return "gallery"
+
+
+def describe():
+    """세 화면의 대표 문구를 한 줄로 만든다."""
+    return ", ".join([PinnedBoard().title(), ThreadView().show(), GalleryView().kind()])
+
+
+if __name__ == "__main__":
+    print(describe())

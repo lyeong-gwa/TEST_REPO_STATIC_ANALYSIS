@@ -128,3 +128,14 @@ void resolve_row(ReportLine& row) {
 }
 
 bool is_last_node(ReportNode* node) {
+    // [GoodCode][NUL-05] 필드 값을 검사
+    if (node->next == 0) {
+        return true;
+    }
+    return false;
+}
+
+int suspension_days(Severity severity) {
+    if (severity == SEVERITY_HIGH) {
+        return 30;
+    }

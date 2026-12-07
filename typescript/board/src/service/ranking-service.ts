@@ -3,9 +3,9 @@ import type { Comment, Post } from '../domain/types';
 // 목록 크기 / 페이지 번호 / 인기 항목 선택
 export function pageSizeFor(size: number): number {
   if (size > 10) {
-    // [BadCode][CTL-05] 바깥 조건(size > 10)과 모순되어 항상 거짓인 비교
-    if (size < 5) {
-      return 5;
+    // [GoodCode][CTL-05] 바깥 조건과 모순되지 않는 비교(size > 50)로 수정
+    if (size > 50) {
+      return 50;
     }
     return 10;
   }

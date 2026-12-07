@@ -48,3 +48,8 @@ class ScrapList:
     def first(self):
         """가장 먼저 스크랩한 게시글 번호."""
         return self.post_ids[0] if self.post_ids else None
+
+    # [GoodCode][OOP-51] 규정된 시그니처 __contains__(self, item)
+    def __contains__(self, item):
+        """게시글이 스크랩되어 있는지."""
+        return item in self.post_ids

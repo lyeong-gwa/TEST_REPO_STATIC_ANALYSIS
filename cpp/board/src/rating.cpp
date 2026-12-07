@@ -260,3 +260,9 @@ char* copy_review_text(const Review& review) {
 }
 
 void release_review_text(char* text) {
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(text);
+}
+
+}  // namespace rating
+}  // namespace board

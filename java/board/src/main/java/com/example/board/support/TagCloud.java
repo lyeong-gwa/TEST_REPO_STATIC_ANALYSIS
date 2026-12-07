@@ -1,0 +1,42 @@
+package com.example.board.support;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * 게시글 태그 사용 횟수를 모아 태그 구름(크기 단계)을 만든다.
+ */
+public final class TagCloud {
+
+    private static final int MAX_TAG_LENGTH = 20;
+    private static final int MAX_FONT_STEPS = 5;
+    private static final int DEFAULT_WEIGHT = 1;
+    // [GoodCode][STR-11] 폭 없는 공백은 유니코드 이스케이프로 드러나게 쓴다
+    private static final List<String> RESERVED_TAGS = List.of("공지", "관리자", "공\u200B지");
+
+    private final Map<String, TagStat> stats;
+
+    public TagCloud() {
+        this.stats = new TreeMap<>();
+    }
+
+    /** 태그를 한 번 사용한 것으로 센다. 비어 있거나 예약된 태그는 무시한다. */
+    public void add(String rawTag) {
+        String tag = normalize(rawTag);
+        if (tag.isEmpty() || isReserved(tag)) {
+            return;
+        }
+        stats.computeIfAbsent(tag, TagStat::new).increment();
+    }
+
+    public boolean isReserved(String tag) {
+        return RESERVED_TAGS.contains(tag);
+    }
+
+    /** 공백/대소문자를 정리하고 임시 표시와 연속된 하이픈을 없앤다. */
+    static String normalize(String rawTag) {
+        String tag = TextUtils.nullToEmpty(rawTag).strip().toLowerCase(Locale.ROOT);

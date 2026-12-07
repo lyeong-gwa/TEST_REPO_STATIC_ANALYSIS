@@ -81,8 +81,8 @@ class ReportService {
 
     fun nextPage(page: Int): Int {
         var current = page
-        // [BadCode][STY-06] 자기 자신에게 대입
-        current = current
+        // [GoodCode][STY-06] 계산한 값을 대입
+        current = current + 1
         return current
     }
 

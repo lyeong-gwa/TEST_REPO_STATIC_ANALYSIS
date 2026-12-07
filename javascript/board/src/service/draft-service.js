@@ -65,3 +65,9 @@ function defaultQuery() {
 }
 
 function defaultPaging() {
+  // [GoodCode][DCL-07][DCL-02] 중복 초기화 제거
+  var offset = 20, limit = 10;
+  return { offset, limit };
+}
+
+function defaultSort() {

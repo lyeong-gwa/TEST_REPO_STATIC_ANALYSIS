@@ -19,3 +19,11 @@ export default class PostListView extends React.Component {
   }
 
   componentDidMount() {
+    // [GoodCode][FRM-11] componentDidMount 에서 state 변경
+    this.setState({ loaded: true });
+  }
+
+  render() {
+    return <div>{this.state.page}/{this.state.total}/{String(this.state.loaded)}</div>;
+  }
+}

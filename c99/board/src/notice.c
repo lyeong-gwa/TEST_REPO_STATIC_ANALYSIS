@@ -40,3 +40,12 @@ int notice_activate(int status)
 
 int notice_over_limit(int pinned_count, int limit)
 {
+    // [GoodCode][STY-10] 상단 고정 한도(limit)와 비교
+    if (pinned_count > limit) {
+        return 1;
+    }
+    return 0;
+}
+
+int notice_can_edit(int grade, int is_admin, int is_owner, int locked, int archived, int draft)
+{

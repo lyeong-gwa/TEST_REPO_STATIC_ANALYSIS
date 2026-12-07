@@ -28,3 +28,15 @@ function takeTitles(posts, limit) {
 
 function lastTitles(posts, count) {
   const result = [];
+  // [GoodCode][CTL-14] 감소하는 카운터에 맞는 종료 조건(i >= 하한)
+  for (let i = posts.length - 1; i >= Math.max(posts.length - count, 0); i--) {
+    result.push(posts[i].title);
+  }
+  return result;
+}
+
+function mergeTitles(first, second) {
+  let merged = [];
+  for (const title of first) {
+    merged.push(title);
+  }

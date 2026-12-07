@@ -83,3 +83,6 @@ class VipAccount(PointAccount):
 
     def __init__(self, owner, bonus_rate):
         """소유자와 추가 적립률을 받는다."""
+        # [GoodCode][OOP-52] 현재 클래스를 첫 인자로 전달
+        super(VipAccount, self).__init__(owner)
+        self.bonus_rate = bonus_rate

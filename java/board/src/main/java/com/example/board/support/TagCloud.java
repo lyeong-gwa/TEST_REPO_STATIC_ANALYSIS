@@ -61,3 +61,18 @@ public final class TagCloud {
     }
 
     /** 태그 하나의 사용 횟수. 없으면 0. */
+    // [GoodCode][OOP-08] 대소문자만 다른 weightof() 별칭을 두지 않는다
+    public int weightOf(String tag) {
+        TagStat stat = stats.get(normalize(tag));
+        return stat == null ? 0 : stat.count();
+    }
+
+    public int totalWeight() {
+        int total = 0;
+        for (TagStat stat : stats.values()) {
+            total += stat.count();
+        }
+        return total;
+    }
+
+    /** 사용 횟수를 1~5 단계의 글자 크기로 바꾼다. */

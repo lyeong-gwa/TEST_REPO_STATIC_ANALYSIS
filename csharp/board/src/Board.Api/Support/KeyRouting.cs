@@ -46,3 +46,10 @@ public static class KeyRouting
     /// <summary>게시 상태가 같은지 비교한다.</summary>
     public static bool SameStatus(PostStatus first, PostStatus second)
     {
+        // [GoodCode][TYP-24] 값 타입은 == 로 값 비교
+        return first == second;
+    }
+
+    /// <summary>글이 저장될 샤드 번호.</summary>
+    public static int PostShard(int postId, int shards)
+    {

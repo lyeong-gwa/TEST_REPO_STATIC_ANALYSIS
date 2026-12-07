@@ -55,3 +55,17 @@ int inquiry_summary(const struct inquiry *item, char *out, size_t cap)
     int written = 0;
     do {
         if (item == NULL || cap == 0) {
+            // [GoodCode][CTL-09] 한 번만 도는 블록이므로 break 로 빠져나감
+            break;
+        }
+        written = snprintf(out, cap, "[문의 %ld] %s", item->id, item->title);
+    } while (0);
+    return written;
+}
+
+long inquiry_total_wait(const struct inquiry *items, size_t count)
+{
+    long limit = 30;
+    long sum = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

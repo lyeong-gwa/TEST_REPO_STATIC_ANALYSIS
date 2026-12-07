@@ -115,3 +115,11 @@ bool can_edit_post(const Member& member, const Post& post, int flags, bool board
 }
 
 bool outranks(MemberRole a, MemberRole b) {
+    // [GoodCode][STY-10] 두 회원의 역할을 비교
+    if (a > b) {
+        return true;
+    }
+    return false;
+}
+
+bool is_grade_between(int minGrade, int grade, int maxGrade) {

@@ -12,7 +12,7 @@ export function buildPostStatsQuery(): string {
 }
 
 export function buildCommentQuery(): string {
-  // [BadCode][STR-07] 'comment' 뒤에 공백이 없어 ORDER 가 붙음
-  return "SELECT id, post_id, body FROM comment" +
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT id, post_id, body FROM comment " +
     "ORDER BY created_at DESC";
 }

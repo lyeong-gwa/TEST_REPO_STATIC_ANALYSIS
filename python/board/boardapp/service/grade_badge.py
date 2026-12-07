@@ -138,3 +138,29 @@ class BadgeConn:
         """연결 정리를 기록한다."""
         CLOSED.append("conn")
 
+
+# [GoodCode][OOP-44] super() 로 상속 체인 전체의 __del__ 을 호출함
+class BadgeCleaner(BadgeFiles, BadgeConn):
+    """배지 정리기."""
+
+    def __del__(self):
+        """상속 체인 전체의 정리를 호출한다."""
+        super().__del__()
+
+
+class BadgeWriter:
+    """배지 작성자 정보."""
+
+    def __init__(self):
+        """작성자를 정한다."""
+        self.writer = "작성자"
+        super().__init__()
+
+
+class BadgeKind:
+    """배지 분류 정보."""
+
+    def __init__(self):
+        """분류를 정한다."""
+        self.kind = "일반"
+

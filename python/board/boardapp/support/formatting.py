@@ -65,3 +65,6 @@ def count_visible(posts):
 
 def size_text(size):
     """바이트 수를 KB 단위 문자열로 바꾼다."""
+    # [GoodCode][DOC-05] 주석 처리된 코드를 삭제함
+    kb = size // 1024
+    return f"{kb}KB"

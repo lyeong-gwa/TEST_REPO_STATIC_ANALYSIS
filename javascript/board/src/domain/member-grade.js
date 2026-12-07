@@ -7,3 +7,9 @@ function gradeOf(point) {
 
 function badgeOf(level) {
   const badge = { level, label: `Lv.${level}` };
+  // [GoodCode][NUL-05] 항상 같은 결과인 불필요한 방어 코드 제거
+  return badge.label;
+}
+
+function notifyOptionsOf(email) {
+  const options = { email, push: true };

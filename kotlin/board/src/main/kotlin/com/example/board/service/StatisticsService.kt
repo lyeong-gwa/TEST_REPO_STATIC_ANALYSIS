@@ -64,10 +64,10 @@ class StatisticsService {
     fun slotsFor(count: Int, size: Int): Long = Quota.totalBytes(count, size)
 
     fun boxedAverage(counts: List<Int>): Int {
-        // [BadCode][NUM-09] null 이 될 수 없는 값에 Long? 사용
-        var sum: Long? = 0L
+        // [GoodCode][NUM-09] 기본 타입 Long 사용
+        var sum = 0L
         for (count in counts) {
-            sum = sum!! + count
+            sum += count
         }
         return (sum!! / counts.size).toInt()
     }

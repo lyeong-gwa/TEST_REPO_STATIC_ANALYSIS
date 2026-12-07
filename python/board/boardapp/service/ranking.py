@@ -40,3 +40,9 @@ def file_line(attachment):
 
 def hot_score(post):
     """최근 게시글의 인기 점수를 계산한다."""
+    # [GoodCode][FUN-11] 정의된 이름의 인자(likes)를 넘김
+    return weighted_score(views=post["view_count"], likes=post["like_count"])
+
+
+def rank_title(rank, post):
+    """순위 표시 줄을 만든다."""

@@ -53,3 +53,5 @@ namespace Board.Api.Domain
     /// <summary>공지 목록 머리글. 공지 전용 값을 추가로 가진다.</summary>
     public class NoticeHeader : ContentHeader
     {
+        // [GoodCode][OOP-25] 다른 이름의 필드 사용
+        public string NoticeTitle = "";

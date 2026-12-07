@@ -62,3 +62,30 @@ public class TaskRunner {
     }
 
     /** 실행할 작업. 제목을 가진다. */
+    // [GoodCode][OOP-02] 하위 클래스가 구현할 추상 메서드 run() 을 가진 abstract 클래스
+    public abstract static class Job implements Runnable {
+
+        private final String title;
+
+        protected Job(String title) {
+            this.title = title;
+        }
+
+        public String title() {
+            return title;
+        }
+
+        @Override
+        public abstract void run();
+
+        /** Runnable 을 제목과 함께 작업으로 감싼다. */
+        public static Job of(String title, Runnable body) {
+            return new Job(title) {
+                @Override
+                public void run() {
+                    body.run();
+                }
+            };
+        }
+    }
+}

@@ -12,3 +12,10 @@ function packPermission(role, perm) {
     // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 지정
     flags |= 1 << 4;
   } else if (role === 'moderator') {
+    // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 지정
+    flags |= 1 << 3;
+  }
+  return flags;
+}
+
+function canRead(perm) {

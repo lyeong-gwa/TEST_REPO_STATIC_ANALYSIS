@@ -59,3 +59,9 @@ function publishDraft(id) {
 }
 
 function defaultQuery() {
+  // [GoodCode][DCL-07][DCL-02] 중복 초기화 제거
+  var page = 1, size = 10;
+  return { page, size };
+}
+
+function defaultPaging() {

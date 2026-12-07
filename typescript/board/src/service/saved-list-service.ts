@@ -28,9 +28,9 @@ export function mentionedIn(comments: Comment[], keyword: string): Comment[] | n
 
 export function firstTitles(posts: Post[]): string[] {
   const out: string[] = [];
-  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
   for (let i = 0; i < posts.length; i++) {
-    out.push(posts[0].title);
+    out.push(posts[i].title);
   }
   return out;
 }

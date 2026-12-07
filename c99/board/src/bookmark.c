@@ -50,3 +50,14 @@ size_t bookmark_count_flagged(const struct bookmark *items, size_t count)
     int has_flag = 0;
     for (i = 0; i < count; i++) {
         const struct bookmark *item = &items[i];
+        // [GoodCode][STY-28] 비교식을 괄호로 묶어 대입하고, 조건은 변수로 검사
+        has_flag = (item->flags > 0);
+        if (has_flag) {
+            flagged += (size_t)has_flag;
+        }
+    }
+    return flagged;
+}
+
+int bookmark_has_flag(int flags, int mask)
+{

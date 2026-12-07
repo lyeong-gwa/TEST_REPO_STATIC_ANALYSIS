@@ -98,8 +98,8 @@ export class BookmarkService {
   exportRows(): string[] {
     const rows: string[] = [];
     for (const entry of this.items.values()) {
-      // [BadCode][OOP-29] this 없이 호출하여 클래스 메서드가 아닌 전역 함수를 참조
-      rows.push(`${label(entry)},${entry.url}`);
+      // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+      rows.push(`${this.label(entry)},${entry.url}`);
     }
     return rows;
   }

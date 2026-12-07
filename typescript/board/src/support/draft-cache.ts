@@ -12,8 +12,8 @@ export function cachedMemberName(): string {
 }
 
 export function cachedCommentBody(): string {
-  var comment = null;
-  // [BadCode][NUL-09] 항상 null 인 값의 속성에 접근
+  // [GoodCode][NUL-09] 캐시된 값이 있는 상태로 초기화
+  var comment = { body: '임시 댓글' };
   return '캐시된 댓글: ' + comment.body;
 }
 

@@ -42,8 +42,8 @@ class NotificationService(private val repo: NotificationRepository) {
     }
 
     fun channelOf(code: String): String {
-        // [BadCode][TYP-01] 문자열을 === 로 비교
-        if (code === "mail") {
+        // [GoodCode][TYP-01] 문자열 내용을 == 로 비교
+        if (code == "mail") {
             return "email"
         }
         return "web"

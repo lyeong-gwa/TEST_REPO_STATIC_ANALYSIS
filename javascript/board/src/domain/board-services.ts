@@ -13,3 +13,9 @@ export interface PostService {
 }
 
 export interface CommentService {
+  // [GoodCode][OOP-32] 반환 타입을 유니온으로 합쳐 하나의 시그니처로 선언
+  listComments(): CommentItem[] | string[];
+}
+
+export interface TagService {
+  collect(): Array<any>;

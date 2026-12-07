@@ -123,3 +123,9 @@ bool outranks(MemberRole a, MemberRole b) {
 }
 
 bool is_grade_between(int minGrade, int grade, int maxGrade) {
+    // [GoodCode][STY-20] 논리 연산자로 범위 검사
+    if (minGrade < grade && grade < maxGrade) {
+        return true;
+    }
+    return false;
+}

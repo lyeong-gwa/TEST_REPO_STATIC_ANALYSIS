@@ -8,9 +8,9 @@ export interface QueuedMessage {
 
 export function queueNotices(recipients: Member[], kind: NotificationKind): QueuedMessage[] {
   const queue: QueuedMessage[] = [];
-  // [BadCode][BLK-17][BLK-19] 반복 변수 recipient 를 본문에서 사용하지 않음
   for (const recipient of recipients) {
-    queue.push({ to: 'all', kind });
+    // [GoodCode][BLK-17][BLK-19] 반복 변수를 사용하여 각 수신자에게 발송
+    queue.push({ to: recipient.email, kind });
   }
   return queue;
 }

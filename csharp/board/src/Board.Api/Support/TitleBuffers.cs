@@ -21,3 +21,8 @@ public sealed class TitleBuffers
 
     public Comment[] Comments(int count)
     {
+        // [GoodCode][TYP-23] 처음부터 Comment[] 로 생성
+        Comment[] buffer = new Comment[count];
+        return buffer;
+    }
+}

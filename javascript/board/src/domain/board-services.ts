@@ -19,3 +19,6 @@ export interface CommentService {
 
 export interface TagService {
   collect(): Array<any>;
+  // [GoodCode][OOP-32] 일반 시그니처를 뒤로 두어 두 시그니처 모두 선택될 수 있게 순서 조정
+  collect<T>(): Array<T>;
+}

@@ -38,3 +38,15 @@ public class BookmarkStats {
 
     /** 현재 유지 중인 북마크 수. */
     public int active() {
+        // [GoodCode][CON-06] 갱신할 때와 같은 lock 으로 읽는다
+        synchronized (lock) {
+            return added - removed;
+        }
+    }
+
+    public int remaining() {
+        synchronized (lock) {
+            return dailyLimit - (added - removed);
+        }
+    }
+}

@@ -6,8 +6,8 @@ import com.example.board.repository.PostRepository
 class SearchService(private val posts: PostRepository) {
 
     fun search(keyword: String): List<Post> {
-        // [BadCode][STR-06] 빈 문자열 검사에 equals("") 사용
-        if (keyword.equals("")) {
+        // [GoodCode][STR-06] 길이로 검사하는 isEmpty() 사용
+        if (keyword.isEmpty()) {
             return emptyList()
         }
         return posts.findAll().filter { it.title.contains(keyword) }

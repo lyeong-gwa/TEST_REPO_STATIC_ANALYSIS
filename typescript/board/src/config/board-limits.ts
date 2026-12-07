@@ -6,8 +6,7 @@ export const PAGE_LIMITS = {
 };
 
 export const UPLOAD_LIMITS = {
-  // [BadCode][OOP-26] 아래 같은 이름의 속성(maxFiles)으로 덮어써짐
-  maxFiles: 3,
+  // [GoodCode][OOP-26] 덮어써지는 앞선 속성을 제거
   maxBytes: 5242880,
   maxFiles: 5,
 };

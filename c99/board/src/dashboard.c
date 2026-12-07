@@ -127,3 +127,12 @@ int dashboard_can_view(int perm, int is_admin)
 int dashboard_ratio_steps(void)
 {
     int steps = 0;
+    // [GoodCode][CTL-04] 정수 카운터 사용
+    for (int step = 0; step < 10; step++) {
+        steps++;
+    }
+    return steps;
+}
+
+int dashboard_retention(int days)
+{

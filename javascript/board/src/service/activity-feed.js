@@ -101,3 +101,11 @@ function memberIds(entries) {
 }
 
 function markActive(entry) {
+  // [GoodCode][OOP-28] 객체를 prototype 으로 지정
+  Object.setPrototypeOf(entry, ActivityEntry.prototype);
+  return entry;
+}
+
+function rankEntries(entries) {
+  return entries.slice().sort((a, b) => a.score - b.score || a.id - b.id);
+}

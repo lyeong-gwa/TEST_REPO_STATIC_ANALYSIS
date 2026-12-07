@@ -82,3 +82,16 @@ static long legacy_adjust(long *scores, size_t count, long add, long mul, long s
 }
 
 long legacy_recalc_scores(long *scores, size_t count)
+// [GoodCode][FUN-17] 반복문 본문을 보조 함수로 분리해 블록의 복잡도를 낮춤
+{
+    long sum = 0;
+    sum += legacy_adjust(scores, count, 3, 2, 7);
+    sum += legacy_adjust(scores, count, 5, 3, 9);
+    sum += legacy_adjust(scores, count, 7, 4, 11);
+    sum += legacy_adjust(scores, count, 9, 5, 13);
+    return sum;
+}
+
+int legacy_label(const struct legacy_record *record, char *out, size_t cap)
+{
+    int written = 0;

@@ -71,3 +71,5 @@ def page_links(current, last):
 
 def bonus_score(post):
     """가중치를 반영한 보너스 점수를 계산한다."""
+    # [GoodCode][TYP-09] 상수 값을 그대로 사용함
+    return post["like_count"] * LIKE_WEIGHT

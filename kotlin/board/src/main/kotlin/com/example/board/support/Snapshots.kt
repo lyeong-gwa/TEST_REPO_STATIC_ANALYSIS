@@ -10,8 +10,8 @@ interface PostSnapshot {
 
 /** 회원 스냅샷 (백업 화면용). */
 interface MemberSnapshot {
-    // [BadCode][OOP-11] Object.clone() 과 반환 타입이 충돌해 구현할 수 없는 메서드
-    fun clone(): Int
+    // [GoodCode][OOP-11] 충돌하지 않는 이름으로 변경
+    fun copyLevel(): Int
 
     fun id(): Long
 }

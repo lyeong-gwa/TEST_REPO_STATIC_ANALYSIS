@@ -1,0 +1,20 @@
+// 구 관리도구 호환 코드. 표준 헤더 없이 필요한 C 함수만 직접 선언해 쓴다.
+#include "../include/board/legacy_text.h"
+
+extern "C" char* strcpy(char* dest, const char* src);
+extern "C" unsigned long strlen(const char* s);
+extern "C" int snprintf(char* out, unsigned long size, const char* fmt, ...);
+
+namespace board {
+namespace legacy_text {
+
+int set_member_name(char* dest, unsigned long destSize, const char* src) {
+    // [GoodCode][STR-26] 길이를 직접 비교해 오류를 판단한 뒤 복사
+    if (destSize == 0 || strlen(src) >= destSize) {
+        return -1;
+    }
+    strcpy(dest, src);
+    return 0;
+}
+
+int set_board_title(char* dest, unsigned long destSize, const char* src) {

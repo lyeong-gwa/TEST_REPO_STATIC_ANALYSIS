@@ -28,3 +28,11 @@ function bookmarkBadge(entry, formatter = formatCount) {
 }
 
 class BookmarkFormatter {
+  // [GoodCode][OOP-30] static 으로 선언하여 static 메서드에서 호출 가능하게 함
+  static trimTitle(title) {
+    return String(title).trim();
+  }
+
+  static printTitle(entry) {
+    return this.trimTitle(entry.title);
+  }

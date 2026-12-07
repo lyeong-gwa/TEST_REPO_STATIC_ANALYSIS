@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/search.h"
-#include "board/text.h"
+#include "../include/board/search.h"
+#include "../include/board/text.h"
 
 #define SEARCH_CONTEXT_BYTES 24
 #define SEARCH_DEFAULT_LIMIT 20

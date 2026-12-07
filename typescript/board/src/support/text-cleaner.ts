@@ -10,6 +10,6 @@ export function trimEdges(content: string): string {
 }
 
 export function splitTags(input: string): string[] {
-  // [BadCode][REG-11] 정규식처럼 보이는 문자열로 분리하면 쉼표 기준으로 나뉘지 않음
-  return input.split('/\\s*,\\s*/g');
+  // [GoodCode][REG-11] 정규식 리터럴 사용
+  return input.split(/\s*,\s*/);
 }

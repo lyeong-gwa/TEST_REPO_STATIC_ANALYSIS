@@ -25,3 +25,12 @@ public sealed class ActivityCounters
 
     public void RecordLike()
     {
+        // [GoodCode][CON-17] 전용 private 객체로 잠금
+        lock (_sync)
+        {
+            _likes++;
+        }
+    }
+
+    public void RecordDownload()
+    {

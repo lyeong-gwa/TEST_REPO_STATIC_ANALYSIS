@@ -148,3 +148,6 @@ int bookmark_page_size(int page)
 
 int bookmark_encode(int flags)
 {
+    // [GoodCode][DCL-11] legacy.h 에 원형을 선언해 두고 호출
+    return legacy_encode_flags(flags);
+}

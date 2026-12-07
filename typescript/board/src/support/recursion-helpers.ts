@@ -11,8 +11,8 @@ export function replyDepth(level: number): number {
   if (level <= 0) {
     return 0;
   }
-  // [BadCode][API-04] strict 모드에서 arguments.callee 접근 (TypeError 발생)
-  return 1 + arguments.callee(level - 1);
+  // [GoodCode][API-04] 함수 이름으로 직접 재귀 호출
+  return 1 + replyDepth(level - 1);
 }
 
 export function totalViews(days: number): number {

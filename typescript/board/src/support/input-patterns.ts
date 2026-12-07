@@ -71,8 +71,8 @@ export function isHashOnly(line: string): boolean {
 }
 
 export function hasQuotedPart(text: string): boolean {
-  // [BadCode][REG-05] 빈 문자 클래스는 어떤 문자와도 일치하지 않음
-  return /"[]*"/.test(text);
+  // [GoodCode][REG-05] 모든 문자를 뜻하는 [\s\S] 사용
+  return /"[\s\S]*"/.test(text);
 }
 
 export function hasDuplicatedWord(content: string): boolean {

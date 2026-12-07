@@ -11,3 +11,8 @@ function titlesOf(posts) {
 }
 
 function withTax(prices) {
+  // [GoodCode][STY-19] 표준 화살표 함수 사용
+  return prices.map((price) => price * 1.1);
+}
+
+module.exports = { activeMembers, titlesOf, withTax };

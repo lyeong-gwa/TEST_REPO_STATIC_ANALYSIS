@@ -31,9 +31,8 @@ public static class FileNames
             builder.Append(Array.IndexOf(Forbidden, c) >= 0 || char.IsControl(c) ? '_' : c);
         }
         string cleaned = builder.ToString().Trim();
-        // [GoodCode][BLK-04] 이름이 비면 기본 이름으로 대체
-        if (cleaned.Length == 0)
-        {
+        // [GoodCode][BLK-04][BLK-09] 이름이 비면 기본 이름으로 대체
+        if (cleaned.Length == 0) {
             cleaned = "file";
         }
         return cleaned.Length > MaxNameLength ? cleaned.Substring(cleaned.Length - MaxNameLength) : cleaned;
@@ -45,7 +44,7 @@ public static class FileNames
         string candidate = BuildName(extension);
         int attempt = 1;
         // [GoodCode][CTL-21][CTL-22] 종료 조건을 명시한 while
-        while (File.Exists(Path.Combine(directory, candidate)) && attempt < MaxAttempts)
+        while (File.Exists(Path.Join(directory, candidate)) && attempt < MaxAttempts)
         {
             candidate = BuildName(extension);
             attempt++;

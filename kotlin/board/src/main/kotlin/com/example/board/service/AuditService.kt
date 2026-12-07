@@ -35,8 +35,8 @@ class AuditService {
     fun summary(user: String, count: Int): String {
         val out = StringWriter()
         val writer = PrintWriter(out)
-        // [BadCode][STR-10] 형식 문자열이 쓰지 않는 인자를 전달
-        writer.printf("%s", user, count)
+        // [GoodCode][STR-10] 자리표시자와 인자 수를 맞춤
+        writer.printf("%s:%d", user, count)
         writer.flush()
         return out.toString()
     }

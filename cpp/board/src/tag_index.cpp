@@ -27,3 +27,20 @@ TagEntry make_entry(const std::string& name, const std::string& description, int
 std::string describe_tag(const TagEntry& entry) {
     return std::string(entry.name) + " (" + std::to_string(entry.usage) + ")";
 }
+
+// [GoodCode][FUN-18] 읽기만 하므로 const 참조로 전달
+std::string tag_link(const TagEntry& entry) {
+    return "/tags/" + std::string(entry.name);
+}
+
+void TagIndex::add(const std::string& name) {
+    ++counts_[name];
+}
+
+int TagIndex::count_of(const std::string& name) const {
+    std::map<std::string, int>::const_iterator found = counts_.find(name);
+    return found == counts_.end() ? 0 : found->second;
+}
+
+}  // namespace tags
+}  // namespace board

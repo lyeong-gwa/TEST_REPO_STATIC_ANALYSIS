@@ -10,3 +10,12 @@ function buildNotices(recipients, kind) {
 
 function buildMails(members, subject) {
   const mails = [];
+  // [GoodCode][BLK-11][BLK-17][BLK-19] 반복 변수로 회원별 메일 생성
+  for (const member of members) {
+    mails.push({ to: member.email, subject });
+  }
+  return mails;
+}
+
+function buildPushes(devices, message) {
+  const pushes = [];

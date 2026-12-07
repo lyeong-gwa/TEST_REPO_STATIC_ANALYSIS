@@ -103,8 +103,8 @@ export async function fileReport(store: Report[], report: Report): Promise<boole
 }
 
 export async function canComment(blockedIds: number[], memberId: number): Promise<boolean> {
-  // [BadCode][CON-15] await 누락으로 ! 연산이 Promise 에 적용됨
-  return !isBlockedMember(blockedIds, memberId);
+  // [GoodCode][CON-15] await 로 결과를 기다린 뒤 부정
+  return !(await isBlockedMember(blockedIds, memberId));
 }
 
 export async function reportStatus(store: Report[], report: Report): Promise<string> {

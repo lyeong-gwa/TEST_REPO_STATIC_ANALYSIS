@@ -16,8 +16,12 @@ class AttachmentService(private val repo: AttachmentRepository) {
 
     /** 업로드 폼의 크기 파라미터(KB). */
     fun parseSizeKb(raw: String): Long {
-        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseLong
-        return java.lang.Long.parseLong(raw.trim()) * 1024L
+        // [GoodCode][EXC-04] NumberFormatException 을 잡아 0 으로 대체
+        return try {
+            java.lang.Long.parseLong(raw.trim()) * 1024L
+        } catch (e: NumberFormatException) {
+            0L
+        }
     }
 
     fun slotLabel(slot: Int): String {

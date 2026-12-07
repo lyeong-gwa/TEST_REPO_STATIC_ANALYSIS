@@ -24,3 +24,10 @@ public static class AccessRules
     /// <summary>첨부 크기 구분.</summary>
     public static string SizeClass(long sizeBytes)
     {
+        // [GoodCode][STY-26] 삼항 연산자로 표현
+        return sizeBytes > 1048576 ? "대용량" : "일반";
+    }
+
+    /// <summary>작성자 본인만 글을 고칠 수 있다.</summary>
+    public static bool CanEditPost(Member? viewer, Post post)
+    {

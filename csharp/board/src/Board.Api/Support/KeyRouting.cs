@@ -60,3 +60,10 @@ public static class KeyRouting
     /// <summary>댓글이 저장될 샤드 번호.</summary>
     public static int CommentShard(int commentId, int shards)
     {
+        // [GoodCode][API-28] 값을 직접 사용
+        return commentId % shards;
+    }
+
+    /// <summary>알림이 쌓일 버킷 번호.</summary>
+    public static int NoticeBucket(int memberId, int buckets)
+    {

@@ -86,3 +86,14 @@ public class BookmarkService {
         for (Bookmark bookmark : removed) {
             countsByPost.merge(bookmark.getPostId(), -1, Integer::sum);
         }
+        // [GoodCode][COL-08] 맵의 키 타입(Long)과 같은 객체로 remove
+        bookmarksByMember.remove(memberId);
+        return removed.size();
+    }
+
+    public List<Bookmark> bookmarksOf(Long memberId) {
+        return List.copyOf(bookmarksByMember.getOrDefault(memberId, List.of()));
+    }
+
+    /** 이 게시글이 누군가의 북마크에 들어 있는지 확인한다. */
+    public boolean isBookmarked(Long postId) {

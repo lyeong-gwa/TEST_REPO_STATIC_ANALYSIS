@@ -118,8 +118,8 @@ class StatisticsService {
     }
 
     fun weighted(base: Int, bonus: Int, rate: Int): Int {
-        // [BadCode][STY-04] 공백이 연산자 우선순위와 다르게 보이는 식
-        return base-bonus * rate
+        // [GoodCode][STY-04] 공백을 우선순위에 맞게 정리
+        return base - bonus * rate
     }
 
     /** 운영 보고서의 순위 제목 줄. */

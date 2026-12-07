@@ -36,9 +36,8 @@ export function parseScore(text: string): number {
 }
 
 export function mergeFeeds(base: ActivityEntry[], extra: ActivityEntry[]): ActivityEntry[] {
-  // [BadCode][API-19] concat 결과를 사용하지 않음 (원본 배열은 바뀌지 않음)
-  base.concat(extra);
-  return base;
+  // [GoodCode][API-19] concat 결과를 반환
+  return base.concat(extra);
 }
 
 export function streakBonus(streak: number): number {

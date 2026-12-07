@@ -67,3 +67,14 @@ int rating_total() {
 // 가중치(0.5, 1.0, 1.5)를 곱해 더한 값
 double weighted_total(int count) {
     double total = 0.0;
+    // [GoodCode][CTL-04] 정수 카운터로 반복하고 실수 값은 카운터에서 계산
+    for (int step = 1; step < 4; ++step) {
+        double factor = step * 0.5;
+        total += count * factor;
+    }
+    return total;
+}
+
+// 8칸짜리 진행 막대에서 채워진 칸 수
+int filled_cells(int percent) {
+    int filled = 0;

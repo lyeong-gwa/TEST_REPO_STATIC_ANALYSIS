@@ -105,3 +105,9 @@ bool needs_escalation(const Report& report, bool repeatOffender, bool pinnedPost
     bool high = report.severity == SEVERITY_HIGH;
     bool mid = report.severity == SEVERITY_MID;
     bool abuse = report.reason == REASON_ABUSE;
+    // [GoodCode][CTL-27] 조건을 심각도 단위로 나눠 이름을 붙임
+    bool highCase = (high && repeatOffender) || (high && pinnedPost);
+    bool midCase = (mid && reportCount >= kEscalateCount) || (mid && pinnedPost && notice);
+    bool abuseCase = (abuse && repeatOffender) || (abuse && notice);
+    return highCase || midCase || abuseCase;
+}

@@ -30,3 +30,21 @@ class FileEntry:
 
 class ImageEntry(FileEntry):
     """이미지 첨부파일의 목록 정보."""
+
+    # [GoodCode][OOP-33] 상위 클래스의 속성 이름을 바꿔 충돌을 없앰
+    def download(self):
+        """이미지 내려받기 주소를 만든다."""
+        return "/api/attachments/" + self.name
+
+
+class CommentNode:
+    """댓글 한 건의 트리 정보."""
+
+    def __init__(self, content):
+        """댓글 내용을 기억한다."""
+        self.content = content
+        self.reply_to = None
+
+
+class ReplyNode(CommentNode):
+    """답글의 트리 정보."""

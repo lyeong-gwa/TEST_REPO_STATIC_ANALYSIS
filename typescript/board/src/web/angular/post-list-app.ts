@@ -16,3 +16,8 @@ export function registerPostListApp(): void {
       $http.post('/api/posts', item);
     };
   }]);
+
+  // [GoodCode][FRM-04] 서비스($http)를 주입하고 같은 설정값을 읽음
+  angular.module('postApp').controller('PostLimitCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
+    $scope.timeout = $http.defaults.timeout;
+  }]);

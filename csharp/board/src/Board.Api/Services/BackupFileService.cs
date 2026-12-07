@@ -80,3 +80,12 @@ public sealed class BackupFileService
         {
             File.SetLastWriteTimeUtc(path, DateTime.UtcNow);
         }
+        // [GoodCode][EXC-06] finally 에서 정리 중 표시를 해제
+        finally
+        {
+            _compacting = false;
+        }
+    }
+
+    public void Touch(string path)
+    {

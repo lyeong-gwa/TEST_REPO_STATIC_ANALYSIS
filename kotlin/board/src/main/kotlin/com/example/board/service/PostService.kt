@@ -19,8 +19,8 @@ class PostService(private val repo: PostRepository) {
     }
 
     fun listByAuthor(authorId: Long): List<Post> {
-        // [BadCode][COL-03] List 를 구체 클래스 ArrayList 로 캐스트
-        val posts = repo.findByAuthor(authorId) as ArrayList<Post>
+        // [GoodCode][COL-03] 캐스트 대신 복사본 생성
+        val posts = ArrayList(repo.findByAuthor(authorId))
         posts.sortBy { it.id }
         return posts
     }

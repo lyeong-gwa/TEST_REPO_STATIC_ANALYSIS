@@ -16,3 +16,10 @@ angular.module('postApp').controller('PostListCtrl', ['$scope', '$http', functio
     $scope.items = res.data;
   });
 }]);
+
+// [GoodCode][FRM-02] 중복된 의존성 선언을 제거함
+angular.module('postApp').controller('PostEditCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.save = function (item) {
+    $http.post('/api/posts', item);
+  };
+}]);

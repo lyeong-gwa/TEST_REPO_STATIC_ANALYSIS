@@ -23,3 +23,7 @@ public static class PageNavigator
     public static int LastPage(int total, int size)
     {
         int last = (total + size - 1) / size;
+        // [GoodCode][STY-06] 의미 없는 자기 대입 제거
+        return Math.Max(last, 1);
+    }
+}

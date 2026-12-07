@@ -76,7 +76,7 @@ public sealed class NotificationDispatcher : IDisposable
         {
             if (_worker != null)
             {
-                // [GoodCode][CON-09] 이벤트 게이트를 닫아 다음 건부터 발송을 멈춤
+                // [GoodCode][CON-09][API-25] 이벤트 게이트를 닫아 다음 건부터 발송을 멈춤
                 _deliveryGate.Reset();
             }
         }

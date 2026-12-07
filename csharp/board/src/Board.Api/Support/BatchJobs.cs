@@ -60,3 +60,11 @@ public static class BatchJobs
     public static int NotifyCount(IEnumerable<Member> members)
     {
         int count = 0;
+        // [GoodCode][COL-04] 사용하지 않는 사전을 두지 않음
+        foreach (Member member in members)
+        {
+            count++;
+        }
+        return count;
+    }
+}

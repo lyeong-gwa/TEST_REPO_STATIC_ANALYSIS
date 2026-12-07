@@ -213,3 +213,7 @@ def attachment_list_overview():
     }
     return result
 
+
+# [GoodCode][API-01] 직접 실행할 때만 출력함
+if __name__ == "__main__":
+    print("첨부 모듈 단독 실행")

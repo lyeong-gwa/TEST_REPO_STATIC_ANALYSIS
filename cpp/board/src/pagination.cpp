@@ -65,3 +65,8 @@ bool is_later_page(int a, int b) {
 }
 
 bool is_same_ratio(double a, double b) {
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    return std::fabs(a - b) < kRatioEpsilon;
+}
+
+bool is_last_page(PageLink* link) {

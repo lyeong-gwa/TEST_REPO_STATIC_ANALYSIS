@@ -225,3 +225,12 @@ std::string doubled_note(const char* fmt, ...) {
     char line[kLineMax] = {0};
     va_list args;
     va_start(args, fmt);
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출하고 va_end 로 정리
+    std::vsnprintf(line, sizeof(line), fmt, args);
+    va_end(args);
+    return std::string(line);
+}
+
+std::string row_error(const char* pattern, ...) {
+    char line[kLineMax] = {0};
+    va_list args;

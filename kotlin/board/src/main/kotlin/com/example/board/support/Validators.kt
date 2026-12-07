@@ -15,16 +15,12 @@ object Validators {
 
     fun validateEmail(email: String): List<String> {
         val errors = ArrayList<String>()
-        do {
-            if (email.isBlank()) {
-                errors.add("email required")
-                // [BadCode][CTL-09] 한 번만 실행되는 do-while(false) 안의 continue
-                continue
-            }
-            if (!email.contains('@')) {
-                errors.add("email invalid")
-            }
-        } while (false)
+        // [GoodCode][CTL-09] continue 대신 if / else if 로 분기
+        if (email.isBlank()) {
+            errors.add("email required")
+        } else if (!email.contains('@')) {
+            errors.add("email invalid")
+        }
         return errors
     }
 

@@ -138,3 +138,12 @@ int checked_column(int column) {
 }
 
 long* grow_ids(long* ids, std::size_t count) {
+    // [GoodCode][MEM-01] realloc 크기에 sizeof(long) 사용
+    void* grown = std::realloc(ids, count * sizeof(long));
+    if (grown == nullptr) {
+        return ids;
+    }
+    return static_cast<long*>(grown);
+}
+
+bool contains_row_id(const std::vector<long>& ids, long id) {

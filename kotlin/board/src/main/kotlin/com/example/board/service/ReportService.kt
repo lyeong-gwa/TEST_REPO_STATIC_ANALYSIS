@@ -15,8 +15,8 @@ class ReportService {
     fun row(post: Post, author: Member): ReportRow = ReportRow(post, author)
 
     fun rowText(row: ReportRow): String {
-        // [BadCode][OOP-24] toString() 을 재정의하지 않은 객체를 문자열에 이어 붙임
-        return "row: " + row
+        // [GoodCode][OOP-24] 필요한 필드를 직접 사용
+        return "row: " + row.post.title + " by " + row.author.name
     }
 
     /** 운영 보고: 월간 요약을 콘솔에 출력한다. */

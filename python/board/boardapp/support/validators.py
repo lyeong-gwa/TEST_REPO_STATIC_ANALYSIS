@@ -17,3 +17,11 @@ def require_page_size(size, limit):
 
 def require_title(title):
     """게시글 제목이 비어 있지 않은지 확인하고 그대로 돌려준다."""
+    # [GoodCode][AST-01] 조건과 메시지를 쉼표로 구분함
+    assert title.strip(), "제목을 입력해 주세요"
+    return title
+
+
+def badge_of(grade):
+    """회원 등급에 맞는 배지 이름을 돌려준다."""
+    badge = "일반"

@@ -107,3 +107,33 @@ class PinnedReader:
         """항목과 읽기 위치를 준비한다."""
         self.rows = list(rows)
         self.pos = 0
+
+    # [GoodCode][OOP-43] self 를 반환함
+    def __iter__(self):
+        """자기 자신을 돌려준다."""
+        return self
+
+    def __next__(self):
+        """다음 항목을 돌려준다."""
+        if self.pos >= len(self.rows):
+            raise StopIteration
+        self.pos += 1
+        return self.rows[self.pos - 1]
+
+
+class PinnedFiles:
+    """고정글 첨부 파일 정리."""
+
+    def __del__(self):
+        """파일 정리를 기록한다."""
+        CLOSED.append("files")
+        super().__del__()
+
+
+class PinnedConn:
+    """고정글 연결 정리."""
+
+    def __del__(self):
+        """연결 정리를 기록한다."""
+        CLOSED.append("conn")
+

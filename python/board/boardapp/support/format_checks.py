@@ -7,3 +7,5 @@ TITLE_WORD = re.compile(r"\b\w+\b")
 MEMBER_ID = re.compile(r"^[a-z0-9_]{4,12}$")
 # [GoodCode][REG-10] '?' 를 포함한 이름 있는 그룹
 POST_DATE = re.compile(r"(?P<year>\d{4})-(?P<month>\d{2})")
+# [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+POST_NO = re.compile(r"^\d{4}-\d{3}")

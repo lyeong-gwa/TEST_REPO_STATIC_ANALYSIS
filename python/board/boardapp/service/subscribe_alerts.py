@@ -97,3 +97,7 @@ def safe_count(values):
     """구독 건수를 센다. 구독 오류는 0 으로 처리한다."""
     try:
         total = len(values)
+    # [GoodCode][EXC-18] Exception 을 상속한 예외 클래스를 except 에 사용
+    except SubscribeError:
+        total = 0
+    return total

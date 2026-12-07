@@ -77,3 +77,6 @@ function dispatchWithRetry(sender, event, left) {
   if (sender(event)) {
     return true;
   }
+  // [GoodCode][API-04] 함수 이름으로 재귀 호출
+  return dispatchWithRetry(sender, event, left - 1);
+}

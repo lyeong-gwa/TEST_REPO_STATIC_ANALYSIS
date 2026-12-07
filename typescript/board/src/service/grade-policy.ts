@@ -11,8 +11,8 @@ export const GRADE_NAMES: Record<Grade, string> = {
 export function earnRate(grade: string): number {
   if (grade === 'VIP') {
     return 0.03;
-  // [BadCode][CTL-15] 앞에서 이미 검사한 조건(VIP)을 다시 검사
-  } else if (grade === 'VIP') {
+  // [GoodCode][CTL-15] 서로 다른 조건(GOLD)으로 수정
+  } else if (grade === 'GOLD') {
     return 0.02;
   }
   return 0.01;

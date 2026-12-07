@@ -42,6 +42,13 @@ class ReportService {
         return "ids=" + ids.contentToString()
     }
 
+    /** 제목 색인 키. */
+    fun titleKey(title: String): String {
+        // [GoodCode][STR-01] 새 객체를 만들지 않고 원본 문자열 사용
+        val copy = title
+        return "title:" + copy
+    }
+
     fun authorName(row: ReportRow): String {
         // [GoodCode][STR-17] 불필요한 toString() 제거
         return row.author.name

@@ -27,8 +27,8 @@ class ReportService {
 
     /** 제목 줄(제목, 작성자, 조회수). */
     fun headline(row: ReportRow): String {
-        // [BadCode][STR-09] 형식 문자열의 자리표시자보다 인자가 적음
-        return Formatter().format("%s / %s / %d", row.post.title, row.author.name).toString()
+        // [GoodCode][STR-09] 자리표시자 수에 맞게 인자 전달
+        return Formatter().format("%s / %s / %d", row.post.title, row.author.name, row.post.views).toString()
     }
 
     /** 작성자 줄. */

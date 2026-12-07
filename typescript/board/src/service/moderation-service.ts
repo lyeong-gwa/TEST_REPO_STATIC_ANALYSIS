@@ -51,10 +51,12 @@ export class ModerationService {
 
   reviewReport(report: Report): string {
     let verdict = 'PENDING';
-    if (report.valid)
+    // [GoodCode][STY-03] 중괄호로 else 가 바깥 if 의 else 임을 명확히 함
+    if (report.valid) {
       if (report.severe) verdict = 'ACCEPTED';
-    // [BadCode][STY-03] 들여쓰기는 바깥 if 의 else 처럼 보이나 안쪽 if 에 연결됨
-    else verdict = 'REJECTED';
+    } else {
+      verdict = 'REJECTED';
+    }
     this.history.push({ action: 'review:' + verdict, targetId: report.id });
     return verdict;
   }

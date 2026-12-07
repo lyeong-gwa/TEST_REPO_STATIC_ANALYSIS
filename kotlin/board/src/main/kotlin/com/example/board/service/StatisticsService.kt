@@ -92,10 +92,7 @@ class StatisticsService {
     }
 
     fun writeOnlyTotal(counts: List<Int>): Int {
-        // [BadCode][COL-04] 쓰기만 하고 읽지 않는 컨테이너
-        val history = ArrayList<Int>()
-        history.add(0, counts.size)
-        history.clear()
+        // [GoodCode][COL-04] 쓰이지 않는 컨테이너 제거
         return counts.size
     }
 

@@ -8,3 +8,12 @@ const SORT_LABELS = {
 
 function allTitles(posts) {
   const titles = [];
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < posts.length; i++) {
+    titles.push(posts[i].title);
+  }
+  return titles;
+}
+
+function takeTitles(posts, limit) {
+  const titles = [];

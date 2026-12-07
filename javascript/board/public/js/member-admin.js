@@ -16,3 +16,10 @@ angular.module('memberApp').controller('MemberListCtrl', ['$scope', '$http', fun
     $scope.items = res.data;
   });
 }]);
+
+// [GoodCode][FRM-02] 중복된 의존성 선언을 제거함
+angular.module('memberApp').controller('MemberEditCtrl', ['$http', '$scope', function ($http, $scope) {
+  $scope.save = function (item) {
+    $http.post('/api/admin/members', item);
+  };
+}]);

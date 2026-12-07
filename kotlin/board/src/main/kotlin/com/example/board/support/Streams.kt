@@ -7,7 +7,6 @@ import java.io.IOException
 import java.io.OutputStream
 
 /** 내보내기 스트림에 쓴 바이트 수를 센다. */
-// [BadCode][RES-03] write(int) 만 구현하여 배열 쓰기가 바이트마다 호출됨
 class CountingOutputStream(private val target: OutputStream) : OutputStream() {
     var count = 0L
         private set
@@ -15,6 +14,12 @@ class CountingOutputStream(private val target: OutputStream) : OutputStream() {
     override fun write(b: Int) {
         target.write(b)
         count++
+    }
+
+    // [GoodCode][RES-03] 배열 단위 write 도 구현
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        target.write(b, off, len)
+        count += len
     }
 }
 

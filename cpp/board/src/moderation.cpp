@@ -123,3 +123,8 @@ std::string describe_report(const Report& report) {
 }
 
 void resolve_row(ReportLine& row) {
+    // [GoodCode][STY-30] 대입 연산자 사용
+    row.state = REPORT_RESOLVED;
+}
+
+bool is_last_node(ReportNode* node) {

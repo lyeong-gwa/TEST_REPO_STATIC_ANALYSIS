@@ -49,3 +49,9 @@ int format_post_line(char* out, unsigned long size, const char* title, long view
 
 int format_audit_line(char* out, unsigned long size, const char* actor, const char* action,
                       const char* target) {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치시킴
+    return snprintf(out, size, "%s %s %s", actor, action, target);
+}
+
+#ifdef BOARD_LEGACY_C_CALLS
+// 예전에 C 모듈(fee.c, grade.c)을 직접 불러 쓰던 코드. 정식 빌드에서는 컴파일하지 않는다.

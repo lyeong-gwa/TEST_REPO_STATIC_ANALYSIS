@@ -55,8 +55,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun isLongKeyword(keyword: String): Boolean {
-        // [BadCode][TYP-02] String 변수에 CharSequence 타입 검사 (항상 참)
-        return keyword is CharSequence && keyword.length > 30
+        // [GoodCode][TYP-02] 불필요한 타입 검사 제거
+        return keyword.length > 30
     }
 
     fun describe(keyword: String): String {

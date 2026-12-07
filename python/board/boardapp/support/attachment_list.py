@@ -184,3 +184,32 @@ class AttachmentRenamer:
 
     def rename(self, name):
         """새 이름으로 바꾸고 현재 이름을 돌려준다."""
+        # [GoodCode][STY-06] 매개변수 값을 대입함
+        self.name = name
+        return self.name
+
+
+UNSAFE = (attachment_list_has, attachment_list_read, attachment_list_pages, attachment_list_message, attachment_list_discount, attachment_list_summary)
+
+
+def attachment_list_overview():
+    """보조 함수들을 한 번씩 써 보고 결과를 모은다."""
+    child = SimpleNamespace(title="하위", children=[])
+    parent = SimpleNamespace(title="상위", children=[child])
+    rows = []
+    store = AttachmentMemoryStore()
+    result = {
+        "listing": attachment_list_listing(False),
+        "handlers": len(attachment_list_handlers(["a", "b"])),
+        "find": attachment_list_find(["a", "b"], "b"),
+        "parse": attachment_list_parse(""),
+        "add": len(attachment_list_add("a.txt", [])),
+        "status": attachment_list_status([1]),
+        "price": attachment_list_price(100, 2),
+        "owner_titles": attachment_list_titles_with_owner([parent]),
+        "register": attachment_list_register(rows, "a.txt"),
+        "stored": store.save("a.txt"),
+        "renamed": AttachmentRenamer("a").rename("b"),
+    }
+    return result
+

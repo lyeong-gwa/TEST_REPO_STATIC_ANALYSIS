@@ -78,3 +78,14 @@ public sealed class LegacyListReports
     public List<string> Titles(ArrayList items)
     {
         var titles = new List<string>();
+        // [GoodCode][COL-24] OfType 으로 string 만 순회
+        foreach (string title in items.OfType<string>())
+        {
+            titles.Add(title);
+        }
+        return titles;
+    }
+
+    public List<long> Ids(ArrayList items)
+    {
+        var ids = new List<long>();

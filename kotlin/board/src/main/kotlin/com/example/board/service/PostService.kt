@@ -30,8 +30,8 @@ class PostService(private val repo: PostRepository) {
         var title = post.title
         val trimmed = title.trim()
         if (trimmed.isEmpty()) return post
-        // [BadCode][STY-06] 자기 자신에게 대입
-        title = title
+        // [GoodCode][STY-06] 정리한 값을 대입
+        title = trimmed
         return if (title == post.title) post else post.copy(title = title)
     }
 

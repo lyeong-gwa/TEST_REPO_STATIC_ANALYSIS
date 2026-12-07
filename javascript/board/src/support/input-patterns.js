@@ -116,3 +116,17 @@ function isImageAttachment(fileName) {
 }
 
 function endsWithQuestion(title) {
+  // [GoodCode][REG-08] $ 를 패턴 맨 뒤로 이동
+  return /\?$/.test(title);
+}
+
+module.exports = {
+  isNumericPostId, isSortKey, isSearchKeyword,
+  hasRepeatedChar, hasRepeatedDigit, hasDoubleSpace,
+  isAllowedNickname, isPublicPath, isSafeTagName,
+  isSafeFileName, isEmailLike, isTagToken,
+  extractComment, isHashOnly, hasQuotedPart,
+  hasDuplicatedWord, hasRepeatedLine, hasEchoedTag,
+  isAdminPath, isPostDetailPath, startsWithNotice,
+  isPdfAttachment, isImageAttachment, endsWithQuestion
+};

@@ -28,3 +28,8 @@ async function fileReport(store, report) {
 }
 
 async function canComment(blockedIds, memberId) {
+  // [GoodCode][CON-15] await 로 결과를 기다린 뒤 부정
+  return !await isBlockedMember(blockedIds, memberId);
+}
+
+async function reportStatus(store, report) {

@@ -8,3 +8,11 @@ function sumScores(scores: number[]): number {
   }
   return total;
 }
+
+// [GoodCode][MOD-02] 지역 함수로 선언한 뒤 exports 에 등록
+function averageScore(scores: number[]): number {
+  if (scores.length === 0) {
+    return 0;
+  }
+  return sumScores(scores) / scores.length;
+}

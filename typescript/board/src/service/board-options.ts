@@ -25,8 +25,8 @@ const BoardOption = function (this: BoardOption, key: string, value: string): vo
 
 export function optionPair(raw: { pageSize: number; replyMode: string }): BoardOption[] {
   const first = new BoardOption('pageSize', String(raw.pageSize));
-  // [BadCode][FUN-08] 반환값이 없는 생성자 함수의 결과를 일반 호출로 사용
-  const second = BoardOption('replyMode', raw.replyMode);
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  const second = new BoardOption('replyMode', raw.replyMode);
   return [first, second];
 }
 

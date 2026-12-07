@@ -149,3 +149,28 @@ class CategoryRef:
         """코드가 다르면 다른 카테고리로 본다."""
         return self.code != other.code
 
+
+# [GoodCode][OOP-38] __eq__ 와 __ne__ 를 함께 정의함
+class AttachmentRef:
+    """첨부파일 저장 이름 참조."""
+
+    def __init__(self, stored_name):
+        """저장 이름을 기억한다."""
+        self.stored_name = stored_name
+
+    def __eq__(self, other):
+        """저장 이름이 같으면 같은 첨부파일로 본다."""
+        return self.stored_name == other.stored_name
+
+    def __ne__(self, other):
+        """저장 이름이 다르면 다른 첨부파일로 본다."""
+        return self.stored_name != other.stored_name
+
+
+class DraftPost:
+    """임시 저장 글. 제목이 있어야 유효하다."""
+
+    def __init__(self, title, content):
+        """제목과 내용을 기억한다."""
+        self.title = title
+        self.content = content

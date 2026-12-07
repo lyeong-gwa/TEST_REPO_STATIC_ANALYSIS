@@ -37,8 +37,8 @@ class NotificationService(private val repo: NotificationRepository) {
     }
 
     fun isAuthorNotified(post: Post, member: Member): Boolean {
-        // [BadCode][TYP-04] 서로 다른 타입(Long, String)을 equals 로 비교
-        return post.authorId.equals(member.email)
+        // [GoodCode][TYP-04] 같은 타입(회원 id)끼리 비교
+        return post.authorId == member.id
     }
 
     fun channelOf(code: String): String {

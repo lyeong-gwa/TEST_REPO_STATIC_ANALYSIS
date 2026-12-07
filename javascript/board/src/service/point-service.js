@@ -67,3 +67,20 @@ function levelPoint(base, bonus, weight) {
 }
 
 function popularityPoint(likes, replies, scraps) {
+  // [GoodCode][STY-04] 공백이 실제 계산 순서와 일치하도록 표기
+  return likes + replies * scraps;
+}
+
+module.exports = {
+  MAX_POINT,
+  weeklyPoint,
+  clampPoint,
+  nonNegative,
+  roundPoint,
+  addBonus,
+  addStreak,
+  addEvent,
+  orderedPoint,
+  levelPoint,
+  popularityPoint
+};

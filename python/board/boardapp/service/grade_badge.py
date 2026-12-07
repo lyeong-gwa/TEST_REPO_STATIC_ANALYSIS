@@ -20,3 +20,16 @@ class BadgeMailer:
 
 class BadgeBulkMailer(BadgeMailer):
     """묶음 배지 메일 발송기."""
+
+    # [GoodCode][OOP-40] 추가 인자에 기본값을 지정함
+    def send(self, to, cc="", bcc=""):
+        """수신자, 참조, 숨은 참조를 붙여 본문을 만든다."""
+        return "묶음 배지 메일: " + to + cc + bcc
+
+
+class BadgeBoard:
+    """배지 보드의 행 목록."""
+
+    def __init__(self, name):
+        """보드 이름을 정하고 행 목록을 준비한다."""
+        self.name = name

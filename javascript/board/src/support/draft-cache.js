@@ -33,3 +33,10 @@ function withUnit() {
 
 function withLabel() {
   var score = { value: 80 };
+  // [GoodCode][TYP-13] 객체로 만들어 속성 저장
+  score.label = '우수';
+  return score;
+}
+
+function withRank() {
+  var grade = { value: 'A' };

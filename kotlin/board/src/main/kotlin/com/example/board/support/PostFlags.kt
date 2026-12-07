@@ -10,8 +10,8 @@ object PostFlags {
     // [GoodCode][NUM-07] Long 으로 시프트
     val LOCKED: Long = 1L shl 33
 
-    // [BadCode][NUM-07] Int 폭(32비트)보다 큰 값만큼 shl
-    val HIDDEN: Long = (1 shl 34).toLong()
+    // [GoodCode][NUM-07] Long 으로 시프트
+    val HIDDEN: Long = 1L shl 34
 
     fun has(flags: Long, flag: Long): Boolean = (flags and flag) != 0L
 

@@ -40,8 +40,8 @@ export function defaultPaging(): { offset: number; limit: number } {
 }
 
 export function defaultSort(): { field: string; order: string } {
-  // [BadCode][DCL-07][DCL-02] order 변수를 두 번 선언·초기화 (앞선 초기화는 무시됨)
-  var field = 'created', order = '', order = 'desc';
+  // [GoodCode][DCL-07][DCL-02] 중복 선언을 제거
+  var field = 'created', order = 'desc';
   return { field, order };
 }
 

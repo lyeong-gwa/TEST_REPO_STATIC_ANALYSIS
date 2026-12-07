@@ -313,3 +313,46 @@ class BadgeSession:
         self.files = files
         self.conn = conn
         self.log = log
+
+    # [GoodCode][OOP-48] 정리 로직을 close() 로 분리하고 소멸자는 호출만 함
+    def close(self):
+        """연결과 파일과 로그를 한꺼번에 정리한다."""
+        if self.conn:
+            CLOSED.append("conn")
+        for name in self.files:
+            if name.endswith(".tmp"):
+                CLOSED.append("tmp")
+            elif name.endswith(".bak"):
+                CLOSED.append("bak")
+        if self.log and self.log.endswith(".log"):
+            CLOSED.append("log")
+
+    def __del__(self):
+        """정리 메서드를 호출한다."""
+        self.close()
+
+
+UNSAFE = (BadgeLoader, BadgeList)
+
+
+def grade_badge_overview():
+    """배지 클래스들을 한 번씩 써 보고 결과를 모은다."""
+    board = BadgePinBoard("grade_badge")
+    reader = BadgeReader(["a", "b"])
+    key = BadgePinKey("kim", 1, True)
+    holder = BadgeHolder.create("kim")
+    holder.level = 3
+    result = {
+        "mail": BadgeMailer().send("kim"),
+        "mailers": [BadgeMailer, BadgeBulkMailer],
+        "rows": board.rows,
+        "read": list(reader),
+        "same": key == BadgePinKey("kim", 1, True),
+        "name": holder.get_name(),
+        "level": holder.level,
+        "entry": BadgeEntry().writer,
+        "accounts": len(BadgePortalAccount().logs),
+        "sessions": len(BadgeSession(["a.tmp"], True, "x.log").files),
+        "cleaners": [BadgeCleaner, BadgePortalSession],
+    }
+    return result

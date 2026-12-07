@@ -227,3 +227,36 @@ class BadgeMemberSession(BadgeConnection):
 
 class BadgePortalSession(BadgeBoardSession, BadgeMemberSession):
     """게시판과 회원 세션을 함께 쓰는 배지 세션."""
+
+    # [GoodCode][OOP-46] super() 로 MRO 에 따라 한 번씩만 호출함
+    def __del__(self):
+        """상속 체인을 따라 정리한다."""
+        super().__del__()
+
+
+class BadgeAccount:
+    """배지 계정."""
+
+    def __init__(self):
+        """이력을 준비한다."""
+        self.logs = []
+
+
+class BadgeBoardAccount(BadgeAccount):
+    """게시판 쪽 배지 계정."""
+
+    def __init__(self):
+        """상위 계정을 초기화한다."""
+        super().__init__()
+
+
+class BadgeMemberAccount(BadgeAccount):
+    """회원 쪽 배지 계정."""
+
+    def __init__(self):
+        """상위 계정을 초기화한다."""
+        super().__init__()
+
+
+class BadgePortalAccount(BadgeBoardAccount, BadgeMemberAccount):
+    """게시판과 회원 계정을 함께 쓰는 배지 계정."""

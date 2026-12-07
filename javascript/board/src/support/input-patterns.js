@@ -91,3 +91,8 @@ function hasEchoedTag(html) {
 }
 
 function isAdminPath(path) {
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\/admin\//.test(path);
+}
+
+function isPostDetailPath(path) {

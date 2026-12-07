@@ -153,3 +153,26 @@ public sealed class SiteStatistics
 
     public void RecordSearch()
     {
+        // [GoodCode][OOP-56] static 메서드를 통해서만 공유 상태 변경
+        IncreaseSearches();
+    }
+
+    private static void IncreasePageViews()
+    {
+        Interlocked.Increment(ref _pageViews);
+    }
+
+    private static void IncreaseLogins()
+    {
+        Interlocked.Increment(ref _logins);
+    }
+
+    private static void IncreaseSearches()
+    {
+        Interlocked.Increment(ref _searches);
+    }
+}
+
+/// <summary>알림 메일 템플릿.</summary>
+public sealed class NoticeMailTemplate
+{

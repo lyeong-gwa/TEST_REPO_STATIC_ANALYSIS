@@ -20,3 +20,10 @@ function createProfile(seed) {
       return state.intro;
     },
     set intro(value) {
+      // [GoodCode][FUN-03] setter 에서 값을 반환하지 않고 내부 상태만 갱신
+      state.intro = value.slice(0, 200);
+    }
+  };
+}
+
+module.exports = { createProfile };

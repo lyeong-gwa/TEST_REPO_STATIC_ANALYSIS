@@ -14,10 +14,10 @@ export class ActivityEntry {
 export class LikeActivity extends ActivityEntry {
   postId: number;
 
-  // [BadCode][OOP-27] super() 호출 전에 this 사용
+  // [GoodCode][OOP-27] super() 를 먼저 호출
   constructor(id: number, memberId: number, postId: number) {
-    this.postId = postId;
     super(id, memberId, 1);
+    this.postId = postId;
   }
 }
 

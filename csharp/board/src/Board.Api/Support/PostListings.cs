@@ -60,3 +60,10 @@ public static class PostListings
     /// <summary>페이지에 글이 하나라도 있는지 확인한다.</summary>
     public static bool HasAnyPost(Post[] page)
     {
+        // [GoodCode][COL-16] 하나라도 있는지는 0 보다 큰지 비교
+        return page.Length > 0;
+    }
+
+    /// <summary>댓글에 답글이 달렸는지 확인한다.</summary>
+    public static bool HasReplies(ICollection<Comment> replies)
+    {

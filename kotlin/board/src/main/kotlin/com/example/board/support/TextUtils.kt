@@ -7,8 +7,8 @@ object TextUtils {
     }
 
     fun displayName(name: String): String {
-        // [BadCode][STR-17] 이미 String 인 값에 toString() 호출
-        return name.toString().trim()
+        // [GoodCode][STR-17] 불필요한 toString() 제거
+        return name.trim()
     }
 
     fun scoreWithBonus(base: Int, extra: Int, ratio: Int): Int {

@@ -62,8 +62,8 @@ class NotificationService(private val repo: NotificationRepository) {
         if (item is CharSequence) {
             return item.toString()
         } else {
-            // [BadCode][TYP-03] CharSequence 가 아님을 확인한 뒤 하위 타입 String 으로 캐스트
-            return item as String
+            // [GoodCode][TYP-03] 도달할 수 없는 캐스트 대신 null 반환
+            return null
         }
     }
 }

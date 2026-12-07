@@ -1,0 +1,29 @@
+#include "../include/board/retry_queue.h"
+
+namespace board {
+namespace retry_queue {
+
+namespace {
+
+const int kMaxBacklog = 100;
+
+}  // namespace
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환으로 흐름을 구성
+int drain_queue(int& pending, int limit, bool (*deliver)(int)) {
+    int attempts = 0;
+    int removed = 0;
+    do {
+        attempts++;
+        if (pending > 0 && deliver(pending)) {
+            pending--;
+            removed++;
+        }
+    } while (pending > 0 && attempts < limit);
+    while (pending > kMaxBacklog) {
+        pending--;
+    }
+    if (attempts >= limit && pending > 0) return 1;
+    if (removed == 0) return 2;
+    return 0;
+}

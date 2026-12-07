@@ -81,3 +81,8 @@ function hasDuplicatedWord(content) {
 }
 
 function hasRepeatedLine(text) {
+  // [GoodCode][REG-06] 존재하는 1번 그룹을 참조
+  return /^(.+)\n\1$/m.test(text);
+}
+
+function hasEchoedTag(html) {

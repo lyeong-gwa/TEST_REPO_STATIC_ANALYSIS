@@ -28,8 +28,8 @@ export function recordActivity(id: number, memberId: number, score: number): Act
 
 export function parseScore(text: string): number {
   const score = Number.parseInt(text, 10);
-  // [BadCode][TYP-05] NaN 과 직접 비교 (항상 false)
-  if (score === NaN) {
+  // [GoodCode][TYP-05] Number.isNaN 으로 검사
+  if (Number.isNaN(score)) {
     return 0;
   }
   return score;

@@ -81,8 +81,8 @@ export function hasDuplicatedWord(content: string): boolean {
 }
 
 export function hasRepeatedLine(text: string): boolean {
-  // [BadCode][REG-06] 2번 그룹이 존재하지 않음
-  return /^(.+)\n\2$/m.test(text);
+  // [GoodCode][REG-06] 존재하는 1번 그룹을 참조
+  return /^(.+)\n\1$/m.test(text);
 }
 
 export function hasEchoedTag(html: string): boolean {

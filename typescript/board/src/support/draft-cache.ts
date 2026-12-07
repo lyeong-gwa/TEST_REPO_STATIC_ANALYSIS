@@ -25,8 +25,8 @@ export function withUnit(): unknown {
 }
 
 export function withLabel(): unknown {
-  var score = 80;
-  // [BadCode][TYP-13] 숫자 원시 값에 속성 대입
+  // [GoodCode][TYP-13] 객체로 만들어 속성을 저장
+  var score = { value: 80, label: '' };
   score.label = '우수';
   return score;
 }

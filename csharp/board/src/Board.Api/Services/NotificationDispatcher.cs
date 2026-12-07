@@ -89,7 +89,7 @@ public sealed class NotificationDispatcher : IDisposable
         {
             if (_worker != null)
             {
-                // [GoodCode][CON-09] 취소 신호를 보내고 Join 으로 정상 종료를 기다림
+                // [GoodCode][CON-09][API-25] 취소 신호를 보내고 Join 으로 정상 종료를 기다림
                 _stopping.Cancel();
                 _worker.Join(TimeSpan.FromSeconds(5));
                 _worker = null;

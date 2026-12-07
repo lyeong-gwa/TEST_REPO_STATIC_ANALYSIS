@@ -127,3 +127,9 @@ void notice_release(struct notice_item *items)
 
 int notice_policy_summary(int role)
 {
+    // [GoodCode][FUN-07] (void) 선언에 맞춰 인자 없이 호출
+    return legacy_grade_limit() + role;
+}
+
+int notice_legacy_code(int code)
+{

@@ -41,3 +41,8 @@ function isPublicPath(path) {
 }
 
 function isSafeTagName(tag) {
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!script)[a-z]+$/i.test(tag);
+}
+
+function isSafeFileName(fileName) {

@@ -30,8 +30,8 @@ export class NoticePin extends PinBase {
 }
 
 export function pinNotice(post: Post, expiresAt: number): NoticePin {
-  // [BadCode][API-20] class 생성자를 new 없이 호출
-  return NoticePin(post.id, post.title, expiresAt);
+  // [GoodCode][API-20] new 로 호출
+  return new NoticePin(post.id, post.title, expiresAt);
 }
 
 export interface PinSlot {

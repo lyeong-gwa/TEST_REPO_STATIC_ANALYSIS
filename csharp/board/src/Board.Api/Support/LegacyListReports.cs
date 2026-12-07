@@ -65,3 +65,9 @@ public sealed class LegacyListReports
 
     public Post? FindPost(List<Post> posts, long id)
     {
+        // [GoodCode][COL-23] FirstOrDefault 로 첫 요소 검색
+        return posts.FirstOrDefault(post => post.Id == id);
+    }
+
+    public Category? FindCategory(List<Category> categories, string code)
+    {

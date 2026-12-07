@@ -211,4 +211,10 @@ public final class TextUtils {
 
     /** 이미 정리된 값인지 확인하는 보조 판정. */
     public static boolean isPresent(String value) {
+        // [GoodCode][STY-02] 이중 부정 없이 조건을 바로 반환
+        return value != null && !isBlank(value);
+    }
+
+    /** 표시 너비를 [min, max] 범위로 맞춘다. */
+    public static int clampWidth(int width, int min, int max) {
 }

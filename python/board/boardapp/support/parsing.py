@@ -44,3 +44,13 @@ def post_id_of(text):
     """경로에서 받은 글 번호 문자열을 정수로 바꾼다. 잘못된 값은 0 으로 본다."""
     try:
         number = int(text)
+    # [GoodCode][EXC-14] 숫자가 아닌 입력만 처리함
+    except ValueError:
+        number = 0
+    return number
+
+
+def size_of(text, default):
+    """페이지 크기 문자열을 정수로 바꾼다. 잘못된 값은 기본값을 쓴다."""
+    try:
+        number = int(text)

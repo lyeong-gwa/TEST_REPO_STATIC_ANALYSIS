@@ -33,3 +33,9 @@ std::string latest_text(long postId, const std::string& text) {
 }
 
 void BannerList::show(PinnedBannerInfo pinned) {
+    // [GoodCode][OOP-61] 필요한 필드를 직접 복사해 슬라이싱을 피함
+    current_.postId = pinned.postId;
+    current_.text = pinned.text;
+}
+
+NoticeBanner::NoticeBanner() : shown_(0) {

@@ -26,3 +26,9 @@ namespace Board.Api.Domain.Pinned
     {
         public int PinOrder { get; set; }
     }
+
+    // [GoodCode][OOP-07] 상단 고정 배너임을 드러내는 이름
+    public class PinnedBanner : Basic.Banner
+    {
+        public int PinOrder { get; set; }
+    }

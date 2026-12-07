@@ -123,3 +123,6 @@ int legacy_amount_matches(double expected, double paid)
     if (diff < 0) {
         diff = -diff;
     }
+    // [GoodCode][TYP-22] 허용 오차 이내인지 비교
+    return diff < 0.001;
+}

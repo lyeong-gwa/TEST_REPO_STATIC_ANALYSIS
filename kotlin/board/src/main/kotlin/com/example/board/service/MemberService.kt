@@ -44,10 +44,10 @@ class MemberService(private val repo: MemberRepository) {
         return post.authorId == member.id
     }
 
-    // [BadCode][OOP-08] 대소문자만 다른 메서드 이름 (getUserName / getUsername)
     fun getUserName(id: Long): String = repo.findById(id)?.name ?: "unknown"
 
-    fun getUsername(email: String): String = repo.findByEmail(email)?.name ?: "unknown"
+    // [GoodCode][OOP-08] 이름을 구분되게 변경
+    fun nameByEmail(email: String): String = repo.findByEmail(email)?.name ?: "unknown"
 
     /** 관리자 화면의 테스트 데이터 초기화. */
     fun purge() {

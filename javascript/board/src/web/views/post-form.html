@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>글쓰기</title>
+</head>
+<body>
+  <form action="/posts" method="post">
+    <!-- [GoodCode][FRM-08] 공백 없이 하이픈으로 연결 -->
+    <input type="text" id="post-title" name="title" value="{{title}}">
+    <textarea name="body">{{body}}</textarea>
+    <button type="submit">등록</button>
+  </form>
+</body>
+</html>

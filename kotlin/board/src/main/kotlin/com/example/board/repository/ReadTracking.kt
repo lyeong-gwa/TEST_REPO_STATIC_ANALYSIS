@@ -18,7 +18,7 @@ class ReaderHistory {
 
 /** 게시글별 열람 기록. */
 class PostReadLog {
-    // [BadCode][OOP-19] hashCode 가 없는 PostKey 를 해시 맵 키로 사용
+    // [GoodCode][OOP-19] PostKey 가 hashCode 를 재정의하므로 해시 맵 키로 사용 가능
     private val counts = HashMap<PostKey, Int>()
 
     fun read(key: PostKey) {

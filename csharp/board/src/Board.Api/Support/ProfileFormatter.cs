@@ -50,3 +50,14 @@ public sealed class ProfileFormatter
 
     public int CaptionLength(string title, bool resolve)
     {
+        // [GoodCode][NUL-07] caption 에 제목을 대입
+        string? caption = title.Trim();
+        if (!resolve)
+        {
+            return 0;
+        }
+        return caption.Length + title.Length;
+    }
+
+    public int SignatureLength(string signature, bool resolve)
+    {

@@ -30,3 +30,12 @@ public sealed class PushRelayProbe
 
     public void Relay(BlockingCollection<string> queue, List<string> relayed, CancellationToken token)
     {
+        // [GoodCode][CTL-19] 큐가 닫히거나 취소될 때 끝나는 foreach
+        foreach (string message in queue.GetConsumingEnumerable(token))
+        {
+            relayed.Add(message);
+        }
+    }
+
+    public long SchemaVersion(string dbPath)
+    {

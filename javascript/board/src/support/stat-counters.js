@@ -10,3 +10,12 @@ function totalWords(posts) {
 }
 
 function totalHits(posts) {
+  // [GoodCode][DCL-04] let 으로 지역 변수 선언
+  let hits = 0;
+  for (const post of posts) {
+    hits += post.hits;
+  }
+  return hits;
+}
+
+function totalLikes(posts) {

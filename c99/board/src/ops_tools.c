@@ -123,3 +123,11 @@ void ops_warnf(const char *fmt, ...)
 {
     va_list args;
     fputs("[ops] ", stderr);
+    // [GoodCode][VAR-03] va_start 는 한 번만 호출
+    va_start(args, fmt);
+    vfprintf(stderr, fmt, args);
+    va_end(args);
+}
+
+long ops_total_likes(const struct board_store *store)
+{

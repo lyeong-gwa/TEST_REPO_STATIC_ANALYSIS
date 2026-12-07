@@ -10,8 +10,8 @@ object Quota {
 
     fun pageOffset(page: Int, size: Int): Long {
         var offset = 0L
-        // [BadCode][NUM-08] Int 곱셈 결과를 Long 에 누적 (곱셈에서 이미 오버플로 가능)
-        offset += page * size
+        // [GoodCode][NUM-08] 곱셈 전에 Long 으로 변환
+        offset += page.toLong() * size
         return offset
     }
 

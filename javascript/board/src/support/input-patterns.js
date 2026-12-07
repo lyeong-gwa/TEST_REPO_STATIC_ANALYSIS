@@ -36,3 +36,8 @@ function isAllowedNickname(nickname) {
 }
 
 function isPublicPath(path) {
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!\/private)\/\w+/.test(path);
+}
+
+function isSafeTagName(tag) {

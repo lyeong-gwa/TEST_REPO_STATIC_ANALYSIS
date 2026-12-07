@@ -8,10 +8,8 @@ export function gradeOf(point: number): string {
 
 export function badgeLabel(level: number): string {
   const badge = { level, label: `Lv.${level}` };
-  // [BadCode][NUL-05] 방금 만든 객체가 undefined 일 수 없어 항상 false 인 방어 코드
-  if (badge === undefined) {
-    return '';
-  }
+  // [GoodCode][NUL-05] 항상 거짓인 불필요한 방어 코드를 제거
+  // 방금 생성한 객체이므로 undefined 검사는 필요 없다
   return badge.label;
 }
 

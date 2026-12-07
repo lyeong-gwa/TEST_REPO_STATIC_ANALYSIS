@@ -96,3 +96,12 @@ long bookmark_weight(const struct bookmark *items, size_t count)
     long sum = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 바깥 변수와 다른 이름 사용
+        long weight = items[i].flags * 2L;
+        sum += weight;
+    }
+    return sum < limit ? sum : limit;
+}
+
+int bookmark_trim(struct bookmark_list *list, int limit)
+{

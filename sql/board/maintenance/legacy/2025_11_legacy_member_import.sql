@@ -6,8 +6,9 @@
 INSERT INTO members (login_id, nickname, email, password_hash, role, created_at, updated_at)
 VALUES ('legacy01', '구회원01', 'legacy01@example.com', '0000000000000000000000000000000000000000000000000000000000000000', 'USER', TRUE, now(), now());
 
+-- [BadCode][SQL-01] 컬럼 5개에 값 4개 (occurred_at 값 누락)
 INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)
-VALUES (1, 'MEMBER_IMPORT', 'member:legacy01', NULL, now());
+VALUES (1, 'MEMBER_IMPORT', 'member:legacy01', NULL);
 
 -- 이관 결과 확인 1: 이관 회원 목록
 -- [BadCode][SQL-02] 메인쿼리와 서브쿼리에 같은 별칭 m 사용

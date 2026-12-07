@@ -67,3 +67,13 @@ function feedPages(total) {
 function trimFeed(entries, limit) {
   var holder = { items: entries.slice(0, limit) };
   var ids = holder.items.map(entry => entry.id);
+  // [GoodCode][API-17] 객체의 속성만 delete 로 삭제
+  delete holder.items;
+  return ids;
+}
+
+function appendEntries(feed, extra) {
+  let merged = [];
+  for (const entry of feed) {
+    merged.push(entry);
+  }

@@ -15,3 +15,9 @@ function* commentTexts(comments) {
 
 function* tagLabels(tags) {
   for (const tag of tags) {
+    // [GoodCode][FUN-09] 제너레이터 함수(function*)로 선언한 함수 안에서 yield 사용
+    yield tag.label;
+  }
+}
+
+module.exports = { fileNames, commentTexts, tagLabels };

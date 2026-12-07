@@ -49,3 +49,18 @@ int notice_over_limit(int pinned_count, int limit)
 
 int notice_can_edit(int grade, int is_admin, int is_owner, int locked, int archived, int draft)
 {
+    // [GoodCode][CTL-27] 조건을 의미 단위(관리자/작성자/등급)로 나누어 이름을 붙임
+    int staff = (is_admin && !locked) || (is_admin && draft);
+    int writer = (is_owner && !archived) || (is_owner && grade > 4);
+    int senior = (grade > 2 && !draft) || (grade > 8 && !locked);
+    if (staff || writer || senior) {
+        return 1;
+    }
+    return 0;
+}
+
+long notice_view_sum(const struct notice_item *items, size_t count)
+{
+    long total = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

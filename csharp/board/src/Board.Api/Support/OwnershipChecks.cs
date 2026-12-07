@@ -19,3 +19,7 @@ public sealed class OwnershipChecks
 
     public bool IsAttachedTo(Attachment attachment, Post post)
     {
+        // [GoodCode][TYP-04] 첨부파일의 게시글 ID 와 게시글 ID 를 비교
+        return attachment.PostId.Equals(post.Id);
+    }
+}

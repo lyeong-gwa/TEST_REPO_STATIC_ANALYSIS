@@ -8,3 +8,13 @@ function listNotices(boardId) {
 }
 
 function listPopular(boardId, limit) {
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
+  const list = [];
+  for (let rank = 1; rank <= limit; rank++) {
+    list.push({ boardId, rank });
+  }
+  return list;
+}
+
+function listRecent(boardId, days) {

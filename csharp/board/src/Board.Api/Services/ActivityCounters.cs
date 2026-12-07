@@ -147,3 +147,9 @@ public sealed class SiteStatistics
 
     public void RecordLogin()
     {
+        // [GoodCode][OOP-56] static 메서드를 통해서만 공유 상태 변경
+        IncreaseLogins();
+    }
+
+    public void RecordSearch()
+    {

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>회원 관리</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/board-bundle.js"></script>
+</head>
+<body ng-app="memberApp" ng-controller="MemberListCtrl">
+  <h1>회원 관리</h1>
+  <ul>
+    <li ng-repeat="item in items">
+      <!-- [GoodCode][FRM-03] ng-src 속성 사용 -->
+      <img ng-src="/upload/{{item.thumb}}">
+    </li>
+  </ul>
+  <form action="/api/members" method="post">

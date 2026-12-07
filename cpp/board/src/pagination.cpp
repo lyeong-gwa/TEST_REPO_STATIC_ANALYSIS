@@ -81,3 +81,15 @@ int count_visible_replies(const int* replyCounts, int n) {
     int found = 0;
     int visible = 0;
     for (int i = 0; i < n; ++i) {
+        // [GoodCode][STY-28] 비교식을 괄호로 묶어 대입 의도를 분명히 함
+        found = (replyCounts[i] > 0);
+        if (found) {
+            visible++;
+        }
+    }
+    return visible;
+}
+
+long sum_view_counts(const long* counts, int count) {
+    long total = 0;
+    for (int i = 0; i < count; i++) {

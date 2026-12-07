@@ -159,3 +159,42 @@ class StatStore:
 
     def save(self, name):
         """이름으로 저장한다. 하위 클래스가 구현한다."""
+        # [GoodCode][EXC-17] NotImplementedError 를 사용함
+        raise NotImplementedError("save 를 구현해야 합니다")
+
+
+class StatMemoryStore(StatStore):
+    """메모리에 저장하는 통계 저장소."""
+
+    def __init__(self):
+        """저장된 이름 목록을 준비한다."""
+        self.names = []
+
+    def save(self, name):
+        """이름을 목록에 저장한다."""
+        self.names.append(name)
+        return len(self.names)
+
+UNSAFE = (stat_report_has, stat_report_read, stat_report_pages, stat_report_message, stat_report_discount, stat_report_summary)
+
+
+def stat_report_overview():
+    """보조 함수들을 한 번씩 써 보고 결과를 모은다."""
+    child = SimpleNamespace(title="하위", children=[])
+    parent = SimpleNamespace(title="상위", children=[child])
+    rows = []
+    store = StatMemoryStore()
+    result = {
+        "listing": stat_report_listing(False),
+        "handlers": len(stat_report_handlers(["a", "b"])),
+        "find": stat_report_find(["a", "b"], "b"),
+        "parse": stat_report_parse(""),
+        "add": len(stat_report_add("a.txt", [])),
+        "status": stat_report_status([1]),
+        "price": stat_report_price(100, 2),
+        "owner_titles": stat_report_titles_with_owner([parent]),
+        "register": stat_report_register(rows, "a.txt"),
+        "stored": store.save("a.txt"),
+    }
+    return result
+

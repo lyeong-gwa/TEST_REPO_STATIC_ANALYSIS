@@ -64,8 +64,8 @@ export function sortTitles(titles: string[]): string[] {
 }
 
 export function boardLabel(post: Post): string {
-  var board = null;
-  // [BadCode][TYP-11] null 값이 문자열 "null" 로 변환되어 연결됨
+  // [GoodCode][TYP-11] 빈 문자열로 초기화하여 "null" 문자열이 붙지 않게 함
+  var board = '';
   return '[' + board + '] ' + post.title;
 }
 

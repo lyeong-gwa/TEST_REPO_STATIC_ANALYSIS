@@ -3,3 +3,5 @@ import re
 
 # [GoodCode][REG-09] 단어 경계는 문자 집합 밖에서 사용
 TITLE_WORD = re.compile(r"\b\w+\b")
+# [GoodCode][REG-04] 중복된 '_' 제거
+MEMBER_ID = re.compile(r"^[a-z0-9_]{4,12}$")

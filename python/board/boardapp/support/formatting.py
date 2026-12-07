@@ -28,3 +28,7 @@ def clamp_page(page):
 
 def page_count(total, size):
     """전체 건수와 페이지 크기로 전체 쪽 수를 계산한다."""
+    # [GoodCode][STY-09] 불필요한 바깥 괄호를 지움
+    pages = (total + size - 1) // size
+    return pages
+

@@ -92,3 +92,17 @@ class ModerationService {
         level = 'REVIEW';
       }
     } else {
+      // [GoodCode][STY-03] 중괄호로 바깥 if 의 else 임을 명확히 함
+      level = 'IGNORE';
+    }
+    this.history.push({ action: 'escalate', commentId: comment.id, level });
+    return level;
+  }
+
+  noticeTarget(post, watchers) {
+    let target = 'NOBODY';
+    if (post.author) {
+      if (watchers.length > 0) {
+        target = 'WATCHERS';
+      }
+    } else {

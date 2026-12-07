@@ -21,3 +21,8 @@ function hasRepeatedChar(userId) {
 }
 
 function hasRepeatedDigit(phone) {
+  // [GoodCode][REG-02] 캡처 그룹 뒤에 역참조 배치
+  return /(\d)\1/.test(phone);
+}
+
+function hasDoubleSpace(title) {

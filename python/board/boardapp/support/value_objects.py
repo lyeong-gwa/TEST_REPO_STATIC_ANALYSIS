@@ -222,3 +222,16 @@ class CommentOwner:
 
     def can_delete(self, author_id, age_days, limit_days):
         """주어진 회원이 기한 안에 댓글을 지울 수 있는지 확인한다."""
+        # [GoodCode][STY-10][OOP-34] 작성자 속성과 비교하고 경과 일수를 기한과 비교함
+        return self.author_id == author_id and age_days <= limit_days
+
+
+class AttachmentOwner:
+    """첨부파일 소유자 확인용 객체."""
+
+    def __init__(self, owner_id):
+        """소유자 회원 번호를 기억한다."""
+        self.owner_id = owner_id
+
+    def can_download(self, owner_id, size, limit):
+        """주어진 회원이 크기 제한 안에서 내려받을 수 있는지 확인한다."""

@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <time.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define AUDIT_ACTION_MAX 30
 #define AUDIT_TARGET_MAX 100

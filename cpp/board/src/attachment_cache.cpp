@@ -129,3 +129,23 @@ char ThumbnailBuffer::get(int index) const {
 }
 
 UploadSession::UploadSession() : progress_(0) {
+    // [GoodCode][RES-09] 생성자에서 할당한 진행 상태 (소멸자에서 delete 로 해제)
+    progress_ = new Progress();
+}
+
+UploadSession::~UploadSession() {
+    delete progress_;
+}
+
+void UploadSession::advance(int delta) {
+    progress_->percent += delta;
+    if (progress_->percent > 100) {
+        progress_->percent = 100;
+    }
+}
+
+int UploadSession::percent() const {
+    return progress_->percent;
+}
+
+PreviewCache::PreviewCache(int capacity) : capacity_(capacity), codes_(0) {

@@ -96,3 +96,26 @@ public sealed class MemberKey
 
     public override bool Equals(object? obj)
     {
+        // [GoodCode][OOP-23] as 로 안전하게 변환
+        MemberKey? other = obj as MemberKey;
+        return other != null && LoginId == other.LoginId;
+    }
+
+    public override int GetHashCode()
+    {
+        return LoginId.GetHashCode();
+    }
+}
+
+/// <summary>태그를 식별하는 키.</summary>
+public sealed class TagKey
+{
+    public TagKey(string name)
+    {
+        Name = name;
+    }
+
+    public string Name { get; }
+
+    public override bool Equals(object? obj)
+    {

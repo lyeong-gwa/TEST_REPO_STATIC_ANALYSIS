@@ -6,10 +6,7 @@ export const UPLOAD_RULES = {
 };
 
 export function formatSize(bytes: number): string {
-  // [BadCode][DCL-03][BLK-11] 같은 이름의 함수 unitOf 가 두 번 선언됨
-  function unitOf(value: number): string {
-    return value >= 1024 ? 'KB' : 'B';
-  }
+  // [GoodCode][DCL-03][BLK-11] 하나의 함수만 선언
   function unitOf(value: number): string {
     return value >= 1048576 ? 'MB' : value >= 1024 ? 'KB' : 'B';
   }

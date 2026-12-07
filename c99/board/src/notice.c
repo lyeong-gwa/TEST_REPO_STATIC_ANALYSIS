@@ -73,3 +73,15 @@ long notice_view_sum(const struct notice_item *items, size_t count)
 
 int notice_has_next(const struct notice_item *item)
 {
+    // [GoodCode][NUL-05] 필드의 값을 NULL 과 비교
+    if (item->next == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+int notice_set_title(char *dest, size_t cap, const char *title)
+{
+    if (strlen(title) >= cap) {
+        return -1;
+    }

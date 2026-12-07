@@ -21,3 +21,14 @@ public static class PostListings
     public static List<string> VisibleComments(IEnumerable<Comment> comments)
     {
         var lines = new List<string>();
+        // [GoodCode][COL-26] Where 로 삭제되지 않은 댓글만 순회
+        foreach (Comment comment in comments.Where(c => !c.Deleted))
+        {
+            lines.Add(comment.Content);
+        }
+        return lines;
+    }
+
+    /// <summary>제목 목록을 복사한다.</summary>
+    public static List<string> TitleList(IEnumerable<string> titles)
+    {

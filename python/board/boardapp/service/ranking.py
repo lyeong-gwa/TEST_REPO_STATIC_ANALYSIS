@@ -46,3 +46,9 @@ def hot_score(post):
 
 def rank_title(rank, post):
     """순위 표시 줄을 만든다."""
+    # [GoodCode][FUN-11] 정의된 이름의 인자(title)를 넘김
+    return format_rank(position=rank, title=post["title"])
+
+
+def upload_line(attachment):
+    """업로드 직후 표시 줄을 만든다."""

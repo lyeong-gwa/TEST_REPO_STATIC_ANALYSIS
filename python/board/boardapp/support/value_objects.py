@@ -96,3 +96,22 @@ class PostRank:
         """점수가 낮은 쪽이 앞선다."""
         return self.score < other.score
 
+
+# [GoodCode][OOP-37] total_ordering 으로 나머지 순서 비교를 보완함
+@functools.total_ordering
+class FileSize:
+    """첨부파일 크기."""
+
+    def __init__(self, name, size):
+        """파일 이름과 크기를 기억한다."""
+        self.name = name
+        self.size = size
+
+    def __eq__(self, other):
+        """크기가 같으면 같은 것으로 본다."""
+        return self.size == other.size
+
+    def __lt__(self, other):
+        """크기가 작은 쪽이 앞선다."""
+        return self.size < other.size
+

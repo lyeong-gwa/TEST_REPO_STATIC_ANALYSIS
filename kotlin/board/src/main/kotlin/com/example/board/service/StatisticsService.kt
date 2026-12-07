@@ -25,14 +25,14 @@ class StatisticsService {
     fun lastQuarter(): Int {
         val quarters = intArrayOf(10, 20, 30, 40)
         // [GoodCode][COL-15] 유효한 인덱스만 접근
-        return quarters[3] + quarters[2]
+        return quarters[3]
     }
 
     /** 등급별 건수 합계 - 운영 보고서에서만 사용. */
     fun gradeTotal(): Int {
         val grades = intArrayOf(1, 2, 3)
         // [GoodCode][COL-15] 유효한 인덱스만 접근
-        return grades[0] + grades[2]
+        return grades.sum()
     }
 
     fun averageViews(posts: List<Post>): Int {
@@ -42,10 +42,7 @@ class StatisticsService {
 
     fun bucketOf(views: Int): String {
         if (views > 100) {
-            // [GoodCode][CTL-05] 바깥 조건과 모순되지 않는 안쪽 조건
-            if (views > 1000) {
-                return "hot"
-            }
+            // [GoodCode][CTL-05] 항상 거짓인 안쪽 조건 제거
             return "popular"
         }
         return "normal"

@@ -58,3 +58,22 @@ class PostRef:
         """게시글 번호로 해시 값을 만든다."""
         return hash(self.post_id)
 
+
+# [GoodCode][OOP-37] total_ordering 으로 나머지 순서 비교를 보완함
+@functools.total_ordering
+class MemberScore:
+    """회원 활동 점수."""
+
+    def __init__(self, name, point):
+        """이름과 점수를 기억한다."""
+        self.name = name
+        self.point = point
+
+    def __eq__(self, other):
+        """점수가 같으면 같은 것으로 본다."""
+        return self.point == other.point
+
+    def __lt__(self, other):
+        """점수가 낮은 쪽이 앞선다."""
+        return self.point < other.point
+

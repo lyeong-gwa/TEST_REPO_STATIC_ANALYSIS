@@ -19,3 +19,11 @@ function buildMails(members, subject) {
 
 function buildPushes(devices, message) {
   const pushes = [];
+  // [GoodCode][BLK-11][BLK-17][BLK-19] 반복 변수로 기기별 푸시 생성
+  for (const device of devices) {
+    pushes.push({ token: device.token, message });
+  }
+  return pushes;
+}
+
+module.exports = { buildNotices, buildMails, buildPushes };

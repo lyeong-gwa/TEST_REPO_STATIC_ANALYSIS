@@ -44,3 +44,21 @@ angular.module('postApp').controller('PostDetailCtrl', ['$scope', '$http', funct
 
 (function () {
   angular.module('postApp2', []);
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성 지정
+  function PostHistoryCtrl($scope, $http) {
+    $http.get('/api/posts/history').then(function (res) {
+      $scope.history = res.data;
+    });
+  }
+  PostHistoryCtrl.$inject = ['$scope', '$http'];
+
+  angular.module('postApp2').controller('PostHistoryCtrl', PostHistoryCtrl);
+})();
+
+function closeNotice() {
+  document.getElementById('notice').style.display = 'none';
+}
+
+function showNotice(message) {
+  document.getElementById('notice').textContent = message;

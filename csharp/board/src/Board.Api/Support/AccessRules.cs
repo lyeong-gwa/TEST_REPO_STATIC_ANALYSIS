@@ -16,3 +16,11 @@ public static class AccessRules
     public static string CommentLabel(long? parentId)
     {
         string label;
+        // [GoodCode][STY-26] 삼항 연산자로 대입
+        label = parentId.HasValue ? "답글" : "댓글";
+        return label;
+    }
+
+    /// <summary>첨부 크기 구분.</summary>
+    public static string SizeClass(long sizeBytes)
+    {

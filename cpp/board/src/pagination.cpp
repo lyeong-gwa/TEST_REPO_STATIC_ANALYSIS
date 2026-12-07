@@ -184,3 +184,9 @@ char* make_page_buffer(std::size_t length) {
 }
 
 void release_page_buffer(char* buffer) {
+    // [GoodCode][NUL-11] NULL 검사 없이 바로 해제
+    free(buffer);
+}
+
+}  // namespace paging
+}  // namespace board

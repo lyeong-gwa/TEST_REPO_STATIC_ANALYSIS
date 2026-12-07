@@ -32,3 +32,10 @@ public static class KeyRouting
     /// <summary>작성자가 같은지 비교한다.</summary>
     public static bool SameAuthor(long writerId, long loginId)
     {
+        // [GoodCode][TYP-24] 값 타입은 == 로 값 비교
+        return writerId == loginId;
+    }
+
+    /// <summary>같은 날 작성되었는지 비교한다.</summary>
+    public static bool SameDay(DateTime first, DateTime second)
+    {

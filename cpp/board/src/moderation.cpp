@@ -198,3 +198,13 @@ ReportReason reason_or_spam(const std::string& text) {
 int total_reports(const int* counts, int limit) {
     int total = 0;
     for (int i = 0; i < limit; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        int perDay = counts[i];
+        total += perDay;
+    }
+    return total;
+}
+
+int report_score(const int* weights, int n) {
+    int score = 0;
+    for (int i = 0; i < n; i++) {

@@ -42,3 +42,12 @@ function bonusTotal() {
 function uploadsLeft(grade, usedToday) {
   const limit = DAILY_UPLOADS[grade] || DAILY_UPLOADS.BASIC;
   const remaining = limit - usedToday;
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  if (remaining === 0) {
+    return 0;
+  }
+  return Math.max(remaining, 0);
+}
+
+function renewalNotice(name) {
+  var note = '';

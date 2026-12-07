@@ -122,3 +122,27 @@ public final class TagCloud {
     }
 
     /** 태그 하나의 통계. */
+    // [GoodCode][OOP-10] 바깥 인스턴스를 쓰지 않으므로 static 중첩 클래스
+    private static final class TagStat {
+
+        private final String tag;
+        private int count;
+
+        TagStat(String tag) {
+            this.tag = tag;
+        }
+
+        void increment() {
+            count++;
+        }
+
+        String tag() {
+            return tag;
+        }
+
+        int count() {
+            return count;
+        }
+    }
+
+    /** 태그 이름 목록을 for-each 로 돌 수 있게 감싼다. */

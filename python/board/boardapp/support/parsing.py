@@ -15,3 +15,22 @@ STATUS_LABELS = {
 
 NOTICE_LABELS = {
     "PINNED": "고정",
+    # [GoodCode][COL-17] 중복된 키를 하나만 남김
+    "NORMAL": "보통",
+}
+
+
+def grade_label(code):
+    """회원 등급 코드를 화면 표시 이름으로 바꾼다."""
+    return GRADE_LABELS.get(code, "알 수 없음")
+
+
+def status_label(code):
+    """문의 상태 코드를 화면 표시 이름으로 바꾼다."""
+    return STATUS_LABELS.get(code, NOTICE_LABELS.get(code, "알 수 없음"))
+
+
+def page_number(text):
+    """쪽 번호 문자열을 정수로 바꾼다. 잘못된 값은 1쪽으로 본다."""
+    try:
+        number = int(text)

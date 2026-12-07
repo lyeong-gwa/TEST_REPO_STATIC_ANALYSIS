@@ -103,3 +103,11 @@ public static class AccessRules
     /// <summary>비공개 글 여부.</summary>
     public static bool IsHidden(Post post)
     {
+        // [GoodCode][STY-27] 부정 연산자 사용
+        return !post.IsVisible;
+    }
+
+    /// <summary>공개 글 수를 센다.</summary>
+    public static int VisibleCount(IEnumerable<Post> posts)
+    {
+        int visible = posts.Count(p => p.IsVisible);

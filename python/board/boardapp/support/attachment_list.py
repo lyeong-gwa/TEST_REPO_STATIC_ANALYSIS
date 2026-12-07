@@ -114,3 +114,11 @@ def attachment_list_pages():
     """첨부 쪽 번호 목록을 만든다."""
     total = 5
     pages = []
+    # [GoodCode][TYP-19] range() 로 반복 가능한 객체를 사용함
+    for page in range(total):
+        pages.append(page)
+    return pages
+
+
+def attachment_list_message(row_id, row_name):
+    """첨부 안내 문구를 만든다."""

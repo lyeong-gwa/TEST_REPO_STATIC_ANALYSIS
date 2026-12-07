@@ -38,3 +38,8 @@ int set_nickname(char* dest, unsigned long destSize, const char* src) {
 }
 
 int format_member_line(char* out, unsigned long size, const char* name, int age) {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치시킴
+    return snprintf(out, size, "회원명: %s, 나이: %d", name, age);
+}
+
+int format_post_line(char* out, unsigned long size, const char* title, long views, int comments) {

@@ -96,3 +96,8 @@ function isAdminPath(path) {
 }
 
 function isPostDetailPath(path) {
+  // [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
+  return /^\/posts\/\d+/.test(path);
+}
+
+function startsWithNotice(title) {

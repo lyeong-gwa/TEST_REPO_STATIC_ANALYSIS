@@ -48,3 +48,12 @@ class CommentNode:
 
 class ReplyNode(CommentNode):
     """답글의 트리 정보."""
+
+    # [GoodCode][OOP-33] 상위 클래스의 속성 이름을 바꿔 충돌을 없앰
+    def reply(self):
+        """답글 표시 문구를 만든다."""
+        return "답글: " + self.content
+
+
+class BoardPost:
+    """일반 게시글 저장 처리."""

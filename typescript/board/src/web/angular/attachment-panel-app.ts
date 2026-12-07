@@ -21,3 +21,21 @@ export function registerAttachmentPanelApp(): void {
   angular.module('fileApp').controller('FileLimitCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
     $scope.timeout = $http.defaults.timeout;
   }]);
+
+  // [GoodCode][FRM-05] 배열 표기로 의존성을 명시
+  angular.module('fileApp').controller('FileDetailCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
+    $scope.load = function (id: number) {
+      $http.get('/api/files/' + id).then(function (res) {
+        $scope.detail = res.data;
+      });
+    };
+  }]);
+
+  angular.module('fileApp2', []);
+
+  function FileHistoryCtrl($scope: NgScope, $http: NgHttp): void {
+    $http.get('/api/files/history').then(function (res) {
+      $scope.history = res.data;
+    });
+  }
+  FileHistoryCtrl.$inject = ['$scope', '$http'];

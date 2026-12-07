@@ -87,13 +87,9 @@ class TempExport(private val name: String) {
         released = true
     }
 
-    protected fun finalize() {
-        release()
-    }
-
     fun close() {
-        // [BadCode][API-14] finalize() 를 직접 호출
-        finalize()
+        // [GoodCode][API-14] 정리 메서드를 직접 호출
+        release()
     }
 
     fun label(): String = "export-" + name

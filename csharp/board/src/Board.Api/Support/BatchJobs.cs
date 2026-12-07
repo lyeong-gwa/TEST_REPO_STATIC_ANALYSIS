@@ -18,3 +18,12 @@ public static class BatchJobs
     public static int MailDelay(int attempt)
     {
         int delay = attempt * 5;
+        // [GoodCode][CTL-10] 사용하지 않는 레이블 제거
+        delay += 3;
+        return delay;
+    }
+
+    /// <summary>첨부 정리 대기 시간(초).</summary>
+    public static int CleanupDelay(int attempt)
+    {
+        int delay = attempt * 10;

@@ -40,6 +40,7 @@ function statusWeight(code) {
       weight = 3;
       break;
     case PostStatus.DRAFT:
+      // [GoodCode][BLK-11] break 로 끝내 이 대입이 덮어써지지 않음
       weight = 1;
       break;
     // [GoodCode][CTL-11][CTL-16] 빠졌던 case 키워드를 붙여 정상 case 라벨로 사용

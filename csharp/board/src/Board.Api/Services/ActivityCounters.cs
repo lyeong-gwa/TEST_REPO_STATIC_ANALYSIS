@@ -178,3 +178,5 @@ public sealed class NoticeMailTemplate
 {
     // [GoodCode][OOP-54] readonly 로 불변성 명시
     private readonly string _subjectPrefix;
+    // [GoodCode][OOP-54] readonly 로 불변성 명시
+    private readonly string _footer;

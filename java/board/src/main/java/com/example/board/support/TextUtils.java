@@ -226,4 +226,11 @@ public final class TextUtils {
 
     /** 정렬 방식 이름. */
     public static String sortLabel(int mode) {
+        // [GoodCode][BLK-07][CTL-03] 아무 분기도 없던 빈 switch 제거 (결과는 기존과 동일)
+        return mode == 1 ? "최신순" : "오래된순";
+    }
+
+    /** 문자열 앞쪽의 공백 개수. */
+    public static int leadingBlanks(String text) {
+        int idx = 0;
 }

@@ -39,3 +39,12 @@ function mentionsOf(comments, nickname) {
 
 function firstTitles(posts) {
   const out = [];
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
+  for (let i = 0; i < posts.length; i++) {
+    out.push(posts[i].title);
+  }
+  return out;
+}
+
+function authorNames(comments) {
+  const out = [];

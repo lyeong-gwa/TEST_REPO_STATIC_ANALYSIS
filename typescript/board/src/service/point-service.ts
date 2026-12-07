@@ -34,8 +34,8 @@ export function nonNegative(point: number): number {
 }
 
 export function roundPoint(point: number): number {
-  // [BadCode][BLK-11] 매개변수에 대입한 값을 바로 반환 (대입은 의미 없음)
-  return point = Math.round(point);
+  // [GoodCode][BLK-11] 값만 반환
+  return Math.round(point);
 }
 
 export function addBonus(total: number, bonus: number): number {

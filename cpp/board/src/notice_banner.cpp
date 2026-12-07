@@ -39,3 +39,25 @@ void BannerList::show(PinnedBannerInfo pinned) {
 }
 
 NoticeBanner::NoticeBanner() : shown_(0) {
+    // [GoodCode][OOP-22] 호출 대상 클래스를 명시
+    NoticeBanner::reset();
+}
+
+void NoticeBanner::reset() {
+    shown_ = 1;
+}
+
+std::string NoticeBanner::label() const {
+    return "공지";
+}
+
+void PinnedNoticeBanner::reset() {
+    shown_ = 2;
+}
+
+std::string PinnedNoticeBanner::label() const {
+    return "고정 공지";
+}
+
+BannerPublisher::~BannerPublisher() {
+    if (pending_ > 0) {

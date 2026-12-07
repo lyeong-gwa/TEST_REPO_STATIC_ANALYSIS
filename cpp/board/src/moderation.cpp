@@ -139,3 +139,10 @@ int suspension_days(Severity severity) {
     if (severity == SEVERITY_HIGH) {
         return 30;
     }
+    // [GoodCode][DOC-03] 확정된 정책 값(보통 7일, 낮음 3일)임을 설명으로 남김
+    // 운영 정책: 보통 7일, 낮음 3일
+    return severity == SEVERITY_MID ? 7 : 3;
+}
+
+bool is_urgent(const Report& report) {
+    if (report.severity == SEVERITY_LOW) {

@@ -42,8 +42,8 @@ const Subscriber = function (this: Subscriber, memberId: number): void {
 
 export function subscribeAll(memberIds: number[]): Subscriber[] {
   const subscribers = [new Subscriber(0)];
-  // [BadCode][FUN-08] 반환값이 없는 생성자 함수의 결과를 일반 호출로 사용
-  subscribers.push(Subscriber(memberIds[0]));
+  // [GoodCode][FUN-08] new 로 호출하여 생성된 객체를 사용
+  subscribers.push(new Subscriber(memberIds[0]));
   return subscribers;
 }
 

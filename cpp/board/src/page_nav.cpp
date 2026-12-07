@@ -87,3 +87,14 @@ int filled_cells(int percent) {
     }
     return filled;
 }
+
+// [GoodCode][NUM-13] 음수 검사가 의미를 가지도록 부호 있는 타입으로 받음
+int page_offset(int page, int pageSize) {
+    if (page >= 0) {
+        return page * pageSize;
+    }
+    return 0;
+}
+
+}  // namespace page_nav
+}  // namespace board

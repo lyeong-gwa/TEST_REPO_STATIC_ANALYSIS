@@ -339,3 +339,15 @@ bool stamp_file(const char* path, const std::string& header) {
     }
     char existing[16] = {0};
     std::size_t got = std::fread(existing, 1, sizeof(existing) - 1, fp);
+    // [GoodCode][API-12] 쓰기 전에 fseek 로 위치를 다시 지정
+    std::fseek(fp, 0, SEEK_SET);
+    std::fwrite(header.data(), 1, header.size(), fp);
+    std::fclose(fp);
+    return got > 0;
+}
+
+bool append_note(const char* path, const std::string& note) {
+    std::FILE* fp = std::fopen(path, "a");
+    if (fp == nullptr) {
+        return false;
+    }

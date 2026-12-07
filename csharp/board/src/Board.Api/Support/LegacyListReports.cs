@@ -133,3 +133,11 @@ public sealed class LegacyListReports
     public int TotalTitleLength(List<Post> posts)
     {
         int total = 0;
+        // [GoodCode][COL-25] Select 로 변환한 뒤 순회
+        foreach (int length in posts.Select(post => post.Title.Length))
+        {
+            total += length;
+        }
+        return total;
+    }
+}

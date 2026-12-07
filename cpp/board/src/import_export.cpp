@@ -191,3 +191,16 @@ std::size_t pending_count(std::size_t rows) {
 }
 
 int weighted_total(std::size_t count) {
+    // [GoodCode][MEM-06] 배열은 unique_ptr<int[]> 로 관리
+    std::unique_ptr<int[]> weights(new int[count]);
+    int total = 0;
+    for (std::size_t i = 0; i < count; ++i) {
+        weights.get()[i] = static_cast<int>(i) * 2;
+        total += weights.get()[i];
+    }
+    return total;
+}
+
+void note_stats(std::string& out, const char* fmt, ...) {
+    char line[kLineMax] = {0};
+    va_list args;

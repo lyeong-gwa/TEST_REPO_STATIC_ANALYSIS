@@ -24,3 +24,19 @@ def stat_report_handlers(rows):
     """통계 항목마다 값을 돌려주는 처리기를 만든다."""
     handlers = []
     for row in rows:
+        # [GoodCode][FUN-12] 기본 인자로 현재 값을 고정함
+        handlers.append(lambda current=row: current)
+    return handlers
+
+
+class StatBox:
+    """통계 항목을 담는 상자."""
+
+    def __init__(self):
+        """기본 항목을 담는다."""
+        self.items = ["a.txt", "b.txt"]
+
+
+def stat_report_has(name):
+    """상자에 이름이 들어 있는지 확인한다."""
+    box = StatBox()

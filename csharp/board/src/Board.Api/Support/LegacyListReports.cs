@@ -122,3 +122,14 @@ public sealed class LegacyListReports
     public int TotalContentLength(List<Comment> comments)
     {
         int total = 0;
+        // [GoodCode][COL-25] Select 로 변환한 뒤 순회
+        foreach (string text in comments.Select(comment => comment.Content.Trim()))
+        {
+            total += text.Length;
+        }
+        return total;
+    }
+
+    public int TotalTitleLength(List<Post> posts)
+    {
+        int total = 0;

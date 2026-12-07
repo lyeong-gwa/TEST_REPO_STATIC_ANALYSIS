@@ -1,8 +1,8 @@
 // 입력값 형식 검사용 정규식 모음 (게시글 번호, 정렬 키, 파일명, 경로 등)
 
 export function isNumericPostId(postId: string): boolean {
-  // [BadCode][REG-01] 빈 문자열에도 일치하여 항상 true
-  return /[0-9]*/.test(postId);
+  // [GoodCode][REG-01] 한 자리 이상 숫자만 허용하고 전체 문자열을 검사
+  return /^[0-9]+$/.test(postId);
 }
 
 export function isSortKey(sortKey: string): boolean {

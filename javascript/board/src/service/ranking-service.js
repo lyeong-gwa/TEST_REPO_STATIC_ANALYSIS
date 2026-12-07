@@ -40,3 +40,12 @@ function recentComments(comments, legacy) {
 }
 
 function hotTags(tags, legacy) {
+  // [GoodCode][DCL-06] 사용하기 전에 선언
+  let count = Math.min(tags.length, 5);
+  if (legacy) {
+    return tags.slice(count);
+  }
+  return tags.slice(0, count);
+}
+
+module.exports = { limitFor, windowFor, topPosts, recentComments, hotTags };

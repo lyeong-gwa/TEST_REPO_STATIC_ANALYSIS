@@ -15,3 +15,4 @@
 | 2026-12-07 | 분류표 확장: smell 432종, 위치 1838곳. 새 영역 DCL(선언과 변수), MOD(모듈과 import), REG(정규식), FRM(프레임워크와 마크업), AST(assert 사용). 여러 언어가 함께 쓰는 코드는 설명을 언어 중립적으로 다듬음 |
 | 2026-12-08 | `BadCode` 브랜치: TypeScript, Kotlin 게시판 추가 (언어별 1커밋). `GoodCode` 는 merge 후 개선 커밋 352개 (TypeScript 207, Kotlin 145). 분류코드는 각각 JavaScript, Java 와 같음 |
 | 2026-12-08 | JavaScript `package.json` 설명 문구 정리 (BadCode 커밋을 GoodCode 로 merge) |
+| 2026-12-08 | TypeScript, Kotlin 보강: TypeScript smell 68종 -> 84종(위치 221 -> 269, 브라우저 쪽 코드 추가), Kotlin 50종 -> 51종(위치 154 -> 157). `BadCode` 언어별 1커밋, `GoodCode` 는 merge 후 개선 커밋 90개 (TypeScript 68, Kotlin 22) |

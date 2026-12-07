@@ -60,3 +60,16 @@ int count_zero_bytes(const char* data, int size) {
         ++histogram[static_cast<unsigned char>(data[i])];
     }
     int zeros = histogram[0];
+    // [GoodCode][MEM-02] new[] 에 맞춰 delete[] 로 해제
+    delete[] histogram;
+    return zeros;
+}
+
+int reserve_slot(int memberId) {
+    if (memberId <= 0) {
+        return -1;
+    }
+    SlotInfo* slot = new SlotInfo();
+    slot->memberId = memberId;
+    slot->used = 1;
+    int used = slot->used;

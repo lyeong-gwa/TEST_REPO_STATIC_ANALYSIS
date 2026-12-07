@@ -133,3 +133,19 @@ public class BookmarkService {
     public Map<Long, Integer> popularPosts(int minCount) {
         Map<Long, Integer> snapshot = new TreeMap<>(countsByPost);
         Map<Long, Integer> popular = new LinkedHashMap<>();
+        // [GoodCode][COL-06] entrySet 으로 키와 값을 함께 순회
+        for (Map.Entry<Long, Integer> entry : snapshot.entrySet()) {
+            if (entry.getValue() >= minCount) {
+                popular.put(entry.getKey(), entry.getValue());
+            }
+        }
+        return popular;
+    }
+
+    /** 북마크의 소유자인지 확인한다. */
+    public boolean isOwnedBy(Bookmark bookmark, Long memberId) {
+        return bookmark.getMemberId().equals(memberId);
+    }
+
+    /** "10", "11" 처럼 게시글 번호 문자열 목록을 가져와 북마크로 등록한다. 가져온 건수를 돌려준다. */
+    public int importAll(Long memberId, List<String> rawPostIds) {

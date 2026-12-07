@@ -20,3 +20,15 @@ function pinNotice(post, expiresAt) {
   // [GoodCode][API-20] new 로 호출
   return new NoticePin(post.id, post.title, expiresAt);
 }
+
+// [GoodCode][API-21] 항상 new 로 호출하는 생성자 함수
+function PinSlot(index) {
+  this.index = index;
+  this.free = true;
+}
+
+function createSlots(count) {
+  const slots = [];
+  for (let i = 0; i < count; i++) {
+    slots.push(new PinSlot(i));
+  }

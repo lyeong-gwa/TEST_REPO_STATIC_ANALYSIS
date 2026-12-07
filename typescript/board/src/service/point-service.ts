@@ -57,8 +57,8 @@ export function addEvent(total: number, eventPoint: number): number {
 }
 
 export function orderedPoint(price: number, fee: number, qty: number): number {
-  // [BadCode][STY-04] 공백은 (price+fee) * qty 처럼 보이나 실제는 곱셈이 먼저 계산됨
-  return price+fee * qty;
+  // [GoodCode][STY-04] 공백과 괄호로 계산 순서를 명확히 표시
+  return price + (fee * qty);
 }
 
 export function levelPoint(base: number, bonus: number, weight: number): number {

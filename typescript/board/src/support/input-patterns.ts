@@ -46,8 +46,8 @@ export function isSafeTagName(tag: string): boolean {
 }
 
 export function isSafeFileName(fileName: string): boolean {
-  // [BadCode][REG-04] 문자 클래스에 _ 가 중복됨
-  return /^[a-z0-9_A-Z_]+$/.test(fileName);
+  // [GoodCode][REG-04] 중복된 문자 제거
+  return /^[a-z0-9_A-Z]+$/.test(fileName);
 }
 
 export function isEmailLike(email: string): boolean {

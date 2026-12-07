@@ -24,6 +24,6 @@ export function notificationTarget(notification: Notification): string {
   if (notification.read) {
     return 'none:' + receiver;
   }
-  // [BadCode][DCL-05] receiver 의 오타로 의심되는 변수 사용
-  return `member:${reciever}`;
+  // [GoodCode][DCL-05] 변수명 철자 수정
+  return `member:${receiver}`;
 }

@@ -3,8 +3,8 @@ import { appLogger } from './logger';
 
 // 첨부파일 복사 / 보관 / 이력 백업 (스트림 파이프)
 export function copyAttachment(from: string, to: string): fs.WriteStream {
-  // [BadCode][API-01] 디버그용 console.log 가 운영 코드에 남아 있음
-  console.log('copy attachment', from, to);
+  // [GoodCode][API-01] 애플리케이션 로거 사용
+  appLogger.info(`copy attachment ${from} ${to}`);
   const src = fs.createReadStream(from);
   const dest = fs.createWriteStream(to);
   dest.on('error', (error) => appLogger.warn(`첨부 복사 실패: ${to} ${error.message}`));

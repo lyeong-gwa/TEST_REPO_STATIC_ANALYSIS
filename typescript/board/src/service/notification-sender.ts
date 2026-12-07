@@ -26,9 +26,9 @@ export function queueMails(members: Member[], subject: string): string[] {
 
 export function queuePushes(devices: string[], message: string): string[] {
   const pushes: string[] = [];
-  // [BadCode][BLK-17][BLK-19] 반복 변수 device 를 본문에서 사용하지 않음
   for (const device of devices) {
-    pushes.push(`broadcast|${message}`);
+    // [GoodCode][BLK-17][BLK-19] 반복 변수를 사용하여 각 기기에 발송
+    pushes.push(`${device}|${message}`);
   }
   return pushes;
 }

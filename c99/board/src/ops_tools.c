@@ -145,3 +145,23 @@ long ops_total_likes(const struct board_store *store)
 void ops_format(char *out, size_t cap, const char *fmt, ...)
 {
     va_list args;
+    // [GoodCode][VAR-04] 문자열 파라미터(fmt)를 va_start 의 기준 인자로 사용
+    va_start(args, fmt);
+    vsnprintf(out, cap, fmt, args);
+    va_end(args);
+}
+
+int ops_count_tags(const char *raw)
+{
+    char *copy;
+    int n = 0;
+    copy = strdup(raw);
+    if (copy == NULL) {
+        return 0;
+    }
+    if (strtok(copy, ",") != NULL) {
+        n++;
+    }
+    while (strtok(NULL, ",") != NULL) {
+        n++;
+    }

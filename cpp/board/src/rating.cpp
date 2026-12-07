@@ -98,3 +98,11 @@ int count_rated(const std::vector<Review>& reviews) {
             rated++;
         }
     }
+    // [GoodCode][BLK-04] 조건에 맞는 처리(로그)를 구현
+    if (rated == 0) {
+        logging::write(logging::LEVEL_DEBUG, "no rated reviews in %d entries", static_cast<int>(reviews.size()));
+    }
+    return rated;
+}
+
+bool has_same_average(double a, double b) {

@@ -44,3 +44,11 @@ public sealed class SlotPicker
 
     public int Popup(int index)
     {
+        // [GoodCode][COL-15] Length 보다 작은 인덱스만 허용
+        if (index < _popupSlots.Length)
+        {
+            return _popupSlots[index];
+        }
+        return 0;
+    }
+}

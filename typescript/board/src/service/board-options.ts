@@ -1,11 +1,10 @@
 export type ReplyMode = 'ALL' | 'MEMBER' | 'NONE';
 
 export const DEFAULT_OPTIONS = {
-  // [BadCode][COL-17] title 속성이 뒤에서 같은 값으로 다시 정의됨
+  // [GoodCode][COL-17] 중복 정의된 속성을 제거
   title: '자유게시판',
   pageSize: 10,
   replyMode: 'ALL',
-  title: '자유게시판',
 };
 
 export interface BoardOption {

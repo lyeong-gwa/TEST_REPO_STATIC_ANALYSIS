@@ -86,8 +86,8 @@ export class BookmarkService {
   addAll(entries: Bookmark[]): number {
     let added = 0;
     for (const entry of entries) {
-      // [BadCode][OOP-29] this 없이 호출하여 클래스 메서드가 아닌 전역 함수를 참조
-      if (isValid(entry)) {
+      // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+      if (this.isValid(entry)) {
         this.add(entry);
         added += 1;
       }

@@ -35,10 +35,10 @@ class DigestWorker(private val notifier: NotificationService) {
 class CleanupWorker(private val audit: AuditService) {
 
     fun start() {
-        // [BadCode][API-16] 지원되지 않는 JDK 내부 API(sun.misc.Signal) 사용
-        sun.misc.Signal.handle(sun.misc.Signal("INT")) { println("cleanup stopped") }
-        // [BadCode][CON-08] 코어 스레드 0개인 ScheduledThreadPoolExecutor
-        val pool = ScheduledThreadPoolExecutor(0)
+        // [GoodCode][API-16] 표준 종료 훅 사용
+        Runtime.getRuntime().addShutdownHook(Thread { Thread.currentThread().interrupt() })
+        // [GoodCode][CON-08] 코어 스레드 1개 이상
+        val pool = ScheduledThreadPoolExecutor(1)
         pool.scheduleWithFixedDelay({ sweep() }, 5, 300, TimeUnit.SECONDS)
     }
 

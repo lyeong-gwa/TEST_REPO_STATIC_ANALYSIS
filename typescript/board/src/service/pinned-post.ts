@@ -70,10 +70,7 @@ export function daysLeft(expiresAt: number, now: number): boolean {
 
 export function orderPins(pins: PinnedItem[]): PinnedItem[] {
   const ordered = pins.slice();
-  // [BadCode][DCL-03][BLK-11] 같은 이름의 함수 byPosition 이 두 번 선언됨
-  function byPosition(a: PinnedItem, b: PinnedItem): number {
-    return a.postId - b.postId;
-  }
+  // [GoodCode][DCL-03][BLK-11] 하나의 함수만 선언
   function byPosition(a: PinnedItem, b: PinnedItem): number {
     return a.expiresAt - b.expiresAt;
   }

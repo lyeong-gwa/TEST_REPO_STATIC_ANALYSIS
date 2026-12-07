@@ -1,0 +1,10 @@
+// 게시판 목록 화면용 조회 함수
+function listNotices(boardId) {
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
+  const list = [];
+  list.push({ boardId, title: '공지사항' });
+  return list;
+}
+
+function listPopular(boardId, limit) {

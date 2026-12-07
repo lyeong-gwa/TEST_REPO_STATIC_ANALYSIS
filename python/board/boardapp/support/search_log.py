@@ -103,3 +103,14 @@ def search_log_titles_with_owner(rows):
     """검색 항목, 하위 항목, 그리고 항목 소유자의 제목을 모은다."""
     titles = []
     for row in rows:
+        # [GoodCode][CTL-24] 안쪽 반복 변수명을 분리함
+        for child in row.children:
+            titles.append(child.title)
+        titles.append(row.title)
+    return titles
+
+
+def search_log_pages():
+    """검색 쪽 번호 목록을 만든다."""
+    total = 5
+    pages = []

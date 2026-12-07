@@ -61,3 +61,7 @@ def storage_cost(size, count):
 
 def notify_writers(writers, sender):
     """글쓴이에게 알림을 보낸다."""
+    # [GoodCode][BLK-19] 반복 변수를 사용
+    for writer in writers:
+        sender.prepare()
+        sender.send(writer)

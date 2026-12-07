@@ -56,3 +56,10 @@ class PinOrder {
 function isExpiringToday(pin, now) {
   const msLeft = pin.expiresAt - now;
   const days = msLeft / DAY_MS;
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  return days === 0;
+}
+
+function orderPins(pins) {
+  const ordered = pins.slice();
+  if (ordered.length > 1) {

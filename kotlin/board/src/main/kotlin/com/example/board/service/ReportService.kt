@@ -21,8 +21,8 @@ class ReportService {
 
     /** 운영 보고: 월간 요약을 콘솔에 출력한다. */
     fun printMonthly(rows: List<ReportRow>) {
-        // [BadCode][API-01] 로거 대신 System.out 사용
-        System.out.println("monthly rows: " + rows.size)
+        // [GoodCode][API-01] 로거 사용
+        log.info("monthly rows: " + rows.size)
     }
 
     /** 제목 줄(제목, 작성자, 조회수). */

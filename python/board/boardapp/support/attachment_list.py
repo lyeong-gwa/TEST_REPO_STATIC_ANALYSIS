@@ -149,3 +149,13 @@ def attachment_list_save(rows, item):
 
 def attachment_list_register(rows, item):
     """항목을 저장하고 저장 결과를 돌려준다."""
+    # [GoodCode][FUN-08] 저장 함수가 저장한 값을 반환하도록 바꿈
+    saved = attachment_list_save(rows, item)
+    return saved
+
+
+class AttachmentStore:
+    """첨부 저장소의 기본 틀."""
+
+    def save(self, name):
+        """이름으로 저장한다. 하위 클래스가 구현한다."""

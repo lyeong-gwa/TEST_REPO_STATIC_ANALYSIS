@@ -49,3 +49,9 @@ def card_of(member):
 
 def badge_of_grade(grade):
     """등급 이름으로 배지를 만든다."""
+    # [GoodCode][FUN-11] __init__ 의 매개변수 이름(text)을 씀
+    return BadgeLabel(code=grade, text=grade.title())
+
+
+def greeting_of(member, at_hour):
+    """회원에게 건넬 인사말 객체를 만든다."""

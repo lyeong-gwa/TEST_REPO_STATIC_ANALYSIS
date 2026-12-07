@@ -30,7 +30,7 @@ class PostReadLog {
 
 /** 댓글 읽음 위치. */
 class CommentPointers {
-    // [BadCode][OOP-19] hashCode 가 없는 CommentKey 를 해시 맵 키로 사용
+    // [GoodCode][OOP-19] CommentKey 가 hashCode 를 재정의하므로 해시 맵 키로 사용 가능
     private val seen = HashMap<CommentKey, Boolean>()
 
     fun markSeen(key: CommentKey) {

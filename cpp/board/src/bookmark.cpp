@@ -59,3 +59,13 @@ BookmarkCard make_card(long postId, const std::string& title, const std::string&
     copy_field(card.folderName, sizeof(card.folderName), folderName);
     return card;
 }
+
+// [GoodCode][FUN-18] 읽기만 하므로 const 참조로 전달
+std::string render_card(const BookmarkCard& card) {
+    char line[300];
+    std::snprintf(line, sizeof(line), "[%s] %s - %s", card.folderName, card.title, card.memo);
+    return line;
+}
+
+}  // namespace bookmark
+}  // namespace board

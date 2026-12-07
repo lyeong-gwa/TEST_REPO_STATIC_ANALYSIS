@@ -45,3 +45,22 @@ def take_next(queue, expected):
 def add_row(rows, row):
     """행을 추가한다."""
     rows.append(row)
+    # [GoodCode][BLK-21] 불필요한 pass 삭제
+    return len(rows)
+
+
+class ExportError(Exception):
+    """내보내기 오류."""
+
+    code = 500
+
+
+def read_export(path):
+    """내보내기 파일을 읽고 상태와 내용을 돌려준다."""
+    status = "ok"
+    data = ""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = handle.read()
+    except FileNotFoundError:
+        status = "missing"

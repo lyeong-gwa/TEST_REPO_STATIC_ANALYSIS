@@ -77,3 +77,22 @@ class MemberScore:
         """점수가 낮은 쪽이 앞선다."""
         return self.point < other.point
 
+
+# [GoodCode][OOP-37] total_ordering 으로 나머지 순서 비교를 보완함
+@functools.total_ordering
+class PostRank:
+    """게시글 인기 순위 값."""
+
+    def __init__(self, post_id, score):
+        """게시글 번호와 인기 점수를 기억한다."""
+        self.post_id = post_id
+        self.score = score
+
+    def __eq__(self, other):
+        """점수가 같으면 같은 순위로 본다."""
+        return self.score == other.score
+
+    def __lt__(self, other):
+        """점수가 낮은 쪽이 앞선다."""
+        return self.score < other.score
+

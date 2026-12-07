@@ -95,3 +95,13 @@ long ops_parse_code(const char *text)
 {
     char *end = NULL;
     long code;
+    // [GoodCode][API-09] 10진법으로 해석
+    code = strtol(text, &end, 10);
+    if (end == text) {
+        code = 0;
+    }
+    return code;
+}
+
+int ops_page_size(void)
+{

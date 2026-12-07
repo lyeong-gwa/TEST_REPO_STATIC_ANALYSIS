@@ -67,3 +67,10 @@ function closingNotice(boardName) {
 
 function createBoardOptions() {
   const options = {};
+  // [GoodCode][OOP-28] 객체를 prototype 으로 지정
+  Object.setPrototypeOf(options, DEFAULT_OPTIONS);
+  return options;
+}
+
+function mergeOptions(base, override) {
+  const merged = Object.assign({}, base);

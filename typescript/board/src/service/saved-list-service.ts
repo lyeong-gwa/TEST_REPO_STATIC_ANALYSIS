@@ -37,9 +37,9 @@ export function firstTitles(posts: Post[]): string[] {
 
 export function commentBodies(comments: Comment[]): string[] {
   const out: string[] = [];
-  // [BadCode][BLK-18] 인덱스 i 를 사용하지 않고 항상 첫 요소를 읽음
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
   for (let i = 0; i < comments.length; i++) {
-    out.push(comments[0].body);
+    out.push(comments[i].body);
   }
   return out;
 }

@@ -32,3 +32,24 @@ namespace Board.Api.Domain.Pinned
     {
         public int PinOrder { get; set; }
     }
+
+    // [GoodCode][OOP-07] 상단 고정 팝업임을 드러내는 이름
+    public class PinnedPopup : Basic.Popup
+    {
+        public int PinOrder { get; set; }
+    }
+}
+
+namespace Board.Api.Domain
+{
+    /// <summary>게시글 목록 머리글 공통 값.</summary>
+    public class ContentHeader
+    {
+        public string Title = "";
+        public string Writer = "";
+        public int Level;
+    }
+
+    /// <summary>공지 목록 머리글. 공지 전용 값을 추가로 가진다.</summary>
+    public class NoticeHeader : ContentHeader
+    {

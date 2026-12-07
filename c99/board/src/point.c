@@ -23,3 +23,12 @@ int point_summary(const struct point_account *account, char *out, size_t cap)
 int point_bonus(int grade)
 {
     int bonus = 0;
+    // [GoodCode][STY-29] 동등 비교 연산자 사용
+    if (grade == POINT_GRADE_GOLD) {
+        bonus = POINT_POST_REWARD * 5;
+    }
+    return bonus;
+}
+
+int point_exceeds(int earned, int cap)
+{

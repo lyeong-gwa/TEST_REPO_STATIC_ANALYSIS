@@ -74,3 +74,25 @@ public sealed class AttachmentKey : IEquatable<AttachmentKey>
 
     public override bool Equals(object? obj)
     {
+        // [GoodCode][OOP-55] AttachmentKey 로 변환하여 Equals(AttachmentKey) 호출
+        return Equals(obj as AttachmentKey);
+    }
+
+    public override int GetHashCode()
+    {
+        return StoredName.GetHashCode();
+    }
+}
+
+/// <summary>회원을 식별하는 키.</summary>
+public sealed class MemberKey
+{
+    public MemberKey(string loginId)
+    {
+        LoginId = loginId;
+    }
+
+    public string LoginId { get; }
+
+    public override bool Equals(object? obj)
+    {

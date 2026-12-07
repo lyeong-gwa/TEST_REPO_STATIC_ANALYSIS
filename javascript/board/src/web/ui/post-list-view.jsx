@@ -14,3 +14,8 @@ export default class PostListView extends React.Component {
   }
 
   addPosts() {
+    // [GoodCode][FRM-10] 업데이터 함수의 인자 사용
+    this.setState((s, p) => ({ total: s.total + p.pageSize }));
+  }
+
+  componentDidMount() {

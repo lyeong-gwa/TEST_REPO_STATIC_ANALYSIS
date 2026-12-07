@@ -98,3 +98,11 @@ public final class TagCloud {
     /** 사용 횟수가 [minWeight, maxWeight] 범위에 드는 태그인지 확인한다. */
     public boolean inRange(String tag, int minWeight, int maxWeight) {
         int weight = weightOf(tag);
+        // [GoodCode][STY-10] 사용 횟수를 상한과 비교
+        return weight >= minWeight && weight <= maxWeight;
+    }
+
+    /** 태그 종류 수(상위 32비트)와 전체 사용 횟수(하위 32비트)를 하나로 묶은 비교용 키. */
+    public long summaryKey() {
+        int tagCount = stats.size();
+        int total = totalWeight();

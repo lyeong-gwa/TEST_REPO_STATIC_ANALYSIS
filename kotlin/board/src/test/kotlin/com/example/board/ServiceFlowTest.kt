@@ -30,6 +30,10 @@ class ServiceFlowTest {
         assertEquals(1, app.memberService.parsePage(" 1 "))
         assertEquals("lee", app.memberService.getUserName(member.id))
         assertTrue(!app.memberService.isLongName("lee"))
+        assertEquals("member:lee", app.memberService.displayKey("lee"))
+        val owned = app.postService.write("mine", "body", member.id, 1)
+        assertEquals("lee", app.memberService.ownerLabel(owned))
+        assertEquals("unknown", app.memberService.ownerLabel(app.postService.write("x", "body", 999, 1)))
         assertEquals("lee", app.memberService.getUsername("lee@example.com"))
     }
 
@@ -95,6 +99,9 @@ class ServiceFlowTest {
         assertEquals(1, app.searchService.lineCount(listOf("a", "")))
         assertEquals("search:x", app.searchService.elapsedLabel("x"))
         assertEquals("x@5", com.example.board.service.stampLine("x", 5))
+        assertEquals("idx:x", app.searchService.indexKey("x"))
+        assertTrue(!app.searchService.isLongKeyword("x"))
+        assertTrue(app.searchService.isLongKeyword("x".repeat(31)))
         app.searchService.rebuild()
         assertEquals(0, app.posts.count())
     }
@@ -155,6 +162,7 @@ class ServiceFlowTest {
         assertEquals(1, app.reportService.elapsed(listOf(row)))
         assertEquals(Reply::class, app.reportService.replyOf(Reply(1, 1, 1, "x", 2))!!::class)
         assertEquals("report-1", app.reportService.getReportName(1))
+        assertEquals("title:report me", app.reportService.titleKey("report me"))
         assertEquals("cover p.2", com.example.board.service.coverLine("cover", 2))
         assertEquals("report-x", app.reportService.getReportname("x"))
     }

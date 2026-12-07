@@ -23,6 +23,13 @@ class MemberService(private val repo: MemberRepository) {
         return repo.save(member.copy(role = MemberRole.MANAGER))
     }
 
+    /** 회원 표시 키. */
+    fun displayKey(name: String): String {
+        // [BadCode][STR-01] 문자열을 복사하는 불필요한 String 생성자
+        val copy = java.lang.String(name)
+        return "member:" + copy
+    }
+
     /** 목록 화면의 페이지 번호 파라미터. */
     fun parsePage(raw: String): Int {
         // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseInt

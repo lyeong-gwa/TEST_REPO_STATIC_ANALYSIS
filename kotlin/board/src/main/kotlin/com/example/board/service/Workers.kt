@@ -1,7 +1,6 @@
 package com.example.board.service
 
 import java.util.concurrent.ScheduledThreadPoolExecutor
-import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.TimeUnit
 
 /** 알림 요약 메일을 주기적으로 보내는 작업자. */
@@ -15,17 +14,24 @@ class DigestWorker(private val notifier: NotificationService) {
         // [BadCode][CON-08] 코어 스레드 0개인 ScheduledThreadPoolExecutor
         val pool = ScheduledThreadPoolExecutor(0)
         pool.scheduleAtFixedRate({ flush() }, 1, 60, TimeUnit.SECONDS)
+        val loop = Thread { runForever() }
+        loop.isDaemon = true
+        loop.start()
     }
 
     fun flush(): Int = notifier.inbox(memberId).size
 
-    /** 데몬 스레드에서 실행되는 반복 작업. */
+    /** 데몬 스레드에서 실행되는 반복 작업 (종료 훅이 인터럽트하면 멈춘다). */
     fun runForever() {
         val running = true
         // [BadCode][CTL-08] 종료 조건이 바뀌지 않는 반복문 (지역 상수 조건)
         while (running) {
             flush()
-            Thread.sleep(1000)
+            try {
+                Thread.sleep(1000)
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+            }
         }
     }
 
@@ -40,6 +46,9 @@ class CleanupWorker(private val audit: AuditService) {
         // [BadCode][CON-08] 코어 스레드 0개인 ScheduledThreadPoolExecutor
         val pool = ScheduledThreadPoolExecutor(0)
         pool.scheduleWithFixedDelay({ sweep() }, 5, 300, TimeUnit.SECONDS)
+        val loop = Thread { runForever() }
+        loop.isDaemon = true
+        loop.start()
     }
 
     fun sweep() {
@@ -53,12 +62,17 @@ class CleanupWorker(private val audit: AuditService) {
         task.run()
     }
 
+    /** 데몬 스레드에서 실행되는 반복 작업 (종료 훅이 인터럽트하면 멈춘다). */
     fun runForever() {
         val running = true
         // [BadCode][CTL-08] 종료 조건이 바뀌지 않는 반복문 (지역 상수 조건)
         while (running) {
             sweep()
-            Thread.sleep(5000)
+            try {
+                Thread.sleep(5000)
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+            }
         }
     }
 
@@ -73,6 +87,9 @@ class ReindexWorker(private val search: SearchService) {
         // [BadCode][CON-08] 코어 스레드 0개인 ScheduledThreadPoolExecutor
         val pool = ScheduledThreadPoolExecutor(0)
         pool.schedule({ reindex() }, 10, TimeUnit.SECONDS)
+        val loop = Thread { runForever() }
+        loop.isDaemon = true
+        loop.start()
     }
 
     fun reindex() {
@@ -86,12 +103,17 @@ class ReindexWorker(private val search: SearchService) {
         task.run()
     }
 
+    /** 데몬 스레드에서 실행되는 반복 작업 (종료 훅이 인터럽트하면 멈춘다). */
     fun runForever() {
         val running = true
         // [BadCode][CTL-08] 종료 조건이 바뀌지 않는 반복문 (지역 상수 조건)
         while (running) {
             reindex()
-            Thread.sleep(60000)
+            try {
+                Thread.sleep(60000)
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+            }
         }
     }
 

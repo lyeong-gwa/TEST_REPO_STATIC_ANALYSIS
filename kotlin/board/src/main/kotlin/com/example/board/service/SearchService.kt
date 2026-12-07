@@ -55,6 +55,13 @@ class SearchService(private val posts: PostRepository) {
         return keyword is CharSequence && keyword.length > 30
     }
 
+    /** 검색어 색인 키. */
+    fun indexKey(keyword: String): String {
+        // [BadCode][STR-01] 문자열을 복사하는 불필요한 String 생성자
+        val copy = java.lang.String(keyword)
+        return "idx:" + copy
+    }
+
     fun describe(keyword: String): String {
         val out = StringBuilder()
         // [BadCode][NUL-05] 생성 직후 StringBuilder 에 대한 null 검사

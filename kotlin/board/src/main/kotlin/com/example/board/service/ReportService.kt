@@ -42,6 +42,13 @@ class ReportService {
         return "ids=" + ids
     }
 
+    /** 제목 색인 키. */
+    fun titleKey(title: String): String {
+        // [BadCode][STR-01] 문자열을 복사하는 불필요한 String 생성자
+        val copy = java.lang.String(title)
+        return "title:" + copy
+    }
+
     fun authorName(row: ReportRow): String {
         // [BadCode][STR-17] 이미 String 인 값에 toString() 호출
         return row.author.name.toString()

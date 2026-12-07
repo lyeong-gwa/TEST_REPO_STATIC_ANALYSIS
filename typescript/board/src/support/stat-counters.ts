@@ -11,8 +11,8 @@ export function totalWords(posts: Post[]): number {
 }
 
 export function totalHits(posts: Post[]): number {
-  // [BadCode][DCL-04] 변수를 선언하지 않고 사용하여 전역 변수가 생성됨
-  hits = 0;
+  // [GoodCode][DCL-04] let 으로 지역 변수 선언
+  let hits = 0;
   for (const post of posts) {
     hits += post.hits;
   }

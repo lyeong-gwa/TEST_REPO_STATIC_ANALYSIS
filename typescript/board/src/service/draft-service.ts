@@ -28,8 +28,8 @@ export function publishDraft(id: number): Draft {
 }
 
 export function defaultQuery(): { page: number; size: number } {
-  // [BadCode][DCL-07][DCL-02] page 변수를 두 번 선언·초기화 (앞선 초기화는 무시됨)
-  var page = 0, size = 10, page = 1;
+  // [GoodCode][DCL-07][DCL-02] 중복 선언을 제거
+  var page = 1, size = 10;
   return { page, size };
 }
 

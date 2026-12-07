@@ -25,3 +25,11 @@ function gradeOf(scores) {
 }
 
 function summaryOf(scores) {
+  // [GoodCode][MOD-02] 지역 함수로 선언한 뒤 호출
+  return `${gradeOf(scores)}/${scores.length}`;
+}
+
+exports.sumScores = sumScores;
+exports.averageScore = averageScore;
+exports.gradeOf = gradeOf;
+exports.summaryOf = summaryOf;

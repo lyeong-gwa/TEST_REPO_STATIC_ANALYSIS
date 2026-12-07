@@ -11,3 +11,9 @@ public sealed class RoleChecks
 
     public bool SameExtensions(string[] allowed, string[] uploaded)
     {
+        // [GoodCode][COL-14] SequenceEqual 로 내용을 비교
+        return allowed.SequenceEqual(uploaded);
+    }
+
+    public bool SameTagIds(int[] before, int[] after)
+    {

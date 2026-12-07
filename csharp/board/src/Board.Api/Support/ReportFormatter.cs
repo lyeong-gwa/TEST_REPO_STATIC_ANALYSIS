@@ -1,0 +1,26 @@
+using System.Text;
+using Board.Api.Domain;
+
+namespace Board.Api.Support;
+
+/// <summary>관리자 보고서와 알림 문구를 만드는 포매터.</summary>
+public static class ReportFormatter
+{
+    /// <summary>글 제목을 쉼표로 이어 붙인다.</summary>
+    public static string JoinTitles(IEnumerable<string> titles)
+    {
+        var joined = new StringBuilder();
+        foreach (string title in titles)
+        {
+            // [GoodCode][STR-02] StringBuilder 로 연결
+            joined.Append(title).Append(',');
+        }
+        return joined.ToString();
+    }
+
+    /// <summary>페이지 번호 목록 "1 2 3" 을 만든다.</summary>
+    public static string PageNumbers(int last)
+    {
+        var numbers = new StringBuilder();
+        for (int page = 1; page <= last; page++)
+        {

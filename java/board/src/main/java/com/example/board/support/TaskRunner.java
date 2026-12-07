@@ -45,3 +45,12 @@ public class TaskRunner {
 
     /** 지금까지 실행한 작업 수. */
     public int runCount() {
+        // [GoodCode][CON-05] 빈 동기화 블록을 없애고 같은 lock 안에서 읽는다
+        synchronized (lock) {
+            return runs;
+        }
+    }
+
+    /** 진행률 표시 단계(%). */
+    public List<Integer> progressSteps() {
+        List<Integer> steps = new ArrayList<>();

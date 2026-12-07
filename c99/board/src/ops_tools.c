@@ -44,3 +44,11 @@ long ops_file_size(const char *path)
         return -1;
     }
     fseek(fp, 0L, SEEK_END);
+    // [GoodCode][RES-05] 크기는 닫기 전에 구하고, 닫은 뒤에는 포인터를 쓰지 않음
+    size = ftell(fp);
+    fclose(fp);
+    return size;
+}
+
+int ops_pipe_probe(void)
+{

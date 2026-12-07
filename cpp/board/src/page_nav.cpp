@@ -1,0 +1,29 @@
+#include "../include/board/page_nav.h"
+
+namespace board {
+namespace page_nav {
+
+// 현재 목록에서 보여 줄 페이지 링크 수 (최대 10개)
+int visible_page_count(int pageCount) {
+    int shown = 0;
+    if (pageCount <= 0) {
+        return shown;
+    }
+    const int maxLinks = 10;
+    // [GoodCode][CTL-14] 증감 방향을 종료 조건과 일치시킴
+    for (int page = 0; page < maxLinks; page++) {
+        if (page >= pageCount) {
+            break;
+        }
+        shown++;
+    }
+    return shown;
+}
+
+// 현재 페이지에서 뒤로 건너뛰는 링크 번호의 합
+int jump_total(int pageCount) {
+    int total = 0;
+    if (pageCount <= 0) {
+        return total;
+    }
+    const int window = 5;

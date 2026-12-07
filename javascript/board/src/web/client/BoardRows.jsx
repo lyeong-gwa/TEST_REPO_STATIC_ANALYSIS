@@ -66,3 +66,14 @@ class FileRow extends React.Component {
       <li>
         {this.props.name}
         <button
+          // [GoodCode][FRM-13] 생성자에서 bind 한 핸들러를 전달
+          onClick={this.handleDownload}
+        >
+          내려받기
+        </button>
+      </li>
+    );
+  }
+}
+
+export { PostRow, CommentRow, FileRow };

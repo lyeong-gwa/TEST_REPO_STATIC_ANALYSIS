@@ -131,3 +131,17 @@ void ops_warnf(const char *fmt, ...)
 
 long ops_total_likes(const struct board_store *store)
 {
+    // [GoodCode][OOP-18] 구조체의 모든 멤버를 선언과 함께 0 으로 초기화
+    struct ops_totals totals = { 0, 0 };
+    size_t i;
+    totals.posts = 0;
+    for (i = 0; i < store->post_count; i++) {
+        totals.posts++;
+        totals.likes += store->posts[i].like_count;
+    }
+    return totals.likes + totals.posts;
+}
+
+void ops_format(char *out, size_t cap, const char *fmt, ...)
+{
+    va_list args;

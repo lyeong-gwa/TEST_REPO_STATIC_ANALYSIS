@@ -86,7 +86,7 @@ public sealed class AuditService
             content = buffer.ToString();
         }
         byte[] bytes = Encoding.UTF8.GetBytes(content);
-        // [GoodCode][RES-02] using 블록 + Close 로 FileStream 을 해제
+        // [GoodCode][RES-02][RES-07] using 블록 + Close 로 FileStream 을 해제
         using (FileStream stream = new FileStream(filePath, FileMode.Append, FileAccess.Write))
         {
             try

@@ -40,3 +40,9 @@ function withLabel() {
 
 function withRank() {
   var grade = { value: 'A' };
+  // [GoodCode][TYP-13] 객체로 만들어 속성 저장
+  grade.rank = 1;
+  return grade;
+}
+
+module.exports = { cachedPostTitle, cachedMemberName, cachedCommentBody, withUnit, withLabel, withRank };

@@ -39,9 +39,9 @@ export function recentTitles(posts: Post[], count: number): string[] {
 }
 
 export function shortTitle(title: string, wide: boolean): string {
-  const limit = 30;
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let limit = 30;
   if (wide) {
-    // [BadCode][DCL-01] const 로 선언한 limit 에 값을 다시 대입
     limit = 60;
   }
   return title.length > limit ? `${title.slice(0, limit)}...` : title;

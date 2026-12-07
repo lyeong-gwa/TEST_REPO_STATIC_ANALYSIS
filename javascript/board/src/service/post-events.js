@@ -80,3 +80,26 @@ function dispatchWithRetry(sender, event, left) {
   // [GoodCode][API-04] 함수 이름으로 재귀 호출
   return dispatchWithRetry(sender, event, left - 1);
 }
+
+// [GoodCode][FUN-02] 반복문 밖에서 함수 선언
+function labelOf(target) {
+  return `${target.type}#${target.postId}`;
+}
+
+function labelEvents(events) {
+  const labels = [];
+  for (const event of events) {
+    labels.push(labelOf(event));
+  }
+  return labels;
+}
+
+function eventLimit(limit) {
+  const size = limit > 0 ? limit : 20;
+  return Math.min(size, 100);
+}
+
+module.exports = {
+  PostEvent, ReportEvent, createReport, subscribeAll, subscriberIds, eventWeight, dispatchWithRetry, labelEvents,
+  eventLimit
+};

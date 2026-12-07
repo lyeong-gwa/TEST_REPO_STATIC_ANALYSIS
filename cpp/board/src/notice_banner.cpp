@@ -61,3 +61,10 @@ std::string PinnedNoticeBanner::label() const {
 
 BannerPublisher::~BannerPublisher() {
     if (pending_ > 0) {
+        // [GoodCode][EXC-25] 소멸자에서는 예외를 던지지 않고 로그만 남김
+        logging::write(logging::LEVEL_WARN, "게시하지 않은 배너가 남아 있습니다: %d", pending_);
+    }
+}
+
+NoticeLock::~NoticeLock() {
+    if (held_) {

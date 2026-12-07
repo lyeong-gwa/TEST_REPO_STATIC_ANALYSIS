@@ -16,3 +16,6 @@ class ReportEvent extends PostEvent {
 }
 
 function createReport(postId, reason) {
+  // [GoodCode][API-20] new 로 호출
+  return new ReportEvent(postId, reason);
+}

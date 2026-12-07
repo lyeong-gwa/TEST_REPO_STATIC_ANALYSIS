@@ -40,3 +40,28 @@ public abstract class TreeNode<T> where T : TreeNode<T>
     public List<T> Ancestors()
     {
         var result = new List<T>();
+        // [GoodCode][TYP-20] 추상 속성 Self 로 자기 자신을 얻음
+        T current = Self;
+        while (current.Parent != null)
+        {
+            current = current.Parent;
+            result.Add(current);
+        }
+        return result;
+    }
+}
+
+/// <summary>카테고리 트리의 노드.</summary>
+public sealed class CategoryNode : TreeNode<CategoryNode>
+{
+    private readonly CategoryNode? _parent;
+
+    public CategoryNode(CategoryNode? parent)
+    {
+        _parent = parent;
+    }
+
+    public override CategoryNode? Parent => _parent;
+
+    public override CategoryNode Self => this;
+}

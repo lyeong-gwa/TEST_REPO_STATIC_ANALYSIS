@@ -245,3 +245,18 @@ std::string first_visible_text(const std::vector<Review>& reviews) {
 
 std::string reviewer_label(MemberRole role) {
     char label[32];
+    // [GoodCode][COL-28] 함수가 요구하는 크기(32)로 배열 선언
+    permission::role_label(label, role);
+    return std::string(label);
+}
+
+char* copy_review_text(const Review& review) {
+    char* copy = static_cast<char*>(std::malloc((review.text.size() + 1) * sizeof(char)));
+    if (copy == nullptr) {
+        return nullptr;
+    }
+    std::memcpy(copy, review.text.c_str(), review.text.size() + 1);
+    return copy;
+}
+
+void release_review_text(char* text) {

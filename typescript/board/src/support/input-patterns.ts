@@ -106,8 +106,8 @@ export function startsWithNotice(title: string): boolean {
 }
 
 export function isPdfAttachment(fileName: string): boolean {
-  // [BadCode][REG-08] $ 뒤에 문자가 있어 절대 일치하지 않음
-  return /.pdf$.bak/.test(fileName);
+  // [GoodCode][REG-08] $ 를 패턴 맨 뒤로 이동
+  return /\.pdf$/.test(fileName);
 }
 
 export function isImageAttachment(fileName: string): boolean {

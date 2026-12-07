@@ -59,6 +59,13 @@ class SearchService(private val posts: PostRepository) {
         return keyword.length > 30
     }
 
+    /** 검색어 색인 키. */
+    fun indexKey(keyword: String): String {
+        // [GoodCode][STR-01] 새 객체를 만들지 않고 원본 문자열 사용
+        val copy = keyword
+        return "idx:" + copy
+    }
+
     fun describe(keyword: String): String {
         val out = StringBuilder()
         // [GoodCode][NUL-05] 불필요한 null 검사 제거

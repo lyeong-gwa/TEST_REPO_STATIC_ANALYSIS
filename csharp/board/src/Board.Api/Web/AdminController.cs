@@ -114,9 +114,9 @@ public sealed class AdminController : ControllerBase
             throw new InvalidInputException("30일 이전 로그만 보관할 수 있습니다.");
         }
         DateTime now = _time.GetUtcNow().UtcDateTime;
-        string directory = Path.Combine(Path.GetFullPath(_options.StorageRoot), "audit");
+        string directory = Path.Join(Path.GetFullPath(_options.StorageRoot), "audit");
         Directory.CreateDirectory(directory);
-        string file = Path.Combine(directory, "audit-" + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ".csv");
+        string file = Path.Join(directory, "audit-" + now.ToString("yyyyMMdd", CultureInfo.InvariantCulture) + ".csv");
         int archived = _audit.Archive(now.AddDays(-request.OlderThanDays), file);
         return Ok(new { archived });
     }

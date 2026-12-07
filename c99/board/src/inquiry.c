@@ -69,3 +69,12 @@ long inquiry_total_wait(const struct inquiry *items, size_t count)
     long sum = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 바깥 변수와 다른 이름 사용
+        long wait = items[i].attempts * 2L;
+        sum += wait;
+    }
+    return sum < limit ? sum : limit;
+}
+
+int inquiry_escalate(struct inquiry *item)
+{

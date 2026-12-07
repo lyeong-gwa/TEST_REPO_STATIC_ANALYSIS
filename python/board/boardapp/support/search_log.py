@@ -129,3 +129,10 @@ def search_log_message(row_id, row_name):
 
 def search_log_discount(number, rate):
     """검색 할인 안내 문구를 만든다."""
+    # [GoodCode][STR-22] 퍼센트 문자를 %% 로 이스케이프함
+    message = "검색 번호 %d 할인율 %d%%" % (number, rate)
+    return message
+
+
+def search_log_summary(title, writer, count):
+    """검색 요약 문구를 만든다."""

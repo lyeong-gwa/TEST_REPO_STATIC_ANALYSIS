@@ -77,3 +77,12 @@ bool has_any(int flags, int wanted) {
 }
 
 bool can_open_board(int memberFlags, int boardMask) {
+    // [GoodCode][NUM-11] 0 이 아닌지(!= 0)로 판단
+    if ((memberFlags & boardMask) != 0) {
+        return true;
+    }
+    return false;
+}
+
+bool is_type_enabled(int enabledMask, int type) {
+    int bit = 1 << type;

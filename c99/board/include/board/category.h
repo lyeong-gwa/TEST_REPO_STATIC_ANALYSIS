@@ -2,7 +2,7 @@
 #ifndef BOARD_CATEGORY_H
 #define BOARD_CATEGORY_H
 
-#include "board/board.h"
+#include "board.h"
 
 #define CATEGORY_DEFAULT_COUNT 4
 // [GoodCode][MEM-10] 기본 분류 표의 크기를 명시

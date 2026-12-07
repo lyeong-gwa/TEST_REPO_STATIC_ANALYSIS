@@ -97,3 +97,13 @@ public class BookmarkService {
 
     /** 이 게시글이 누군가의 북마크에 들어 있는지 확인한다. */
     public boolean isBookmarked(Long postId) {
+        // [GoodCode][COL-07] Map 의 키 타입(Long)으로 조회
+        Integer count = countsByPost.get(postId);
+        return count != null && count > 0;
+    }
+
+    /** 회원이 북마크한 서로 다른 게시글 수. */
+    public int distinctPosts(Long memberId) {
+        if (countsByPost.isEmpty()) {
+            return 0;
+        }

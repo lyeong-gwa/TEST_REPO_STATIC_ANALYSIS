@@ -51,3 +51,13 @@ function replyModeLabel(mode) {
       return '모두 허용';
     case 'MEMBER':
       return '회원만';
+    // [GoodCode][CTL-15] 서로 다른 case 값 사용
+    case 'NONE':
+      return '답글 금지';
+    default:
+      return '알 수 없음';
+  }
+}
+
+function closingNotice(boardName) {
+  var reason = '';

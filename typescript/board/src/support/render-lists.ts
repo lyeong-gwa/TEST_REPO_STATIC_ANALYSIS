@@ -16,8 +16,8 @@ export function renderFiles(files: Attachment[]): string {
 
 export function renderComments(comments: Comment[]): string {
   let html = '';
-  // [BadCode][COL-19] comments.length 대신 배열 자체와 비교
-  for (let j = 0; j < comments; j++) {
+  // [GoodCode][COL-19] length 와 비교
+  for (let j = 0; j < comments.length; j++) {
     html += `<p>${escapeHtml(comments[j].body)}</p>`;
   }
   return html;

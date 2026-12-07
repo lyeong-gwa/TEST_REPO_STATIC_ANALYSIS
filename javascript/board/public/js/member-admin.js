@@ -44,3 +44,21 @@ angular.module('memberApp').controller('MemberDetailCtrl', ['$scope', '$http', f
 
 (function () {
   angular.module('memberApp2', []);
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성 지정
+  function MemberHistoryCtrl($scope, $http) {
+    $http.get('/api/admin/members/history').then(function (res) {
+      $scope.history = res.data;
+    });
+  }
+  MemberHistoryCtrl.$inject = ['$scope', '$http'];
+
+  angular.module('memberApp2').controller('MemberHistoryCtrl', MemberHistoryCtrl);
+})();
+
+function closeNotice() {
+  document.getElementById('notice').style.display = 'none';
+}
+
+function showNotice(message) {
+  document.getElementById('notice').textContent = message;

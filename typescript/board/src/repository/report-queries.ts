@@ -6,8 +6,8 @@ export function buildMemberQuery(): string {
 }
 
 export function buildPostStatsQuery(): string {
-  // [BadCode][STR-07] 'post' 뒤에 공백이 없어 GROUP 이 붙음
-  return "SELECT category_id, COUNT(*) AS cnt FROM post" +
+  // [GoodCode][STR-07] 문자열 끝에 공백 추가
+  return "SELECT category_id, COUNT(*) AS cnt FROM post " +
     "GROUP BY category_id";
 }
 

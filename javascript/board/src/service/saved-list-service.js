@@ -57,3 +57,11 @@ function authorNames(comments) {
 
 function storedNames(files) {
   const out = [];
+  // [GoodCode][BLK-18] 인덱스 i 로 요소에 접근
+  for (let i = 0; i < files.length; i++) {
+    out.push(files[i].storedName);
+  }
+  return out;
+}
+
+module.exports = { bookmarksOf, tagsOf, mentionsOf, firstTitles, authorNames, storedNames };

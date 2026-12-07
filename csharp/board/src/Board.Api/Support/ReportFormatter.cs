@@ -24,3 +24,15 @@ public static class ReportFormatter
         var numbers = new StringBuilder();
         for (int page = 1; page <= last; page++)
         {
+            // [GoodCode][STR-02] StringBuilder 로 연결
+            numbers.Append(page).Append(' ');
+        }
+        return numbers.ToString().TrimEnd();
+    }
+
+    /// <summary>줄 목록을 하나의 본문으로 합친다.</summary>
+    public static string JoinLines(Queue<string> lines)
+    {
+        var body = new StringBuilder();
+        while (lines.Count > 0)
+        {

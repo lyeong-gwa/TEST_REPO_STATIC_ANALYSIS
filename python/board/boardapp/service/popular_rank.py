@@ -63,3 +63,12 @@ def read_scores(path):
             data = handle.read()
     except FileNotFoundError:
         status = "none"
+    # [GoodCode][EXC-12] 상위 예외 OSError 는 하위 예외 뒤에서 처리
+    except OSError:
+        status = "unreadable"
+    return status, data
+
+
+def top_title(ranking):
+    """1위 게시글 제목."""
+    logger.info("1위 조회: %s", ranking[0]["title"])

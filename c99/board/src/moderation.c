@@ -22,3 +22,12 @@ int moderation_label(const struct moderation_ticket *ticket, char *out, size_t c
 int moderation_status_for(int status)
 {
     int next = status;
+    // [GoodCode][STY-29] 동등 비교 연산자 사용
+    if (status == MODERATION_OPEN) {
+        next = MODERATION_RESOLVED;
+    }
+    return next;
+}
+
+void moderation_resolve(struct moderation_ticket *ticket)
+{

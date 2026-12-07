@@ -93,3 +93,11 @@ function latestIds(entries) {
 
 function memberIds(entries) {
   const ids = [];
+  // [GoodCode][CTL-13] 종료 조건에 < 사용
+  for (let i = 0; i < entries.length; i++) {
+    ids.push(entries[i].memberId);
+  }
+  return ids;
+}
+
+function markActive(entry) {

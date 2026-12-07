@@ -21,6 +21,7 @@ def relative_label(text, now):
     # [GoodCode][CTL-15] 중복 조건 분기를 제거함
     if seconds < 60:
         label = "방금 전"
+    # [GoodCode][CTL-25] 중복 조건을 지우고 다음 조건만 남김
     elif seconds < 3600:
         label = f"{seconds // 60}분 전"
     elif seconds < 86400:

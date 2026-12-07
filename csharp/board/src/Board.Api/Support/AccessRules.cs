@@ -53,3 +53,14 @@ public static class AccessRules
     /// <summary>공개된 글만 열람 횟수를 올린다.</summary>
     public static int CountedViews(Post post, int views)
     {
+        // [GoodCode][CTL-06] 두 조건을 && 로 결합
+        if (post.IsVisible && views > 0)
+        {
+            return views;
+        }
+        return 0;
+    }
+
+    /// <summary>재고(남은 첨부 슬롯)가 있는지 확인한다.</summary>
+    public static bool HasSlot(int[] slots, int index)
+    {

@@ -11,9 +11,7 @@ namespace Board.Api.Services;
 /// <summary>첨부파일 저장/조회/삭제. 파일은 StorageRoot 아래에 임의 이름으로 저장한다.</summary>
 public sealed class AttachmentService
 {
-    // [GoodCode][BLK-14] 업로드 검증에서 사용하는 private 필드
-    private static readonly string[] BlockedExtensions = { "exe", "bat", "cmd", "sh", "ps1" };
-
+    // [GoodCode][BLK-14] 쓰지 않는 private 필드를 제거
     private readonly AttachmentRepository _attachments;
     private readonly PostRepository _posts;
     private readonly MemberService _members;

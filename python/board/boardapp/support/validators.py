@@ -51,3 +51,33 @@ def reply_depth_label(depth):
 
 def is_valid_range(start, end):
     """검색 구간의 시작이 끝보다 앞서는지 확인한다."""
+    # [GoodCode][STY-10] 시작과 끝을 비교함
+    return start < end
+
+
+def is_same_author(post_author, comment_author):
+    """게시글과 댓글의 작성자가 같은지 확인한다."""
+    return post_author == comment_author
+
+
+def has_changed(old_title, new_title):
+    """수정 전후 제목이 달라졌는지 확인한다."""
+    return old_title != new_title
+
+
+def pin_notice(post):
+    """공지 카테고리 글에 고정 표시를 붙인다."""
+    if post["category"] == "NOTICE":
+        post["pinned"] = True
+    return post
+
+
+def hide_deleted(post):
+    """삭제된 글의 본문을 가린다."""
+    if post["status"] == "DELETED":
+        post["content"] = ""
+    return post
+
+
+def mark_hot(post):
+    """조회수가 많은 글에 인기 표시를 붙인다."""

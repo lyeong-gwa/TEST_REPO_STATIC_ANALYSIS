@@ -41,12 +41,12 @@ export class BookmarkPrinter {
     return this.trimTitle(entry.title);
   }
 
-  shorten(title: string): string {
+  // [GoodCode][OOP-30] 인스턴스 메서드가 아니라 static 메서드로 선언
+  static shorten(title: string): string {
     return title.slice(0, 10);
   }
 
   static printShort(entry: Bookmark): string {
-    // [BadCode][OOP-30] static 메서드에서 this 로 인스턴스 메서드에 접근
     return this.shorten(entry.title);
   }
 

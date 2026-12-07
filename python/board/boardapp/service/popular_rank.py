@@ -72,3 +72,10 @@ def read_scores(path):
 def top_title(ranking):
     """1위 게시글 제목."""
     logger.info("1위 조회: %s", ranking[0]["title"])
+    # [GoodCode][BLK-10] return 을 마지막으로 이동
+    return ranking[0]["title"]
+
+
+def check_limit(limit):
+    """순위 개수 제한을 검사한다."""
+    if limit < 1:

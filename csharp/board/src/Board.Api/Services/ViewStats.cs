@@ -19,3 +19,12 @@ public sealed class ViewStats
 
     public void Liked()
     {
+        // [GoodCode][CON-05] 증가 연산을 lock 안으로 이동
+        lock (_sync)
+        {
+            _likes++;
+        }
+    }
+
+    public void Shared()
+    {

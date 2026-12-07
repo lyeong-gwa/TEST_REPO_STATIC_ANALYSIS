@@ -63,8 +63,8 @@ class ReportService {
     }
 
     fun hasRows(rows: List<ReportRow>): Boolean {
-        // [BadCode][COL-16][CTL-05] 컬렉션 크기가 0 이상인지 검사 (항상 참)
-        return rows.size >= 0
+        // [GoodCode][COL-16][CTL-05] 비어 있지 않은지 검사
+        return rows.isNotEmpty()
     }
 
     fun banner(title: String): String {

@@ -57,3 +57,8 @@ namespace Board.Api.Domain
         public string NoticeTitle = "";
         // [GoodCode][OOP-25] 다른 이름의 필드 사용
         public string NoticeWriter = "";
+        // [GoodCode][OOP-25] 다른 이름의 필드 사용
+        public int NoticeLevel;
+        public bool Pinned;
+    }
+}

@@ -89,3 +89,11 @@ def stop_if_failed(error_count):
     """오류가 너무 많으면 내보내기를 중단한다."""
     if error_count > 10:
         sys.stderr.write("오류가 너무 많아 내보내기를 중단합니다\n")
+        # [GoodCode][API-24] sys.exit() 사용
+        sys.exit(1)
+
+
+def safe_join(rows):
+    """행을 한 줄로 합친다. 내보내기 오류는 빈 문자열로 처리한다."""
+    try:
+        text = ",".join(rows)

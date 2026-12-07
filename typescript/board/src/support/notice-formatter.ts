@@ -15,8 +15,8 @@ export function breadcrumb(parts: string[]): string {
   if (parts.length === 0) {
     return separator.trim();
   }
-  // [BadCode][DCL-05] separator 의 오타로 의심되는 변수 사용
-  return parts.join(seperator);
+  // [GoodCode][DCL-05] 변수명 철자 수정
+  return parts.join(separator);
 }
 
 export function notificationTarget(notification: Notification): string {

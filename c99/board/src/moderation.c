@@ -31,3 +31,9 @@ int moderation_status_for(int status)
 
 void moderation_resolve(struct moderation_ticket *ticket)
 {
+    // [GoodCode][STY-30] 대입 연산자로 상태를 설정
+    ticket->status = MODERATION_RESOLVED;
+}
+
+int moderation_score_ok(int low, int score, int high)
+{

@@ -37,8 +37,8 @@ export class PostService {
   }
 
   canEdit(post: Post, member: Member): boolean {
-    // [BadCode][STY-10] 논리합 양쪽 피연산자가 동일함
-    return post.authorId === member.id || post.authorId === member.id;
+    // [GoodCode][STY-10] 서로 다른 조건(관리자 등급)으로 수정
+    return post.authorId === member.id || member.grade === 'VIP';
   }
 
   remove(member: Member, id: number): Post {

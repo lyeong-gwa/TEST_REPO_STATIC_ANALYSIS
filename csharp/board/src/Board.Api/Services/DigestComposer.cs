@@ -31,3 +31,10 @@ public sealed class DigestComposer
 
     public string LogLine(DigestItem item)
     {
+        // [GoodCode][OOP-24] 발송 대상의 제목과 작성자를 출력
+        return "발송 대상 " + item.Title + "/" + item.Author;
+    }
+
+    public string Headline(DigestItem top)
+    {
+        _trace.Add("headline");

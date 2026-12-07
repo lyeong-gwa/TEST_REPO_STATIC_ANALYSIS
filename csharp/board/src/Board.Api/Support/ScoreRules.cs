@@ -27,3 +27,9 @@ public sealed class ScoreRules
     /// <summary>추천 보너스 점수.</summary>
     public int ApplyBonus(int points)
     {
+        // [GoodCode][CTL-05] 실행되지 않는 분기를 제거
+        return points + points * BonusRate / 100;
+    }
+
+    public int ApplyPinBonus(int points)
+    {

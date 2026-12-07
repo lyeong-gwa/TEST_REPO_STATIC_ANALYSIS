@@ -40,8 +40,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun scoreLine(scores: IntArray): String {
-        // [BadCode][STR-14] 배열을 문자열에 이어 붙임 (참조 문자열 출력)
-        return "scores=" + scores
+        // [GoodCode][STR-14] 배열 내용을 문자열로 변환
+        return "scores=" + scores.contentToString()
     }
 
     fun sameViews(a: Int?, b: Int?): Boolean {

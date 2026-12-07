@@ -27,3 +27,20 @@ def score_bonus(score):
 def rank_lines(titles):
     """순위 줄 목록을 만든다."""
     lines = []
+    # [GoodCode][CTL-26] else 를 제거하고 반복문 뒤로 이동
+    for number, title in enumerate(titles, 1):
+        lines.append("%d. %s" % (number, title))
+    lines.append("순위 끝")
+    return lines
+
+
+def pop_top(ranking, expected):
+    """순위 맨 앞 게시글을 꺼내 기대한 번호인지 확인한다."""
+    top = ranking.pop(0)
+    assert top == expected
+    return len(ranking)
+
+
+def add_entry(ranking, entry):
+    """순위에 항목을 추가한다."""
+    ranking.append(entry)

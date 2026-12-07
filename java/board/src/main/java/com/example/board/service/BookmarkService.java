@@ -178,3 +178,13 @@ public class BookmarkService {
     }
 
     private static void logImportFailure(String raw, Throwable error) {
+        // [GoodCode][TYP-03] 하위 타입(IllegalArgumentException)을 먼저 검사
+        if (error instanceof IllegalArgumentException) {
+            log.warn("북마크 가져오기: 잘못된 게시글 번호 {}", raw);
+        } else if (error instanceof RuntimeException) {
+            log.warn("북마크 가져오기 오류: {} ({})", raw, error.getMessage());
+        } else {
+            log.error("북마크 가져오기 중 예상하지 못한 오류: {}", raw, error);
+        }
+    }
+}

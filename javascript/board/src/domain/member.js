@@ -39,7 +39,6 @@ class Member {
   }
 
   set nickname(value) {
-    // [GoodCode][FUN-03] setter 에서 반환문 제거
     this.nicknameText = normalizeWhitespace(value);
   }
 }

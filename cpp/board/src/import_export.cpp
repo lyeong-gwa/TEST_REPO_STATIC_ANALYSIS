@@ -243,3 +243,13 @@ std::string row_error(const char* pattern, ...) {
 
 int count_long_titles(const std::vector<CsvRow>& rows, std::size_t limit) {
     int count = 0;
+    // [GoodCode][COL-12] 반복 범위는 < size()
+    for (std::size_t i = 0; i < rows.size(); ++i) {
+        if (rows[i].title.size() > limit) {
+            count++;
+        }
+    }
+    return count;
+}
+
+int open_filter_pipe() {

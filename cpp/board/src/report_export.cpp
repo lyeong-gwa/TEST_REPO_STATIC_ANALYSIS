@@ -59,3 +59,11 @@ void ensure_writable(bool locked) {
 
 void require_member(long memberId) {
     if (memberId <= 0) {
+        // [GoodCode][EXC-26] 예외 객체를 값으로 throw
+        throw BoardError(ERR_NOT_FOUND, "회원을 찾을 수 없습니다");
+    }
+}
+
+std::string column_label(int column) {
+    std::string label("col_");
+    label += std::to_string(column);

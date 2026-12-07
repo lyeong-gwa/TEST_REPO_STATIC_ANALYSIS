@@ -6,9 +6,9 @@ export function summarizePost(post: { id: number; title: string }): string {
 }
 
 export function summarizeComment(comment: { author: string; writer: string }): string {
-  // [BadCode][DCL-08] 같은 구조 분해 패턴에서 author 가 두 번 바인딩됨
-  var { author, writer: author } = comment;
-  return String(author);
+  // [GoodCode][DCL-08] 변수명이 겹치지 않도록 변경
+  var { author, writer: commentWriter } = comment;
+  return `${author} ${commentWriter}`;
 }
 
 export function summarizeAttachment(file: { name: string; label: string }): string {

@@ -41,7 +41,7 @@ class ReportService:
         for row in rows:
             writer.writerow(self.build_row(row["id"], row["category"], row["title"], row["author"],
                                            row["view_count"], row["like_count"], row["created_at"]))
-            # [BadCode][STY-14] 파이썬에 없는 감소 연산자를 씀 (값이 바뀌지 않음)
+            # [BadCode][STY-14][BLK-20] 파이썬에 없는 감소 연산자를 씀 (값이 바뀌지 않음)
             --remaining
         logger.info("게시글 CSV 생성 완료, 남은 건수 %d", remaining)
         return buffer.getvalue()

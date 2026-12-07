@@ -1,0 +1,76 @@
+"""알림 발송, 화면 표시, 저장 방식을 나타내는 채널 클래스."""
+
+
+class EmailChannel:
+    """이메일 알림 채널."""
+
+    def notify(self, member):
+        """이메일 발송 문구를 만든다."""
+        return "메일 발송: " + member
+
+
+class SmsChannel:
+    """문자 알림 채널."""
+
+    def notify(self, member):
+        """문자 발송 문구를 만든다."""
+        return "문자 발송: " + member
+
+
+# [BadCode][OOP-35] notify 속성이 두 기반 클래스에서 충돌함
+class PriorityChannel(EmailChannel, SmsChannel):
+    """긴급 공지에 쓰는 이메일과 문자 동시 채널."""
+
+    def label(self):
+        """채널 이름을 돌려준다."""
+        return "긴급"
+
+
+class HtmlPage:
+    """HTML 화면 표시."""
+
+    def render(self, title):
+        """HTML 제목 줄을 만든다."""
+        return "<h1>" + title + "</h1>"
+
+
+class TextPage:
+    """텍스트 화면 표시."""
+
+    def render(self, title):
+        """텍스트 제목 줄을 만든다."""
+        return "# " + title
+
+
+# [BadCode][OOP-35] render 속성이 두 기반 클래스에서 충돌함
+class PreviewPage(HtmlPage, TextPage):
+    """미리보기 화면."""
+
+    def width(self):
+        """미리보기 폭을 돌려준다."""
+        return 80
+
+
+class DbStore:
+    """DB 저장 방식."""
+
+    def store(self, data):
+        """DB 저장 결과 문구를 만든다."""
+        return "db:" + data
+
+
+class FileStore:
+    """파일 저장 방식."""
+
+    def store(self, data):
+        """파일 저장 결과 문구를 만든다."""
+        return "file:" + data
+
+
+# [BadCode][OOP-35] store 속성이 두 기반 클래스에서 충돌함
+class MirrorStore(DbStore, FileStore):
+    """DB 와 파일에 함께 저장하는 방식."""
+
+    def mode(self):
+        """저장 방식 이름을 돌려준다."""
+        return "mirror"

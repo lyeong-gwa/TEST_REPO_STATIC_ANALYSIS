@@ -61,5 +61,7 @@ class SearchService:
                 entry["score"] += score(post, keyword)
         ranked = sorted(found.values(), key=lambda e: (-e["score"], -e["post"].id))
         # [BadCode][DOC-05] 사용하지 않는 코드가 주석으로 남아 있음
-        # ranked = [e for e in ranked if e["score"] > 1]
+        # if len(ranked) > 100:
+        #     ranked = ranked[:100]
+        #     ranked.sort(key=lambda e: e["score"])
         return [to_hit(e, keywords) for e in ranked[: self.limit]]

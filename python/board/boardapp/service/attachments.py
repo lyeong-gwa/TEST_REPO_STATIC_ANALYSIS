@@ -72,7 +72,7 @@ class AttachmentService:
         self.attachments.delete(attachment.id)
         try:
             self.path_of(attachment).unlink()
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [BadCode][BLK-09][EXC-05] 빈 except 블록으로 오류를 무시함
         except FileNotFoundError:
             pass
 

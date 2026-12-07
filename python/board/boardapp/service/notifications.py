@@ -53,7 +53,7 @@ class NotificationService:
         self.outbox.append(notification)
         try:
             self.sender.send(notification)
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [BadCode][BLK-09][EXC-05] 빈 except 블록으로 오류를 무시함
         except (OSError, RuntimeError):
             pass
 
@@ -72,7 +72,7 @@ class NotificationService:
         sent = 0
         for recipient_id in recipient_ids:
             self.push(Notification(recipient_id, "NOTICE", message, now_text()))
-            # [BadCode][STY-14] 파이썬에 없는 증가 연산자를 씀 (값이 바뀌지 않음)
+            # [BadCode][STY-14][BLK-20] 파이썬에 없는 증가 연산자를 씀 (값이 바뀌지 않음)
             ++sent
         logger.info("공지 알림 %d건 발송", sent)
 

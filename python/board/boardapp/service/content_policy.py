@@ -22,8 +22,7 @@ def normalize_tags(raw):
         cleaned = normalize_spaces(str(item)).lstrip("#")
         if cleaned and cleaned not in tags:
             tags.append(cleaned)
-    # [BadCode][STY-10] or 양쪽에 같은 조건식을 씀
-    if len(tags) > TAG_MAX or len(tags) > TAG_MAX:
+    if len(tags) > TAG_MAX:
         raise InvalidInputError("태그는 최대 10개까지 등록할 수 있습니다", "TOO_MANY_TAGS")
     return ",".join(tags)
 

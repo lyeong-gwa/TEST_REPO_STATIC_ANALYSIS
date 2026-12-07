@@ -21,7 +21,9 @@ def relative_label(text, now):
     # [BadCode][CTL-15] if 와 elif 의 조건이 같아 두 번째 분기는 실행되지 않음
     if seconds < 60:
         label = "방금 전"
+    # [BadCode][CTL-25] 앞 분기에서 이미 검사한 조건을 다시 검사함
     elif seconds < 60:
+        # [BadCode][BLK-10] 앞 분기에서 이미 걸러져 실행될 수 없는 문장
         label = "1분 전"
     elif seconds < 3600:
         label = f"{seconds // 60}분 전"

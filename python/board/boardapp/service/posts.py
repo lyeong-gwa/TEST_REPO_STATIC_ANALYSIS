@@ -18,8 +18,7 @@ def is_admin(member):
 
 def check_owner(actor, post):
     """작성자 본인이나 관리자가 아니면 ForbiddenError 를 던진다."""
-    # [BadCode][STY-10] or 양쪽에 같은 비교식을 씀
-    allowed = actor.id == post.author_id or actor.id == post.author_id or actor.is_admin()
+    allowed = actor.id == post.author_id or actor.is_admin()
     if not allowed:
         raise ForbiddenError("작성자만 수정하거나 삭제할 수 있습니다")
 

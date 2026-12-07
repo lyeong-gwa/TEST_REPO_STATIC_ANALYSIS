@@ -18,7 +18,7 @@ class IpAllowList:
         try:
             ip = ipaddress.ip_address(address)
             allowed = any(ip in net for net in self.networks)
-        # [BadCode][BLK-09] 빈 except 블록으로 오류를 무시함
+        # [BadCode][BLK-09][EXC-05] 빈 except 블록으로 오류를 무시함
         except ValueError:
             pass
         return allowed

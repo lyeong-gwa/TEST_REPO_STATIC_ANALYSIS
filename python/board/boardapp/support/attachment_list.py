@@ -94,3 +94,12 @@ def attachment_list_status(rows):
 
 def attachment_list_price(unit, count):
     """첨부 단가와 수량으로 금액을 계산한다."""
+    # [GoodCode][DCL-09] 계산한 값을 그대로 사용함
+    price = unit * count
+    return price
+
+
+def attachment_list_titles_with_owner(rows):
+    """첨부 항목, 하위 항목, 그리고 항목 소유자의 제목을 모은다."""
+    titles = []
+    for row in rows:

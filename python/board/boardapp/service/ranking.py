@@ -52,3 +52,9 @@ def rank_title(rank, post):
 
 def upload_line(attachment):
     """업로드 직후 표시 줄을 만든다."""
+    # [GoodCode][FUN-11] 정의된 이름의 인자(size)를 넘김
+    return attach_label(file_name=attachment["name"], size=attachment["size"])
+
+
+def top_posts(posts):
+    """점수가 높은 순서로 상위 글을 돌려준다."""

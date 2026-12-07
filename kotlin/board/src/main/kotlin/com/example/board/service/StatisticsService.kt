@@ -79,8 +79,8 @@ class StatisticsService {
     }
 
     fun copyCounts(source: List<Int>): Int {
-        // [BadCode][COL-03] List 를 구체 클래스 ArrayList 로 캐스트
-        val copy = source as ArrayList<Int>
+        // [GoodCode][COL-03] 캐스트 대신 복사본 생성
+        val copy = ArrayList(source)
         copy.add(0)
         return copy.size
     }

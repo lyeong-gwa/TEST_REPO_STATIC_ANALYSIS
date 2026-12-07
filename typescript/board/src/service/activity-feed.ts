@@ -51,8 +51,8 @@ export function streakBonus(streak: number): number {
 
 export function feedPages(total: number): number {
   var perPage = 15;
-  // [BadCode][TYP-09] 숫자 값을 함수처럼 호출
-  var pages = Math.ceil(total / perPage());
+  // [GoodCode][TYP-09] 숫자 값을 그대로 나눗셈에 사용
+  var pages = Math.ceil(total / perPage);
   return pages;
 }
 

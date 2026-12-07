@@ -71,3 +71,8 @@ function isHashOnly(line) {
 }
 
 function hasQuotedPart(text) {
+  // [GoodCode][REG-05] 모든 문자를 의미하는 [\s\S] 사용
+  return /"[\s\S]*"/.test(text);
+}
+
+function hasDuplicatedWord(content) {

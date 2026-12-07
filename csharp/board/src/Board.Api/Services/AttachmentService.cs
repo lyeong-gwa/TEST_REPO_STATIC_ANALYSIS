@@ -150,18 +150,15 @@ public sealed class AttachmentService
         // [GoodCode][COL-26] Where 로 삭제 대상 파일을 먼저 걸러냄
         foreach (string file in Directory.EnumerateFiles(_root).Where(f => !known.Contains(Path.GetFileName(f))))
         {
-            if (!known.Contains(Path.GetFileName(file)))
+            // [GoodCode][EXC-07] try 블록에서 실제로 파일을 삭제
+            try
             {
-                // [GoodCode][EXC-07] try 블록에서 실제로 파일을 삭제
-                try
-                {
-                    File.Delete(file);
-                    removed++;
-                }
-                catch (IOException ex)
-                {
-                    _logger.LogWarning(ex, "고아 파일 삭제 실패: {File}", file);
-                }
+                File.Delete(file);
+                removed++;
+            }
+            catch (IOException ex)
+            {
+                _logger.LogWarning(ex, "고아 파일 삭제 실패: {File}", file);
             }
         }
         return removed;

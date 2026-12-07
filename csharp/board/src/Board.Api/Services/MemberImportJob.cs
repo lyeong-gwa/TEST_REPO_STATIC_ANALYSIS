@@ -1,0 +1,24 @@
+namespace Board.Api.Services;
+
+/// <summary>외부 시스템에서 받은 회원 CSV 한 줄을 읽어 들이는 가져오기 작업.</summary>
+public sealed class MemberImportJob
+{
+    public int ParseCount(string text)
+    {
+        try
+        {
+            return int.Parse(text);
+        }
+        // [GoodCode][EXC-14] 숫자 형식 오류만 catch
+        catch (FormatException)
+        {
+            return 0;
+        }
+    }
+
+    public long ParseSize(string text)
+    {
+        try
+        {
+            return long.Parse(text);
+        }

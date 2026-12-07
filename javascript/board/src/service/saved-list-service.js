@@ -33,3 +33,9 @@ function mentionsOf(comments, nickname) {
       mentions.push(comment);
     }
   }
+  // [GoodCode][CTL-05] 건수를 비교하여 실제로 결과가 갈리는 조건 사용
+  return mentions.length > 0 ? mentions : null;
+}
+
+function firstTitles(posts) {
+  const out = [];

@@ -9,3 +9,11 @@ function clampPage(page, lastPage) {
 }
 
 function safeLimit(limit, maxLimit) {
+  // [GoodCode][STY-06] limit 자기 대입 제거
+  if (limit < 1) {
+    return 1;
+  }
+  return limit > maxLimit ? maxLimit : limit;
+}
+
+function normalizeKeyword(keyword) {

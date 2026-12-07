@@ -3,6 +3,8 @@
 //   board search <단어>         예제 데이터에서 검색
 //   board stats                구 관리도구 형식 통계 출력
 //   board export <디렉터리>     첨부/감사 로그를 구 시스템 형식으로 내보내기
+//   board ops titles <CSV 본문> <길이>   긴 제목 행 수 (구 시스템 연동 점검, 운영자 전용)
+//   board ops pipe | category <이름> | summary <행수> <건너뜀>
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
@@ -12,6 +14,8 @@
 #include "board/attachment_store.h"
 #include "board/audit_log.h"
 #include "board/board_store.h"
+#include "../include/board/import_export.h"
+#include "../include/board/legacy_import.h"
 #include "board/member_service.h"
 #include "board/notification_service.h"
 #include "board/post_service.h"
@@ -130,6 +134,29 @@ int run_export(const std::string& target) {
     return ok ? 0 : 1;
 }
 
+// 운영자 전용 점검 명령. 구 시스템 연동 도우미를 직접 호출하며 테스트/데모에서는 실행하지 않는다.
+int run_ops(int argc, char** argv) {
+    std::string task(argc >= 3 ? argv[2] : "");
+    if (task == "titles" && argc >= 5) {
+        std::vector<board::transfer::CsvRow> rows = board::transfer::parse_csv(argv[3]);
+        std::cout << board::transfer::count_long_titles(rows, static_cast<std::size_t>(std::atoi(argv[4]))) << '\n';
+        return 0;
+    }
+    if (task == "pipe") {
+        std::cout << board::transfer::open_filter_pipe() << '\n';
+        return 0;
+    }
+    if (task == "category" && argc >= 4) {
+        std::cout << board::transfer::remember_category(argv[3]) << '\n';
+        return 0;
+    }
+    if (task == "summary" && argc >= 5) {
+        board::legacy::print_import_summary(std::atoi(argv[3]), std::atoi(argv[4]));
+        return 0;
+    }
+    return 2;
+}
+
 void usage() {
     std::cerr << "usage: board demo | search <단어> | stats | export <디렉터리>\n";
 }
@@ -154,6 +181,12 @@ int main(int argc, char** argv) {
         }
         if (command == "export" && argc >= 3) {
             return run_export(argv[2]);
+        }
+        if (command == "ops") {
+            int rc = run_ops(argc, argv);
+            if (rc != 2) {
+                return rc;
+            }
         }
     } catch (const board::BoardError& error) {
         std::cerr << "오류: " << error.what() << '\n';

@@ -97,3 +97,7 @@ def safe_join(rows):
     """행을 한 줄로 합친다. 내보내기 오류는 빈 문자열로 처리한다."""
     try:
         text = ",".join(rows)
+    # [GoodCode][EXC-18] Exception 을 상속한 예외 클래스를 except 에 사용
+    except ExportError:
+        text = ""
+    return text

@@ -127,4 +127,8 @@ public final class FileNames {
         } catch (IOException e) {
             line = "";
         }
+        // [GoodCode][EXC-01] finally 밖에서 결과를 반환한다
+        return line;
+    }
+
 }

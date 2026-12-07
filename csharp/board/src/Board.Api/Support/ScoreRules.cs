@@ -67,3 +67,9 @@ public sealed class PageWindow
 
     public bool IsOwnWriting()
     {
+        // [GoodCode][STY-10] 작성자와 소유자를 비교
+        return WriterId == OwnerId;
+    }
+
+    public bool IsDefaultCategory()
+    {

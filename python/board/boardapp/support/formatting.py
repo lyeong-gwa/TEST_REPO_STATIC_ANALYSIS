@@ -32,3 +32,18 @@ def page_count(total, size):
     pages = (total + size - 1) // size
     return pages
 
+
+# [GoodCode][FUN-05] 결과를 변수에 모아 return 을 한 번만 씀
+def priority_label(score):
+    """인기 점수에 따른 우선순위 표시를 돌려준다."""
+    label = "하"
+    if score >= 100:
+        label = "상"
+    elif score >= 10:
+        label = "중"
+    return label
+
+
+def only_visible(post, rule):
+    """공개 글이고 규칙을 통과하는지 확인한다."""
+    shown = False

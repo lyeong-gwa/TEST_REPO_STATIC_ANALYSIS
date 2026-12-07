@@ -9,3 +9,10 @@ function warnOldBrowser() {
   }
 }
 window.addEventListener('load', warnOldBrowser);
+
+// [GoodCode][FRM-01] 사용하는 의존성을 모두 선언함
+angular.module('memberApp').controller('MemberListCtrl', ['$scope', '$http', function ($scope, $http) {
+  $http.get('/api/admin/members').then(function (res) {
+    $scope.items = res.data;
+  });
+}]);

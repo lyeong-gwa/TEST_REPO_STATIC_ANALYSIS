@@ -14,9 +14,9 @@ export function pageSizeFor(size: number): number {
 
 export function normalizePage(page: number): number {
   if (page >= 1) {
-    // [BadCode][CTL-05] 바깥 조건(page >= 1)과 모순되어 항상 거짓인 비교
-    if (page <= 0) {
-      return 1;
+    // [GoodCode][CTL-05] 바깥 조건과 모순되지 않는 비교(page > 1000)로 수정
+    if (page > 1000) {
+      return 1000;
     }
     return page;
   }

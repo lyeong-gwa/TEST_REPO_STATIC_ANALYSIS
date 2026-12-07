@@ -1,0 +1,41 @@
+// 임시저장 글 관리
+class Draft {
+  constructor(id) {
+    this.id = id;
+  }
+}
+
+function persistDraft(drafts, draft) {
+  drafts.push(draft);
+  return true;
+}
+
+function archiveDraft(archive, draft) {
+  archive.push(draft);
+  return true;
+}
+
+function discardDraft(drafts, id) {
+  const index = drafts.findIndex(item => item.id === id);
+  drafts.splice(index, 1);
+  return true;
+}
+
+function submitDraft(drafts, draft) {
+  const saved = persistDraft(drafts, draft);
+  return { draft, saved };
+}
+
+function shelveDraft(archive, draft) {
+  const shelved = archiveDraft(archive, draft);
+  return { draft, shelved };
+}
+
+function removeDraft(drafts, id) {
+  // [GoodCode][FUN-08] 삭제 함수가 결과(true)를 반환하도록 수정
+  const removed = discardDraft(drafts, id);
+  return { id, removed };
+}
+
+function openDraft(id) {
+  const draft = new Draft(id);

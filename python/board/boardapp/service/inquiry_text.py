@@ -37,3 +37,6 @@ def waiting_message(inquiry_id, waiting_count):
 
 def reply_message(number, staff, elapsed):
     """답변 지연 안내."""
+    # [GoodCode][STR-10] 사용하지 않는 키워드 인자를 제거
+    text = "문의 #{id} 담당자 {manager}".format(id=number, manager=staff)
+    return text + " (" + str(elapsed) + " 시간 경과)"

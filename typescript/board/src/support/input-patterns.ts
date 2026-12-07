@@ -76,8 +76,8 @@ export function hasQuotedPart(text: string): boolean {
 }
 
 export function hasDuplicatedWord(content: string): boolean {
-  // [BadCode][REG-06] 2번 그룹이 존재하지 않음
-  return /\b(\w+)\s+\2\b/.test(content);
+  // [GoodCode][REG-06] 존재하는 1번 그룹을 참조
+  return /\b(\w+)\s+\1\b/.test(content);
 }
 
 export function hasRepeatedLine(text: string): boolean {

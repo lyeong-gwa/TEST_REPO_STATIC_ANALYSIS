@@ -68,3 +68,15 @@ int moderation_has_next(const struct moderation_ticket *ticket)
 
 int moderation_ban_days(int reason)
 {
+    // [GoodCode][DOC-03] 운영 정책 표 기준으로 정리하고 FIXME 를 제거
+    /* 정지 일수는 사유와 관계없이 운영 정책 표의 기본값 7일 */
+    return reason > 0 ? 7 : 0;
+}
+
+static void moderation_set_days(struct moderation_ticket *ticket, unsigned char days)
+{
+    ticket->score = days;
+}
+
+void moderation_apply(struct moderation_ticket *ticket, struct sanction_counter counter)
+{

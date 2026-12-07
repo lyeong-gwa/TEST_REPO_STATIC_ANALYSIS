@@ -49,3 +49,25 @@ int flush_audit(int& lines, int limit, bool (*write)(int)) {
     lines = 0;
     return 0;
 }
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환으로 흐름을 구성
+int upload_pending(int& ids, int limit, bool (*upload)(int)) {
+    int tries = 0;
+    int uploaded = 0;
+    do {
+        tries++;
+        if (ids > 0 && upload(ids)) {
+            ids--;
+            uploaded++;
+        }
+    } while (ids > 0 && tries < limit);
+    while (ids > kMaxBacklog) {
+        ids--;
+    }
+    if (ids > 0) return 1;
+    if (uploaded == 0) return 2;
+    return 0;
+}
+
+}  // namespace retry_queue
+}  // namespace board

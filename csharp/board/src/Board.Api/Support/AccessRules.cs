@@ -71,3 +71,10 @@ public static class AccessRules
     /// <summary>해시 태그로 시작하는 검색어인지 확인한다.</summary>
     public static bool IsTagKeyword(string keyword)
     {
+        // [GoodCode][STY-07] && 로 단락 평가
+        return keyword.Length > 0 && keyword[0] == '#';
+    }
+
+    /// <summary>목록의 해당 위치에 태그가 있는지 확인한다.</summary>
+    public static bool HasTagAt(List<string> tags, int index)
+    {

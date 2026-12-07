@@ -103,3 +103,21 @@ long sum_view_counts(const long* counts, int count) {
 int earned_points(const int* orders, int n) {
     int point = 0;
     for (int i = 0; i < n; i++) {
+        // [GoodCode][DCL-10] 다른 이름 사용
+        int earned = orders[i] / 100;
+        point += earned;
+    }
+    return point;
+}
+
+int parse_page_number(const std::string& text) {
+    long value = 0;
+    if (!text::parse_positive_long(text::trim(text), &value) || value > kMaxPageNumber) {
+        throw BoardError(ERR_INVALID_INPUT, "페이지 번호가 올바르지 않습니다.");
+    }
+    return static_cast<int>(value);
+}
+
+int page_or_first(const std::string& text) {
+    try {
+        return parse_page_number(text);

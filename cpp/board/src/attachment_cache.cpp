@@ -97,3 +97,9 @@ long quota_left(long limit, long used) {
     }
     long* left = new long(limit - used);
     long result = *left;
+    // [GoodCode][MEM-02] new 에 맞춰 delete 로 해제
+    delete left;
+    return result;
+}
+
+ThumbnailBuffer::ThumbnailBuffer(int size) : size_(size), pixels_(0) {

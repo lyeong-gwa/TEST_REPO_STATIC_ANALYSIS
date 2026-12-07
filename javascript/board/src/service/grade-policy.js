@@ -67,3 +67,9 @@ function buildMemberCard(member) {
   card.comments = member.commentCount;
   card.active = member.active;
   card.likes = member.likeCount;
+  // [GoodCode][STY-17] 모든 문장 끝에 세미콜론 명시
+  card.bonus = bonusTotal();
+  return card;
+}
+
+module.exports = { pointRate, gradeLabel, bonusTotal, uploadsLeft, renewalNotice, buildMemberCard };

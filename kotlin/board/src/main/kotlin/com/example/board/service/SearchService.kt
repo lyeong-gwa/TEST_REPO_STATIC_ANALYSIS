@@ -50,8 +50,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun label(keyword: String): String {
-        // [BadCode][STR-17] 이미 String 인 값에 toString() 호출
-        return "search:" + keyword.toString()
+        // [GoodCode][STR-17] 불필요한 toString() 제거
+        return "search:" + keyword
     }
 
     fun isLongKeyword(keyword: String): Boolean {

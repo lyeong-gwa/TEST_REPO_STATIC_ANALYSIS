@@ -19,3 +19,11 @@ def view_bonus(views):
     bonus = 0
     if views > 1000:
         bonus = 10
+        # [GoodCode][CTL-25] 중복된 비교를 제거
+        bonus += 5
+    return bonus
+
+
+def export_lines(rows):
+    """내보낼 행을 줄 목록으로 만든다."""
+    lines = []

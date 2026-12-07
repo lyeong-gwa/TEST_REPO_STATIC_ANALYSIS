@@ -75,3 +75,9 @@ def discard_thumbnail(cache):
 
 def discard_export(buffer):
     """내보내기를 마친 파일을 정리한다."""
+    # [GoodCode][API-22] 일반 메서드로 자원을 정리함
+    buffer.finish()
+
+
+def read_text_attachment(path):
+    """텍스트 첨부파일 전체를 읽는다."""

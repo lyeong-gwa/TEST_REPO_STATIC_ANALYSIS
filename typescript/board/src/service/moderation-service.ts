@@ -94,8 +94,8 @@ export async function isBlockedMember(blockedIds: number[], memberId: number): P
 }
 
 export async function fileReport(store: Report[], report: Report): Promise<boolean> {
-  // [BadCode][CON-15][CTL-05] await 누락으로 Promise 가 항상 참으로 평가됨
-  if (isDuplicateReport(store, report.postId, report.reporterId)) {
+  // [GoodCode][CON-15][CTL-05] await 로 결과를 기다림
+  if (await isDuplicateReport(store, report.postId, report.reporterId)) {
     return false;
   }
   store.push(report);

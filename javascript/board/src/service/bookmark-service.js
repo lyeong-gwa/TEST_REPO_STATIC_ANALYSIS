@@ -86,3 +86,15 @@ class BookmarkService {
   addAll(entries) {
     let added = 0;
     for (const entry of entries) {
+      // [GoodCode][OOP-29] this 로 클래스 메서드 호출
+      if (this.isValid(entry)) {
+        this.add(entry.memberId, entry.postId, entry.url);
+        added += 1;
+      }
+    }
+    return added;
+  }
+
+  exportRows() {
+    const rows = [];
+    for (const entry of this.items.values()) {

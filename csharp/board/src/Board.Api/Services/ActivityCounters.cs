@@ -247,3 +247,8 @@ public sealed class PageCursor
 
     public void Resize(int newTotal)
     {
+        // [GoodCode][STY-05] 멤버와 겹치지 않는 지역 변수명 사용
+        int bounded = Math.Max(newTotal, 0);
+        SetTotal(bounded);
+    }
+}

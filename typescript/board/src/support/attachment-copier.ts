@@ -18,7 +18,8 @@ export function archiveAttachment(inputPath: string, archivePath: string): fs.Wr
   const input = fs.createReadStream(inputPath);
   const output = fs.createWriteStream(archivePath);
   output.on('error', (error) => appLogger.warn(`보관 실패: ${archivePath} ${error.message}`));
-  // [BadCode][EXC-13] 대상 스트림의 error 만 처리하고 원본 스트림(input)의 error 처리가 없음
+  // [GoodCode][EXC-13] 원본 스트림 error 도 처리
+  input.on('error', (error) => appLogger.warn(`보관 원본 읽기 실패: ${inputPath} ${error.message}`));
   input.pipe(output);
   return output;
 }

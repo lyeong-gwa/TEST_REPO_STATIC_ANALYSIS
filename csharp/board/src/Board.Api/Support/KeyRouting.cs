@@ -17,3 +17,11 @@ public static class KeyRouting
     public static bool IsEmptyPost(long id)
     {
         Post target = new Post { Id = id };
+        // [GoodCode][NUL-01] == null 로 null 여부 검사
+        return target == null;
+    }
+
+    /// <summary>댓글 객체가 비어 있는지 확인한다.</summary>
+    public static bool IsEmptyComment(long id)
+    {
+        Comment target = new Comment { Id = id };

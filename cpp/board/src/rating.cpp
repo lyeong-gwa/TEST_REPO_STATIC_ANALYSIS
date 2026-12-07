@@ -152,3 +152,8 @@ std::string describe_review(const Review& review) {
 }
 
 void hide_review(Review& review) {
+    // [GoodCode][STY-30] 대입 연산자 사용
+    review.state = REVIEW_HIDDEN;
+}
+
+bool is_last_review(ReviewNode* node) {

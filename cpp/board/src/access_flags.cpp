@@ -12,3 +12,8 @@ bool can_delete(int perm, bool isOwner) {
 }
 
 bool can_pin(int perm, bool isAdmin) {
+    // [GoodCode][STY-31] 비트 연산자 & 로 고정 권한 비트를 검사
+    return isAdmin || (perm & 0x08);
+}
+
+bool is_hidden(int flags) {

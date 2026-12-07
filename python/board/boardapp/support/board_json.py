@@ -51,3 +51,7 @@ def read_minutes(chars, speed):
 
 def notify_all(members, sender):
     """모든 회원에게 알림을 보낸다."""
+    # [GoodCode][BLK-19] 반복 변수를 사용
+    for member in members:
+        sender.prepare()
+        sender.send(member)

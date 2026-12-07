@@ -67,3 +67,12 @@ void require_member(long memberId) {
 std::string column_label(int column) {
     std::string label("col_");
     label += std::to_string(column);
+    // [GoodCode][MEM-12] std::string 을 값으로 반환
+    return label;
+}
+
+std::string sheet_title(int boardNo, int year) {
+    std::string title("board");
+    title += std::to_string(boardNo);
+    title += "_";
+    title += std::to_string(year);

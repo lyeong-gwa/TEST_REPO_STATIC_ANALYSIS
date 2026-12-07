@@ -27,3 +27,14 @@ public:
 
     // [GoodCode][OOP-59] const 를 매개변수 목록 뒤로 이동
     int tag_count() const { return static_cast<int>(counts_.size()); }
+    // [GoodCode][OOP-59] const 를 매개변수 목록 뒤로 이동
+    bool has_tag(const std::string& name) const { return counts_.find(name) != counts_.end(); }
+
+private:
+    std::map<std::string, int> counts_;
+};
+
+}  // namespace tags
+}  // namespace board
+
+#endif

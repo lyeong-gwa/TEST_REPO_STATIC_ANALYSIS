@@ -28,3 +28,14 @@ public sealed class ProfileFormatter
     /// <summary>이메일의 도메인 부분.</summary>
     public string DomainOf(string? email)
     {
+        // [GoodCode][EXC-15] null 여부를 먼저 검사
+        if (email == null)
+        {
+            return "";
+        }
+        return email.Substring(email.IndexOf('@') + 1);
+    }
+
+    /// <summary>본문에서 멘션(@)으로 시작하는 단어의 글자 수. resolve 가 false 이면 계산하지 않는다.</summary>
+    public int MentionLength(string body, bool resolve)
+    {

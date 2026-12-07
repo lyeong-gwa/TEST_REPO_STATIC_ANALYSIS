@@ -54,3 +54,11 @@ public class TaskRunner {
     /** 진행률 표시 단계(%). */
     public List<Integer> progressSteps() {
         List<Integer> steps = new ArrayList<>();
+        // [GoodCode][CTL-04] 정수 카운터로 반복
+        for (int p = 0; p < 100; p += 25) {
+            steps.add(p);
+        }
+        return steps;
+    }
+
+    /** 실행할 작업. 제목을 가진다. */

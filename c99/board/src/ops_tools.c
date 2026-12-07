@@ -192,3 +192,14 @@ int ops_verify_head(const char *path)
         return -1;
     }
     fprintf(fp, "# ops\n");
+    // [GoodCode][API-12] 읽기 전에 rewind 로 파일 처음으로 이동
+    rewind(fp);
+    if (fgets(check, (int)sizeof(check), fp) != NULL && check[0] == '#') {
+        ok = 1;
+    }
+    fclose(fp);
+    return ok;
+}
+
+int ops_touch(const char *path)
+{

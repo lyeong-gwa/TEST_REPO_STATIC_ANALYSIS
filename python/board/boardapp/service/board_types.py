@@ -101,3 +101,33 @@ def render_pinned():
 
 class ExportJob:
     """내보내기 작업."""
+
+    # [GoodCode][OOP-40] 재정의 메서드와 같은 인자 구성으로 맞춤
+    def run(self, path):
+        """내보내기 작업 이름을 돌려준다."""
+        return "export to " + path
+
+
+class CsvExportJob(ExportJob):
+    """CSV 내보내기 작업."""
+
+    def run(self, path=""):
+        """CSV 파일 경로로 내보내기 작업 이름을 돌려준다."""
+        return "csv export to " + path
+
+
+def run_csv_export():
+    """CSV 내보내기 작업을 실행한다."""
+    return CsvExportJob().run("members.csv")
+
+
+class OrderLike:
+    """유료 첨부 구매 같은 취소 가능한 처리."""
+
+    def cancel(self, reason):
+        """사유를 받아 취소 문구를 만든다."""
+        return "cancel " + reason
+
+
+class RefundedOrder(OrderLike):
+    """환불이 끝난 처리."""

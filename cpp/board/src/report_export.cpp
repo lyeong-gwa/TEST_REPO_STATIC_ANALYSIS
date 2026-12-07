@@ -91,3 +91,18 @@ ExportJob::ExportJob(const std::string& name) : name_(name), finished_(false) {}
 
 ExportJob::~ExportJob() {
     if (!finished_) {
+        // [GoodCode][EXC-25] 소멸자에서는 예외를 던지지 않고 로그만 남김
+        logging::write(logging::LEVEL_WARN, "끝나지 않은 내보내기 작업입니다: %s", name_.c_str());
+    }
+}
+
+void ExportJob::finish() {
+    finished_ = true;
+}
+
+std::string export_row(const ExportFormat& format, const std::string& left, const std::string& right) {
+    return format.row(left, right);
+}
+
+}  // namespace report_export
+}  // namespace board

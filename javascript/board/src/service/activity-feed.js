@@ -59,3 +59,11 @@ function streakBonus(streak) {
 
 function feedPages(total) {
   var perPage = 15;
+  // [GoodCode][TYP-09] 숫자 값을 그대로 사용
+  var pages = Math.ceil(total / perPage);
+  return pages;
+}
+
+function trimFeed(entries, limit) {
+  var holder = { items: entries.slice(0, limit) };
+  var ids = holder.items.map(entry => entry.id);

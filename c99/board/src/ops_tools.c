@@ -165,3 +165,11 @@ int ops_count_tags(const char *raw)
     while (strtok(NULL, ",") != NULL) {
         n++;
     }
+    // [GoodCode][MEM-05] 복제한 문자열을 해제
+    free(copy);
+    return n;
+}
+
+int ops_first_char(const char *path)
+{
+    int ch;

@@ -59,3 +59,16 @@ int format_audit_line(char* out, unsigned long size, const char* actor, const ch
 extern "C" int calc_fee(int amount);
 // [GoodCode][DCL-11] 호출 전에 함수 원형을 선언
 extern "C" int member_grade(long memberId);
+// [GoodCode][DCL-11] 호출 전에 함수 원형을 선언
+extern "C" long point_rate(int grade);
+
+long legacy_total(int amount, long memberId) {
+    int fee = calc_fee(amount);
+    int grade = member_grade(memberId);
+    long rate = point_rate(grade);
+    return fee + rate;
+}
+#endif
+
+}  // namespace legacy_text
+}  // namespace board

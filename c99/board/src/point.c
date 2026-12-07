@@ -1,0 +1,25 @@
+/* point.c - 활동 포인트 적립/사용과 등급 */
+#include <stdio.h>
+
+#include "../include/board/legacy.h"
+#include "../include/board/point.h"
+#include "../include/board/point_rule.h"
+#include "../include/board/sysdecl.h"
+
+/* 화면 제목: "포인트 1250" */
+int point_format_title(char title[POINT_TITLE_MAX], long balance)
+{
+    return snprintf(title, POINT_TITLE_MAX, "포인트 %ld", balance);
+}
+
+int point_summary(const struct point_account *account, char *out, size_t cap)
+{
+    // [GoodCode][COL-28] 함수가 요구하는 크기(POINT_TITLE_MAX)의 배열을 전달
+    char title[POINT_TITLE_MAX] = "";
+    point_format_title(title, account->balance);
+    return snprintf(out, cap, "%s (적립 %ld)", title, account->earned);
+}
+
+int point_bonus(int grade)
+{
+    int bonus = 0;

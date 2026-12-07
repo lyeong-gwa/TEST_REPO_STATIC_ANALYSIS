@@ -293,3 +293,7 @@ class PinnedHolder:
         self.name = name
 
     @classmethod
+    # [GoodCode][STY-23] 첫 매개변수명을 cls 로 바꿈
+    def create(cls, name):
+        """이름으로 보유자를 만든다."""
+        return cls(name)

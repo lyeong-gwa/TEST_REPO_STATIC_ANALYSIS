@@ -68,8 +68,8 @@ class SearchService(private val posts: PostRepository) {
 
     fun lineCount(lines: List<String>): Int {
         var count = 0
-        // [BadCode][CTL-10] 사용하지 않는 라벨
-        rows@ for (line in lines) {
+        // [GoodCode][CTL-10] 사용하지 않는 라벨 제거
+        for (line in lines) {
             if (line.isNotEmpty()) count++
         }
         return count

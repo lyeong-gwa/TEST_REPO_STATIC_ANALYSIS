@@ -49,8 +49,9 @@ class CleanupWorker(private val audit: AuditService) {
     /** 점검 요청이 오면 즉시 한 번 실행한다. */
     fun sweepNow() {
         val task = Thread { sweep() }
-        // [BadCode][CON-03] Thread.run() 직접 호출 (새 스레드가 만들어지지 않음)
-        task.run()
+        // [GoodCode][CON-03] start() 로 새 스레드에서 실행
+        task.start()
+        task.join()
     }
 
     fun runForever() {

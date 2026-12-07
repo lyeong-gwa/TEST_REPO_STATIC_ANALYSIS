@@ -45,3 +45,44 @@ class BookmarkFormatter {
   static printShort(entry) {
     return this.shorten(entry.title);
   }
+
+  // [GoodCode][OOP-30] static 으로 선언하여 static 메서드에서 호출 가능하게 함
+  static badge(count) {
+    return count > 99 ? '99+' : String(count);
+  }
+
+  static printBadge(entry) {
+    return this.badge(entry.comments);
+  }
+}
+
+class BookmarkService {
+  constructor() {
+    this.items = new Map();
+  }
+
+  normalize(url) {
+    return String(url).trim().toLowerCase();
+  }
+
+  isValid(entry) {
+    return entry.memberId > 0 && entry.postId > 0;
+  }
+
+  label(entry) {
+    return `${entry.memberId}:${entry.postId}`;
+  }
+
+  add(memberId, postId, url) {
+    const entry = { memberId, postId, url: this.normalize(url) };
+    this.items.set(this.label(entry), entry);
+    return entry;
+  }
+
+  size() {
+    return this.items.size;
+  }
+
+  addAll(entries) {
+    let added = 0;
+    for (const entry of entries) {

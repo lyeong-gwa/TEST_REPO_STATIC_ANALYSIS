@@ -216,3 +216,19 @@ int report_score(const int* weights, int n) {
 }
 
 bool is_within_window(int from, int at, int to) {
+    // [GoodCode][STY-20] 논리 연산자로 범위 검사
+    if (from <= at && at <= to) {
+        return true;
+    }
+    return false;
+}
+
+std::string first_open_summary(const std::vector<Report>& reports) {
+    std::string out;
+    if (reports.empty()) {
+        return out;
+    }
+    std::size_t idx = 0;
+    while (idx < reports.size()) {
+        if (reports[idx].state != REPORT_OPEN) {
+            idx++;

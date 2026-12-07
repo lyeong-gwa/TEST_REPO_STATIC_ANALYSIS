@@ -13,3 +13,13 @@ function summarizeComment(comment) {
 }
 
 function summarizeAttachment(file) {
+  // [GoodCode][DCL-08] 변수명이 겹치지 않도록 분리
+  var { name, label: caption } = file;
+  return `${name} (${caption})`;
+}
+
+function summarizeAll(post, comment, file) {
+  return [summarizePost(post), summarizeComment(comment), summarizeAttachment(file)];
+}
+
+module.exports = { summarizePost, summarizeComment, summarizeAttachment, summarizeAll };

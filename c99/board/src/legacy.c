@@ -110,3 +110,16 @@ int legacy_label(const struct legacy_record *record, char *out, size_t cap)
 
 int legacy_has_next(const struct legacy_record *record)
 {
+    // [GoodCode][NUL-05] 필드의 값을 NULL 과 비교
+    if (record->next == NULL) {
+        return 0;
+    }
+    return 1;
+}
+
+int legacy_amount_matches(double expected, double paid)
+{
+    double diff = expected - paid;
+    if (diff < 0) {
+        diff = -diff;
+    }

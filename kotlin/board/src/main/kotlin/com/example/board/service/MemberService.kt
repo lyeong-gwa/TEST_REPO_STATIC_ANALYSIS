@@ -25,8 +25,12 @@ class MemberService(private val repo: MemberRepository) {
 
     /** 목록 화면의 페이지 번호 파라미터. */
     fun parsePage(raw: String): Int {
-        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseInt
-        return Integer.parseInt(raw.trim())
+        // [GoodCode][EXC-04] NumberFormatException 을 잡아 기본값으로 대체
+        return try {
+            Integer.parseInt(raw.trim())
+        } catch (e: NumberFormatException) {
+            1
+        }
     }
 
     fun ownerLabel(post: Post): String {

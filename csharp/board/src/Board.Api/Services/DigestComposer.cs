@@ -38,3 +38,12 @@ public sealed class DigestComposer
     public string Headline(DigestItem top)
     {
         _trace.Add("headline");
+        // [GoodCode][OOP-24] 오늘의 1위 제목을 출력
+        return "오늘의 1위 " + top.Title + " (" + top.Likes + ")";
+    }
+
+    public string TraceText()
+    {
+        return string.Join(",", _trace);
+    }
+}

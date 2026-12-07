@@ -45,3 +45,32 @@ class TextPage:
         """텍스트 제목 줄을 만든다."""
         return "# " + title
 
+
+# [GoodCode][OOP-35] 충돌하는 render 를 직접 재정의함
+class PreviewPage(HtmlPage, TextPage):
+    """미리보기 화면."""
+
+    def render(self, title):
+        """HTML 과 텍스트 제목 줄을 이어 붙인다."""
+        return HtmlPage.render(self, title) + TextPage.render(self, title)
+
+    def width(self):
+        """미리보기 폭을 돌려준다."""
+        return 80
+
+
+class DbStore:
+    """DB 저장 방식."""
+
+    def store(self, data):
+        """DB 저장 결과 문구를 만든다."""
+        return "db:" + data
+
+
+class FileStore:
+    """파일 저장 방식."""
+
+    def store(self, data):
+        """파일 저장 결과 문구를 만든다."""
+        return "file:" + data
+

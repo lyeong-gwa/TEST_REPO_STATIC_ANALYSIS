@@ -23,6 +23,13 @@ class MemberService(private val repo: MemberRepository) {
         return repo.save(member.copy(role = MemberRole.MANAGER))
     }
 
+    /** 회원 표시 키. */
+    fun displayKey(name: String): String {
+        // [GoodCode][STR-01] 새 객체를 만들지 않고 원본 문자열 사용
+        val copy = name
+        return "member:" + copy
+    }
+
     /** 목록 화면의 페이지 번호 파라미터. */
     fun parsePage(raw: String): Int {
         // [GoodCode][EXC-04] NumberFormatException 을 잡아 기본값으로 대체

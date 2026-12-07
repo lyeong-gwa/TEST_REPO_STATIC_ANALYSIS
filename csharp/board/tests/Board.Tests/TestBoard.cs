@@ -14,12 +14,12 @@ public sealed class TestBoard : IDisposable
 {
     public TestBoard()
     {
-        RootPath = Path.Combine(Path.GetTempPath(), "board-tests-" + Guid.NewGuid().ToString("N"));
+        RootPath = Path.Join(Path.GetTempPath(), "board-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(RootPath);
         Settings = new BoardOptions
         {
-            DatabasePath = Path.Combine(RootPath, "board.db"),
-            StorageRoot = Path.Combine(RootPath, "storage"),
+            DatabasePath = Path.Join(RootPath, "board.db"),
+            StorageRoot = Path.Join(RootPath, "storage"),
             AllowedExtensions = new List<string> { "png", "txt", "pdf" },
             MaxAttachmentBytes = 1024,
         };

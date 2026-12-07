@@ -25,3 +25,12 @@ size_t inquiry_count_urgent(const struct inquiry *items, size_t count)
 
 int inquiry_has_reply_right(int rights, int need)
 {
+    // [GoodCode][NUM-11] 0 이 아닌지로 검사
+    if ((rights & need) != 0) {
+        return 1;
+    }
+    return 0;
+}
+
+void inquiry_close(struct inquiry *item)
+{

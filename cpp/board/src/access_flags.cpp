@@ -17,3 +17,9 @@ bool can_pin(int perm, bool isAdmin) {
 }
 
 bool is_hidden(int flags) {
+    // [GoodCode][STY-31] 비트 연산자 & 로 숨김 플래그를 검사
+    return (flags & 0x02) != 0;
+}
+
+}  // namespace access
+}  // namespace board

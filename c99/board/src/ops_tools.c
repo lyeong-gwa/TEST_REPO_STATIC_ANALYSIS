@@ -105,3 +105,12 @@ long ops_parse_code(const char *text)
 
 int ops_page_size(void)
 {
+    // [GoodCode][OOP-17] 구조체는 변수로 만들어 실제로 사용
+    struct board_page page = { 1, BOARD_PAGE_SIZE_DEFAULT };
+    return page.size;
+}
+
+int ops_clear_line(void)
+{
+    char line[OPS_LINE_MAX];
+    memset(line, 'x', sizeof(line));

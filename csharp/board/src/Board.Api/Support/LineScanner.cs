@@ -76,3 +76,18 @@ public sealed class LineScanner
     public int IndexOfMarker(string text, char marker)
     {
         int found = -1;
+        // [GoodCode][CTL-21][CTL-22] 종료 조건을 명시한 for
+        for (int i = 0; i < text.Length; i++)
+        {
+            if (text[i] == marker)
+            {
+                found = i;
+                break;
+            }
+        }
+        return found;
+    }
+
+    public string DropEscapes(string text)
+    {
+        var builder = new StringBuilder(text.Length);

@@ -18,3 +18,7 @@ int board_legacy_summary(int memberId, int postId, int attachId) {
     int grade = board_member_grade(memberId);
     // [GoodCode][FUN-07] 매개변수를 선언하고 정의한 함수에 인자를 전달
     int weight = board_post_weight(postId);
+    // [GoodCode][FUN-07] 매개변수를 선언하고 정의한 함수에 인자를 전달
+    int limit = board_attach_limit(attachId);
+    return grade * 100 + weight * 10 + limit;
+}

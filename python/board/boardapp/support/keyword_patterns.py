@@ -9,3 +9,31 @@ DELIMITER = re.compile(r"[\s,.]+")
 LOCALE = re.compile(r"(?P<lang>[a-z]{2})-(?P<region>[A-Z]{2})")
 # [GoodCode][REG-07] ^ 를 패턴 맨 앞으로 이동
 HEAD_TAG = re.compile(r"^\[공지\]\s\S+")
+# [GoodCode][REG-08] $ 를 패턴 맨 끝으로 이동
+BOARD_LINK = re.compile(r"^https?://[\w.]+/board$")
+
+
+def number_tokens(text):
+    """본문에 들어 있는 숫자 토큰 목록."""
+    return NUMBER_TOKEN.findall(text)
+
+
+def split_words(text):
+    """구분자로 나눈 단어 목록."""
+    return [w for w in DELIMITER.split(text) if w]
+
+
+def locale_of(text):
+    """언어 코드와 지역 코드를 꺼낸다."""
+    found = LOCALE.match(text)
+    return (found.group("lang"), found.group("region")) if found else None
+
+
+def has_notice_head(title):
+    """제목이 [공지] 말머리로 시작하는지 확인한다."""
+    return HEAD_TAG.match(title) is not None
+
+
+def is_board_link(url):
+    """게시판 링크인지 확인한다."""
+    return BOARD_LINK.match(url) is not None

@@ -51,8 +51,8 @@ class MemberService(private val repo: MemberRepository) {
 
     /** 관리자 화면의 테스트 데이터 초기화. */
     fun purge() {
-        // [BadCode][TST-03] @VisibleForTesting 메서드를 운영 코드에서 호출
-        repo.reset()
+        // [GoodCode][TST-03] 운영용 메서드 호출
+        repo.removeAll()
     }
 
     fun isLongName(name: String): Boolean {

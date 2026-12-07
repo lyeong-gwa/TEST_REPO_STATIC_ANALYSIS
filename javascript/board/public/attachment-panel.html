@@ -15,3 +15,13 @@
     </li>
   </ul>
   <form action="/api/attachments" method="post">
+    <!-- [GoodCode][FRM-07] 중복 속성 제거 -->
+    <input type="text" name="description" class="field">
+    <input type="password" name="secret">
+    <button type="submit">저장</button>
+  </form>
+  <div id="notice"></div>
+  <button id="noticeOpen" type="button">알림</button>
+  <button id="noticeClose" type="button">닫기</button>
+</body>
+</html>

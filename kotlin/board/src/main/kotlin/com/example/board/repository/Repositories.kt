@@ -21,8 +21,6 @@ open class InMemoryRepository<T>(private val idOf: (T) -> Long) {
 
     fun findAll(): List<T> = ArrayList(items.values)
 
-    fun delete(id: Long): Boolean = items.remove(id) != null
-
     fun count(): Int = items.size
 
     fun removeAll() {
@@ -41,8 +39,6 @@ class MemberRepository : InMemoryRepository<Member>({ it.id }) {
 
 class PostRepository : InMemoryRepository<Post>({ it.id }) {
     fun findByAuthor(authorId: Long): List<Post> = findAll().filter { it.authorId == authorId }
-
-    fun findByCategory(categoryId: Long): List<Post> = findAll().filter { it.categoryId == categoryId }
 
     @VisibleForTesting
     fun reset() {

@@ -52,8 +52,8 @@ class StatisticsService {
     }
 
     fun sameCategory(a: Long, b: Long): Boolean {
-        // [BadCode][STY-10][CTL-05] 같은 값끼리 비교 (항상 참)
-        return a == a
+        // [GoodCode][STY-10][CTL-05] 두 분류 번호를 비교
+        return a == b
     }
 
     fun isEmptyStat(counts: List<Int>): Boolean {

@@ -86,8 +86,8 @@ class StatisticsService {
     }
 
     fun readOnlyTotal(): Int {
-        // [BadCode][COL-05] 한 번도 채워지지 않고 읽기만 하는 컨테이너
-        val samples = ArrayList<Int>()
+        // [GoodCode][COL-05] 실제 값으로 채워서 사용
+        val samples = ArrayList(listOf(1, 2, 3))
         return samples.size
     }
 

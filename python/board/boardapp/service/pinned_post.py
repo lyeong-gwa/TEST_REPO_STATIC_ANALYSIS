@@ -163,3 +163,25 @@ class PinnedKind:
         """분류를 정한다."""
         self.kind = "일반"
 
+
+# [GoodCode][OOP-45] super() 로 상속 체인 전체의 __init__ 을 호출함
+class PinnedEntry(PinnedWriter, PinnedKind):
+    """작성자와 분류를 가진 고정글 항목."""
+
+    def __init__(self):
+        """상속 체인 전체를 초기화한다."""
+        super().__init__()
+
+
+class PinnedKey:
+    """고정글 식별 키."""
+
+    def __init__(self, owner, number):
+        """소유자와 번호를 정한다."""
+        self.owner = owner
+        self.number = number
+
+    def __eq__(self, other):
+        """소유자와 번호가 같으면 같은 키다."""
+        return self.owner == other.owner and self.number == other.number
+

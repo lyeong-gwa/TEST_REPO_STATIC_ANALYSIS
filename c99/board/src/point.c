@@ -123,3 +123,6 @@ int point_rate_steps(void)
 
 int point_describe(const struct point_account *account, char *out, size_t cap)
 {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치
+    return snprintf(out, cap, "잔액 %ld", account->balance);
+}

@@ -46,3 +46,9 @@ PageWindow make_window(int current, int total, int radius) {
 }
 
 void jump_to_first(PageWindow& window) {
+    // [GoodCode][STY-30] 대입 연산자 사용
+    window.first = 1;
+    window.last = window.last < window.first ? window.first : window.last;
+}
+
+bool is_valid_page(int minPage, int page, int maxPage) {

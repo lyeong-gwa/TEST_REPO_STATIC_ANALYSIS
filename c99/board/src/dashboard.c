@@ -51,3 +51,18 @@ long dashboard_normalize(long *values, size_t count)
 
 int dashboard_can_export(int grade, int is_admin, int is_manager, int busy, int locked, int draft)
 {
+    // [GoodCode][CTL-27] 조건을 의미 단위(관리자/매니저/등급)로 나누어 이름을 붙임
+    int admin = (is_admin && !busy) || (is_admin && draft);
+    int manager = (is_manager && !locked) || (is_manager && grade > 6);
+    int senior = (grade > 2 && !draft) || (grade > 9 && !busy);
+    if (admin || manager || senior) {
+        return 1;
+    }
+    return 0;
+}
+
+long dashboard_total(const long *values, size_t count)
+{
+    long total = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {

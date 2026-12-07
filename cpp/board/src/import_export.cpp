@@ -160,3 +160,9 @@ std::string digit_suffix(int digit) {
     if (digit < 0 || digit > 9) {
         return std::string();
     }
+    // [GoodCode][STR-13] 포인터 연산 대신 substr 로 부분 문자열 선택
+    std::string rest = std::string("0123456789").substr(static_cast<std::size_t>(digit));
+    return std::string(rest);
+}
+
+std::string normalize_name(const char* raw) {

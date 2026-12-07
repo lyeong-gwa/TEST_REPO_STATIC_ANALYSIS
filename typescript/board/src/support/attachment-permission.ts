@@ -9,8 +9,8 @@ export function packPermission(role: string): number {
     // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 제한
     flags |= 1 << 8;
   } else if (role === 'owner') {
-    // [BadCode][NUM-07] 시프트 횟수 36 이 31 을 초과 (실제로는 36 % 32 = 4 로 처리됨)
-    flags |= 1 << 36;
+    // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 제한
+    flags |= 1 << 4;
   } else if (role === 'moderator') {
     // [BadCode][NUM-07] 시프트 횟수 35 가 31 을 초과 (실제로는 35 % 32 = 3 으로 처리됨)
     flags |= 1 << 35;

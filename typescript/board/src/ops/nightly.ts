@@ -88,7 +88,7 @@ export async function runNightly(store: BoardStore): Promise<string[]> {
   archiveAttachment('upload/a.txt', 'archive/a.txt');
   backupHistory('history/a.log', 'backup/a.log');
 
-  // [BadCode][API-01] 디버그용 console.log 가 운영 코드에 남아 있음
-  console.log('nightly done', lines.length);
+  // [GoodCode][API-01] 애플리케이션 로거 사용
+  appLogger.info(`nightly done ${lines.length}`);
   return lines;
 }

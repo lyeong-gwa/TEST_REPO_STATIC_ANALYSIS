@@ -21,3 +21,21 @@ export function registerPostListApp(): void {
   angular.module('postApp').controller('PostLimitCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
     $scope.timeout = $http.defaults.timeout;
   }]);
+
+  // [GoodCode][FRM-05] 배열 표기로 의존성을 명시
+  angular.module('postApp').controller('PostDetailCtrl', ['$scope', '$http', function ($scope: NgScope, $http: NgHttp) {
+    $scope.load = function (id: number) {
+      $http.get('/api/posts/' + id).then(function (res) {
+        $scope.detail = res.data;
+      });
+    };
+  }]);
+
+  angular.module('postApp2', []);
+
+  function PostHistoryCtrl($scope: NgScope, $http: NgHttp): void {
+    $http.get('/api/posts/history').then(function (res) {
+      $scope.history = res.data;
+    });
+  }
+  PostHistoryCtrl.$inject = ['$scope', '$http'];

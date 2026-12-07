@@ -280,3 +280,17 @@ class BadgeLevel:
 
     def __set__(self, instance, value):
         """등급을 저장한다."""
+        # [GoodCode][OOP-50] 대상 인스턴스에 값을 저장함
+        instance.__dict__[self.name] = value
+
+
+class BadgeHolder:
+    """배지 등급을 가진 보유자."""
+
+    level = BadgeLevel("level")
+
+    def __init__(self, name):
+        """보유자 이름을 정한다."""
+        self.name = name
+
+    @classmethod

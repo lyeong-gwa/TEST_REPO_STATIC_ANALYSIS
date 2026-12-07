@@ -18,8 +18,8 @@ export function cachedCommentBody(): string {
 }
 
 export function withUnit(): unknown {
-  var stock = 5;
-  // [BadCode][TYP-13] 숫자 원시 값에 속성 대입
+  // [GoodCode][TYP-13] 객체로 만들어 속성을 저장
+  var stock = { count: 5, unit: '' };
   stock.unit = '개';
   return stock;
 }

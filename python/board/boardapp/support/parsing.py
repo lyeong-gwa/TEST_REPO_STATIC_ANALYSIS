@@ -63,3 +63,12 @@ def size_of(text, default):
 def board_label(board_type):
     """게시판 종류 이름을 화면 표시용으로 바꾼다."""
     label = "일반 게시판"
+    # [GoodCode][TYP-15] == 로 값을 비교함
+    if board_type == "NOTICE":
+        label = "공지 게시판"
+    return label
+
+
+def fullness_label(post_count):
+    """게시글 수에 따른 게시판 상태 표시를 만든다."""
+    label = "여유"

@@ -1,7 +1,6 @@
 // 요청 파라미터 보정
 export function clampPage(page: number, lastPage: number): number {
-  // [GoodCode][STY-06] 보정한 값을 대입 (음수 방지)
-  page = Math.trunc(page);
+  // [GoodCode][STY-06] 의미 없는 자기 대입을 삭제
   if (page < 1) {
     return 1;
   }

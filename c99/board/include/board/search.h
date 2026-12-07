@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define SEARCH_SNIPPET_MAX 120
 #define SEARCH_KEYWORD_MAX 50

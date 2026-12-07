@@ -12,6 +12,6 @@ export function isClosedPost(post: Post): boolean {
 }
 
 export function isBlankPage(page: PageInfo): boolean {
-  // [BadCode][STY-10] 논리곱 양쪽 피연산자가 동일함
-  return page.items.length === 0 && page.items.length === 0;
+  // [GoodCode][STY-10] 서로 다른 조건(total)으로 수정
+  return page.items.length === 0 && page.total === 0;
 }

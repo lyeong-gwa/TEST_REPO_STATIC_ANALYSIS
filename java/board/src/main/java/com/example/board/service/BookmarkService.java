@@ -117,3 +117,19 @@ public class BookmarkService {
 
     /** 북마크가 모두 해제된 게시글을 뺀 회원의 북마크 목록. */
     public List<Bookmark> visibleBookmarks(Long memberId) {
+        // [GoodCode][COL-05] 북마크가 모두 해제된 게시글 ID 를 실제로 모아서 사용
+        Set<Long> emptyPostIds = new HashSet<>();
+        countsByPost.forEach((postId, count) -> {
+            if (count <= 0) {
+                emptyPostIds.add(postId);
+            }
+        });
+        return bookmarksOf(memberId).stream()
+                .filter(b -> !emptyPostIds.contains(b.getPostId()))
+                .collect(Collectors.toList());
+    }
+
+    /** 북마크 수가 minCount 이상인 게시글과 그 수. 게시글 번호 순이다. */
+    public Map<Long, Integer> popularPosts(int minCount) {
+        Map<Long, Integer> snapshot = new TreeMap<>(countsByPost);
+        Map<Long, Integer> popular = new LinkedHashMap<>();

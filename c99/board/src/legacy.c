@@ -161,3 +161,23 @@ int legacy_can_archive(int idle_days)
     }
     return 0;
 }
+
+// [GoodCode][CTL-28] goto 대신 반복문과 조기 반환 사용
+int legacy_sync(int attempts, int limit)
+{
+    int tries = 0;
+    int done = 0;
+    do {
+        tries++;
+    } while (tries < attempts);
+    do {
+        done++;
+    } while (done < attempts);
+    if (tries > limit) {
+        return 1;
+    }
+    if (done > limit) {
+        return 2;
+    }
+    return 0;
+}

@@ -55,9 +55,9 @@ class CleanupWorker(private val audit: AuditService) {
     }
 
     fun runForever() {
-        val running = true
-        // [BadCode][CTL-08] 종료 조건이 바뀌지 않는 반복문 (지역 상수 조건)
-        while (running) {
+        val running = AtomicBoolean(true)
+        // [GoodCode][CTL-08] 값이 바뀔 수 있는 종료 플래그를 조건으로 사용
+        while (running.get()) {
             sweep()
             Thread.sleep(5000)
         }

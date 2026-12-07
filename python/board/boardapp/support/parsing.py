@@ -54,3 +54,12 @@ def size_of(text, default):
     """페이지 크기 문자열을 정수로 바꾼다. 잘못된 값은 기본값을 쓴다."""
     try:
         number = int(text)
+    # [GoodCode][EXC-14] 숫자가 아닌 입력만 처리함
+    except ValueError:
+        number = default
+    return number
+
+
+def board_label(board_type):
+    """게시판 종류 이름을 화면 표시용으로 바꾼다."""
+    label = "일반 게시판"

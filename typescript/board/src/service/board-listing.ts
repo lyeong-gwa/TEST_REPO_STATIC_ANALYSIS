@@ -6,8 +6,8 @@ export interface ListEntry {
 }
 
 export function listNotices(boardId: number): ListEntry[] {
-  // [BadCode][STY-21] 알 수 없는 지시문 (use strict 오타)
-  'use strcit';
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
   const list: ListEntry[] = [];
   list.push({ boardId, title: '공지사항' });
   return list;

@@ -15,8 +15,9 @@ export function removeClosedPosts(posts: Post[]): Post[] {
 export function removeReadNotifications(notifications: Notification[]): Notification[] {
   for (let idx = 0; idx < notifications.length; idx++) {
     if (notifications[idx].read) {
-      // [BadCode][COL-18] 삭제 후 인덱스를 되돌리지 않아 다음 알림을 건너뜀
+      // [GoodCode][COL-18] 삭제 후 인덱스를 되돌려 다음 알림을 검사
       notifications.splice(idx, 1);
+      idx--;
     }
   }
   return notifications;

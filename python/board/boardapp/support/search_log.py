@@ -122,3 +122,10 @@ def search_log_pages():
 
 def search_log_message(row_id, row_name):
     """검색 안내 문구를 만든다."""
+    # [GoodCode][STR-21] 딕셔너리(매핑)를 전달함
+    message = "검색 %(name)s (%(id)s)" % {"id": row_id, "name": row_name}
+    return message
+
+
+def search_log_discount(number, rate):
+    """검색 할인 안내 문구를 만든다."""

@@ -35,3 +35,27 @@ function subscribeAll(memberIds) {
 
 function subscriberIds(subscribers) {
   const ids = [];
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < subscribers.length; i++) {
+    ids.push(subscribers[i].memberId);
+  }
+  return ids;
+}
+
+const WEIGHT_NOTES = [];
+
+function noteWeight(type, value) {
+  WEIGHT_NOTES.push({ type, value });
+  return WEIGHT_NOTES.length;
+}
+
+function eventWeight(type) {
+  let weight;
+  switch (type) {
+    case 'COMMENT':
+      weight = 2;
+      break;
+    case 'REPORT':
+      weight = 1;
+      noteWeight(type, weight);
+      break;

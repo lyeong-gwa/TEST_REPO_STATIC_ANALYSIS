@@ -53,3 +53,10 @@ public static class PostListings
     /// <summary>글이 하나도 없는지 확인한다.</summary>
     public static bool HasNoPosts(List<Post> posts)
     {
+        // [GoodCode][COL-16] 비어 있는지는 0 과 같은지 비교
+        return posts.Count == 0;
+    }
+
+    /// <summary>페이지에 글이 하나라도 있는지 확인한다.</summary>
+    public static bool HasAnyPost(Post[] page)
+    {

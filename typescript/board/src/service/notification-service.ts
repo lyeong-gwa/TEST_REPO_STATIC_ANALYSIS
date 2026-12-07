@@ -9,8 +9,8 @@ export function channelOf(kind: NotificationKind): string {
       return 'digest';
     case 'NOTICE':
       return 'email';
-    // [BadCode][CTL-15] 이미 위에서 검사한 case 값(NOTICE)을 다시 사용
-    case 'NOTICE':
+    // [GoodCode][CTL-15] 서로 다른 case 값(REPORT)으로 수정
+    case 'REPORT':
       return 'push';
     default:
       return 'inbox';

@@ -25,3 +25,12 @@ export default class CommentBoxView extends React.Component<CommentBoxProps, Com
   }
 
   updateRemaining(): void {
+    // [GoodCode][FRM-10] 업데이터 함수의 인자 사용
+    this.setState((s, p) => ({ remaining: p.maxLength - s.draft.length }));
+  }
+
+  summary(): string {
+    return `${this.state.draft.length}/${this.state.totalCount}`;
+  }
+
+  componentDidMount(): void {

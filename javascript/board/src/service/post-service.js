@@ -45,7 +45,6 @@ class PostService {
     const source = input || {};
     const category = this.categories.requireWritable(source.categoryId, member);
     this.policy.validatePost(source);
-    // [GoodCode][BLK-11] 쓰지 않는 지역 변수를 선언하지 않음
     const post = this.posts.insert(new Post({
       categoryId: category.id,
       authorId: member.id,

@@ -34,3 +34,13 @@ public sealed class NameCache
 
     public string CategoryName(string code)
     {
+        // [GoodCode][COL-20] TryGetValue 로 한 번만 검색
+        if (_categoryNames.TryGetValue(code, out string? name))
+        {
+            return name;
+        }
+        return code;
+    }
+
+    public int TagCount(string tag)
+    {

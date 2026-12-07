@@ -129,8 +129,8 @@ class StatisticsService {
     }
 
     fun rankNote(index: Int, name: String): String {
-        // [BadCode][STR-10] 형식 문자열이 쓰지 않는 인자를 전달
-        return java.lang.String.format("%d. %s", index, name, getRank(index))
+        // [GoodCode][STR-10] 자리표시자와 인자 수를 맞춤
+        return java.lang.String.format("%d. %s (%s)", index, name, getRank(index))
     }
 
     fun sameCount(a: Long?, b: Long?): Boolean {

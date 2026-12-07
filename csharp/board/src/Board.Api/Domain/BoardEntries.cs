@@ -15,3 +15,9 @@ public class BoardEntry
     {
         return Title;
     }
+
+    // [GoodCode][TYP-21] 가상 메서드로 타입별 동작을 위임
+    public virtual bool IsClosable()
+    {
+        return false;
+    }

@@ -9,7 +9,7 @@ export function statusLabel(status: PostStatus): string {
       break;
     case 'DRAFT':
       labels.push('임시저장');
-    // [GoodCode][CTL-11] case 키워드로 수정
+    // [GoodCode][CTL-11] case 키워드로 수정 (앞 case 에서 이어지는 fall-through 는 기존 동작 그대로 유지)
     case 'HIDDEN':
       labels.push('숨김');
       break;

@@ -2,10 +2,9 @@ import type { Post } from '../domain/types';
 
 // 게시글 제목 목록 / 정렬 / 요약
 export const SORT_LABELS = {
-  // [BadCode][COL-17] latest 속성이 뒤에서 같은 값으로 다시 정의됨
+  // [GoodCode][COL-17] 중복 정의된 속성을 제거
   latest: '최신순',
   views: '조회순',
-  latest: '최신순',
 };
 
 export function sortLabel(key: string): string {

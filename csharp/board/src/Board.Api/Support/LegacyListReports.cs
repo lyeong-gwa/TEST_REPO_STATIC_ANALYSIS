@@ -111,3 +111,14 @@ public sealed class LegacyListReports
     public long TotalBytes(List<Attachment> attachments)
     {
         long total = 0;
+        // [GoodCode][COL-25] Select 로 변환한 뒤 순회
+        foreach (long bytes in attachments.Select(attachment => attachment.SizeBytes))
+        {
+            total += bytes;
+        }
+        return total;
+    }
+
+    public int TotalContentLength(List<Comment> comments)
+    {
+        int total = 0;

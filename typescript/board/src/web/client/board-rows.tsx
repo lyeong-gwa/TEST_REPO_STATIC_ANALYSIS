@@ -69,3 +69,14 @@ class FileRow extends React.Component<FileRowProps> {
       <li>
         {this.props.name}
         <button
+          // [GoodCode][FRM-13] 화살표 함수로 감싸서 this 를 유지
+          onClick={() => this.handleDownload()}
+        >
+          내려받기
+        </button>
+      </li>
+    );
+  }
+}
+
+export { PostRow, CommentRow, FileRow };

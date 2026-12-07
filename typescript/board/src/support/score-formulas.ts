@@ -16,3 +16,19 @@ function averageScore(scores: number[]): number {
   }
   return sumScores(scores) / scores.length;
 }
+
+// [GoodCode][MOD-02] 지역 함수로 선언한 뒤 exports 에 등록
+function gradeOf(scores: number[]): string {
+  const average = averageScore(scores);
+  if (average >= 8) {
+    return 'HOT';
+  }
+  return average >= 4 ? 'WARM' : 'COLD';
+}
+
+exports.summaryOf = function (scores: number[]): string {
+  return `${gradeOf(scores)}/${scores.length}`;
+};
+exports.sumScores = sumScores;
+exports.averageScore = averageScore;
+exports.gradeOf = gradeOf;

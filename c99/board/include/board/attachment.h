@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define ATTACHMENT_MAX_BYTES (1024L * 1024L)
 #define ATTACHMENT_PREVIEW_MAX 4096

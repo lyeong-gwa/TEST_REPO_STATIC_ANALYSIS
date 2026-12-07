@@ -7,8 +7,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "board/audit.h"
-#include "board/text.h"
+#include "../include/board/audit.h"
+#include "../include/board/text.h"
 
 #define AUDIT_HAVE_VAR_LOG defined(__linux__)
 // [BadCode][PRE-03] 매크로 치환으로 만들어진 defined 를 #if 에서 사용 (표준 형태가 아님)

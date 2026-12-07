@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 board_status member_join(struct board_store *store, const char *login_id, const char *nickname,
                          const char *email, const char *password, long *out_id);

@@ -5,10 +5,10 @@
 #include <string.h>
 #include <time.h>
 
-#include "board/comment.h"
-#include "board/member.h"
-#include "board/post.h"
-#include "board/text.h"
+#include "../include/board/comment.h"
+#include "../include/board/member.h"
+#include "../include/board/post.h"
+#include "../include/board/text.h"
 
 #define COMMENT_LABEL_MAX (BOARD_NICKNAME_MAX + BOARD_LOGIN_MAX + 8)
 

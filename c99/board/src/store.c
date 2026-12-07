@@ -4,12 +4,12 @@
 #include <string.h>
 #include <time.h>
 
-#include "board/board.h"
-#include "board/category.h"
-#include "board/comment.h"
-#include "board/member.h"
-#include "board/post.h"
-#include "board/text.h"
+#include "../include/board/board.h"
+#include "../include/board/category.h"
+#include "../include/board/comment.h"
+#include "../include/board/member.h"
+#include "../include/board/post.h"
+#include "../include/board/text.h"
 
 #define STORE_INITIAL_CAP 8
 #define SNAPSHOT_HEADER "# board-snapshot"

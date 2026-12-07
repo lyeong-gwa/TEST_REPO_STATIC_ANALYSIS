@@ -2,7 +2,7 @@
 #ifndef BOARD_REPORT_H
 #define BOARD_REPORT_H
 
-#include "board/board.h"
+#include "board.h"
 
 typedef struct board_stats board_stats_t;
 // [BadCode][PRE-01] typedef(코드) 뒤에 #include 가 나옴

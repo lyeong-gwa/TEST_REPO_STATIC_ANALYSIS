@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/text.h"
+#include "../include/board/text.h"
 
 #define TEXT_ELLIPSIS "..."
 

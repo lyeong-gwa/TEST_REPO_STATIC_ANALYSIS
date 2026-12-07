@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 board_status post_check_content(const char *title, const char *content);
 board_status post_create(struct board_store *store, long author_id, const char *category_code, const char *title,

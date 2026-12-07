@@ -4,8 +4,8 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
-#include "board/notify.h"
+#include "board.h"
+#include "notify.h"
 
 #define COMMENT_NOTICE_MAX 160
 

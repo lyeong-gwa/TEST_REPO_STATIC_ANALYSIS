@@ -3,10 +3,10 @@
 #include <string.h>
 #include <time.h>
 
-#include "board/category.h"
-#include "board/member.h"
-#include "board/post.h"
-#include "board/text.h"
+#include "../include/board/category.h"
+#include "../include/board/member.h"
+#include "../include/board/post.h"
+#include "../include/board/text.h"
 
 board_status post_check_content(const char *title, const char *content)
 {

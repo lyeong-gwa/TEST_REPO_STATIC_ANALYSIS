@@ -4,7 +4,7 @@
 
 #include <stddef.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define TEXT_FORBIDDEN_WORD_COUNT 4
 // [BadCode][MEM-10] 크기를 지정하지 않은 배열 선언 (금칙어 표)

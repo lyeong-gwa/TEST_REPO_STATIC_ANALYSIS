@@ -2,7 +2,7 @@
 #ifndef BOARD_CATEGORY_H
 #define BOARD_CATEGORY_H
 
-#include "board/board.h"
+#include "board.h"
 
 #define CATEGORY_DEFAULT_COUNT 4
 // [BadCode][MEM-10] 기본 분류 표를 크기 없이 선언

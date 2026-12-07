@@ -5,9 +5,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/member.h"
-#include "board/report.h"
-#include "board/text.h"
+#include "../include/board/member.h"
+#include "../include/board/report.h"
+#include "../include/board/text.h"
 
 #define REPORT_DAY_SECONDS 86400L
 #define REPORT_FIELD_MAX 256

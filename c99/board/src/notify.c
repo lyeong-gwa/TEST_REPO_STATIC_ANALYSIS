@@ -7,8 +7,8 @@
 #include <sys/wait.h>
 #include <time.h>
 
-#include "board/notify.h"
-#include "board/text.h"
+#include "../include/board/notify.h"
+#include "../include/board/text.h"
 
 #define NOTIFY_SUBJECT_MAX 120
 

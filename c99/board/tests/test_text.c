@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "board/board.h"
-#include "board/text.h"
+#include "../include/board/board.h"
+#include "../include/board/text.h"
 #include "unit.h"
 
 static void test_trim(struct unit_runner *r)

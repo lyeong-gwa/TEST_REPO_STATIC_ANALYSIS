@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <time.h>
 
-#include "board/board.h"
+#include "board.h"
 
 #define NOTIFY_MESSAGE_MAX 256
 

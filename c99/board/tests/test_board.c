@@ -2,14 +2,14 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "board/audit.h"
-#include "board/board.h"
-#include "board/category.h"
-#include "board/comment.h"
-#include "board/member.h"
-#include "board/notify.h"
-#include "board/post.h"
-#include "board/search.h"
+#include "../include/board/audit.h"
+#include "../include/board/board.h"
+#include "../include/board/category.h"
+#include "../include/board/comment.h"
+#include "../include/board/member.h"
+#include "../include/board/notify.h"
+#include "../include/board/post.h"
+#include "../include/board/search.h"
 #include "unit.h"
 
 #define TEST_LIST_MAX 32

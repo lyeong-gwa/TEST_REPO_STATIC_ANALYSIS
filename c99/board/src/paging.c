@@ -2,7 +2,7 @@
 #include <errno.h>
 #include <stdlib.h>
 
-#include "board/board.h"
+#include "../include/board/board.h"
 
 #define PAGING_PAGE_LIMIT 100000L
 

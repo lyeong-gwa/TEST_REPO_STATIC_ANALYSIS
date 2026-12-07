@@ -4,8 +4,8 @@
 #include <string.h>
 #include <time.h>
 
-#include "board/member.h"
-#include "board/text.h"
+#include "../include/board/member.h"
+#include "../include/board/text.h"
 
 #define FNV_OFFSET 14695981039346656037ULL
 #define FNV_PRIME 1099511628211ULL

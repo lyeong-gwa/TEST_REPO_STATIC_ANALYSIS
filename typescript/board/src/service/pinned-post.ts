@@ -64,8 +64,8 @@ export function reserveSlots(count: number): PinSlot[] {
 export function daysLeft(expiresAt: number, now: number): boolean {
   const msLeft = expiresAt - now;
   const days = msLeft / 86400000;
-  // [BadCode][TYP-10] 숫자(days)를 문자열 '0' 과 엄격 비교
-  return days === '0';
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  return days === 0;
 }
 
 export function orderPins(pins: PinnedItem[]): PinnedItem[] {

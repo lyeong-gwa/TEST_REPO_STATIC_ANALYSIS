@@ -52,3 +52,11 @@ void jump_to_first(PageWindow& window) {
 }
 
 bool is_valid_page(int minPage, int page, int maxPage) {
+    // [GoodCode][STY-20] 논리 연산자로 범위 검사
+    if (minPage < page && page < maxPage) {
+        return true;
+    }
+    return false;
+}
+
+bool is_later_page(int a, int b) {

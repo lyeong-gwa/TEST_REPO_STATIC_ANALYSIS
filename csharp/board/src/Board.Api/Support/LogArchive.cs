@@ -29,3 +29,27 @@ public static class LogArchive
     /// <summary>로그 파일의 바이트 크기를 구한다.</summary>
     public static long SizeOf(string path)
     {
+        // [GoodCode][RES-08] using 문으로 Dispose 보장
+        using (FileStream input = new FileStream(path, FileMode.Open, FileAccess.Read))
+        {
+            return input.Length;
+        }
+    }
+}
+
+/// <summary>백업/가져오기 파일을 읽으면서 실패를 기록한 뒤 호출자에게 다시 던진다.</summary>
+public sealed class ArchiveLoader
+{
+    private readonly List<string> _failures = new List<string>();
+
+    public IReadOnlyList<string> Failures => _failures;
+
+    public string LoadText(string path)
+    {
+        try
+        {
+            return File.ReadAllText(path);
+        }
+        catch (IOException ex)
+        {
+            _failures.Add(path + ": " + ex.Message);

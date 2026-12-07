@@ -49,3 +49,13 @@ public sealed class LegacyListReports
     public int TotalLikes(ArrayList posts)
     {
         int total = 0;
+        // [GoodCode][COL-22] Cast 로 시퀀스를 먼저 Post 로 변환
+        foreach (Post post in posts.Cast<Post>())
+        {
+            total += post.LikeCount;
+        }
+        return total;
+    }
+
+    public Member? FindMember(List<Member> members, string loginId)
+    {

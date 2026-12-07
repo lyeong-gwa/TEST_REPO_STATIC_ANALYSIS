@@ -78,3 +78,12 @@ double weighted_total(int count) {
 // 8칸짜리 진행 막대에서 채워진 칸 수
 int filled_cells(int percent) {
     int filled = 0;
+    // [GoodCode][CTL-04] 정수 카운터로 반복하고 실수 값은 카운터에서 계산
+    for (int cell = 0; cell < 8; ++cell) {
+        float pos = cell * 0.125f;
+        if (pos * 100 < percent) {
+            filled++;
+        }
+    }
+    return filled;
+}

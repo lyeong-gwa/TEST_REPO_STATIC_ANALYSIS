@@ -131,7 +131,7 @@ class ReportBuffer(private val size: Int) {
 
 object Digests {
     fun sameDigest(a: IntArray, b: IntArray): Boolean {
-        // [BadCode][COL-14] 배열에 equals 사용 (참조 비교)
-        return a.equals(b)
+        // [GoodCode][COL-14] 배열 내용을 비교하는 contentEquals
+        return a.contentEquals(b)
     }
 }

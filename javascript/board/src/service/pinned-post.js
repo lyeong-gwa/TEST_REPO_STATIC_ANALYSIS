@@ -63,3 +63,15 @@ function isExpiringToday(pin, now) {
 function orderPins(pins) {
   const ordered = pins.slice();
   if (ordered.length > 1) {
+    // [GoodCode][DCL-03] 함수를 한 번만 선언
+    function byPosition(a, b) {
+      return a.order - b.order;
+    }
+    ordered.sort(byPosition);
+  }
+  return ordered;
+}
+
+function releaseExpired(pins, now) {
+  var holder = { items: pins.filter(pin => pin.expiresAt < now) };
+  var ids = holder.items.map(pin => pin.postId);

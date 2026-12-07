@@ -24,3 +24,13 @@ function buildOptions(raw) {
 }
 
 function lastPageNumber(total) {
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let pageSize = 10;
+  if (total > 1000) {
+    pageSize = 50;
+  }
+  return Math.ceil(total / pageSize);
+}
+
+function pageCountOf(total) {
+  var pageSize = 10;

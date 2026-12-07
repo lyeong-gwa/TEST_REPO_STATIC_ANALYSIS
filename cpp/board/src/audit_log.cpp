@@ -30,17 +30,13 @@ std::string clean_field(const std::string& value) {
 }
 
 std::string escape_legacy_field(const std::string& value) {
-    char* buffer = new char[value.size() + 1];
-    if (buffer == nullptr) {
-        return std::string();
-    }
+    std::vector<char> buffer(value.size() + 1);
     for (std::size_t i = 0; i < value.size(); ++i) {
         buffer[i] = value[i] == ';' ? ',' : value[i];
     }
     buffer[value.size()] = '\0';
-    std::string result(buffer);
-    // [GoodCode][MEM-02] new[] 로 할당하고 짝이 맞는 delete[] 로 해제
-    delete[] buffer;
+    std::string result(&buffer[0]);
+    // [GoodCode][MEM-02] 해제 짝 문제가 없도록 std::vector<char> 버퍼 사용 (자동 해제)
     return result;
 }
 

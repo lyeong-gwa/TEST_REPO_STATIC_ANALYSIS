@@ -16,3 +16,5 @@ function attachPoint(count) {
 function weeklyPoint(posts, comments, files) {
   // [GoodCode][FUN-07] 선언된 매개변수 개수에 맞게 인자 전달
   const writing = postPoint(posts, 5);
+  // [GoodCode][FUN-07] 선언된 매개변수 개수에 맞게 인자 전달
+  const reply = commentPoint(comments, 2);

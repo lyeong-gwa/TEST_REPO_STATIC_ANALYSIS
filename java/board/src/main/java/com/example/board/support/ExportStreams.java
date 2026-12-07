@@ -35,3 +35,34 @@ public final class ExportStreams {
             flush();
         }
     }
+
+    // [GoodCode][RES-03] write(byte[], int, int) 도 재정의해 배열 단위로 쓴다
+    private static final class LimitedOutputStream extends FilterOutputStream {
+
+        private final long maxBytes;
+        private long written;
+
+        LimitedOutputStream(OutputStream out, long maxBytes) {
+            super(out);
+            this.maxBytes = maxBytes;
+        }
+
+        @Override
+        public void write(int b) throws IOException {
+            if (written >= maxBytes) {
+                throw new IOException(String.format("내보내기 크기 제한을 넘었습니다: %d", maxBytes));
+            }
+            super.write(b);
+            written++;
+        }
+
+        @Override
+        public void write(byte[] b, int off, int len) throws IOException {
+            if (written + len > maxBytes) {
+                throw new IOException(String.format("내보내기 크기 제한을 넘었습니다: %d", maxBytes));
+            }
+            out.write(b, off, len);
+            written += len;
+        }
+    }
+}

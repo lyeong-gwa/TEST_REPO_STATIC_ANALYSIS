@@ -58,8 +58,8 @@ class ReportService {
     }
 
     fun sameViewsTotal(a: Int, b: Int): Boolean {
-        // [BadCode][STY-10][CTL-05] 같은 값끼리 비교 (항상 참)
-        return a == a
+        // [GoodCode][STY-10][CTL-05] 두 게시글의 조회수를 비교
+        return a == b
     }
 
     fun hasRows(rows: List<ReportRow>): Boolean {

@@ -57,3 +57,11 @@ function attachNames(uploads, extra) {
 function summarizeBatch(uploads) {
   var summary = { count: uploads.length, bytes: sumSizes(uploads) };
   var text = summary.count + '개, ' + formatSize(summary.bytes);
+  // [GoodCode][API-17] 객체의 속성만 delete 로 삭제
+  delete summary.bytes;
+  return text;
+}
+
+function normalizeMirror(url) {
+  let parsed;
+  try {

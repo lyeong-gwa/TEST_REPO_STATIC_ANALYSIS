@@ -187,3 +187,14 @@ ReportReason reason_or_spam(const std::string& text) {
         return parse_reason(text);
     } catch (const std::bad_alloc&) {
         return REASON_OTHER;
+    // [GoodCode][EXC-23] catch 한 예외 객체를 해제
+    } catch (BoardError* error) {
+        logging::write(logging::LEVEL_DEBUG, "unknown report reason: %s", error->what());
+        delete error;
+        return REASON_SPAM;
+    }
+}
+
+int total_reports(const int* counts, int limit) {
+    int total = 0;
+    for (int i = 0; i < limit; i++) {

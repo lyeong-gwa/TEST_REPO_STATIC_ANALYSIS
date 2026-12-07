@@ -33,3 +33,32 @@ public sealed class BackupFileService
 
     public void Rotate(string path)
     {
+        // [GoodCode][EXC-09] 이동과 새 파일 생성을 각각 별도의 try 로 분리
+        try
+        {
+            File.Move(path, path + ".old", true);
+        }
+        catch (IOException ex)
+        {
+            throw new StorageException("백업 파일을 돌려 쓰지 못했습니다.", ex);
+        }
+        try
+        {
+            File.WriteAllText(path, "");
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            throw new StorageException("새 백업 파일을 만들지 못했습니다.", ex);
+        }
+    }
+
+    public string[] Load(string path)
+    {
+        try
+        {
+            return File.ReadAllLines(path);
+        }
+        catch (FileNotFoundException ex)
+        {
+            throw new NotFoundException("백업 파일이 없습니다: " + ex.FileName);
+        }

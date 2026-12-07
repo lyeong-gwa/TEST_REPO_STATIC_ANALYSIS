@@ -1,0 +1,23 @@
+using Board.Api.Domain;
+
+namespace Board.Api.Support;
+
+/// <summary>게시글/댓글 목록 화면에서 쓰는 필터와 요약 도우미.</summary>
+public static class PostListings
+{
+    /// <summary>공지로 지정된 글만 모은다.</summary>
+    public static List<Post> Notices(IEnumerable<Post> posts)
+    {
+        var notices = new List<Post>();
+        // [GoodCode][COL-26] Where 로 공지 글만 순회
+        foreach (Post post in posts.Where(p => p.Notice))
+        {
+            notices.Add(post);
+        }
+        return notices;
+    }
+
+    /// <summary>삭제되지 않은 댓글 본문만 모은다.</summary>
+    public static List<string> VisibleComments(IEnumerable<Comment> comments)
+    {
+        var lines = new List<string>();

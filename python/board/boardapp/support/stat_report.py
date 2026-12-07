@@ -78,3 +78,12 @@ def stat_report_add(item, rows=None):
     """통계 목록에 항목을 더한다."""
     if rows is None:
         rows = []
+    # [GoodCode][FUN-15] 호출마다 새 리스트를 만들어 수정함
+    rows.append(item)
+    return rows
+
+
+def stat_report_status(rows):
+    """통계 목록이 있으면 완료 상태를 돌려준다."""
+    status = "READY"
+    if rows:

@@ -2,7 +2,7 @@
 #ifndef BOARD_REPORT_H
 #define BOARD_REPORT_H
 
-#include "board/board.h"
+#include "board.h"
 // [GoodCode][PRE-01] #include 를 코드(typedef)보다 앞에 둠
 #include <stdio.h>
 

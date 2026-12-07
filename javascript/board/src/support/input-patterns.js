@@ -16,3 +16,8 @@ function isSearchKeyword(keyword) {
 }
 
 function hasRepeatedChar(userId) {
+  // [GoodCode][REG-02] 캡처 그룹 뒤에 역참조 배치
+  return /(.)\1/.test(userId);
+}
+
+function hasRepeatedDigit(phone) {

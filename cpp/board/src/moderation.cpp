@@ -175,3 +175,15 @@ ReportReason parse_reason(const std::string& text) {
 ReportReason reason_or_other(const std::string& text) {
     try {
         return parse_reason(text);
+    // [GoodCode][EXC-22] const 참조로 catch
+    } catch (const BoardError& error) {
+        logging::write(logging::LEVEL_DEBUG, "unknown report reason (%d)", static_cast<int>(error.code()));
+        return REASON_OTHER;
+    }
+}
+
+ReportReason reason_or_spam(const std::string& text) {
+    try {
+        return parse_reason(text);
+    } catch (const std::bad_alloc&) {
+        return REASON_OTHER;

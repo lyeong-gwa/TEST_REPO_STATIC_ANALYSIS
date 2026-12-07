@@ -4,8 +4,9 @@ import type { Notification, Post } from '../domain/types';
 export function removeClosedPosts(posts: Post[]): Post[] {
   for (let i = 0; i < posts.length; i++) {
     if (posts[i].closed) {
-      // [BadCode][COL-18] 삭제 후 인덱스를 되돌리지 않아 다음 요소를 건너뜀
+      // [GoodCode][COL-18] 삭제 후 인덱스를 되돌려 다음 요소를 검사
       posts.splice(i, 1);
+      i--;
     }
   }
   return posts;

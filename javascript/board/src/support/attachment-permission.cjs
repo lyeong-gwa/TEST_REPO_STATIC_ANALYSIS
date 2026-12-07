@@ -1,0 +1,11 @@
+// 첨부파일 권한 비트. 역할별 플래그와 읽기/쓰기/삭제 권한을 한 정수에 담아 저장한다.
+const PERM_READ = 4;
+const PERM_WRITE = 2;
+const PERM_DELETE = 1;
+
+function packPermission(role, perm) {
+  let flags = perm;
+  if (role === 'admin') {
+    // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 지정
+    flags |= 1 << 8;
+  } else if (role === 'owner') {

@@ -30,7 +30,7 @@ class ServiceFlowTest {
         assertEquals(1, app.memberService.parsePage(" 1 "))
         assertEquals("lee", app.memberService.getUserName(member.id))
         assertTrue(!app.memberService.isLongName("lee"))
-        assertEquals("lee", app.memberService.getUsername("lee@example.com"))
+        assertEquals("lee", app.memberService.nameByEmail("lee@example.com"))
     }
 
     @Test
@@ -137,7 +137,7 @@ class ServiceFlowTest {
         assertTrue(app.statisticsService.rankNote(1, "x").startsWith("1. x"))
         assertTrue(app.statisticsService.sameCount(5L, 5L))
         assertEquals("a=1", com.example.board.service.bucketLine("a", 1))
-        assertEquals("rank-x", app.statisticsService.getrank("x"))
+        assertEquals("rank-x", app.statisticsService.rankByName("x"))
     }
 
     @Test
@@ -156,7 +156,7 @@ class ServiceFlowTest {
         assertEquals(Reply::class, app.reportService.replyOf(Reply(1, 1, 1, "x", 2))!!::class)
         assertEquals("report-1", app.reportService.getReportName(1))
         assertEquals("cover p.2", com.example.board.service.coverLine("cover", 2))
-        assertEquals("report-x", app.reportService.getReportname("x"))
+        assertEquals("report-x", app.reportService.reportNameOf("x"))
     }
 
     @Test
@@ -166,7 +166,8 @@ class ServiceFlowTest {
         assertEquals(MemberRole.MANAGER, app.memberService.promote(member.id)!!.role)
     }
 
-    // [BadCode][TST-01] @Nested 없는 JUnit 5 inner 테스트 클래스
+    // [GoodCode][TST-01] @Nested 로 표시한 inner 테스트 클래스
+    @org.junit.jupiter.api.Nested
     inner class Purge {
         @Test
         fun purgeEmptiesMembers() {

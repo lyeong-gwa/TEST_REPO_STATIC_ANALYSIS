@@ -17,3 +17,9 @@ public class TaskRunner {
 
     // [GoodCode][BLK-06][BLK-05] 빈 static 블록과 빈 초기화 블록 제거
     public TaskRunner(String prefix) {
+        // [GoodCode][OOP-04] 정적 필드를 직접 바꾸지 않고 AtomicInteger 로 번호를 받는다
+        this.name = prefix + "-" + CREATED.incrementAndGet();
+    }
+
+    /** 작업을 새 스레드에서 시작한다. */
+    public Thread start(Job job) {

@@ -47,3 +47,9 @@ def format_day(day):
 
 def labels(days):
     """일자 목록을 표시용으로 바꾼다."""
+    # [GoodCode][FUN-16] 함수를 직접 전달
+    return sorted(map(format_day, days))
+
+
+def average_pages(total_visits, days):
+    """하루 평균 페이지 수."""

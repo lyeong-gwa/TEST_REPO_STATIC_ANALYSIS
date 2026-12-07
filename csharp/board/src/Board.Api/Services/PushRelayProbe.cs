@@ -39,3 +39,18 @@ public sealed class PushRelayProbe
 
     public long SchemaVersion(string dbPath)
     {
+        // [GoodCode][RES-01] using 블록과 명시적 Close 로 연결을 해제
+        using (var connection = new SqliteConnection("Data Source=" + dbPath))
+        {
+            connection.Open();
+            long version;
+            using (SqliteCommand command = connection.CreateCommand())
+            {
+                command.CommandText = "PRAGMA user_version";
+                version = (long)(command.ExecuteScalar() ?? 0L);
+            }
+            connection.Close();
+            return version;
+        }
+    }
+}

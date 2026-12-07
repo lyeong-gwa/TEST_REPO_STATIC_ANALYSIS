@@ -24,3 +24,14 @@ function sumSizes(uploads) {
 function formatSize(bytes) {
   let text = '';
   {
+    // [GoodCode][DCL-03] 함수를 한 번만 선언
+    function unitOf(value) {
+      return value >= 1048576 ? 'MB' : 'KB';
+    }
+    const divisor = unitOf(bytes) === 'MB' ? 1048576 : 1024;
+    text = `${(bytes / divisor).toFixed(1)}${unitOf(bytes)}`;
+  }
+  return text;
+}
+
+function averageSize(uploads) {

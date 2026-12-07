@@ -38,8 +38,8 @@ class ReportService {
     }
 
     fun idsLine(ids: IntArray): String {
-        // [BadCode][STR-14] 배열을 문자열에 이어 붙임 (참조 문자열 출력)
-        return "ids=" + ids
+        // [GoodCode][STR-14] 배열 내용을 문자열로 변환
+        return "ids=" + ids.contentToString()
     }
 
     fun authorName(row: ReportRow): String {

@@ -16,8 +16,8 @@ export function isSearchKeyword(keyword: string): boolean {
 }
 
 export function hasRepeatedChar(userId: string): boolean {
-  // [BadCode][REG-02] 역참조가 캡처 그룹보다 앞에 있음
-  return /\1(.)/.test(userId);
+  // [GoodCode][REG-02] 캡처 그룹 뒤에 역참조 배치
+  return /(.)\1/.test(userId);
 }
 
 export function hasRepeatedDigit(phone: string): boolean {

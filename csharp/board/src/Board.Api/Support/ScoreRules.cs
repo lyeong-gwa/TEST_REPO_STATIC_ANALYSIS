@@ -14,3 +14,9 @@ public sealed class ScoreRules
 
     public bool IsAverageReached(double average, double target)
     {
+        // [GoodCode][TYP-22] 허용 오차 이내인지로 비교
+        return Math.Abs(average / 2 - target) < 0.0001;
+    }
+
+    public bool IsRatioEqual(int likes, int total, double ratio)
+    {

@@ -56,3 +56,14 @@ int label_width(int pageCount) {
 // 평점 단계(0, 0.25, 0.5, 0.75)를 백분율로 합산
 int rating_total() {
     int total = 0;
+    // [GoodCode][CTL-04] 정수 카운터로 반복하고 실수 값은 카운터에서 계산
+    for (int step = 0; step < 4; ++step) {
+        float weight = step * 0.25f;
+        total += static_cast<int>(weight * 100);
+    }
+    return total;
+}
+
+// 가중치(0.5, 1.0, 1.5)를 곱해 더한 값
+double weighted_total(int count) {
+    double total = 0.0;

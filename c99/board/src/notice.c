@@ -96,3 +96,12 @@ int notice_title_limit(void)
     /* 공지 제목은 정책 문서 기준으로 80자 이내 */
     return 80;
 }
+
+// [GoodCode][NUM-13] 음수 비교가 필요하면 부호 있는 타입 사용
+int notice_can_pin(int free_slots)
+{
+    if (free_slots >= 0) {
+        return free_slots > 0;
+    }
+    return 0;
+}

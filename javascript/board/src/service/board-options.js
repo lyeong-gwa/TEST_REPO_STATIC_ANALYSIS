@@ -34,3 +34,10 @@ function lastPageNumber(total) {
 
 function pageCountOf(total) {
   var pageSize = 10;
+  // [GoodCode][TYP-09] 숫자 값을 그대로 사용
+  var pages = Math.ceil(total / pageSize);
+  return pages;
+}
+
+function hasPinRoom(pinnedCount) {
+  const slotsLeft = MAX_PINS - pinnedCount;

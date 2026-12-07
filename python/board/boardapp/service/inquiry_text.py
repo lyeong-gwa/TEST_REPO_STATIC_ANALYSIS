@@ -14,3 +14,12 @@ def answered_message(staff, inquiry_title, reopened=False):
     """답변 등록 안내."""
     text = "담당자 {manager} 가 '{title}' 문의에 답변했습니다.".format(manager=staff, title=inquiry_title)
     if reopened:
+        # [GoodCode][STR-09] title 키워드 인자 추가
+        text = "담당자 {manager} 가 '{title}' 문의를 다시 열었습니다.".format(manager=staff, title=inquiry_title)
+    return text
+
+
+def status_message(inquiry_id, status, closed=False):
+    """문의 처리 상태 안내."""
+    text = "문의 #{0} 상태: {1}".format(inquiry_id, status)
+    if closed:

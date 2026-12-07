@@ -72,7 +72,7 @@ class AttachmentService:
         self.attachments.delete(attachment.id)
         try:
             self.path_of(attachment).unlink()
-        # [GoodCode][BLK-09] 이미 없는 파일임을 기록함
+        # [GoodCode][BLK-09][EXC-05] 이미 없는 파일임을 기록함
         except FileNotFoundError:
             logger.warning("이미 지워진 첨부파일 %s", attachment.stored_name)
 

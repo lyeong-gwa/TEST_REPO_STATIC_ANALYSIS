@@ -84,3 +84,14 @@ public sealed class ProfileFormatter
 
     public int ShownTitleLength(string title, string? subtitle, bool useSubtitle)
     {
+        // [GoodCode][NUL-08] shown 의 기본값을 제목으로 지정
+        string? shown = title;
+        if (useSubtitle)
+        {
+            shown = subtitle;
+        }
+        return shown?.Length ?? 0;
+    }
+
+    public int ShownTagLength(string tag, string? alias, bool useAlias)
+    {

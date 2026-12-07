@@ -42,9 +42,9 @@ class StatisticsService {
 
     fun bucketOf(views: Int): String {
         if (views > 100) {
-            // [BadCode][CTL-05] 바깥 조건과 모순되는 안쪽 조건 (항상 거짓)
-            if (views < 50) {
-                return "never"
+            // [GoodCode][CTL-05] 바깥 조건과 모순되지 않는 안쪽 조건
+            if (views > 1000) {
+                return "hot"
             }
             return "popular"
         }

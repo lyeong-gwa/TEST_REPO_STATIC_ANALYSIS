@@ -88,3 +88,15 @@ int moderation_review_pages(int total_pages)
 {
     const int max_pages = 10;
     int pages = 0;
+    // [GoodCode][CTL-14] 카운터 증가 방향과 종료 조건을 일치
+    for (int page = 0; page < max_pages; page++) {
+        if (page >= total_pages) {
+            break;
+        }
+        pages++;
+    }
+    return pages;
+}
+
+int moderation_can_hide(int perm, int is_staff)
+{

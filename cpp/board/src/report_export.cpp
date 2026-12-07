@@ -1,0 +1,33 @@
+#include "../include/board/report_export.h"
+
+#include "../include/board/domain.h"
+#include "../include/board/text_utils.h"
+
+// 표준 헤더를 찾지 못하는 정적 분석 환경(clang 폴백 추출)에서만 쓰는 최소 선언.
+// 실제 빌드(gcc)에서는 <string> 을 그대로 사용한다.
+#if defined(__clang__) && !defined(__GLIBCXX__)
+namespace std {
+template <class C>
+class basic_string {
+public:
+    basic_string(const C* s);
+    basic_string& operator+=(const basic_string& rhs);
+    const C* c_str() const;
+};
+typedef basic_string<char> string;
+string to_string(int value);
+}  // namespace std
+#endif
+
+namespace board {
+namespace report_export {
+
+void validate_range(int from, int to) {
+    if (from > to) {
+        // [GoodCode][EXC-24] 새 예외 객체를 던짐
+        throw BoardError(ERR_INVALID_INPUT, "시작 번호가 끝 번호보다 클 수 없습니다");
+    }
+}
+
+void require_title(const std::string& title) {
+    if (title.empty()) {

@@ -21,11 +21,11 @@ export class NoticePin extends PinBase {
   expiresAt: number;
   pinned: boolean;
 
-  // [BadCode][OOP-27] super() 호출 전에 this 사용
+  // [GoodCode][OOP-27] super() 를 먼저 호출
   constructor(postId: number, title: string, expiresAt: number) {
+    super(postId, title);
     this.expiresAt = expiresAt;
     this.pinned = true;
-    super(postId, title);
   }
 }
 

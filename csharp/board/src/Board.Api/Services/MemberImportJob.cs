@@ -48,3 +48,18 @@ public sealed class MemberImportJob
         {
             return File.ReadLines(path).First();
         }
+        // [GoodCode][EXC-05] 읽지 못하면 빈 헤더를 돌려줌
+        catch (IOException)
+        {
+            return "";
+        }
+        return "";
+    }
+
+    public int ParseAge(string text)
+    {
+        int age = 0;
+        try
+        {
+            age = int.Parse(text);
+        }

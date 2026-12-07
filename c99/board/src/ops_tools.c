@@ -52,3 +52,17 @@ long ops_file_size(const char *path)
 
 int ops_pipe_probe(void)
 {
+    // [GoodCode][API-07] pipe 인자는 int[2]
+    int fds[2] = { -1, -1 };
+    if (pipe(fds) == -1) {
+        return -1;
+    }
+    close(fds[0]);
+    close(fds[1]);
+    return 0;
+}
+
+int ops_join_path(char *out, size_t cap, const char *dir, const char *name)
+{
+    char path[BOARD_PATH_MAX] = "";
+    text_copy(path, sizeof(path), dir);

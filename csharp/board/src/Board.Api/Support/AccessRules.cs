@@ -111,3 +111,14 @@ public static class AccessRules
     public static int VisibleCount(IEnumerable<Post> posts)
     {
         int visible = posts.Count(p => p.IsVisible);
+        // [GoodCode][BLK-04] 효과가 없는 if 문을 제거
+        return visible;
+    }
+
+    /// <summary>삭제되지 않은 댓글 수를 센다.</summary>
+    public static int LiveCommentCount(IEnumerable<Comment> comments)
+    {
+        int live = comments.Count(c => !c.Deleted);
+        return live;
+    }
+}

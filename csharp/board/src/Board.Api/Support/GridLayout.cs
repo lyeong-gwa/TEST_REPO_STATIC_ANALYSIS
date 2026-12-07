@@ -24,3 +24,18 @@ public static class GridLayout
         int count = 0;
         for (int line = 0; line < lines; line++)
         {
+            // [GoodCode][CTL-24] 안쪽 반복문에 별도 변수 seat 사용
+            for (int seat = 0; seat < seats; seat++)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /// <summary>페이지 x 썸네일 수.</summary>
+    public static int ThumbnailCount(int pages, int perPage)
+    {
+        int count = 0;
+        for (int page = 1; page <= pages; page++)
+        {

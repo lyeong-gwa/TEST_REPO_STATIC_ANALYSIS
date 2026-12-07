@@ -136,3 +136,15 @@ long legacy_post_weight(const struct post *post)
 int legacy_fee_steps(void)
 {
     int steps = 0;
+    // [GoodCode][CTL-04] 정수 카운터 사용
+    for (int step = 0; step < 10; step++) {
+        steps++;
+    }
+    return steps;
+}
+
+int legacy_set_name(char *dest, size_t cap, const char *name)
+{
+    if (strlen(name) >= cap) {
+        return -1;
+    }

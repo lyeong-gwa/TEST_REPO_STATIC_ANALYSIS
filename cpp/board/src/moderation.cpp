@@ -146,3 +146,32 @@ int suspension_days(Severity severity) {
 
 bool is_urgent(const Report& report) {
     if (report.severity == SEVERITY_LOW) {
+        // [GoodCode][BLK-04] 조건에 맞는 처리(로그)를 구현
+        if (report.escalation != ESCALATE_NONE) {
+            logging::write(logging::LEVEL_DEBUG, "low severity report %ld escalated", report.id());
+        }
+        return false;
+    }
+    return true;
+}
+
+ReportReason parse_reason(const std::string& text) {
+    std::string key = text::to_lower_ascii(text::trim(text));
+    if (key == "spam") {
+        return REASON_SPAM;
+    }
+    if (key == "abuse") {
+        return REASON_ABUSE;
+    }
+    if (key == "ads") {
+        return REASON_ADS;
+    }
+    if (key == "other") {
+        return REASON_OTHER;
+    }
+    throw BoardError(ERR_INVALID_INPUT, "알 수 없는 신고 사유입니다.");
+}
+
+ReportReason reason_or_other(const std::string& text) {
+    try {
+        return parse_reason(text);

@@ -119,3 +119,10 @@ public sealed class LineScanner
         }
         return count;
     }
+
+    // [GoodCode][BLK-12] CountQuotedLines 에서 호출하는 private 메서드
+    private bool IsQuoteLine(string line)
+    {
+        return line.TrimStart().StartsWith(_quoteMark);
+    }
+}

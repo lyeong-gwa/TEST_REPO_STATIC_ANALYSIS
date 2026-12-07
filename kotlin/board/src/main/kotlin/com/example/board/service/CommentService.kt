@@ -27,8 +27,8 @@ class CommentService(private val repo: CommentRepository, private val posts: Pos
     }
 
     fun sameAuthor(authorId: Long, otherId: Long): Boolean {
-        // [BadCode][STY-10][CTL-05] 같은 값끼리 비교 (항상 참)
-        return authorId == authorId
+        // [GoodCode][STY-10][CTL-05] 두 댓글의 작성자를 비교
+        return authorId == otherId
     }
 
     fun hasComments(postId: Long): Boolean {

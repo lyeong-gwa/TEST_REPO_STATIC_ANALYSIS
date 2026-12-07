@@ -64,3 +64,10 @@ def top_posts(posts):
 
 def page_links(current, last):
     """현재 쪽을 중심으로 이동 가능한 쪽 번호 목록을 만든다."""
+    # [GoodCode][TYP-09] 상수 값을 그대로 사용함
+    first = max(1, current - PAGE_SPAN)
+    return list(range(first, min(last, current + 1) + 1))
+
+
+def bonus_score(post):
+    """가중치를 반영한 보너스 점수를 계산한다."""

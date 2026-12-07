@@ -39,3 +39,7 @@ export function registerMemberAdminApp(): void {
     });
   }
   MemberHistoryCtrl.$inject = ['$scope', '$http'];
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성을 지정
+  angular.module('memberApp2').controller('MemberHistoryCtrl', MemberHistoryCtrl);
+}

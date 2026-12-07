@@ -25,8 +25,8 @@ class AuditService {
     fun line(user: String, action: String, at: Long): String {
         val out = StringWriter()
         val writer = PrintWriter(out)
-        // [BadCode][STR-09] 형식 문자열의 자리표시자보다 인자가 적음
-        writer.printf("%s %s %d", user, action)
+        // [GoodCode][STR-09] 자리표시자 수에 맞게 인자 전달
+        writer.printf("%s %s %d", user, action, at)
         writer.flush()
         return out.toString()
     }

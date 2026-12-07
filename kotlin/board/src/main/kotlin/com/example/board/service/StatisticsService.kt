@@ -110,8 +110,8 @@ class StatisticsService {
 
     fun countPositive(values: List<Int>): Int {
         var count = 0
-        // [BadCode][CTL-10] 사용하지 않는 라벨
-        positives@ for (value in values) {
+        // [GoodCode][CTL-10] 사용하지 않는 라벨 제거
+        for (value in values) {
             if (value > 0) count++
         }
         return count

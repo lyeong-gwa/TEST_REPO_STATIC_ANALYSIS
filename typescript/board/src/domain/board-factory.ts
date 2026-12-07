@@ -17,8 +17,8 @@ export interface NoticeFactory {
 }
 
 export interface BookmarkFactory {
-  // [BadCode][OOP-31] 인터페이스의 constructor 는 생성자 선언이 아니라 같은 이름의 일반 메서드 선언
-  constructor(postId: number): Bookmark;
+  // [GoodCode][OOP-31] 생성자 시그니처는 new 로 선언
+  new (postId: number): Bookmark;
 }
 
 export interface TagFactory {

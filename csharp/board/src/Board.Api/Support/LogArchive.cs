@@ -81,3 +81,8 @@ public sealed class ArchiveLoader
         catch (InvalidOperationException ex)
         {
             _failures.Add(ex.Message);
+            // [GoodCode][EXC-21] throw 로 원본 스택 트레이스 유지
+            throw;
+        }
+    }
+}

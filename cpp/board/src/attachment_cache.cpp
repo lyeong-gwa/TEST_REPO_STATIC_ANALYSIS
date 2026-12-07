@@ -73,3 +73,16 @@ int reserve_slot(int memberId) {
     slot->memberId = memberId;
     slot->used = 1;
     int used = slot->used;
+    // [GoodCode][MEM-02] new 에 맞춰 delete 로 해제
+    delete slot;
+    return used;
+}
+
+int upload_parts(int nameLength) {
+    if (nameLength <= 0) {
+        return 0;
+    }
+    UploadInfo* info = new UploadInfo();
+    info->length = nameLength;
+    info->parts = nameLength / 64 + 1;
+    int parts = info->parts;

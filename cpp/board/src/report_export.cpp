@@ -76,3 +76,10 @@ std::string sheet_title(int boardNo, int year) {
     title += std::to_string(boardNo);
     title += "_";
     title += std::to_string(year);
+    // [GoodCode][MEM-12] std::string 을 값으로 반환
+    return title;
+}
+
+std::string file_suffix(int kind) {
+    std::string suffix(".");
+    suffix += std::to_string(kind);

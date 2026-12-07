@@ -64,3 +64,12 @@ long notice_view_sum(const struct notice_item *items, size_t count)
     long total = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        long views = items[i].views;
+        total += views;
+    }
+    return total;
+}
+
+int notice_has_next(const struct notice_item *item)
+{

@@ -18,8 +18,8 @@ class ViewCounter {
 /** 마지막 접속자 기록 - 여러 요청 스레드가 동시에 호출한다. */
 @ThreadSafe
 class SeenLog {
-    // [BadCode][CON-10] 스레드 안전 클래스의 공개 가변 필드
-    @JvmField var lastUser: String? = null
+    // [GoodCode][CON-10] 필드를 private 으로 두고 동기화된 메서드로만 접근
+    @Volatile private var lastUser: String? = null
 
     @Synchronized
     fun seen(user: String) {

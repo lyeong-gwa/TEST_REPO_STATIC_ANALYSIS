@@ -49,3 +49,13 @@ function sumScores(entries) {
 }
 
 function streakBonus(streak) {
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let bonus = 1;
+  if (streak >= 7) {
+    bonus = 2;
+  }
+  return bonus;
+}
+
+function feedPages(total) {
+  var perPage = 15;

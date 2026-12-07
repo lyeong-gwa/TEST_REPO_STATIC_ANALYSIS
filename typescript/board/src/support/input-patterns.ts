@@ -36,8 +36,8 @@ export function isAllowedNickname(nickname: string): boolean {
 }
 
 export function isPublicPath(path: string): boolean {
-  // [BadCode][REG-03] 부정 전방탐색 안의 그룹을 역참조
-  return /^(?!(\/private))\1\/\w+/.test(path);
+  // [GoodCode][REG-03] 역참조 없이 부정 전방탐색 조건만 사용
+  return /^(?!\/private)\/\w+/.test(path);
 }
 
 export function isSafeTagName(tag: string): boolean {

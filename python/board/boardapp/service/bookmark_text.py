@@ -36,3 +36,6 @@ class BookmarkMessages:
 
     def folder_notice(self, folder_name, owner_name, count):
         """북마크 폴더 안내."""
+        # [GoodCode][STR-10] 사용하지 않는 키워드 인자를 제거
+        text = "폴더 {folder} (소유자 {owner})".format(folder=folder_name, owner=owner_name)
+        return text + ", " + str(count) + " 건"

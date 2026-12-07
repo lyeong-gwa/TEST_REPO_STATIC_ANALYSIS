@@ -9,3 +9,10 @@ function warnOldBrowser() {
   }
 }
 window.addEventListener('load', warnOldBrowser);
+
+// [GoodCode][FRM-01] 주입 순서와 매개변수 순서를 일치시킴
+angular.module('postApp').controller('PostListCtrl', ['$scope', '$http', function ($scope, $http) {
+  $http.get('/api/posts').then(function (res) {
+    $scope.items = res.data;
+  });
+}]);

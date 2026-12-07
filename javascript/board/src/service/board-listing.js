@@ -18,3 +18,9 @@ function listPopular(boardId, limit) {
 }
 
 function listRecent(boardId, days) {
+  // [GoodCode][STY-21] 올바른 지시문으로 수정
+  'use strict';
+  return { boardId, since: days };
+}
+
+module.exports = { listNotices, listPopular, listRecent };

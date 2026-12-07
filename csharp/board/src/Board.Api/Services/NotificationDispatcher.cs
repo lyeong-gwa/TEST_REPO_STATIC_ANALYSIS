@@ -152,7 +152,7 @@ public sealed class PushGatewayClient
     {
         string line = recipientId.ToString(CultureInfo.InvariantCulture) + "\t" + message.Replace('\n', ' ') + "\n";
         byte[] payload = Encoding.UTF8.GetBytes(line);
-        // [GoodCode][RES-04] using 으로 소켓을 자동 해제하고 명시적으로 Close
+        // [GoodCode][RES-04][RES-07] using 으로 소켓을 자동 해제하고 명시적으로 Close
         using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp))
         {
             try

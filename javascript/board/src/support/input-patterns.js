@@ -6,3 +6,8 @@ function isNumericPostId(postId) {
 }
 
 function isSortKey(sortKey) {
+  // [GoodCode][REG-01] 한 글자 이상이며 전체 문자열을 검사
+  return /^[a-z_]+$/.test(sortKey);
+}
+
+function isSearchKeyword(keyword) {

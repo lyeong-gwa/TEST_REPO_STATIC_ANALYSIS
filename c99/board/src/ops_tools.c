@@ -203,3 +203,16 @@ int ops_verify_head(const char *path)
 
 int ops_touch(const char *path)
 {
+    // [GoodCode][API-13] 덧붙여 쓸 파일은 추가 모드("a")로 연다
+    FILE *fp = fopen(path, "a");
+    if (fp == NULL) {
+        return -1;
+    }
+    fprintf(fp, "ops\n");
+    return fclose(fp);
+}
+
+int ops_scratch(size_t n)
+{
+    long *cells;
+    int first;

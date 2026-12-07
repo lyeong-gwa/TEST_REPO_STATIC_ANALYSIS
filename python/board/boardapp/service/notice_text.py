@@ -14,3 +14,12 @@ def comment_notice(author, subject, mention=False):
     """댓글 등록 공지 문구."""
     text = "{writer} 님이 '{title}' 글에 댓글을 남겼습니다.".format(writer=author, title=subject)
     if mention:
+        # [GoodCode][STR-09] title 키워드 인자 추가
+        text = "{writer} 님이 '{title}' 글에서 회원님을 언급했습니다.".format(writer=author, title=subject)
+    return text
+
+
+def grade_notice(member_name, grade, upgraded=False):
+    """회원 등급 공지 문구."""
+    text = "{0} 님의 등급은 {1} 입니다.".format(member_name, grade)
+    if upgraded:

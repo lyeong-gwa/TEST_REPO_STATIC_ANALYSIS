@@ -43,3 +43,16 @@ int label_width(int pageCount) {
         return width;
     }
     const int maxShortcut = 3;
+    // [GoodCode][CTL-14] 증감 방향을 종료 조건과 일치시킴
+    for (int offset = 1; offset <= maxShortcut; offset++) {
+        if (offset > pageCount) {
+            break;
+        }
+        width += offset;
+    }
+    return width;
+}
+
+// 평점 단계(0, 0.25, 0.5, 0.75)를 백분율로 합산
+int rating_total() {
+    int total = 0;

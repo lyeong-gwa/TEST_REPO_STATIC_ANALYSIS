@@ -32,3 +32,15 @@ angular.module('attachApp').config(['$httpProvider', function ($httpProvider) {
 angular.module('attachApp').controller('AttachLimitCtrl', ['$scope', '$http', function ($scope, $http) {
   $scope.timeout = $http.defaults.timeout;
 }]);
+
+// [GoodCode][FRM-05] 명시적 주입 배열 사용
+angular.module('attachApp').controller('AttachDetailCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.load = function (id) {
+    $http.get('/api/attachments/' + id).then(function (res) {
+      $scope.detail = res.data;
+    });
+  };
+}]);
+
+(function () {
+  angular.module('attachApp2', []);

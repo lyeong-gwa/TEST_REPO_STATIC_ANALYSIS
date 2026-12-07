@@ -244,3 +244,26 @@ std::string first_open_summary(const std::vector<Report>& reports) {
 
 std::string reporter_label(MemberRole role) {
     char label[32];
+    // [GoodCode][COL-28] 함수가 요구하는 크기(32)로 배열 선언
+    permission::role_label(label, role);
+    return std::string(label);
+}
+
+const char* sanction_name(const Report& report) {
+    int level = report.escalation == ESCALATE_NONE ? 1 : 2;
+    if (level == 1) {
+        return "warning";
+    }
+    return "suspension";
+}
+
+char* copy_evidence(const std::string& text) {
+    char* copy = static_cast<char*>(std::malloc((text.size() + 1) * sizeof(char)));
+    if (copy == nullptr) {
+        return nullptr;
+    }
+    std::memcpy(copy, text.c_str(), text.size() + 1);
+    return copy;
+}
+
+void release_evidence(char* evidence) {

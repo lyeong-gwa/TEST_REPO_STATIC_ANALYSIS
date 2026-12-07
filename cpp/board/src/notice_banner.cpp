@@ -26,3 +26,10 @@ BannerInfo flatten(PinnedBannerInfo pinned) {
 std::string latest_text(long postId, const std::string& text) {
     BannerInfo latest;
     PinnedBannerInfo candidate = make_pinned(postId, text, 7);
+    // [GoodCode][OOP-61] 필요한 필드를 직접 복사해 슬라이싱을 피함
+    latest.postId = candidate.postId;
+    latest.text = candidate.text;
+    return latest.text;
+}
+
+void BannerList::show(PinnedBannerInfo pinned) {

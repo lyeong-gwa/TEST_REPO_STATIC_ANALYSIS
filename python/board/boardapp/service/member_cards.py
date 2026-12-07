@@ -61,3 +61,9 @@ def greeting_of(member, at_hour):
 
 def simple_card(member):
     """별명 없이 번호만 쓰는 간단한 카드를 만든다."""
+    # [GoodCode][FUN-10] __init__ 과 같은 개수의 인자를 넘김
+    return MemberCard(member["id"], member["nickname"])
+
+
+def plain_badge(grade):
+    """등급 코드만으로 배지를 만든다."""

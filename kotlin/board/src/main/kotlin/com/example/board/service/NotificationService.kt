@@ -24,8 +24,8 @@ class NotificationService(private val repo: NotificationRepository) {
 
     /** 운영 중 발송 현황을 콘솔에 남긴다. */
     fun printStatus(memberId: Long) {
-        // [BadCode][API-01] 로거 대신 System.out 사용
-        System.out.println("inbox size of " + memberId + ": " + inbox(memberId).size)
+        // [GoodCode][API-01] 로거 사용
+        log.info("inbox size of " + memberId + ": " + inbox(memberId).size)
     }
 
     /** 즉시 발송이 필요한 알림을 별도 스레드에서 처리한다. */

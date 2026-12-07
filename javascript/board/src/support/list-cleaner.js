@@ -14,3 +14,14 @@ function purgeClosedPosts(posts) {
 function dropReadNotifications(notifications) {
   for (let idx = 0; idx < notifications.length; idx++) {
     if (notifications[idx].read) {
+      // [GoodCode][COL-18] 읽은 알림을 지운 뒤 인덱스를 되돌림
+      notifications.splice(idx, 1);
+      idx--;
+    }
+  }
+  return notifications;
+}
+
+function removeBlankTags(tags) {
+  for (let n = 0; n < tags.length; n++) {
+    if (tags[n].trim() === '') {

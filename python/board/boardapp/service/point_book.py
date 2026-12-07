@@ -48,3 +48,8 @@ class PointHistory:
     def total(self):
         """적립 합계."""
         return sum(self.rows)
+
+    # [GoodCode][OOP-51] 규정된 시그니처 __len__(self)
+    def __len__(self):
+        """내역 건수."""
+        return len(self.rows)

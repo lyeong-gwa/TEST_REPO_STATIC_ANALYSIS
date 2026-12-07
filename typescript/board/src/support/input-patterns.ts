@@ -26,8 +26,8 @@ export function hasRepeatedDigit(phone: string): boolean {
 }
 
 export function hasDoubleSpace(title: string): boolean {
-  // [BadCode][REG-02] 역참조가 캡처 그룹보다 앞에 있음
-  return /\1(\s)/.test(title);
+  // [GoodCode][REG-02] 캡처 그룹 뒤에 역참조 배치
+  return /(\s)\1/.test(title);
 }
 
 export function isAllowedNickname(nickname: string): boolean {

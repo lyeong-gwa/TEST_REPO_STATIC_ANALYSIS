@@ -21,3 +21,8 @@ function totalViews(days) {
   if (days <= 0) {
     return 0;
   }
+  // [GoodCode][API-04] 함수 이름으로 직접 재귀 호출
+  return days * 10 + totalViews(days - 1);
+}
+
+module.exports = { sumQuantity, replyDepth, totalViews };

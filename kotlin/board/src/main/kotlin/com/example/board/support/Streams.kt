@@ -42,7 +42,6 @@ class LimitedOutputStream(private val target: OutputStream, private val limit: I
 }
 
 /** 쓴 내용의 체크섬을 계산한다. */
-// [BadCode][RES-03] write(int) 만 구현하여 배열 쓰기가 바이트마다 호출됨
 class ChecksumOutputStream(private val target: OutputStream) : OutputStream() {
     var sum = 0
         private set
@@ -50,6 +49,14 @@ class ChecksumOutputStream(private val target: OutputStream) : OutputStream() {
     override fun write(b: Int) {
         sum = sum * 31 + b
         target.write(b)
+    }
+
+    // [GoodCode][RES-03] 배열 단위 write 도 구현
+    override fun write(b: ByteArray, off: Int, len: Int) {
+        for (i in off until off + len) {
+            sum = sum * 31 + b[i]
+        }
+        target.write(b, off, len)
     }
 }
 

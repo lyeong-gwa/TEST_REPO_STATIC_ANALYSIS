@@ -91,3 +91,15 @@ void inquiry_clear(struct inquiry *item)
     free(item->answer);
     item->answer = NULL;
 }
+
+// [GoodCode][FUN-18] const 포인터로 전달
+int inquiry_reply_length(const struct comment *reply)
+{
+    return (int)strlen(reply->content);
+}
+
+int inquiry_set_title(char *dest, size_t cap, const char *title)
+{
+    if (strlen(title) >= cap) {
+        return -1;
+    }

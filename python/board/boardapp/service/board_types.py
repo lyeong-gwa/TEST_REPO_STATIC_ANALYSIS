@@ -175,3 +175,13 @@ class CommentEditor:
 
 class LockedCommentEditor(CommentEditor):
     """잠긴 댓글 수정 처리."""
+
+    # [GoodCode][OOP-40] 상위 메서드와 같은 인자를 받음
+    def edit(self, text):
+        """잠긴 댓글 수정 시도 문구를 만든다."""
+        return "locked " + text
+
+
+def edit_locked():
+    """잠긴 댓글을 고쳐 본다."""
+    return LockedCommentEditor().edit("새 내용")

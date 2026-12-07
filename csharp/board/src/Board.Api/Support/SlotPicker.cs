@@ -34,3 +34,13 @@ public sealed class SlotPicker
 
     public string? Banner(int index)
     {
+        // [GoodCode][COL-15] Length 보다 작은 인덱스만 허용
+        if (index < _bannerSlots.Length)
+        {
+            return _bannerSlots[index];
+        }
+        return null;
+    }
+
+    public int Popup(int index)
+    {

@@ -1,8 +1,8 @@
 // 목록 페이징과 정렬 파라미터 해석
 export function parsePage(raw: string, fallback: number): number {
   const value = Number.parseInt(raw, 10);
-  // [BadCode][TYP-05] NaN 과 직접 비교 (항상 false)
-  if (value === NaN) {
+  // [GoodCode][TYP-05] Number.isNaN 으로 검사
+  if (Number.isNaN(value)) {
     return fallback;
   }
   return value > 0 ? value : fallback;

@@ -149,3 +149,23 @@ int UploadSession::percent() const {
 }
 
 PreviewCache::PreviewCache(int capacity) : capacity_(capacity), codes_(0) {
+    // [GoodCode][RES-09] 생성자에서 할당한 번호 배열 (소멸자에서 delete[] 로 해제)
+    codes_ = new int[capacity]();
+}
+
+PreviewCache::~PreviewCache() {
+    delete[] codes_;
+}
+
+void PreviewCache::put(int index, int code) {
+    if (index >= 0 && index < capacity_) {
+        codes_[index] = code;
+    }
+}
+
+int PreviewCache::get(int index) const {
+    return index >= 0 && index < capacity_ ? codes_[index] : 0;
+}
+
+}  // namespace attachment_cache
+}  // namespace board

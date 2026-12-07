@@ -17,3 +17,8 @@ export interface NoticeFactory {
 }
 
 export interface BookmarkFactory {
+  // [GoodCode][OOP-31] 생성자 시그니처는 new 로 선언
+  new (postId: number): Bookmark;
+}
+
+export interface TagFactory {

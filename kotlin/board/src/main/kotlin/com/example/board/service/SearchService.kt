@@ -93,12 +93,6 @@ class SearchService(private val posts: PostRepository) {
     }
 }
 
-private class SearchStamp {
-    fun same(at: Long): Long = at
-}
-
+// [GoodCode][BLK-15] 사용하지 않는 private 클래스 제거
 /** 검색 기록 한 건을 문자열로 만든다. */
-fun stampLine(keyword: String, at: Long): String {
-    // [GoodCode][BLK-15] private 클래스를 실제로 사용
-    return keyword + "@" + SearchStamp().same(at)
-}
+fun stampLine(keyword: String, at: Long): String = keyword + "@" + at

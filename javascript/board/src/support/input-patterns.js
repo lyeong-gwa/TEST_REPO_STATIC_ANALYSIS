@@ -11,3 +11,8 @@ function isSortKey(sortKey) {
 }
 
 function isSearchKeyword(keyword) {
+  // [GoodCode][REG-01] 한 글자 이상이며 전체 문자열을 검사
+  return /^[a-z가-힣]+$/i.test(keyword);
+}
+
+function hasRepeatedChar(userId) {

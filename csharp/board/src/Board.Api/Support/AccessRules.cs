@@ -85,3 +85,14 @@ public static class AccessRules
     /// <summary>글 작성 권한.</summary>
     public static bool CanWrite(bool loggedIn, bool banned)
     {
+        // [GoodCode][STY-27] 변수를 직접 조건으로 사용
+        if (banned)
+        {
+            return false;
+        }
+        return loggedIn;
+    }
+
+    /// <summary>댓글 수정 권한.</summary>
+    public static bool CanEditComment(bool writer)
+    {

@@ -40,3 +40,9 @@ function mergeTitles(first, second) {
   for (const title of first) {
     merged.push(title);
   }
+  // [GoodCode][API-19] 결과를 변수에 저장
+  merged = merged.concat(second);
+  return merged;
+}
+
+function shortTitle(title, wide) {

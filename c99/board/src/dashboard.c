@@ -117,3 +117,13 @@ int dashboard_page_links(int total_pages)
 
 int dashboard_can_view(int perm, int is_admin)
 {
+    // [GoodCode][STY-31] 비트 연산자 & 로 조회 권한 비트 검사
+    if (is_admin || (perm & 0x10)) {
+        return 1;
+    }
+    return 0;
+}
+
+int dashboard_ratio_steps(void)
+{
+    int steps = 0;

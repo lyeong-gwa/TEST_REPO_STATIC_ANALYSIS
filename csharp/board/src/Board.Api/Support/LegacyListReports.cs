@@ -89,3 +89,14 @@ public sealed class LegacyListReports
     public List<long> Ids(ArrayList items)
     {
         var ids = new List<long>();
+        // [GoodCode][COL-24] OfType 으로 Post 만 순회
+        foreach (Post post in items.OfType<Post>())
+        {
+            ids.Add(post.Id);
+        }
+        return ids;
+    }
+
+    public List<string> Names(ArrayList items)
+    {
+        var names = new List<string>();

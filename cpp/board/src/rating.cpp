@@ -140,3 +140,15 @@ bool is_featured(const Review& review, int likes, bool verified, bool pinned) {
     bool byStars = top && verified && review.stars() == kMaxStars;
     return byLikes || byBadge || byStars;
 }
+
+// [GoodCode][FUN-17] 항목별 판단은 위의 도우미 함수로 분리하고 여기서는 조합만 한다
+std::string describe_review(const Review& review) {
+    std::string text;
+    text.append(grade_text(review.grade));
+    text.append(" / ").append(source_text(review.source));
+    text.append(" / ").append(state_text(review.state));
+    text.append(" / ").append(badge_text(review.badge));
+    return text;
+}
+
+void hide_review(Review& review) {

@@ -6,8 +6,8 @@ export const PERM_DELETE = 4;
 export function packPermission(role: string): number {
   let flags = 0;
   if (role === 'admin') {
-    // [BadCode][NUM-07] 시프트 횟수 40 이 31 을 초과 (실제로는 40 % 32 = 8 로 처리됨)
-    flags |= 1 << 40;
+    // [GoodCode][NUM-07] 시프트 횟수를 0~31 범위로 제한
+    flags |= 1 << 8;
   } else if (role === 'owner') {
     // [BadCode][NUM-07] 시프트 횟수 36 이 31 을 초과 (실제로는 36 % 32 = 4 로 처리됨)
     flags |= 1 << 36;

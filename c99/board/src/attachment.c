@@ -5,9 +5,9 @@
 #include <string.h>
 #include <time.h>
 
-#include "board/attachment.h"
-#include "board/post.h"
-#include "board/text.h"
+#include "../include/board/attachment.h"
+#include "../include/board/post.h"
+#include "../include/board/text.h"
 
 #define ATTACHMENT_TYPE_COUNT 7
 #define ATTACHMENT_PATH_CAP (BOARD_PATH_MAX + BOARD_FILE_NAME_MAX + 2)

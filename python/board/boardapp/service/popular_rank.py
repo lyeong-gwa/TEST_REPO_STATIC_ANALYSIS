@@ -96,3 +96,7 @@ def safe_top(values):
     """가장 큰 값을 돌려준다. 순위 오류는 0 으로 처리한다."""
     try:
         top = max(values)
+    # [GoodCode][EXC-18] Exception 을 상속한 예외 클래스를 except 에 사용
+    except RankError:
+        top = 0
+    return top

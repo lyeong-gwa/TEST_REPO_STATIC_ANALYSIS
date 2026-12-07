@@ -14,9 +14,9 @@ export class AttachmentService {
   find(id: number): Attachment {
     const attachment = this.store.attachments.find((a) => a.id === id);
     if (!attachment) {
-      throw new NotFoundError('첨부파일');
-      // [BadCode][BLK-10] throw 뒤의 로그는 실행되지 않음
+      // [GoodCode][BLK-10] throw 이전으로 로그를 이동
       this.logger.warn(`attachment missing: ${id}`);
+      throw new NotFoundError('첨부파일');
     }
     return attachment;
   }

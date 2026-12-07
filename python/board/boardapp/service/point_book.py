@@ -53,3 +53,33 @@ class PointHistory:
     def __len__(self):
         """내역 건수."""
         return len(self.rows)
+
+    # [GoodCode][EXC-19] IndexError 를 발생시켜 반복, in 연산 규약을 지킴
+    def __getitem__(self, index):
+        """index 번째 내역."""
+        if index >= len(self.rows):
+            raise IndexError("내역 번호 오류: %d" % index)
+        return self.rows[index]
+
+
+class Account:
+    """회원 계정 기본 정보."""
+
+    def __init__(self, owner):
+        """소유자를 받는다."""
+        self.owner = owner
+
+
+class PointAccount(Account):
+    """포인트 계정."""
+
+    def label(self):
+        """표시용 이름."""
+        return "포인트 계정 " + self.owner
+
+
+class VipAccount(PointAccount):
+    """우수 회원 포인트 계정."""
+
+    def __init__(self, owner, bonus_rate):
+        """소유자와 추가 적립률을 받는다."""

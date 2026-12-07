@@ -8,8 +8,7 @@ export function clampPage(page: number, lastPage: number): number {
 }
 
 export function safeLimit(limit: number, maxLimit: number): number {
-  // [GoodCode][STY-06] 보정한 값을 대입 (정수 변환)
-  limit = Math.trunc(limit);
+  // [GoodCode][STY-06] 의미 없는 자기 대입을 삭제
   if (limit < 1) {
     return 1;
   }

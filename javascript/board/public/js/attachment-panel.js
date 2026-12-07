@@ -44,3 +44,21 @@ angular.module('attachApp').controller('AttachDetailCtrl', ['$scope', '$http', f
 
 (function () {
   angular.module('attachApp2', []);
+
+  // [GoodCode][FRM-06] $inject 한 곳에서만 의존성 지정
+  function AttachHistoryCtrl($scope, $http) {
+    $http.get('/api/attachments/history').then(function (res) {
+      $scope.history = res.data;
+    });
+  }
+  AttachHistoryCtrl.$inject = ['$scope', '$http'];
+
+  angular.module('attachApp2').controller('AttachHistoryCtrl', AttachHistoryCtrl);
+})();
+
+function closeNotice() {
+  document.getElementById('notice').style.display = 'none';
+}
+
+function showNotice(message) {
+  document.getElementById('notice').textContent = message;

@@ -7,3 +7,9 @@ function summarizePost(post) {
 }
 
 function summarizeComment(comment) {
+  // [GoodCode][DCL-08] 변수명이 겹치지 않도록 분리
+  var { author, writer: replier } = comment;
+  return `${author} -> ${replier}`;
+}
+
+function summarizeAttachment(file) {

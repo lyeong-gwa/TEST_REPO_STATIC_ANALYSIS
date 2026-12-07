@@ -33,11 +33,11 @@ export function topPosts(posts: Post[], legacy: boolean): Post[] {
 }
 
 export function recentComments(comments: Comment[], legacy: boolean): Comment[] {
+  // [GoodCode][DCL-06] size 를 사용하기 전에 먼저 선언
+  let size = Math.min(comments.length, 20);
   if (legacy) {
-    // [BadCode][DCL-06] size 가 선언되기 전에 접근 (TDZ)
     return comments.slice(size);
   }
-  let size = Math.min(comments.length, 20);
   return comments.slice(-size);
 }
 

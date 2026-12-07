@@ -66,3 +66,8 @@ function extractComment(line) {
 }
 
 function isHashOnly(line) {
+  // [GoodCode][REG-05] 모든 문자를 의미하는 [\s\S] 사용
+  return /^#[\s\S]*$/.test(line);
+}
+
+function hasQuotedPart(text) {

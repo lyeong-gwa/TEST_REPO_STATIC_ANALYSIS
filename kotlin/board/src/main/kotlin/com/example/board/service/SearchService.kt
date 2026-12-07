@@ -31,8 +31,12 @@ class SearchService(private val posts: PostRepository) {
 
     /** 검색 결과 페이지 크기 파라미터. */
     fun parseLimit(raw: String): Int {
-        // [BadCode][EXC-04] NumberFormatException 을 잡지 않는 parseInt
-        return Integer.parseInt(raw)
+        // [GoodCode][EXC-04] NumberFormatException 을 잡아 기본값으로 대체
+        return try {
+            Integer.parseInt(raw)
+        } catch (e: NumberFormatException) {
+            20
+        }
     }
 
     fun scoreLine(scores: IntArray): String {

@@ -1,6 +1,6 @@
 const express = require('express');
 const { requireMember } = require('../middleware/auth');
-// [GoodCode][BLK-11] 쓰지 않는 모듈을 변수에 담지 않음
+// [GoodCode][BLK-11][BLK-17] 쓰지 않는 모듈을 변수에 담지 않음
 const { parseId, toCommentResponse, toCommentThread } = require('../http-helpers');
 
 function commentRouter(container) {

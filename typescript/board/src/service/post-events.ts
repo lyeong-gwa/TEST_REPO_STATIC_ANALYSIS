@@ -64,8 +64,8 @@ export function eventLabels(type: string): string[] {
       break;
     case 'REPORT':
       labels.push('신고');
-    // [BadCode][CTL-11] case 키워드가 빠진 LIKE 는 일반 레이블 (REPORT 에서 흘러내림)
-    LIKE:
+    // [GoodCode][CTL-11] case 키워드로 수정
+    case 'LIKE':
       labels.push('좋아요');
       break;
     default:

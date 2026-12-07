@@ -26,3 +26,10 @@ function mirrorAttachment(source, target) {
   const reader = fs.createReadStream(source);
   const writer = fs.createWriteStream(target);
   writer.on('error', error => logger.error('미러 쓰기 실패', { target, message: error.message }));
+  // [GoodCode][EXC-13] 원본 스트림에도 error 핸들러 등록
+  reader.on('error', error => logger.error('미러 읽기 실패', { source, message: error.message }));
+  reader.pipe(writer);
+  return writer;
+}
+
+module.exports = { copyAttachment, archiveAttachment, mirrorAttachment };

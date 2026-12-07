@@ -259,3 +259,23 @@ class PinnedMemberAccount(PinnedAccount):
 
 class PinnedPortalAccount(PinnedBoardAccount, PinnedMemberAccount):
     """게시판과 회원 계정을 함께 쓰는 고정글 계정."""
+
+    # [GoodCode][OOP-47] super() 로 MRO 에 따라 한 번씩만 호출함
+    def __init__(self):
+        """상속 체인을 따라 초기화한다."""
+        super().__init__()
+
+
+class PinnedLevel:
+    """고정글 등급 디스크립터."""
+
+    def __init__(self, name):
+        """저장할 속성 이름을 정한다."""
+        self.name = name
+
+    def __get__(self, instance, owner):
+        """저장된 등급을 돌려준다."""
+        return instance.__dict__[self.name]
+
+    def __set__(self, instance, value):
+        """등급을 저장한다."""

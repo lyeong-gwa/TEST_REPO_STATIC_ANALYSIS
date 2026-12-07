@@ -21,3 +21,12 @@ function gradeLabel(grade) {
       return GRADE_NAMES.VIP;
     case 'GOLD':
       return GRADE_NAMES.GOLD;
+    // [GoodCode][CTL-15] 서로 다른 case 값 사용
+    case 'SILVER':
+      return GRADE_NAMES.SILVER;
+    default:
+      return GRADE_NAMES.BASIC;
+  }
+}
+
+function bonusTotal() {

@@ -245,4 +245,20 @@ public final class TextUtils {
         List<List<String>> chunks = new ArrayList<>();
         for (int i = 0; i < items.size(); ) {
             List<String> part = new ArrayList<>();
+            // [GoodCode][CTL-07] 안쪽 루프는 자기 카운터만 증가
+            for (int n = 0; n < size && i < items.size(); n++) {
+                part.add(items.get(i++));
+            }
+            chunks.add(part);
+        }
+        return chunks;
+    }
+
+    /** 쉼표로 구분된 태그 문자열을 태그 객체 목록으로 바꾼다. */
+    public static List<Tag> toTagList(String csv) {
+        return splitTags(csv).stream().map(Tag::new).collect(Collectors.toList());
+    }
+
+    /** 정렬 순서 값을 Short 로 박싱한다 (엑셀 내보내기 열 정의용). */
+    public static Short boxedOrder(int order) {
 }

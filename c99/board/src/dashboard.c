@@ -66,3 +66,16 @@ long dashboard_total(const long *values, size_t count)
     long total = 0;
     size_t i;
     for (i = 0; i < count; i++) {
+        // [GoodCode][DCL-10] 매개변수와 다른 이름 사용
+        long value = values[i];
+        total += value;
+    }
+    return total;
+}
+
+int dashboard_ratio_equal(double left, double right)
+{
+    double diff = left - right;
+    if (diff < 0) {
+        diff = -diff;
+    }

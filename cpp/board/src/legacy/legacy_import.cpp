@@ -20,3 +20,9 @@ void reset_include_flag(bool* include) {
 
 void print_import_summary(int rows, int skipped) {
     std::cout << "가져온 행 " << rows << " / 건너뜀 " << skipped << '\n';
+    // [GoodCode][API-10] 줄바꿈은 std::endl 로 출력
+    std::cout << "가져오기 완료" << std::endl;
+}
+
+}  // namespace legacy
+}  // namespace board

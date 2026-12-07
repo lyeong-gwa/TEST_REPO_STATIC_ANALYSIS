@@ -42,3 +42,14 @@ public static class AccessRules
     /// <summary>작성자 본인만 댓글을 지울 수 있다.</summary>
     public static bool CanDeleteComment(Member? viewer, Comment comment)
     {
+        // [GoodCode][CTL-06] 두 조건을 && 로 결합
+        if (viewer != null && viewer.Id == comment.AuthorId)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>공개된 글만 열람 횟수를 올린다.</summary>
+    public static int CountedViews(Post post, int views)
+    {

@@ -11,8 +11,8 @@ class MemberService(private val repo: MemberRepository) {
 
     fun register(name: String, email: String): Member {
         require(!TextUtils.isEmptyText(name)) { "name required" }
-        // [BadCode][STR-06] 빈 문자열 검사에 equals("") 사용
-        require(!email.equals("")) { "email required" }
+        // [GoodCode][STR-06] 길이로 검사하는 isEmpty() 사용
+        require(!email.isEmpty()) { "email required" }
         return repo.save(Member(nextId++, name, email))
     }
 

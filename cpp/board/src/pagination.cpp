@@ -70,3 +70,14 @@ bool is_same_ratio(double a, double b) {
 }
 
 bool is_last_page(PageLink* link) {
+    // [GoodCode][NUL-05] 필드 값을 검사
+    if (link->next == 0) {
+        return true;
+    }
+    return false;
+}
+
+int count_visible_replies(const int* replyCounts, int n) {
+    int found = 0;
+    int visible = 0;
+    for (int i = 0; i < n; ++i) {

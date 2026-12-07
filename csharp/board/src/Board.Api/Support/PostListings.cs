@@ -32,3 +32,10 @@ public static class PostListings
     /// <summary>제목 목록을 복사한다.</summary>
     public static List<string> TitleList(IEnumerable<string> titles)
     {
+        // [GoodCode][COL-27] Select 없이 ToList 만 호출
+        return titles.ToList();
+    }
+
+    /// <summary>글 번호 목록을 복사한다.</summary>
+    public static List<long> IdList(IEnumerable<long> ids)
+    {

@@ -21,3 +21,10 @@ function bookmarkLabel(entry, formatter = formatTitle) {
 function bookmarkTooltip(entry, formatter = formatAddedAt) {
   return formatter(entry.addedAt) || formatAddedAt(entry.addedAt);
 }
+
+// [GoodCode][FUN-06] 기본 매개변수가 참조하는 formatCount 를 바깥 범위로 이동
+function bookmarkBadge(entry, formatter = formatCount) {
+  return formatter(entry.comments) || formatCount(entry.comments);
+}
+
+class BookmarkFormatter {

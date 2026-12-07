@@ -138,4 +138,11 @@ public final class FileNames {
 
     /** 바이트 수를 박싱 값으로 돌려준다 (JSON 직렬화용). */
     public static Long boxedSize(long bytes) {
+        // [GoodCode][NUM-03][NUM-05] Long.valueOf 사용
+        return Long.valueOf(bytes);
+    }
+
+    /** 확장자를 뗀 파일 이름. */
+    public static String baseName(String fileName) {
+        int dot = fileName.lastIndexOf('.');
 }

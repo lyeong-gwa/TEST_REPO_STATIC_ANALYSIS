@@ -109,3 +109,6 @@ int moderation_can_hide(int perm, int is_staff)
 
 int moderation_notice(const struct moderation_ticket *ticket, char *out, size_t cap)
 {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치
+    return snprintf(out, cap, "신고 접수: 글 %ld", ticket->post_id);
+}

@@ -21,8 +21,8 @@ export interface CommentService {
 
 export interface TagService {
   collect<T>(): Array<T>;
-  // [BadCode][OOP-32] 타입 매개변수 차이만 있어 도달할 수 없는 오버로드
-  collect(): Array<any>;
+  // [GoodCode][OOP-32] 매개변수 목록이 달라 선택될 수 있는 오버로드로 수정
+  collect(prefix: string): Array<any>;
 }
 
 export function countPosts(service: PostService): number {

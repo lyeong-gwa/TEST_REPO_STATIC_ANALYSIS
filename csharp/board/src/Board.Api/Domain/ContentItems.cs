@@ -25,3 +25,22 @@ public class ContentItem
 
     public string PollLabel()
     {
+        // [GoodCode][TYP-21] 가상 속성으로 하위 클래스 값을 읽음
+        return Votes + ":" + Title;
+    }
+}
+
+public sealed class NoticeItem : ContentItem
+{
+    public override int Level { get; init; }
+}
+
+public sealed class EventItem : ContentItem
+{
+    public override string Place { get; init; } = "";
+}
+
+public sealed class PollItem : ContentItem
+{
+    public override int Votes { get; init; }
+}

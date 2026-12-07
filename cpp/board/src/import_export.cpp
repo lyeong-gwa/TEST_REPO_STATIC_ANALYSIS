@@ -272,3 +272,12 @@ std::string numbered_line(int number, const char* prefix) {
 
 long parse_hex_id(const char* digits) {
     char* end = nullptr;
+    // [GoodCode][API-09] 16 진수로 해석
+    long value = std::strtol(digits, &end, 16);
+    if (end == digits) {
+        return 0;
+    }
+    return value;
+}
+
+void clear_row_buffer(char* buffer, std::size_t length) {

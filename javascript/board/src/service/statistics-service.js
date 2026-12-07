@@ -74,7 +74,6 @@ class StatisticsService {
 
   summary(now) {
     const current = now || Date.now();
-    // [GoodCode][BLK-11] 쓰지 않는 시작 시각 변수를 두지 않음
     const posts = this.posts.findAll();
     const comments = this.comments.findAll(comment => !comment.deleted);
     const visible = posts.filter(post => post.status === PostStatus.PUBLISHED);

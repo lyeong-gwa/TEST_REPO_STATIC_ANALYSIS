@@ -23,3 +23,12 @@ angular.module('memberApp').controller('MemberEditCtrl', ['$http', '$scope', fun
     $http.post('/api/admin/members', item);
   };
 }]);
+
+// [GoodCode][FRM-04] provider 는 config 에서 주입하고 컨트롤러는 서비스만 주입
+angular.module('memberApp').config(['$httpProvider', function ($httpProvider) {
+  $httpProvider.defaults.timeout = 5000;
+}]);
+
+angular.module('memberApp').controller('MemberLimitCtrl', ['$scope', '$http', function ($scope, $http) {
+  $scope.timeout = $http.defaults.timeout;
+}]);

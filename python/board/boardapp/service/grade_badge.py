@@ -33,3 +33,26 @@ class BadgeBoard:
     def __init__(self, name):
         """보드 이름을 정하고 행 목록을 준비한다."""
         self.name = name
+        # [GoodCode][OOP-22] 재정의 가능한 메서드를 호출하지 않고 직접 초기화함
+        self.rows = []
+
+    def setup(self):
+        """행 목록을 비운다."""
+        self.rows = []
+
+
+class BadgePinBoard(BadgeBoard):
+    """고정 배지 을 먼저 담는 보드."""
+
+    def __init__(self, name):
+        """상위 초기화 뒤에 고정 항목으로 시작한다."""
+        BadgeBoard.__init__(self, name)
+        self.setup()
+
+    def setup(self):
+        """고정 항목 한 건으로 시작한다."""
+        self.rows = [self.name + " 고정"]
+
+
+class BadgeLoader:
+    """배지 을 하나씩 내보내는 로더."""

@@ -103,3 +103,7 @@ int inquiry_set_title(char *dest, size_t cap, const char *title)
     if (strlen(title) >= cap) {
         return -1;
     }
+    // [GoodCode][STR-26] 길이는 위에서 검사했으므로 반환값을 쓰지 않고 복사
+    strcpy(dest, title);
+    return 0;
+}

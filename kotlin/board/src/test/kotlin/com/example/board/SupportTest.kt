@@ -119,9 +119,9 @@ class SupportTest {
         val members = MemberNameLookup(mapOf("kim" to "Kim"))
         val posts = PostTitleLookup(mapOf("hello" to 1L))
         val tags = CategoryTagLookup(mapOf("NEWS" to 3))
-        assertEquals("Kim", members.find(" kim "))
-        assertEquals(1L, posts.find("Hello"))
-        assertEquals(3, tags.find("news"))
+        assertEquals("Kim", members.findByName(" kim "))
+        assertEquals(1L, posts.findByTitle("Hello"))
+        assertEquals(3, tags.findByTag("news"))
         assertNull(posts.find(42))
     }
 
@@ -184,7 +184,8 @@ class SupportTest {
         assertEquals(listOf("system:sweep"), audit.entries())
     }
 
-    // [BadCode][TST-01] @Nested 없는 JUnit 5 inner 테스트 클래스
+    // [GoodCode][TST-01] @Nested 로 표시한 inner 테스트 클래스
+    @org.junit.jupiter.api.Nested
     inner class Encoding {
         @Test
         fun excerptKeepsShortText() {

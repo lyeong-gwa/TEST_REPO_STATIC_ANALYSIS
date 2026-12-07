@@ -217,3 +217,19 @@ int sum_helpful(const int* votes, int count) {
 int bonus_points(const int* stars, int n) {
     int bonus = 0;
     for (int i = 0; i < n; i++) {
+        // [GoodCode][DCL-10] 다른 이름 사용
+        int perReview = stars[i] >= kMaxStars ? 10 : 0;
+        bonus += perReview;
+    }
+    return bonus;
+}
+
+std::string first_visible_text(const std::vector<Review>& reviews) {
+    std::string out;
+    if (reviews.empty()) {
+        return out;
+    }
+    std::size_t idx = 0;
+    while (idx < reviews.size()) {
+        if (reviews[idx].state != REVIEW_VISIBLE) {
+            idx++;

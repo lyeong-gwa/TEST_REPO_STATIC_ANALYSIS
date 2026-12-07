@@ -106,3 +106,8 @@ function startsWithNotice(title) {
 }
 
 function isPdfAttachment(fileName) {
+  // [GoodCode][REG-08] $ 를 패턴 맨 뒤로 이동
+  return /\.pdf$/.test(fileName);
+}
+
+function isImageAttachment(fileName) {

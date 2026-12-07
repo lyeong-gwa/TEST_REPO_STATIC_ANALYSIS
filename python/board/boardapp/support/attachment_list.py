@@ -122,3 +122,10 @@ def attachment_list_pages():
 
 def attachment_list_message(row_id, row_name):
     """첨부 안내 문구를 만든다."""
+    # [GoodCode][STR-21] 딕셔너리(매핑)를 전달함
+    message = "첨부 %(name)s (%(id)s)" % {"id": row_id, "name": row_name}
+    return message
+
+
+def attachment_list_discount(number, rate):
+    """첨부 할인 안내 문구를 만든다."""

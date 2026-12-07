@@ -49,3 +49,11 @@ function attachNames(uploads, extra) {
   for (const upload of uploads) {
     names.push(upload.name);
   }
+  // [GoodCode][API-19] 결과를 변수에 저장
+  names = names.concat(extra);
+  return names;
+}
+
+function summarizeBatch(uploads) {
+  var summary = { count: uploads.length, bytes: sumSizes(uploads) };
+  var text = summary.count + '개, ' + formatSize(summary.bytes);

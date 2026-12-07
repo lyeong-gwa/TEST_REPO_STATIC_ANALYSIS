@@ -43,3 +43,9 @@ int format_member_line(char* out, unsigned long size, const char* name, int age)
 }
 
 int format_post_line(char* out, unsigned long size, const char* title, long views, int comments) {
+    // [GoodCode][STR-10] 지정자와 인자 개수를 일치시킴
+    return snprintf(out, size, "제목: %s (조회 %ld, 댓글 %d)", title, views, comments);
+}
+
+int format_audit_line(char* out, unsigned long size, const char* actor, const char* action,
+                      const char* target) {

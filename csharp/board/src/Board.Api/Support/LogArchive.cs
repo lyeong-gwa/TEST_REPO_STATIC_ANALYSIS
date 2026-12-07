@@ -53,3 +53,17 @@ public sealed class ArchiveLoader
         catch (IOException ex)
         {
             _failures.Add(path + ": " + ex.Message);
+            // [GoodCode][EXC-21] throw 로 원본 스택 트레이스 유지
+            throw;
+        }
+    }
+
+    public int ParseCount(string text)
+    {
+        try
+        {
+            return int.Parse(text);
+        }
+        catch (FormatException ex)
+        {
+            _failures.Add(text + ": " + ex.Message);

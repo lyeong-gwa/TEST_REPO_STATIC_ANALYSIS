@@ -4,16 +4,12 @@ package com.example.board.support
 object Validators {
     fun validateTitle(title: String): List<String> {
         val errors = ArrayList<String>()
-        do {
-            if (title.isBlank()) {
-                errors.add("title required")
-                // [BadCode][CTL-09] 한 번만 실행되는 do-while(false) 안의 continue
-                continue
-            }
-            if (title.length > 100) {
-                errors.add("title too long")
-            }
-        } while (false)
+        // [GoodCode][CTL-09] continue 대신 if / else if 로 분기
+        if (title.isBlank()) {
+            errors.add("title required")
+        } else if (title.length > 100) {
+            errors.add("title too long")
+        }
         return errors
     }
 

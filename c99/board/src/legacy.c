@@ -58,3 +58,27 @@ void legacy_activate(struct legacy_record *record)
 
 int legacy_in_range(int low, int value, int high)
 {
+    // [GoodCode][STY-20] 논리 연산자로 두 범위 조건을 결합
+    if (low < value && value < high) {
+        return 1;
+    }
+    return 0;
+}
+
+static long legacy_adjust(long *scores, size_t count, long add, long mul, long sub)
+{
+    long sum = 0;
+    size_t i;
+    for (i = 0; i < count; i++) {
+        long v = scores[i];
+        v += add;
+        v *= mul;
+        v -= sub;
+        v /= 2;
+        scores[i] = v;
+        sum += v;
+    }
+    return sum;
+}
+
+long legacy_recalc_scores(long *scores, size_t count)

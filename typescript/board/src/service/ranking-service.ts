@@ -42,10 +42,10 @@ export function recentComments(comments: Comment[], legacy: boolean): Comment[] 
 }
 
 export function hotTags(tags: string[], legacy: boolean): string[] {
+  // [GoodCode][DCL-06] count 를 사용하기 전에 먼저 선언
+  let count = Math.min(tags.length, 5);
   if (legacy) {
-    // [BadCode][DCL-06] count 가 선언되기 전에 접근 (TDZ)
     return tags.slice(count);
   }
-  let count = Math.min(tags.length, 5);
   return tags.slice(0, count);
 }

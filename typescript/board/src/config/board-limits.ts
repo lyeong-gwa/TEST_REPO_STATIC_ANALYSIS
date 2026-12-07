@@ -12,8 +12,7 @@ export const UPLOAD_LIMITS = {
 };
 
 export const NOTIFY_LIMITS = {
-  // [BadCode][OOP-26] 아래 같은 이름의 속성(retention)으로 덮어써짐
-  retention: 30,
+  // [GoodCode][OOP-26] 덮어써지는 앞선 속성을 제거
   perMember: 200,
   retention: 90,
 };

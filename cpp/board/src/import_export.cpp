@@ -234,3 +234,12 @@ std::string doubled_note(const char* fmt, ...) {
 std::string row_error(const char* pattern, ...) {
     char line[kLineMax] = {0};
     va_list args;
+    // [GoodCode][VAR-04] va_start 의 기준 인자는 형식 문자열(const char*) 파라미터
+    va_start(args, pattern);
+    std::vsnprintf(line, sizeof(line), pattern, args);
+    va_end(args);
+    return std::string(line);
+}
+
+int count_long_titles(const std::vector<CsvRow>& rows, std::size_t limit) {
+    int count = 0;

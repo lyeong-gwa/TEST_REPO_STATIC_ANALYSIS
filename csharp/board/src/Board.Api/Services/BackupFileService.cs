@@ -62,3 +62,21 @@ public sealed class BackupFileService
         {
             throw new NotFoundException("백업 파일이 없습니다: " + ex.FileName);
         }
+        // [GoodCode][EXC-08] 일반 Exception 은 catch 체인의 마지막에서 처리
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            throw new StorageException("백업 파일을 읽지 못했습니다.", ex);
+        }
+    }
+
+    public void Compact(string path)
+    {
+        if (_compacting)
+        {
+            throw new InvalidInputException("이미 정리 중입니다.");
+        }
+        _compacting = true;
+        try
+        {
+            File.SetLastWriteTimeUtc(path, DateTime.UtcNow);
+        }

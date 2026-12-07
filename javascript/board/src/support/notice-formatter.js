@@ -14,3 +14,12 @@ function breadcrumb(parts) {
   if (parts.length === 0) {
     return separator.trim();
   }
+  // [GoodCode][DCL-05] 변수명 철자 수정
+  return parts.join(separator);
+}
+
+function notificationTarget(notification) {
+  const receiver = notification.memberId;
+  if (receiver === null) {
+    return 'ALL';
+  }

@@ -95,3 +95,7 @@ long legacy_recalc_scores(long *scores, size_t count)
 int legacy_label(const struct legacy_record *record, char *out, size_t cap)
 {
     int written = 0;
+    // [GoodCode][COL-28] 함수가 요구하는 크기(LEGACY_CODE_MAX)의 배열을 전달
+    char code[LEGACY_CODE_MAX] = "";
+    do {
+        if (record == NULL || cap == 0) {

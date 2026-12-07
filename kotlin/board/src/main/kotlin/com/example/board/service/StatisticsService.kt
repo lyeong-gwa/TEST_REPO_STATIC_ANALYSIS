@@ -103,10 +103,10 @@ class StatisticsService {
         return offset
     }
 
-    // [BadCode][OOP-08] 대소문자만 다른 메서드 이름 (getRank / getrank)
     fun getRank(grade: Int): String = "rank-" + grade
 
-    fun getrank(name: String): String = "rank-" + name
+    // [GoodCode][OOP-08] 이름을 구분되게 변경
+    fun rankByName(name: String): String = "rank-" + name
 
     fun countPositive(values: List<Int>): Int {
         var count = 0

@@ -84,3 +84,12 @@ function appendEntries(feed, extra) {
 
 function latestIds(entries) {
   const ids = [];
+  // [GoodCode][COL-15] length 미만(<)으로 비교
+  for (var i = 0; i < entries.length; i++) {
+    ids.push(entries[i].id);
+  }
+  return ids;
+}
+
+function memberIds(entries) {
+  const ids = [];

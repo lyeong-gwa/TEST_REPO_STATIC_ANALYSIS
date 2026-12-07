@@ -35,3 +35,17 @@ function formatSize(bytes) {
 }
 
 function averageSize(uploads) {
+  // [GoodCode][STY-11][VAR-05] 다른 변수명 사용
+  var sizes = uploads.map(upload => upload.size);
+  var sum = 0;
+  for (var i = 0; i < sizes.length; i++) {
+    sum += sizes[i];
+  }
+  return sizes.length === 0 ? 0 : sum / sizes.length;
+}
+
+function attachNames(uploads, extra) {
+  let names = [];
+  for (const upload of uploads) {
+    names.push(upload.name);
+  }

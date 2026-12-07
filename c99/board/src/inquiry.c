@@ -40,3 +40,18 @@ void inquiry_close(struct inquiry *item)
 
 int inquiry_can_answer(int grade, int is_staff, int is_owner, int closed, int spam, int locked)
 {
+    // [GoodCode][CTL-27] 조건을 의미 단위(담당자/작성자/등급)로 나누어 이름을 붙임
+    int staff = (is_staff && !closed) || (is_staff && spam);
+    int owner = (is_owner && !spam) || (is_owner && grade > 5);
+    int senior = (grade > 3 && !locked) || (grade > 9 && !closed);
+    if (staff || owner || senior) {
+        return 1;
+    }
+    return 0;
+}
+
+int inquiry_summary(const struct inquiry *item, char *out, size_t cap)
+{
+    int written = 0;
+    do {
+        if (item == NULL || cap == 0) {

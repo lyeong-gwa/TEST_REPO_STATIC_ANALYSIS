@@ -107,3 +107,13 @@ public class BookmarkService {
         if (countsByPost.isEmpty()) {
             return 0;
         }
+        // [GoodCode][STY-05] 필드와 겹치지 않는 지역 변수 이름 사용
+        Map<Long, Integer> perPost = new HashMap<>();
+        for (Bookmark bookmark : bookmarksOf(memberId)) {
+            perPost.merge(bookmark.getPostId(), 1, Integer::sum);
+        }
+        return perPost.size();
+    }
+
+    /** 북마크가 모두 해제된 게시글을 뺀 회원의 북마크 목록. */
+    public List<Bookmark> visibleBookmarks(Long memberId) {

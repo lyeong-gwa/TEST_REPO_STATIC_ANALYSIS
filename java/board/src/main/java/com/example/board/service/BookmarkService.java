@@ -149,3 +149,32 @@ public class BookmarkService {
 
     /** "10", "11" 처럼 게시글 번호 문자열 목록을 가져와 북마크로 등록한다. 가져온 건수를 돌려준다. */
     public int importAll(Long memberId, List<String> rawPostIds) {
+        // [GoodCode][TYP-02] 의미 없는 instanceof 검사를 두지 않는다
+        int imported = 0;
+        for (String raw : rawPostIds) {
+            try {
+                add(memberId, Long.parseLong(raw.strip()));
+                imported++;
+            } catch (NumberFormatException e) {
+                logImportFailure(raw, e);
+            }
+        }
+        return imported;
+    }
+
+    public List<BookmarkEvent> recentEvents() {
+        synchronized (recentEvents) {
+            return new ArrayList<>(recentEvents);
+        }
+    }
+
+    private void recordEvent(BookmarkEvent event) {
+        synchronized (recentEvents) {
+            recentEvents.addFirst(event);
+            while (recentEvents.size() > MAX_RECENT_EVENTS) {
+                recentEvents.removeLast();
+            }
+        }
+    }
+
+    private static void logImportFailure(String raw, Throwable error) {

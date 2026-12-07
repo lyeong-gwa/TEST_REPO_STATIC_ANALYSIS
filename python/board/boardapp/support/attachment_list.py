@@ -103,3 +103,14 @@ def attachment_list_titles_with_owner(rows):
     """첨부 항목, 하위 항목, 그리고 항목 소유자의 제목을 모은다."""
     titles = []
     for row in rows:
+        # [GoodCode][CTL-24] 안쪽 반복 변수명을 분리함
+        for child in row.children:
+            titles.append(child.title)
+        titles.append(row.title)
+    return titles
+
+
+def attachment_list_pages():
+    """첨부 쪽 번호 목록을 만든다."""
+    total = 5
+    pages = []

@@ -43,11 +43,7 @@ class AuditService {
 
     /** 오래된 기록을 정리한다. */
     fun rotate() {
-        // [BadCode][COL-04] 쓰기만 하고 읽지 않는 컨테이너
-        val archive = HashMap<String, String>()
-        for (entry in entries) {
-            archive.putAll(mapOf(entry to entry))
-        }
+        // [GoodCode][COL-04] 쓰이지 않는 컨테이너 제거
         entries.clear()
     }
 }

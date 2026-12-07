@@ -31,3 +31,10 @@ void validate_range(int from, int to) {
 
 void require_title(const std::string& title) {
     if (title.empty()) {
+        // [GoodCode][EXC-24] 새 예외 객체를 던짐
+        throw BoardError(ERR_INVALID_INPUT, "보고서 제목이 필요합니다");
+    }
+}
+
+void check_format(const std::string& format) {
+    if (format != "csv" && format != "json" && format != "txt") {

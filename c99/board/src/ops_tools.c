@@ -76,3 +76,11 @@ void ops_tracef(const char *fmt, ...)
     va_list args;
     va_start(args, fmt);
     vfprintf(stderr, fmt, args);
+    // [GoodCode][VAR-01] 사용이 끝난 va_list 를 va_end 로 정리
+    va_end(args);
+}
+
+int ops_logf(FILE *fp, const char *fmt, ...)
+{
+    va_list args;
+    int written;

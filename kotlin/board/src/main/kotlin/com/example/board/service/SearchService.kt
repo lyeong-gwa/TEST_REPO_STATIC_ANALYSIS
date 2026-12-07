@@ -14,8 +14,8 @@ class SearchService(private val posts: PostRepository) {
     }
 
     fun searchBy(kind: String, keyword: String): List<Post> {
-        // [BadCode][TYP-01] 문자열을 === 로 비교
-        if (kind === "author") {
+        // [GoodCode][TYP-01] 문자열 내용을 == 로 비교
+        if (kind == "author") {
             return posts.findAll().filter { it.authorId.toString() == keyword }
         }
         return search(keyword)

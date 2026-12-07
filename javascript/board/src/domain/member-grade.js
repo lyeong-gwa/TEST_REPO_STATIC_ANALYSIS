@@ -13,3 +13,8 @@ function badgeOf(level) {
 
 function notifyOptionsOf(email) {
   const options = { email, push: true };
+  // [GoodCode][NUL-05] 항상 같은 결과인 불필요한 방어 코드 제거
+  return options;
+}
+
+module.exports = { gradeOf, badgeOf, notifyOptionsOf };

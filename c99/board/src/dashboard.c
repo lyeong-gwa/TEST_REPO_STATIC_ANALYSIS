@@ -97,3 +97,11 @@ static int dashboard_set_level(unsigned char level)
 
 int dashboard_level(struct dashboard_counter counter)
 {
+    // [GoodCode][NUM-12] 명시적 형변환으로 의도를 표현
+    return dashboard_set_level((unsigned char)(counter.views & 0xFFu));
+}
+
+int dashboard_page_links(int total_pages)
+{
+    const int max_links = 10;
+    int links = 0;

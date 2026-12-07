@@ -40,3 +40,10 @@ class AttachmentBox:
 def attachment_list_has(name):
     """상자에 이름이 들어 있는지 확인한다."""
     box = AttachmentBox()
+    # [GoodCode][TYP-18] 컨테이너 속성에 대해 in 검사를 함
+    found = name in box.items
+    return found
+
+
+def attachment_list_read():
+    """첨부 한 건의 이름, 수, 종류를 읽는다."""

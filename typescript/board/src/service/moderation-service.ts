@@ -41,10 +41,11 @@ export class ModerationService {
 
   lockComments(comments: Comment[], valid: boolean): number {
     let locked = 0;
-    for (const comment of comments)
+    // [GoodCode][STY-03] 중괄호로 두 문장을 모두 조건에 포함
+    for (const comment of comments) {
       comment.locked = valid;
-      // [BadCode][STY-03] 들여쓰기는 반복에 속한 것처럼 보이나 한 번만 실행됨
       locked += 1;
+    }
     return locked;
   }
 

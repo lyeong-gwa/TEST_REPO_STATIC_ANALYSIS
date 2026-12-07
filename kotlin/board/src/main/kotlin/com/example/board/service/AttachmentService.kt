@@ -31,8 +31,8 @@ class AttachmentService(private val repo: AttachmentRepository) {
     }
 
     fun sameChecksum(a: IntArray, b: IntArray): Boolean {
-        // [BadCode][COL-14] 배열에 equals 사용 (참조 비교)
-        return a.equals(b)
+        // [GoodCode][COL-14] 배열 내용을 비교하는 contentEquals
+        return a.contentEquals(b)
     }
 
     fun checksumKey(sum: IntArray): Int {

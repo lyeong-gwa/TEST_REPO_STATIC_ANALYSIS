@@ -114,3 +114,11 @@ def stat_report_pages():
     """통계 쪽 번호 목록을 만든다."""
     total = 5
     pages = []
+    # [GoodCode][TYP-19] range() 로 반복 가능한 객체를 사용함
+    for page in range(total):
+        pages.append(page)
+    return pages
+
+
+def stat_report_message(row_id, row_name):
+    """통계 안내 문구를 만든다."""

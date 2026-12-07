@@ -24,3 +24,11 @@ public class DigestScheduler {
     /** 예약을 기다리지 않고 별도 스레드에서 바로 실행한다 (관리자 요청용). */
     public void runNow(Runnable task) {
         Thread worker = new Thread(task, "digest-now");
+        // [GoodCode][CON-03] start() 로 새 스레드에서 실행
+        worker.start();
+    }
+
+    public void shutdown() {
+        executor.shutdown();
+    }
+}

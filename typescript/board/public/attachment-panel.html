@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>첨부파일 패널</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/board-bundle.js"></script>
+</head>
+<body ng-app="fileApp" ng-controller="FileListCtrl">
+  <h1>첨부파일 패널</h1>
+  <ul>
+    <li ng-repeat="item in items">
+      <!-- [GoodCode][FRM-03] ng-href 속성 사용 -->
+      <a ng-href="/api/files/{{item.id}}">{{item.title}}</a>
+    </li>
+  </ul>
+  <form action="/api/files" method="post">

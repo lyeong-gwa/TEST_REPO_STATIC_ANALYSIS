@@ -6,6 +6,7 @@
 INSERT INTO members (login_id, nickname, email, password_hash, role, active, created_at, updated_at)
 VALUES ('legacy01', '구회원01', 'legacy01@example.com', '0000000000000000000000000000000000000000000000000000000000000000', 'USER', TRUE, now(), now());
 
+-- [GoodCode][SQL-01] 컬럼 5개에 값 5개
 INSERT INTO audit_events (actor_id, action, target, client_ip, occurred_at)
 VALUES (1, 'MEMBER_IMPORT', 'member:legacy01', NULL, now());
 

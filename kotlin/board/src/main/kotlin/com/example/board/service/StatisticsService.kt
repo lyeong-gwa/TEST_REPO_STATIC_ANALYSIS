@@ -93,10 +93,8 @@ class StatisticsService {
     }
 
     fun clampPage(page: Int, size: Int): Int {
-        var offset = page * size
-        // [GoodCode][STY-06] 계산한 값을 대입
-        offset = offset + size
-        return offset
+        // [GoodCode][STY-06] 자기 자신에게 대입하는 문장 제거
+        return page * size
     }
 
     fun getRank(grade: Int): String = "rank-" + grade

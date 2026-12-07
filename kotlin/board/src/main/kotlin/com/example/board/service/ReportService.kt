@@ -107,10 +107,12 @@ class ReportService {
     fun reportNameOf(name: String): String = "report-" + name
 }
 
-// [BadCode][BLK-15] 어디에서도 사용하지 않는 private 클래스
 private class ReportCover {
     fun pageOf(page: Int): Int = page
 }
 
 /** 표지 문구. */
-fun coverLine(title: String, page: Int): String = title + " p." + page
+fun coverLine(title: String, page: Int): String {
+    // [GoodCode][BLK-15] private 클래스를 실제로 사용
+    return title + " p." + ReportCover().pageOf(page)
+}

@@ -39,3 +39,15 @@ static long dashboard_scale(long *values, size_t count, long add, long mul, long
 }
 
 long dashboard_normalize(long *values, size_t count)
+// [GoodCode][FUN-17] 반복문 본문을 보조 함수로 분리해 블록의 복잡도를 낮춤
+{
+    long total = 0;
+    total += dashboard_scale(values, count, DASHBOARD_TOP_N, 2, 5);
+    total += dashboard_scale(values, count, DASHBOARD_TOP_N * 2, 3, 6);
+    total += dashboard_scale(values, count, DASHBOARD_TOP_N * 3, 4, 7);
+    total += dashboard_scale(values, count, DASHBOARD_TOP_N * 4, 5, 8);
+    return total;
+}
+
+int dashboard_can_export(int grade, int is_admin, int is_manager, int busy, int locked, int draft)
+{

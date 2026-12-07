@@ -46,3 +46,13 @@ function mergeTitles(first, second) {
 }
 
 function shortTitle(title, wide) {
+  // [GoodCode][DCL-01] 값이 바뀌는 변수는 let 으로 선언
+  let limit = 30;
+  if (wide) {
+    limit = 60;
+  }
+  return title.length > limit ? `${title.slice(0, limit)}...` : title;
+}
+
+function titlePages(count) {
+  var perPage = 20;

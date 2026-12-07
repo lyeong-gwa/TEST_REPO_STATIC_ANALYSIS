@@ -104,13 +104,9 @@ class UploadSession(private val id: Long) {
         released = true
     }
 
-    protected fun finalize() {
-        release()
-    }
-
     fun close() {
-        // [BadCode][API-14] finalize() 를 직접 호출
-        this.finalize()
+        // [GoodCode][API-14] 정리 메서드를 직접 호출
+        this.release()
     }
 
     fun label(): String = "upload-" + id

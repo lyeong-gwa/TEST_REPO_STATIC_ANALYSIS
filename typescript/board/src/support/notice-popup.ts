@@ -12,6 +12,6 @@ export function schedulePopupClose(): void {
 }
 
 export function scheduleRefresh(): void {
-  // [BadCode][API-18] 문자열을 코드로 실행하는 setInterval
-  setInterval('closeNotice()', 60000);
+  // [GoodCode][API-18] 함수를 직접 전달
+  setInterval(closeNotice, 60000);
 }

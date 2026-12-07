@@ -14,3 +14,10 @@ public sealed class TitleBuffers
 
     public Post[] Posts(int count)
     {
+        // [GoodCode][TYP-23] 처음부터 Post[] 로 생성
+        Post[] buffer = new Post[count];
+        return buffer;
+    }
+
+    public Comment[] Comments(int count)
+    {

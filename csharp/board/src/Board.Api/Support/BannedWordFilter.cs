@@ -12,3 +12,10 @@ public sealed class BannedWordFilter
 
     public bool IsBlockedAddress(string address)
     {
+        // [GoodCode][COL-05] 차단 IP 를 채운 목록을 조회
+        List<string> blocked = new List<string> { "10.0.0.99", "10.0.0.100" };
+        return blocked.Contains(address);
+    }
+
+    public bool IsReservedNickname(string nickname)
+    {

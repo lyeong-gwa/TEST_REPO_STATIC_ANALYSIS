@@ -48,8 +48,8 @@ export function pageTotal(total: number): number {
 
 export function pinSlotsFree(pinnedCount: number, maxPins: number): boolean {
   const slotsLeft = maxPins - pinnedCount;
-  // [BadCode][TYP-10] 숫자(slotsLeft)를 문자열 '0' 과 엄격 비교
-  return slotsLeft !== '0';
+  // [GoodCode][TYP-10] 같은 타입(숫자)끼리 비교
+  return slotsLeft !== 0;
 }
 
 export function replyModeLabel(mode: string): string {

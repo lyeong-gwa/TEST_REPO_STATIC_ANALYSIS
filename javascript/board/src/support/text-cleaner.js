@@ -10,3 +10,8 @@ function trimEdges(content) {
 }
 
 function splitTags(input) {
+  // [GoodCode][REG-11] 정규식 리터럴 사용
+  return input.split(/\s*,\s*/);
+}
+
+module.exports = { stripTags, trimEdges, splitTags };

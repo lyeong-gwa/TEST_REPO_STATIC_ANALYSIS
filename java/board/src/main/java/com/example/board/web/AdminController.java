@@ -111,7 +111,6 @@ public class AdminController {
             throw new InvalidInputException("role 을 지정하세요");
         }
         MemberRole role;
-        // [GoodCode][CTL-03] 알 수 없는 값은 default 에서 처리
         switch (roleName) {
             case "USER":
                 role = MemberRole.USER;

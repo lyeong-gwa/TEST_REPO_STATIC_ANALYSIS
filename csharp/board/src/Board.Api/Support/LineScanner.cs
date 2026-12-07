@@ -58,3 +58,21 @@ public sealed class LineScanner
     public int Weight(char marker)
     {
         int weight = 1;
+        // [GoodCode][BLK-07] 표시 문자별 가중치를 case 로 명시
+        switch (marker)
+        {
+            case '#':
+                weight = 3;
+                break;
+            case '*':
+                weight = 2;
+                break;
+            default:
+                break;
+        }
+        return weight;
+    }
+
+    public int IndexOfMarker(string text, char marker)
+    {
+        int found = -1;

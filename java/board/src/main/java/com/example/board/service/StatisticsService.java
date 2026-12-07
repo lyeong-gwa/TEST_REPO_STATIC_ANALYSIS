@@ -77,7 +77,6 @@ public class StatisticsService {
         }
         List<DailyCount> filled = new ArrayList<>();
         LocalDate day = from;
-        // [GoodCode][CTL-10] 쓰지 않는 레이블을 붙이지 않는다
         while (!day.isAfter(to)) {
             filled.add(new DailyCount(day, counted.getOrDefault(day, 0L)));
             day = day.plusDays(1);
@@ -90,7 +89,6 @@ public class StatisticsService {
         Map<String, Integer> usage = new TreeMap<>();
         for (Post post : postRepository.findMostViewed(TAG_SAMPLE_SIZE)) {
             for (String tag : post.getTags()) {
-                // [GoodCode][CTL-01] 루프 끝의 불필요한 continue 없이 본문을 끝낸다
                 usage.merge(tag, 1, Integer::sum);
             }
         }
